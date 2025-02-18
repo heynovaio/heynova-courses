@@ -94,13 +94,6 @@
     "@eslint/core" "^0.10.0"
     levn "^0.4.1"
 
-"@formatjs/intl-localematcher@^0.5.2":
-  version "0.5.10"
-  resolved "https://registry.yarnpkg.com/@formatjs/intl-localematcher/-/intl-localematcher-0.5.10.tgz#1e0bd3fc1332c1fe4540cfa28f07e9227b659a58"
-  integrity sha512-af3qATX+m4Rnd9+wHcjJ4w2ijq+rAVP3CCinJQvFv1kgSu1W6jypUmvleJxcewdxmutM8dmIRZFxO/IQBZmP2Q==
-  dependencies:
-    tslib "2"
-
 "@hapi/hoek@^9.0.0", "@hapi/hoek@^9.3.0":
   version "9.3.0"
   resolved "https://registry.yarnpkg.com/@hapi/hoek/-/hoek-9.3.0.tgz#8368869dcb735be2e7f5cb7647de78e167a251fb"
@@ -407,10 +400,17 @@
     tslib "^2.5.0"
     uuid "^9.0.0"
 
-"@prismicio/client@^7.1.0", "@prismicio/client@^7.11.0", "@prismicio/client@^7.15.1":
+"@prismicio/client@^7.1.0", "@prismicio/client@^7.11.0":
   version "7.15.1"
   resolved "https://registry.yarnpkg.com/@prismicio/client/-/client-7.15.1.tgz#ea7d125b47d215c6ccb42cc8e4ec13451a064df1"
   integrity sha512-GjOMRxoXm4zux9NolcCQJITwhj5nsWZz+bewO7zA2g1wdAM8rgAPlr0T0+bC/CcXnhznBF/gdfpGOXiHsjJ1WQ==
+  dependencies:
+    imgix-url-builder "^0.0.5"
+
+"@prismicio/client@^7.16.0":
+  version "7.16.0"
+  resolved "https://registry.yarnpkg.com/@prismicio/client/-/client-7.16.0.tgz#f8030e1e338b95b70a80edc5e107bc5d47d99b0f"
+  integrity sha512-oKBkkOuRYujdiUgn5fs8qAPZJzJ44FYMFwFCY1iw/ODQ1UhOFh6uUJzgcKe4TPlw1mhRvsNOlJlmW2NTZmrFFg==
   dependencies:
     imgix-url-builder "^0.0.5"
 
@@ -440,28 +440,20 @@
     tslib "^2.3.1"
     uuid "^9.0.1"
 
-"@prismicio/next@^1.7.1":
-  version "1.7.1"
-  resolved "https://registry.yarnpkg.com/@prismicio/next/-/next-1.7.1.tgz#d4a0361c423b1ff1d9d48f66167c07a18bd3d358"
-  integrity sha512-j1kmQrRN7HttsfxU02en4vk8vTH/UrRxKyKNGj1jslnjbltb+3GUlH0CzFZRvSC++mJGnHdKgYWavdbP8CAl7A==
+"@prismicio/next@^2.0.0":
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/@prismicio/next/-/next-2.0.0.tgz#84af58f1270467358642ec3addf041ecb698ecba"
+  integrity sha512-pSobip5Cq6eqNzB7v8OHIU22O/LyJde9NsIwl6CySqm70cpeR4V7UtPKV1MohNiskYFpVV8xv8WdkxsDyhlPtw==
   dependencies:
-    "@formatjs/intl-localematcher" "^0.5.2"
-    imgix-url-builder "^0.0.4"
-    negotiator "^0.6.3"
+    esm-env "^1.2.1"
+    imgix-url-builder "^0.0.5"
 
-"@prismicio/react@^2.9.1":
-  version "2.9.1"
-  resolved "https://registry.yarnpkg.com/@prismicio/react/-/react-2.9.1.tgz#add629093b1c5671256b33f2a6a87ac978f870e4"
-  integrity sha512-ea0tRi74Xt3Qg3cXDNtB3OlKnHXas4vh0zjiHXjho17wJ7sqExCXEOMypNi3phMlqVv2VGL5ual4A/fF+4M0MQ==
+"@prismicio/react@^3.0.0":
+  version "3.0.0"
+  resolved "https://registry.yarnpkg.com/@prismicio/react/-/react-3.0.0.tgz#4771a777401a076e758f763c39b136cd032efc1f"
+  integrity sha512-LJht0hijpfkVp/lXiX+pmU2ffoHWrwvhkoMe/Da6vwe9n37erwTtn0027Kz4eODfCGfoJ+1qgILyPb76+OgeKg==
   dependencies:
-    "@prismicio/richtext" "^2.1.5"
-
-"@prismicio/richtext@^2.1.5":
-  version "2.1.5"
-  resolved "https://registry.yarnpkg.com/@prismicio/richtext/-/richtext-2.1.5.tgz#8a433939765bead2a521150fb15af0b49c6af421"
-  integrity sha512-Sf6iCsciPmfK3uQeFmeY9RTRSuhrCVzyU39OkiJ1VJn8O0531pKapGoWS+5WGxouJtE5+jGqV8L+L2mKP7NkXQ==
-  dependencies:
-    "@prismicio/types" "^0.2.7"
+    esm-env "^1.2.2"
 
 "@prismicio/simulator@^0.1.4":
   version "0.1.4"
@@ -481,11 +473,6 @@
     newtype-ts "^0.3.5"
     tslib "^2.3.1"
     uuid "^9.0.0"
-
-"@prismicio/types@^0.2.7":
-  version "0.2.9"
-  resolved "https://registry.yarnpkg.com/@prismicio/types/-/types-0.2.9.tgz#9846b8830b52256b3090b2221a8240ba415b1b9f"
-  integrity sha512-1uhHnZTiGeCi+rmO507B8jtnUTCNetdgrC5sfZEw9zsCplfgBELt0+BN1RFsXWLbZbyvR9xzHcrJ87Ykqa8JZA==
 
 "@radix-ui/react-compose-refs@1.1.1":
   version "1.1.1"
@@ -575,14 +562,14 @@
   resolved "https://registry.yarnpkg.com/@sideway/pinpoint/-/pinpoint-2.0.0.tgz#cff8ffadc372ad29fd3f78277aeb29e632cc70df"
   integrity sha512-RNiOoTPkptFtSVzQevY/yWtZwf/RxyVnPy/OcA9HBM3MlGDnBEYL5B41H0MTn0Uec8Hi+2qUtTfG2WWZBmMejQ==
 
-"@slicemachine/adapter-next@^0.3.65":
-  version "0.3.65"
-  resolved "https://registry.yarnpkg.com/@slicemachine/adapter-next/-/adapter-next-0.3.65.tgz#931b60bf2f5062416639997c2343d5311b4c34c8"
-  integrity sha512-m5CuIu+Bi7YWJv0B85AwTqucwA20pGX37PXakfVK5LiEjePatmzOtQ1Ydnr+aTUGT4jaDOeUEpdzEE6B6aRwIg==
+"@slicemachine/adapter-next@^0.3.66":
+  version "0.3.66"
+  resolved "https://registry.yarnpkg.com/@slicemachine/adapter-next/-/adapter-next-0.3.66.tgz#6a556bf31e24b2713cb84234d0087e84d305684b"
+  integrity sha512-TIU32f9vfBmG97NuCt4Ug4wgL7jbhVhoWgF1TXUHmw90N7hQwgg+3B29LQzE4nmrQMrbU04EKdEH4BIadYV9BA==
   dependencies:
     "@prismicio/simulator" "^0.1.4"
     "@prismicio/types-internal" "3.3.0"
-    "@slicemachine/plugin-kit" "0.4.64"
+    "@slicemachine/plugin-kit" "0.4.65"
     common-tags "^1.8.2"
     fp-ts "^2.13.1"
     io-ts "^2.2.20"
@@ -592,10 +579,10 @@
     newtype-ts "^0.3.5"
     pascal-case "^3.1.2"
 
-"@slicemachine/manager@0.24.2":
-  version "0.24.2"
-  resolved "https://registry.yarnpkg.com/@slicemachine/manager/-/manager-0.24.2.tgz#4946eba98fd4f64b4a37ef2c8baa9fe55e92a3aa"
-  integrity sha512-YnKmOAk4bFBnpfZqjuv7FjTOl7rOezVOZnETYtQirTM9yKC6BFyV2D9zsAbulSSHiXVL48MZ5lP6GNE2QbpHDQ==
+"@slicemachine/manager@0.24.3":
+  version "0.24.3"
+  resolved "https://registry.yarnpkg.com/@slicemachine/manager/-/manager-0.24.3.tgz#dc07d2c17b4d03c9602c7ab3df45b20cfda39aa6"
+  integrity sha512-fAiWR8iAbSBkV+ZsViV2iPXOB8SNKHTndrtEa3X+56QPg1yewT9iCFbI94TvOpO0PxEc432fGWcBkGBQmIpxUQ==
   dependencies:
     "@antfu/ni" "^0.20.0"
     "@prismicio/client" "^7.11.0"
@@ -603,7 +590,7 @@
     "@prismicio/mocks" "2.8.0"
     "@prismicio/types-internal" "3.3.0"
     "@segment/analytics-node" "^2.1.2"
-    "@slicemachine/plugin-kit" "0.4.64"
+    "@slicemachine/plugin-kit" "0.4.65"
     cookie "^1.0.1"
     cors "^2.8.5"
     execa "^7.1.1"
@@ -624,10 +611,10 @@
     readable-web-to-node-stream "^3.0.2"
     semver "^7.3.8"
 
-"@slicemachine/plugin-kit@0.4.64":
-  version "0.4.64"
-  resolved "https://registry.yarnpkg.com/@slicemachine/plugin-kit/-/plugin-kit-0.4.64.tgz#861e3847436f61620155097016b0960090315026"
-  integrity sha512-ll1SDIZE/56uRAWETv7iyYHoX9NAypKZ1a4q7q5Qp21OpSP6teVVH0IT1NLQr94RbeQkmArumky6P/wYn5CTgw==
+"@slicemachine/plugin-kit@0.4.65":
+  version "0.4.65"
+  resolved "https://registry.yarnpkg.com/@slicemachine/plugin-kit/-/plugin-kit-0.4.65.tgz#e077dd32c0b28e0c167416edef16d9831c722a09"
+  integrity sha512-JzfkVDPEApv3oFPS2Y9H07dV0kJge3BxfjQ8G3s6EABQlf4hNTruI+4a9byvOffvg0YJwCe26Ce057K8xkm6Ng==
   dependencies:
     "@prismicio/client" "^7.11.0"
     common-tags "^1.8.2"
@@ -1845,6 +1832,11 @@ eslint@^9:
     natural-compare "^1.4.0"
     optionator "^0.9.3"
 
+esm-env@^1.2.1, esm-env@^1.2.2:
+  version "1.2.2"
+  resolved "https://registry.yarnpkg.com/esm-env/-/esm-env-1.2.2.tgz#263c9455c55861f41618df31b20cb571fc20b75e"
+  integrity sha512-Epxrv+Nr/CaL4ZcFGPJIYLWFom+YeV1DqMLHJoEd9SYRxNbaFruBwfEX/kkHUJf55j2+TUbmDcmuilbP1TmXHA==
+
 espree@^10.0.1, espree@^10.3.0:
   version "10.3.0"
   resolved "https://registry.yarnpkg.com/espree/-/espree-10.3.0.tgz#29267cf5b0cb98735b65e64ba07e0ed49d1eed8a"
@@ -2374,11 +2366,6 @@ ignore@^5.2.0, ignore@^5.3.1:
   version "5.3.2"
   resolved "https://registry.yarnpkg.com/ignore/-/ignore-5.3.2.tgz#3cd40e729f3643fd87cb04e50bf0eb722bc596f5"
   integrity sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==
-
-imgix-url-builder@^0.0.4:
-  version "0.0.4"
-  resolved "https://registry.yarnpkg.com/imgix-url-builder/-/imgix-url-builder-0.0.4.tgz#c0e9569eb069178b1462d6ce0b8d0943cb334a1c"
-  integrity sha512-JRLydfxGTTbSSOG82ewuCgnmw/CzIPzoDqpP3UYD7RE+QWS8ZZbpF87ZuRqtcbEKdxahRsExinuKRxPZVvukWA==
 
 imgix-url-builder@^0.0.5:
   version "0.0.5"
@@ -3065,11 +3052,6 @@ negotiator@0.6.3:
   version "0.6.3"
   resolved "https://registry.yarnpkg.com/negotiator/-/negotiator-0.6.3.tgz#58e323a72fedc0d6f9cd4d31fe49f51479590ccd"
   integrity sha512-+EUsqGPLsM+j/zdChZjsnX51g4XrHFOIXwfnCVPGlQk/k5giakcKsuxCObBRu6DSm9opw/O6slWbJdghQM4bBg==
-
-negotiator@^0.6.3:
-  version "0.6.4"
-  resolved "https://registry.yarnpkg.com/negotiator/-/negotiator-0.6.4.tgz#777948e2452651c570b712dd01c23e262713fff7"
-  integrity sha512-myRT3DiWPHqho5PrJaIRyaMv2kgYf0mUVgBNOYMuCH5Ki1yEiQaf/ZJuQ62nvpc44wL5WDbTX7yGJi1Neevw8w==
 
 newtype-ts@^0.3.5:
   version "0.3.5"
@@ -3959,14 +3941,14 @@ simple-swizzle@^0.2.2:
   dependencies:
     is-arrayish "^0.3.1"
 
-slice-machine-ui@^2.12.2:
-  version "2.12.2"
-  resolved "https://registry.yarnpkg.com/slice-machine-ui/-/slice-machine-ui-2.12.2.tgz#3866903dc6649b8d42e9de2d2dfb09a7735f08fe"
-  integrity sha512-mfAv4pwGqQatyrBkoCo6Eyu9ldl+2MiCNUFyDTWLkNOVxKj3PRblM1N1GnrpNVEqRMspRPwIOorREUZDGYiSGA==
+slice-machine-ui@^2.12.3:
+  version "2.12.3"
+  resolved "https://registry.yarnpkg.com/slice-machine-ui/-/slice-machine-ui-2.12.3.tgz#5e9776315ecc6db7c1b3a88dd55b043752593cf2"
+  integrity sha512-9AfB8lDCVaq9jTxcNGYZRgelgCj5oNrxC8I1zhoYOGcS+BsKo0GmZCB+dgP1F9rwPsKIA7ZyxBVzkjP2Y2eOSw==
   dependencies:
     "@radix-ui/react-visually-hidden" "1.1.1"
-    "@slicemachine/manager" "0.24.2"
-    start-slicemachine "0.12.44"
+    "@slicemachine/manager" "0.24.3"
+    start-slicemachine "0.12.45"
 
 source-map-js@^1.0.2, source-map-js@^1.2.1:
   version "1.2.1"
@@ -4004,14 +3986,14 @@ stable-hash@^0.0.4:
   resolved "https://registry.yarnpkg.com/stable-hash/-/stable-hash-0.0.4.tgz#55ae7dadc13e4b3faed13601587cec41859b42f7"
   integrity sha512-LjdcbuBeLcdETCrPn9i8AYAZ1eCtu4ECAWtP7UleOiZ9LzVxRzzUZEoZ8zB24nhkQnDWyET0I+3sWokSDS3E7g==
 
-start-slicemachine@0.12.44:
-  version "0.12.44"
-  resolved "https://registry.yarnpkg.com/start-slicemachine/-/start-slicemachine-0.12.44.tgz#0cb8ac1bbf9e8feeee12e9a87bdbe0a3a82d6f22"
-  integrity sha512-5V1qZTZZbBDhL8kmhrlKfEqaRUEjWhDParv9H0vo9nnHyAIFlTDK7j3J/m0b5aVqZvw5pymbrd4lCrzClxt8Tw==
+start-slicemachine@0.12.45:
+  version "0.12.45"
+  resolved "https://registry.yarnpkg.com/start-slicemachine/-/start-slicemachine-0.12.45.tgz#09f5b26f964cca551771db40975d1e944c15a357"
+  integrity sha512-6YeoZUy5TIEpPVrCa2FIlCfjDwNdqtaF/dXdASjRHXcqh67uOcE6G594rlMna/f0t2dA5h0YC3QegN/bX4A1WQ==
   dependencies:
     "@prismicio/mocks" "2.8.0"
     "@prismicio/types-internal" "3.3.0"
-    "@slicemachine/manager" "0.24.2"
+    "@slicemachine/manager" "0.24.3"
     body-parser "^1.20.3"
     chalk "^4.1.2"
     cors "^2.8.5"
@@ -4331,7 +4313,7 @@ tsconfig-paths@^3.15.0:
     minimist "^1.2.6"
     strip-bom "^3.0.0"
 
-tslib@2, tslib@^2.0.3, tslib@^2.1.0, tslib@^2.3.1, tslib@^2.4.0, tslib@^2.4.1, tslib@^2.5.0, tslib@^2.8.0:
+tslib@^2.0.3, tslib@^2.1.0, tslib@^2.3.1, tslib@^2.4.0, tslib@^2.4.1, tslib@^2.5.0, tslib@^2.8.0:
   version "2.8.1"
   resolved "https://registry.yarnpkg.com/tslib/-/tslib-2.8.1.tgz#612efe4ed235d567e8aba5f2a5fab70280ade83f"
   integrity sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==
