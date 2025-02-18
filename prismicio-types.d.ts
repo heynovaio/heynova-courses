@@ -154,6 +154,71 @@ export type GlobalsDocument<Lang extends string = string> =
     Lang
   >;
 
+type LessonPageDocumentDataSlicesSlice = never;
+
+/**
+ * Content for Lesson Page documents
+ */
+interface LessonPageDocumentData {
+  /**
+   * Slice Zone field in *Lesson Page*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_page.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#slices
+   */
+  slices: prismic.SliceZone<LessonPageDocumentDataSlicesSlice> /**
+   * Meta Title field in *Lesson Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A title of the page used for social media and search engines
+   * - **API ID Path**: lesson_page.meta_title
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */;
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *Lesson Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A brief summary of the page
+   * - **API ID Path**: lesson_page.meta_description
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  meta_description: prismic.KeyTextField;
+
+  /**
+   * Meta Image field in *Lesson Page*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_page.meta_image
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Lesson Page document from Prismic
+ *
+ * - **API ID**: `lesson_page`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/custom-types
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type LessonPageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<LessonPageDocumentData>,
+    "lesson_page",
+    Lang
+  >;
+
 type MenusDocumentDataSlicesSlice = SingleLinkSlice | MenuPanelSlice;
 
 /**
@@ -257,7 +322,74 @@ interface MenusDocumentData {
 export type MenusDocument<Lang extends string = string> =
   prismic.PrismicDocumentWithoutUID<Simplify<MenusDocumentData>, "menus", Lang>;
 
+type ModulePageDocumentDataSlicesSlice = never;
+
+/**
+ * Content for Module Page documents
+ */
+interface ModulePageDocumentData {
+  /**
+   * Slice Zone field in *Module Page*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: module_page.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#slices
+   */
+  slices: prismic.SliceZone<ModulePageDocumentDataSlicesSlice> /**
+   * Meta Title field in *Module Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A title of the page used for social media and search engines
+   * - **API ID Path**: module_page.meta_title
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */;
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *Module Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A brief summary of the page
+   * - **API ID Path**: module_page.meta_description
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  meta_description: prismic.KeyTextField;
+
+  /**
+   * Meta Image field in *Module Page*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: module_page.meta_image
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Module Page document from Prismic
+ *
+ * - **API ID**: `module_page`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/custom-types
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type ModulePageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<ModulePageDocumentData>,
+    "module_page",
+    Lang
+  >;
+
 type PageDocumentDataSlicesSlice =
+  | AudioEmbedSlice
+  | NumberListSlice
   | AccordionSlice
   | LogoListSlice
   | RichTextSlice
@@ -510,7 +642,9 @@ export type TeamMembersDocument<Lang extends string = string> =
 export type AllDocumentTypes =
   | ContactPageDocument
   | GlobalsDocument
+  | LessonPageDocument
   | MenusDocument
+  | ModulePageDocument
   | PageDocument
   | TeamMembersDocument;
 
@@ -639,6 +773,71 @@ type AccordionSliceVariation = AccordionSliceDefault;
 export type AccordionSlice = prismic.SharedSlice<
   "accordion",
   AccordionSliceVariation
+>;
+
+/**
+ * Primary content in *AudioEmbed → Default → Primary*
+ */
+export interface AudioEmbedSliceDefaultPrimary {
+  /**
+   * Title field in *AudioEmbed → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: audio_embed.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Body field in *AudioEmbed → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: audio_embed.default.primary.body
+   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   */
+  body: prismic.RichTextField;
+
+  /**
+   * Audio Embed field in *AudioEmbed → Default → Primary*
+   *
+   * - **Field Type**: Embed
+   * - **Placeholder**: *None*
+   * - **API ID Path**: audio_embed.default.primary.audio_embed
+   * - **Documentation**: https://prismic.io/docs/field#embed
+   */
+  audio_embed: prismic.EmbedField;
+}
+
+/**
+ * Default variation for AudioEmbed Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type AudioEmbedSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<AudioEmbedSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *AudioEmbed*
+ */
+type AudioEmbedSliceVariation = AudioEmbedSliceDefault;
+
+/**
+ * AudioEmbed Shared Slice
+ *
+ * - **API ID**: `audio_embed`
+ * - **Description**: AudioEmbed
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type AudioEmbedSlice = prismic.SharedSlice<
+  "audio_embed",
+  AudioEmbedSliceVariation
 >;
 
 /**
@@ -1377,6 +1576,78 @@ type MultiLinkColumnSliceVariation = MultiLinkColumnSliceDefault;
 export type MultiLinkColumnSlice = prismic.SharedSlice<
   "multi_link_column",
   MultiLinkColumnSliceVariation
+>;
+
+/**
+ * Item in *NumberedList → Default → Primary → List Items*
+ */
+export interface NumberListSliceDefaultPrimaryListItemsItem {
+  /**
+   * List Item field in *NumberedList → Default → Primary → List Items*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: number_list.default.primary.list_items[].list_item
+   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   */
+  list_item: prismic.RichTextField;
+}
+
+/**
+ * Primary content in *NumberedList → Default → Primary*
+ */
+export interface NumberListSliceDefaultPrimary {
+  /**
+   * Title field in *NumberedList → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: number_list.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * List Items field in *NumberedList → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: number_list.default.primary.list_items[]
+   * - **Documentation**: https://prismic.io/docs/field#group
+   */
+  list_items: prismic.GroupField<
+    Simplify<NumberListSliceDefaultPrimaryListItemsItem>
+  >;
+}
+
+/**
+ * Default variation for NumberedList Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type NumberListSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<NumberListSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *NumberedList*
+ */
+type NumberListSliceVariation = NumberListSliceDefault;
+
+/**
+ * NumberedList Shared Slice
+ *
+ * - **API ID**: `number_list`
+ * - **Description**: NumberList
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type NumberListSlice = prismic.SharedSlice<
+  "number_list",
+  NumberListSliceVariation
 >;
 
 /**
@@ -2259,11 +2530,17 @@ declare module "@prismicio/client" {
       ContactPageDocumentDataSlicesSlice,
       GlobalsDocument,
       GlobalsDocumentData,
+      LessonPageDocument,
+      LessonPageDocumentData,
+      LessonPageDocumentDataSlicesSlice,
       MenusDocument,
       MenusDocumentData,
       MenusDocumentDataSlicesSlice,
       MenusDocumentDataPartnerLinksItem,
       MenusDocumentDataSlices1Slice,
+      ModulePageDocument,
+      ModulePageDocumentData,
+      ModulePageDocumentDataSlicesSlice,
       PageDocument,
       PageDocumentData,
       PageDocumentDataSlicesSlice,
@@ -2277,6 +2554,10 @@ declare module "@prismicio/client" {
       AccordionSliceDefaultPrimary,
       AccordionSliceVariation,
       AccordionSliceDefault,
+      AudioEmbedSlice,
+      AudioEmbedSliceDefaultPrimary,
+      AudioEmbedSliceVariation,
+      AudioEmbedSliceDefault,
       CallToActionSlice,
       CallToActionSliceDefaultPrimary,
       CallToActionSliceVariation,
@@ -2306,6 +2587,11 @@ declare module "@prismicio/client" {
       MultiLinkColumnSliceDefaultPrimary,
       MultiLinkColumnSliceVariation,
       MultiLinkColumnSliceDefault,
+      NumberListSlice,
+      NumberListSliceDefaultPrimaryListItemsItem,
+      NumberListSliceDefaultPrimary,
+      NumberListSliceVariation,
+      NumberListSliceDefault,
       RichTextSlice,
       RichTextSliceDefaultPrimary,
       RichTextSliceVariation,

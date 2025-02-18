@@ -4,11 +4,13 @@ import dynamic from "next/dynamic";
 
 export const components = {
   accordion: dynamic(() => import("./Accordion")),
+  audio_embed: dynamic(() => import("./AudioEmbed")),
   call_to_action: dynamic(() => import("./CallToAction")),
   image_text: dynamic(() => import("./ImageText")),
   logo_list: dynamic(() => import("./LogoList")),
   menu_panel: dynamic(() => import("./MenuPanel")),
   multi_link_column: dynamic(() => import("./MultiLinkColumn")),
+  number_list: dynamic(() => import("./NumberedList")),
   rich_text: dynamic(() => import("./RichText")),
   simple_text: dynamic(() => import("./SimpleText")),
   single_link: dynamic(() => import("./SingleLink")),

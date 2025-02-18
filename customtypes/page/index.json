@@ -66,6 +66,12 @@
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
+            "audio_embed": {
+              "type": "SharedSlice"
+            },
+            "number_list": {
+              "type": "SharedSlice"
+            },
             "accordion": {
               "type": "SharedSlice"
             },
