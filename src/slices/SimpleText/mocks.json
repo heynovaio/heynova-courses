@@ -1,0 +1,60 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"title": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "heading2",
+						"content": {
+							"text": "Brick"
+						}
+					}
+				]
+			},
+			"body": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Ea eiusmod nulla qui reprehenderit laborum sunt voluptate velit ad ullamco voluptate magna dolore esse. Irure nisi ad cupidatat duis. Anim aliquip ea nostrud dolor culpa consequat ullamco consectetur."
+						}
+					}
+				]
+			},
+			"button": {
+				"__TYPE__": "RepeatableContent",
+				"type": "Link",
+				"value": [
+					{
+						"key": "612ea639-9c09-412d-88c4-b2562714ba78",
+						"__TYPE__": "LinkContent",
+						"value": {
+							"__TYPE__": "ExternalLink",
+							"url": "http://google.com",
+							"text": "so"
+						}
+					}
+				]
+			},
+			"background_color": {
+				"__TYPE__": "FieldContent",
+				"value": "White",
+				"type": "Select"
+			},
+			"text_alignment": {
+				"__TYPE__": "BooleanContent",
+				"value": false
+			},
+			"tagline": {
+				"__TYPE__": "FieldContent",
+				"value": "smaller",
+				"type": "Text"
+			}
+		},
+		"items": []
+	}
+]
