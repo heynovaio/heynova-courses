@@ -1,8 +1,8 @@
 import { JSX } from "react";
 import type { Content } from "@prismicio/client";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
-import { Container, Section } from "@/app/components";
-import { components } from "@/app/utils";
+import { Container, Section } from "@/components";
+import { components } from "@/utils";
 
 /**
  * Props for `RichText`.
