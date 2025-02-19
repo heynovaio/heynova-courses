@@ -112,6 +112,8 @@
 @layer base {
   body {
     @apply md:text-lg text-base font-body text-black;
+    white-space: pre-line;
+    line-height: 1.875;
   }
   h1 {
     @apply font-title md:text-h1 text-4xl font-bold leading-h1;
@@ -147,8 +149,7 @@
     relative;
 
     &:focus {
-      @apply
-      ring-2
+      @apply ring-2
       outline -outline-offset-1 outline-2 outline-focus
       ring-focus
       shadow-focus;
@@ -194,5 +195,19 @@
     &:hover {
       @apply bg-primary transition duration-500;
     }
+  }
+
+  ul,
+  ol {
+    display: block;
+    list-style: disc outside none;
+    margin: 1em 0;
+    padding: 0 0 0 40px;
+    text-align: start;
+  }
+
+  ol {
+    list-style-type: decimal;
+    text-align: start;
   }
 }
