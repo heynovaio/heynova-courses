@@ -842,7 +842,7 @@ export interface ImageTextSliceDefaultPrimary {
    *
    * - **Field Type**: Boolean
    * - **Placeholder**: *None*
-   * - **Default Value**: false
+   * - **Default Value**: true
    * - **API ID Path**: image_text.default.primary.image_left
    * - **Documentation**: https://prismic.io/docs/field#boolean
    */
