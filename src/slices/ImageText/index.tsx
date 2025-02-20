@@ -2,7 +2,8 @@ import { JSX } from "react";
 import { Content } from "@prismicio/client";
 import { PrismicNextLink } from "@prismicio/next";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
-import { Container, Section } from "@/components";
+import { Container, ContentBox, ResponsiveImage, Section } from "@/components";
+import { components } from "@/utils";
 
 /**
  * Props for `ImageText`.
@@ -13,9 +14,9 @@ export type ImageTextProps = SliceComponentProps<Content.ImageTextSlice>;
  * Component for "ImageText" Slices.
  */
 const ImageText = ({ slice }: ImageTextProps): JSX.Element => {
-  const imageLeft = slice.primary.image_orientation
-    ? "md:flex-row"
-    : "md:flex-row-reverse";
+  const imageLeft = slice.primary.image_side
+    ? "md:flex-row-reverse"
+    : "md:flex-row";
 
   return (
     <Section
@@ -28,11 +29,10 @@ const ImageText = ({ slice }: ImageTextProps): JSX.Element => {
           className={`flex items-center justify-end md:gap-20 gap-10 flex-col-reverse ${imageLeft}`}
         >
           <ContentBox
-            tagline={slice.primary.tagline}
             title={slice.primary.title}
             content={
               <PrismicRichText
-                field={slice.primary.paragraph}
+                field={slice.primary.body}
                 components={components}
               />
             }
@@ -59,7 +59,7 @@ const ImageText = ({ slice }: ImageTextProps): JSX.Element => {
             containerClassName="w-full md:w-1/2 gap-7"
           />
           <ResponsiveImage
-            image={slice.primary.image}
+            image={slice.primary.}
             containerClassName="w-full md:w-1/2 flex justify-center rounded-[10px] overflow-hidden drop-shadow-primary-shadow"
           />
         </div>
