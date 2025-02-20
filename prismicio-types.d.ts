@@ -4,71 +4,6 @@ import type * as prismic from "@prismicio/client";
 
 type Simplify<T> = { [KeyType in keyof T]: T[KeyType] };
 
-type ContactPageDocumentDataSlicesSlice = never;
-
-/**
- * Content for Contact Page documents
- */
-interface ContactPageDocumentData {
-  /**
-   * Slice Zone field in *Contact Page*
-   *
-   * - **Field Type**: Slice Zone
-   * - **Placeholder**: *None*
-   * - **API ID Path**: contact_page.slices[]
-   * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#slices
-   */
-  slices: prismic.SliceZone<ContactPageDocumentDataSlicesSlice> /**
-   * Meta Title field in *Contact Page*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: A title of the page used for social media and search engines
-   * - **API ID Path**: contact_page.meta_title
-   * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#key-text
-   */;
-  meta_title: prismic.KeyTextField;
-
-  /**
-   * Meta Description field in *Contact Page*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: A brief summary of the page
-   * - **API ID Path**: contact_page.meta_description
-   * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#key-text
-   */
-  meta_description: prismic.KeyTextField;
-
-  /**
-   * Meta Image field in *Contact Page*
-   *
-   * - **Field Type**: Image
-   * - **Placeholder**: *None*
-   * - **API ID Path**: contact_page.meta_image
-   * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#image
-   */
-  meta_image: prismic.ImageField<never>;
-}
-
-/**
- * Contact Page document from Prismic
- *
- * - **API ID**: `contact_page`
- * - **Repeatable**: `true`
- * - **Documentation**: https://prismic.io/docs/custom-types
- *
- * @typeParam Lang - Language API ID of the document.
- */
-export type ContactPageDocument<Lang extends string = string> =
-  prismic.PrismicDocumentWithUID<
-    Simplify<ContactPageDocumentData>,
-    "contact_page",
-    Lang
-  >;
-
 /**
  * Content for Globals documents
  */
@@ -160,6 +95,28 @@ type LessonPageDocumentDataSlicesSlice = never;
  * Content for Lesson Page documents
  */
 interface LessonPageDocumentData {
+  /**
+   * Module field in *Lesson Page*
+   *
+   * - **Field Type**: Content Relationship
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_page.module
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   */
+  module: prismic.ContentRelationshipField<"module">;
+
+  /**
+   * Lesson Number field in *Lesson Page*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_page.lesson_number
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#number
+   */
+  lesson_number: prismic.NumberField;
+
   /**
    * Slice Zone field in *Lesson Page*
    *
@@ -322,49 +279,77 @@ interface MenusDocumentData {
 export type MenusDocument<Lang extends string = string> =
   prismic.PrismicDocumentWithoutUID<Simplify<MenusDocumentData>, "menus", Lang>;
 
-type ModulePageDocumentDataSlicesSlice = never;
+/**
+ * Content for Module documents
+ */
+interface ModuleDocumentData {
+  /**
+   * Module Number field in *Module*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: module.module_number
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#number
+   */
+  module_number: prismic.NumberField;
+}
 
 /**
- * Content for Module Page documents
+ * Module document from Prismic
+ *
+ * - **API ID**: `module`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/custom-types
+ *
+ * @typeParam Lang - Language API ID of the document.
  */
-interface ModulePageDocumentData {
+export type ModuleDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<Simplify<ModuleDocumentData>, "module", Lang>;
+
+type ModuleHubPageDocumentDataSlicesSlice = never;
+
+/**
+ * Content for Module Hub Page documents
+ */
+interface ModuleHubPageDocumentData {
   /**
-   * Slice Zone field in *Module Page*
+   * Slice Zone field in *Module Hub Page*
    *
    * - **Field Type**: Slice Zone
    * - **Placeholder**: *None*
-   * - **API ID Path**: module_page.slices[]
+   * - **API ID Path**: module_hub_page.slices[]
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/field#slices
    */
-  slices: prismic.SliceZone<ModulePageDocumentDataSlicesSlice> /**
-   * Meta Title field in *Module Page*
+  slices: prismic.SliceZone<ModuleHubPageDocumentDataSlicesSlice> /**
+   * Meta Title field in *Module Hub Page*
    *
    * - **Field Type**: Text
    * - **Placeholder**: A title of the page used for social media and search engines
-   * - **API ID Path**: module_page.meta_title
+   * - **API ID Path**: module_hub_page.meta_title
    * - **Tab**: SEO & Metadata
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */;
   meta_title: prismic.KeyTextField;
 
   /**
-   * Meta Description field in *Module Page*
+   * Meta Description field in *Module Hub Page*
    *
    * - **Field Type**: Text
    * - **Placeholder**: A brief summary of the page
-   * - **API ID Path**: module_page.meta_description
+   * - **API ID Path**: module_hub_page.meta_description
    * - **Tab**: SEO & Metadata
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
   meta_description: prismic.KeyTextField;
 
   /**
-   * Meta Image field in *Module Page*
+   * Meta Image field in *Module Hub Page*
    *
    * - **Field Type**: Image
    * - **Placeholder**: *None*
-   * - **API ID Path**: module_page.meta_image
+   * - **API ID Path**: module_hub_page.meta_image
    * - **Tab**: SEO & Metadata
    * - **Documentation**: https://prismic.io/docs/field#image
    */
@@ -372,18 +357,18 @@ interface ModulePageDocumentData {
 }
 
 /**
- * Module Page document from Prismic
+ * Module Hub Page document from Prismic
  *
- * - **API ID**: `module_page`
- * - **Repeatable**: `true`
+ * - **API ID**: `module_hub_page`
+ * - **Repeatable**: `false`
  * - **Documentation**: https://prismic.io/docs/custom-types
  *
  * @typeParam Lang - Language API ID of the document.
  */
-export type ModulePageDocument<Lang extends string = string> =
-  prismic.PrismicDocumentWithUID<
-    Simplify<ModulePageDocumentData>,
-    "module_page",
+export type ModuleHubPageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithoutUID<
+    Simplify<ModuleHubPageDocumentData>,
+    "module_hub_page",
     Lang
   >;
 
@@ -516,137 +501,13 @@ interface PageDocumentData {
 export type PageDocument<Lang extends string = string> =
   prismic.PrismicDocumentWithUID<Simplify<PageDocumentData>, "page", Lang>;
 
-type TeamMembersDocumentDataSlicesSlice = never;
-
-type TeamMembersDocumentDataSlices2Slice = TeamListSlice;
-
-/**
- * Content for Team Members documents
- */
-interface TeamMembersDocumentData {
-  /**
-   * Background Color field in *Team Members*
-   *
-   * - **Field Type**: Select
-   * - **Placeholder**: *None*
-   * - **Default Value**: White
-   * - **API ID Path**: team_members.background_color
-   * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#select
-   */
-  background_color: prismic.SelectField<"White" | "Light" | "Dark", "filled">;
-
-  /**
-   * Title field in *Team Members*
-   *
-   * - **Field Type**: Rich Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: team_members.title
-   * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
-   */
-  title: prismic.RichTextField;
-
-  /**
-   * Body field in *Team Members*
-   *
-   * - **Field Type**: Rich Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: team_members.body
-   * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
-   */
-  body: prismic.RichTextField;
-
-  /**
-   * Button field in *Team Members*
-   *
-   * - **Field Type**: Link
-   * - **Placeholder**: *None*
-   * - **API ID Path**: team_members.button
-   * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
-   */
-  button: prismic.Repeatable<
-    prismic.LinkField<string, string, unknown, prismic.FieldState, never>
-  >;
-
-  /**
-   * Slice Zone field in *Team Members*
-   *
-   * - **Field Type**: Slice Zone
-   * - **Placeholder**: *None*
-   * - **API ID Path**: team_members.slices[]
-   * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#slices
-   */
-  slices: prismic.SliceZone<TeamMembersDocumentDataSlicesSlice> /**
-   * Meta Title field in *Team Members*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: A title of the page used for social media and search engines
-   * - **API ID Path**: team_members.meta_title
-   * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#key-text
-   */;
-  meta_title: prismic.KeyTextField;
-
-  /**
-   * Meta Description field in *Team Members*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: A brief summary of the page
-   * - **API ID Path**: team_members.meta_description
-   * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#key-text
-   */
-  meta_description: prismic.KeyTextField;
-
-  /**
-   * Meta Image field in *Team Members*
-   *
-   * - **Field Type**: Image
-   * - **Placeholder**: *None*
-   * - **API ID Path**: team_members.meta_image
-   * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#image
-   */
-  meta_image: prismic.ImageField<never> /**
-   * Slice Zone field in *Team Members*
-   *
-   * - **Field Type**: Slice Zone
-   * - **Placeholder**: *None*
-   * - **API ID Path**: team_members.slices2[]
-   * - **Tab**: Team Members
-   * - **Documentation**: https://prismic.io/docs/field#slices
-   */;
-  slices2: prismic.SliceZone<TeamMembersDocumentDataSlices2Slice>;
-}
-
-/**
- * Team Members document from Prismic
- *
- * - **API ID**: `team_members`
- * - **Repeatable**: `false`
- * - **Documentation**: https://prismic.io/docs/custom-types
- *
- * @typeParam Lang - Language API ID of the document.
- */
-export type TeamMembersDocument<Lang extends string = string> =
-  prismic.PrismicDocumentWithoutUID<
-    Simplify<TeamMembersDocumentData>,
-    "team_members",
-    Lang
-  >;
-
 export type AllDocumentTypes =
-  | ContactPageDocument
   | GlobalsDocument
   | LessonPageDocument
   | MenusDocument
-  | ModulePageDocument
-  | PageDocument
-  | TeamMembersDocument;
+  | ModuleDocument
+  | ModuleHubPageDocument
+  | PageDocument;
 
 /**
  * Item in *Accordion → Default → Primary → Accordion Group*
@@ -2525,9 +2386,6 @@ declare module "@prismicio/client" {
 
   namespace Content {
     export type {
-      ContactPageDocument,
-      ContactPageDocumentData,
-      ContactPageDocumentDataSlicesSlice,
       GlobalsDocument,
       GlobalsDocumentData,
       LessonPageDocument,
@@ -2538,16 +2396,14 @@ declare module "@prismicio/client" {
       MenusDocumentDataSlicesSlice,
       MenusDocumentDataPartnerLinksItem,
       MenusDocumentDataSlices1Slice,
-      ModulePageDocument,
-      ModulePageDocumentData,
-      ModulePageDocumentDataSlicesSlice,
+      ModuleDocument,
+      ModuleDocumentData,
+      ModuleHubPageDocument,
+      ModuleHubPageDocumentData,
+      ModuleHubPageDocumentDataSlicesSlice,
       PageDocument,
       PageDocumentData,
       PageDocumentDataSlicesSlice,
-      TeamMembersDocument,
-      TeamMembersDocumentData,
-      TeamMembersDocumentDataSlicesSlice,
-      TeamMembersDocumentDataSlices2Slice,
       AllDocumentTypes,
       AccordionSlice,
       AccordionSliceDefaultPrimaryAccordionGroupItem,

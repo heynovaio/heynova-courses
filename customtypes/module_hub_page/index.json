@@ -1,14 +1,8 @@
 {
   "format": "page",
-  "id": "module_page",
+  "id": "module_hub_page",
   "json": {
     "Main": {
-      "uid": {
-        "type": "UID",
-        "config": {
-          "label": "UID"
-        }
-      },
       "slices": {
         "config": {
           "choices": {}
@@ -45,7 +39,7 @@
       }
     }
   },
-  "label": "Module Page",
-  "repeatable": true,
+  "label": "Module Hub Page",
+  "repeatable": false,
   "status": true
 }

@@ -1,6 +1,9 @@
 {
   "format": "page",
   "id": "lesson_page",
+  "label": "Lesson Page",
+  "repeatable": true,
+  "status": true,
   "json": {
     "Main": {
       "uid": {
@@ -9,12 +12,28 @@
           "label": "UID"
         }
       },
+      "module": {
+        "type": "Link",
+        "config": {
+          "label": "Module",
+          "select": "document",
+          "repeat": false,
+          "customtypes": ["module"]
+        }
+      },
+      "lesson_number": {
+        "type": "Number",
+        "config": {
+          "label": "Lesson Number",
+          "placeholder": ""
+        }
+      },
       "slices": {
+        "type": "Slices",
+        "fieldset": "Slice Zone",
         "config": {
           "choices": {}
-        },
-        "fieldset": "Slice Zone",
-        "type": "Slices"
+        }
       }
     },
     "SEO & Metadata": {
@@ -44,8 +63,5 @@
         "type": "Image"
       }
     }
-  },
-  "label": "Lesson Page",
-  "repeatable": true,
-  "status": true
+  }
 }
