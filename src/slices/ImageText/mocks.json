@@ -1,78 +1,100 @@
 [
-  {
-    "__TYPE__": "SharedSliceContent",
-    "variation": "default",
-    "primary": {
-      "title": {
-        "__TYPE__": "StructuredTextContent",
-        "value": [
-          {
-            "type": "heading2",
-            "content": {
-              "text": "Score"
-            }
-          }
-        ]
-      },
-      "body": {
-        "__TYPE__": "StructuredTextContent",
-        "value": [
-          {
-            "type": "paragraph",
-            "content": {
-              "text": "Ut consequat cillum anim dolore."
-            }
-          }
-        ]
-      },
-      "background_color": {
-        "__TYPE__": "FieldContent",
-        "value": "White",
-        "type": "Select"
-      },
-      "button": {
-        "__TYPE__": "RepeatableContent",
-        "type": "Link",
-        "value": [
-          {
-            "key": "564b0f83-57f5-444a-a3f8-2993f0f52bbe",
-            "__TYPE__": "LinkContent",
-            "value": {
-              "__TYPE__": "ExternalLink",
-              "url": "http://twitter.com",
-              "text": "wonderful"
-            }
-          }
-        ]
-      },
-      "image": {
-        "origin": {
-          "id": "main",
-          "url": "https://images.unsplash.com/photo-1607582278038-6bebbd4d7b72",
-          "width": 4010,
-          "height": 4010
-        },
-        "url": "https://images.unsplash.com/photo-1607582278038-6bebbd4d7b72?rect=0%2C0%2C4010%2C4010&w=800&h=800",
-        "width": 800,
-        "height": 800,
-        "edit": {
-          "zoom": 1,
-          "crop": {
-            "x": 0,
-            "y": 0
-          },
-          "background": "transparent"
-        },
-        "credits": null,
-        "alt": null,
-        "__TYPE__": "ImageContent",
-        "thumbnails": {}
-      },
-      "image_left": {
-        "__TYPE__": "BooleanContent",
-        "value": true
-      }
-    },
-    "items": []
-  }
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"title": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "heading2",
+						"content": {
+							"text": "An Introduction to Nunavut and our Cultural Diversity",
+							"spans": []
+						},
+						"direction": "ltr"
+					}
+				]
+			},
+			"background_color": {
+				"__TYPE__": "FieldContent",
+				"value": "White",
+				"type": "Select"
+			},
+			"button": {
+				"__TYPE__": "RepeatableContent",
+				"type": "Link",
+				"value": [
+					{
+						"__TYPE__": "LinkContent",
+						"key": "564b0f83-57f5-444a-a3f8-2993f0f52bbe",
+						"value": {
+							"__TYPE__": "AnyLink",
+							"kind": "any",
+							"text": "wonderful"
+						}
+					},
+					{
+						"__TYPE__": "LinkContent",
+						"key": "ded9ea38-cb74-4a20-a15d-8168ef661a52",
+						"value": {
+							"__TYPE__": "AnyLink",
+							"kind": "any",
+							"text": "Whuh"
+						}
+					},
+					{
+						"__TYPE__": "LinkContent",
+						"key": "d2f664c6-5cb3-42e2-979a-d8a8696e3409",
+						"value": {
+							"__TYPE__": "AnyLink",
+							"kind": "any",
+							"text": "What"
+						}
+					}
+				]
+			},
+			"image": {
+				"origin": {
+					"id": "main",
+					"url": "https://images.unsplash.com/photo-1607582278038-6bebbd4d7b72",
+					"width": 4010,
+					"height": 4010
+				},
+				"url": "https://images.unsplash.com/photo-1607582278038-6bebbd4d7b72?rect=0%2C0%2C4010%2C4010&w=800&h=800",
+				"width": 800,
+				"height": 800,
+				"edit": {
+					"zoom": 1,
+					"crop": {
+						"x": 0,
+						"y": 0
+					},
+					"background": "transparent"
+				},
+				"credits": null,
+				"alt": null,
+				"__TYPE__": "ImageContent",
+				"thumbnails": {}
+			},
+			"image_left": {
+				"__TYPE__": "BooleanContent",
+				"value": true
+			},
+			"body": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Lorem ipsum dolor sit amet consectetur. Ut turpis amet iaculis eu nunc quis. Sed sit donec turpis sodales eu. Scelerisque sit turpis sed lobortis ac. Dolor semper etiam sed sit tristique. Morbi venenatis fringilla ut penatibus mauris nullam ipsum massa venenatis. Nunc eros neque neque eget pellentesque ligula. Ut senectus at ultricies tincidunt. Diam egestas etiam in mattis ipsum. Risus donec tempus pellentesque ut aliquam arcu eu sed.",
+							"spans": []
+						},
+						"direction": "ltr"
+					}
+				]
+			}
+		},
+		"items": []
+	}
 ]

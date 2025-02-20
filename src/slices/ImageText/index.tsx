@@ -14,9 +14,9 @@ export type ImageTextProps = SliceComponentProps<Content.ImageTextSlice>;
  * Component for "ImageText" Slices.
  */
 const ImageText = ({ slice }: ImageTextProps): JSX.Element => {
-  const imageLeft = slice.primary.image_side
-    ? "md:flex-row-reverse"
-    : "md:flex-row";
+  const imageLeft = slice.primary.image_left
+    ? "md:flex-row"
+    : "md:flex-row-reverse";
 
   return (
     <Section
@@ -36,30 +36,30 @@ const ImageText = ({ slice }: ImageTextProps): JSX.Element => {
                 components={components}
               />
             }
-            buttons={
+            buttons={[
               <div
                 className="flex gap-2 sm:justify-start justify-center"
                 key="buttons"
               >
                 {slice.primary.button.map(
-                  (unit, index) =>
-                    unit.button_link && (
+                  (item, index) =>
+                    item.text && (
                       <PrismicNextLink
                         key={index}
-                        field={unit.button_link}
-                        className={`btn ${index === 0 ? "btn-primary" : "btn-secondary"}`}
+                        field={item}
+                        className={`btn ${index === 0 ? "btn-primary" : "btn-outline"}`}
                       >
-                        {unit.button_link?.text}
+                        {item.text}
                       </PrismicNextLink>
                     )
                 )}
               </div>
-            }
+            ]}
             width="standard"
             containerClassName="w-full md:w-1/2 gap-7"
           />
           <ResponsiveImage
-            image={slice.primary.}
+            image={slice.primary.image}
             containerClassName="w-full md:w-1/2 flex justify-center rounded-[10px] overflow-hidden drop-shadow-primary-shadow"
           />
         </div>
