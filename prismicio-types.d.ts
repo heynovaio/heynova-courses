@@ -806,17 +806,6 @@ export interface ImageTextSliceDefaultPrimary {
   background_color: prismic.SelectField<"White" | "Light" | "Dark", "filled">;
 
   /**
-   * Image Side field in *ImageText → Default → Primary*
-   *
-   * - **Field Type**: Boolean
-   * - **Placeholder**: *None*
-   * - **Default Value**: false
-   * - **API ID Path**: image_text.default.primary.image_side
-   * - **Documentation**: https://prismic.io/docs/field#boolean
-   */
-  image_side: prismic.BooleanField;
-
-  /**
    * Title field in *ImageText → Default → Primary*
    *
    * - **Field Type**: Rich Text
@@ -847,6 +836,27 @@ export interface ImageTextSliceDefaultPrimary {
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
   >;
+
+  /**
+   * Image Side field in *ImageText → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: image_text.default.primary.image_left
+   * - **Documentation**: https://prismic.io/docs/field#boolean
+   */
+  image_left: prismic.BooleanField;
+
+  /**
+   * Image field in *ImageText → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: image_text.default.primary.image
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  image: prismic.ImageField<never>;
 }
 
 /**
