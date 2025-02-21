@@ -142,6 +142,14 @@
     opacity: 0.5;
   }
 
+  /* Focus Style */
+  .focus:focus {
+      @apply ring-2
+      outline -outline-offset-1 outline-2 outline-focus
+      ring-focus
+      shadow-focus;
+  }
+
   .btn {
     @apply inline-block
     rounded-xl 
