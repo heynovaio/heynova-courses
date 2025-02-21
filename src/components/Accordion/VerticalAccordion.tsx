@@ -4,7 +4,8 @@ import {
   DisclosureButton,
   DisclosurePanel,
 } from "@headlessui/react";
-import { RichTextField, KeyTextField } from "@prismicio/client";
+import { ResponsiveImage } from "@/components";
+import { RichTextField, KeyTextField, ImageField } from "@prismicio/client";
 import { PrismicRichText } from "@prismicio/react";
 import { ReactNode } from "react";
 import { FaPlus } from "react-icons/fa";
@@ -12,22 +13,29 @@ import { FaPlus } from "react-icons/fa";
 interface VerticalAccordionProps {
   title: string | KeyTextField | RichTextField;
   content: RichTextField;
+  image?: ImageField;
   button?: ReactNode;
+  boldTitle?: boolean;
 }
 
 export const VerticalAccordion: React.FC<VerticalAccordionProps> = ({
   title,
   content,
+  image,
   button,
+  boldTitle = true,
 }) => {
   return (
-    <div className="border-secondary bg-white border-2 mb-2 rounded-2xl">
+    <div className={`border-secondary bg-white border-2 mb-2 rounded-2xl`}>
       <Disclosure>
         {({ open }) => (
           <div>
-            <DisclosureButton className="flex flex-row justify-between w-full items-center px-5 py-4 md:px-14 md:py-9 focus rounded-2xl">
+            <DisclosureButton className="flex flex-row justify-between w-full items-center px-5 py-4 md:px-14 md:py-9">
               <div className="flex items-center text-left gap-4">
-                <div className="text-lg text-left">
+                {image && <ResponsiveImage image={image} />}
+                <div
+                  className={`text-lg text-left accordion-header ${boldTitle ? "font-bold" : "font-normal"}`}
+                >
                   {typeof title === "string" ? (
                     title
                   ) : (
@@ -44,7 +52,7 @@ export const VerticalAccordion: React.FC<VerticalAccordionProps> = ({
             <DisclosurePanel
               transition
               unmount={false}
-              className={`px-5 py-4 md:px-14 md:pb-9 transition duration-200 ease-out data-[closed]:-translate-y-6 data-[closed]:opacity-0`}
+              className={`px-5 pb-4 md:px-14 md:pb-9 transition duration-200 ease-out data-[closed]:-translate-y-6 data-[closed]:opacity-0`}
             >
               <PrismicRichText field={content} />
               {button && <div className="my-4">{button}</div>}
