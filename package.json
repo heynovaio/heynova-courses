@@ -13,10 +13,13 @@
     "slicemachine": "start-slicemachine"
   },
   "dependencies": {
+    "@formatjs/intl-localematcher": "^0.6.0",
     "@prismicio/client": "^7.16.0",
     "@prismicio/next": "^2.0.0",
     "@prismicio/react": "^3.0.0",
+    "@types/negotiator": "^0.6.3",
     "clsx": "^2.1.1",
+    "negotiator": "^1.0.0",
     "next": "15.1.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
