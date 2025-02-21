@@ -721,7 +721,7 @@ export interface CallToActionSliceDefaultPrimary {
    *
    * - **Field Type**: Boolean
    * - **Placeholder**: *None*
-   * - **Default Value**: false
+   * - **Default Value**: true
    * - **API ID Path**: call_to_action.default.primary.text_alignment
    * - **Documentation**: https://prismic.io/docs/field#boolean
    */
