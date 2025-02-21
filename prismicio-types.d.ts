@@ -1472,7 +1472,7 @@ export interface NumberListSliceDefaultPrimary {
    * Title field in *NumberedList → Default → Primary*
    *
    * - **Field Type**: Rich Text
-   * - **Placeholder**: *None*
+   * - **Placeholder**: Lesson Content
    * - **API ID Path**: number_list.default.primary.title
    * - **Documentation**: https://prismic.io/docs/field#rich-text-title
    */

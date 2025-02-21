@@ -7,7 +7,7 @@ import { RichTextField } from "@prismicio/client";
 interface ContentBoxProps {
   children?: ReactNode;
   title: string | RichTextField;
-  content: ReactNode;
+  content?: ReactNode;
   buttons?: ReactNode[];
   width?: WidthProp;
   containerClassName?: string;
