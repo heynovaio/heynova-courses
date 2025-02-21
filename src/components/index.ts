@@ -1,3 +1,4 @@
 export * from "./Layout";
 export { ContentBox } from "./ContentBox/ContentBox";
 export { ResponsiveImage } from "./ResponsiveImage/ResponsiveImage";
+export { VerticalAccordion } from "./Accordion/VerticalAccordion";
