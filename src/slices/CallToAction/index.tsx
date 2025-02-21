@@ -35,7 +35,7 @@ const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
             }
             buttons={[
               <div
-                className={`flex gap-2 ${centerText && "justify-center"}`}
+                className={`flex gap-2 flex-wrap ${centerText && "justify-center"}`}
                 key="buttons"
               >
                 {slice.primary.button.map(
@@ -44,7 +44,7 @@ const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
                       <PrismicNextLink
                         key={index}
                         field={item}
-                        className={`btn ${index === 0 ? "btn-secondary" : "btn-outline"}`}
+                        className={`btn grow md:grow-0 ${index === 0 ? "btn-secondary" : "btn-outline"}`}
                       />
                     )
                 )}
