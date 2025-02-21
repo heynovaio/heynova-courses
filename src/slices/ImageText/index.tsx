@@ -26,7 +26,7 @@ const ImageText = ({ slice }: ImageTextProps): JSX.Element => {
     >
       <Container>
         <div
-          className={`flex items-center justify-end md:gap-20 gap-10 flex-col-reverse ${imageLeft}`}
+          className={`flex items-center justify-end md:gap-14 gap-10 flex-col-reverse ${imageLeft}`}
         >
           <ContentBox
             title={slice.primary.title}
@@ -38,7 +38,7 @@ const ImageText = ({ slice }: ImageTextProps): JSX.Element => {
             }
             buttons={[
               <div
-                className="flex gap-2 sm:justify-start justify-center"
+                className="flex flex-wrap gap-2 sm:justify-start justify-center"
                 key="buttons"
               >
                 {slice.primary.button.map(
