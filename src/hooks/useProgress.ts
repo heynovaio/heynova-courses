@@ -36,15 +36,27 @@ export const useProgress = () => {
 
   // ✅ Function to mark a lesson as completed
   const completeLesson = useMutation({
-    mutationFn: async ({ lessonId, moduleId }: { lessonId: string; moduleId: string }) => {
+    mutationFn: async ({
+      lessonId,
+      moduleId,
+    }: {
+      lessonId: string;
+      moduleId: string;
+    }) => {
       if (!userId) return;
       const { error } = await supabase
         .from("orientation_progress")
-        .upsert({ user_id: userId, lesson_id: lessonId, module_id: moduleId, completed: true });
+        .upsert({
+          user_id: userId,
+          lesson_id: lessonId,
+          module_id: moduleId,
+          completed: true,
+        });
 
       if (error) throw new Error("Failed to mark lesson as completed");
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["progress", userId] }),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: ["progress", userId] }),
   });
 
   return {

@@ -33,21 +33,17 @@ export async function generateMetadata({
   };
 }
 
-export default async function Page({
-  params,
-}: {
-  params: Promise<Params>;
-}) {
+export default async function Page({ params }: { params: Promise<Params> }) {
   const { lang } = await params;
   const client = createClient();
   const page = await client.getByUID("page", "home", { lang });
   const global = await client.getSingle("globals", { lang });
   const menus = await client.getSingle("menus", { lang });
   const locales = await getLocales(page, client);
-  console.log('all things', page, global, menus, locales)
+  console.log("all things", page, global, menus, locales);
   return (
     <>
-    <h1>Home</h1>
+      <h1>Home</h1>
       <SliceZone
         slices={page.data.slices}
         components={components}

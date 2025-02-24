@@ -4,8 +4,12 @@ import { SliceZone } from "@prismicio/react";
 import { createClient } from "@/prismicio";
 import { getLocales } from "@/utils/getLocales";
 import { components } from "@/slices";
+import * as prismic from "@prismicio/client";
+import SimpleLayout from "@/components/Layout/SimpleLayout";
+import LessonList from "@/components/LessonList";
+import { LessonProvider } from "@/providers/LessonProvider";
 
-type Params = { uid: string, lang: string };
+type Params = { uid: string; lang: string };
 
 export async function generateMetadata({
   params,
@@ -28,24 +32,48 @@ export async function generateMetadata({
   };
 }
 
-export default async function Page({ params }: { params: Promise<Params> })  {
+export default async function Page({ params }: { params: Promise<Params> }) {
   const { uid, lang } = await params;
   const client = createClient();
   const page = await client.getByUID("lesson_page", uid, { lang });
   const global = await client.getSingle("globals", { lang });
-  const menus = await client.getSingle("menus", { lang });
+
+  const lessonModule = page.data
+    .module as prismic.FilledContentRelationshipField;
+
+  const lessons = await client.getAllByType("lesson_page", {
+    lang,
+    filters: [prismic.filter.at("my.lesson_page.module", lessonModule.id)],
+    graphQuery: `
+      {
+        lesson_page {
+          uid
+          meta_title
+          meta_description
+          lesson_number
+          module {
+            ... on module {
+              uid
+            }
+          }
+        }
+      }
+    `,
+  });
 
   const locales = await getLocales(page, client);
-  console.log('all things', page, global, menus, locales)
+  console.log("all things", page, global, locales);
+
   return (
-    <>
-      
-      <SliceZone
-        slices={page.data.slices}
-        components={components}
-        context={{ lang }}
-      />
-    </>
+    <LessonProvider activeLesson={page} lessons={lessons}>
+      <SimpleLayout global={global} locales={locales} sidebar={<LessonList />}>
+        <SliceZone
+          slices={page.data.slices}
+          components={components}
+          context={{ lang }}
+        />
+      </SimpleLayout>
+    </LessonProvider>
   );
 }
 
@@ -61,7 +89,10 @@ export async function generateStaticParams() {
   return pages.map((page) => {
     return {
       uid: page.uid,
-      parent: page.data.module && 'uid' in page.data.module ? page.data.module.uid : "unknown",
+      parent:
+        page.data.module && "uid" in page.data.module
+          ? page.data.module.uid
+          : "unknown",
       lang: page.lang,
     };
   });

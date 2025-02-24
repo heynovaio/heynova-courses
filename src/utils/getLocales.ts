@@ -14,7 +14,7 @@ import { Client, PrismicDocument } from "@prismicio/client";
  */
 export async function getLocales(
   doc: PrismicDocument,
-  client: Client
+  client: Client,
 ): Promise<(PrismicDocument & { lang_name: string })[]> {
   const [repository, altDocs] = await Promise.all([
     client.getRepository(),
@@ -25,7 +25,7 @@ export async function getLocales(
             lang: "*",
             // Exclude all fields to speed up the query.
             fetch: `${doc.type}.__nonexistent-field__`,
-          }
+          },
         )
       : Promise.resolve([]),
   ]);
@@ -33,7 +33,8 @@ export async function getLocales(
   return [doc, ...altDocs].map((doc) => {
     return {
       ...doc,
-      lang_name: repository.languages.find((lang) => lang.id === doc.lang)?.name || "",
+      lang_name:
+        repository.languages.find((lang) => lang.id === doc.lang)?.name || "",
     };
   });
 }

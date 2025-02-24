@@ -6,7 +6,7 @@ import { createClient } from "@/prismicio";
 import { getLocales } from "@/utils/getLocales";
 import { components } from "@/slices";
 
-type Params = { uid: string, lang: string };
+type Params = { uid: string; lang: string };
 
 export async function generateMetadata({
   params,
@@ -37,8 +37,8 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const menus = await client.getSingle("menus", { lang });
 
   const locales = await getLocales(page, client);
-  console.log('all things', page, global, menus, locales)
-  
+  console.log("all things", page, global, menus, locales);
+
   return (
     <>
       <SliceZone

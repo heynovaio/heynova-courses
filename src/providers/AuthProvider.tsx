@@ -16,11 +16,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setUserId(storedUserId);
     } else {
       //go to login page, using the root url
-      router.replace(`http://localhost:3000/auth/callback?user_id=recm6M3Q4p5nenI7Z`);
+      router.replace(
+        `http://localhost:3000/auth/callback?user_id=recm6M3Q4p5nenI7Z`,
+      );
     }
   }, []);
 
-  return <AuthContext.Provider value={{ userId }}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={{ userId }}>{children}</AuthContext.Provider>
+  );
 };
 
 export const useAuth = () => useContext(AuthContext);

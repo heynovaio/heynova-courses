@@ -26,7 +26,7 @@ function AuthCallbackContent() {
       router.replace("/");
     } else {
       // 🔹 If no user_id, redirect back to login
-      console.log('no user: would redirect here');
+      console.log("no user: would redirect here");
     }
   }, []);
 

@@ -1,4 +1,5 @@
 ## CWS - Canadian Woman in Sport
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app) and based on [The HN Prismic Boilerplate](https://github.com/heynovaio/hn-prismic-boilerplate-2025)
 
 ## Getting Started

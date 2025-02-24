@@ -1,13 +1,12 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SliceZone } from "@prismicio/react";
 import { createClient } from "@/prismicio";
-import { components } from "@/slices";
 import { getLocales } from "@/utils/getLocales";
-import { ModuleFilterProvider} from "@/providers/ModuleFilterProvider";
+import { ModuleFilterProvider } from "@/providers/ModuleFilterProvider";
 import ActiveModule from "@/components/ActiveModule";
 import SimpleLayout from "@/components/Layout/SimpleLayout";
 import ModulesList from "@/components/ModulesList";
+import { Suspense } from "react";
 
 type Params = { lang: string };
 
@@ -32,13 +31,9 @@ export async function generateMetadata({
   };
 }
 
-export default async function Page({
-  params,
-}: {
-  params: Promise<Params>;
-}) {
+export default async function Page({ params }: { params: Promise<Params> }) {
   const { lang } = await params;
-  
+
   const client = createClient();
   const page = await client.getSingle("module_hub_page", { lang });
 
@@ -72,30 +67,24 @@ export default async function Page({
     `,
   });
 
- 
   const global = await client.getSingle("globals", { lang });
-  const menus = await client.getSingle("menus", { lang });
 
   const locales = await getLocales(page, client);
 
-  console.log('all things', lessons, modules, global, menus, locales);
   return (
-    <ModuleFilterProvider
-      modules={modules}
-      lessons={lessons}
-    >
-      <SimpleLayout 
-        global={global} 
-        locales={locales}
-        sidebar={<ModulesList />}
-      >
-        <ActiveModule/>
-      </SimpleLayout>
-    </ModuleFilterProvider>
+    <Suspense fallback="loading...">
+      <ModuleFilterProvider modules={modules} lessons={lessons}>
+        <SimpleLayout
+          global={global}
+          locales={locales}
+          sidebar={<ModulesList />}
+        >
+          <ActiveModule />
+        </SimpleLayout>
+      </ModuleFilterProvider>
+    </Suspense>
   );
 }
-
-
 
 export async function generateStaticParams() {
   const client = createClient();

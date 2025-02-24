@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
 );
 
 /**
@@ -49,8 +49,13 @@ export const useCompleteLesson = () => {
       const { data, error } = await supabase
         .from("orientation_progress")
         .upsert(
-          { user_id: userId, module_id: moduleId, lesson_id: lessonId, completed: true },
-          { onConflict: "user_id,lesson_id" }
+          {
+            user_id: userId,
+            module_id: moduleId,
+            lesson_id: lessonId,
+            completed: true,
+          },
+          { onConflict: "user_id,lesson_id" },
         );
 
       if (error) {
