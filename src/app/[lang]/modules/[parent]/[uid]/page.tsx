@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SliceZone } from "@prismicio/react";
 import { createClient } from "@/prismicio";
-//import { getLocales } from "@/utils/getLocales";
+import { getLocales } from "@/utils/getLocales";
 import { components } from "@/slices";
 
 type Params = { uid: string, lang: string };
@@ -32,13 +32,14 @@ export default async function Page({ params }: { params: Promise<Params> })  {
   const { uid, lang } = await params;
   const client = createClient();
   const page = await client.getByUID("lesson_page", uid, { lang });
-  // const global = await client.getSingle("globals", { lang });
-  // const menus = await client.getSingle("menus", { lang });
+  const global = await client.getSingle("globals", { lang });
+  const menus = await client.getSingle("menus", { lang });
 
-  // const locales = await getLocales(page, client);
-
+  const locales = await getLocales(page, client);
+  console.log('all things', page, global, menus, locales)
   return (
     <>
+      
       <SliceZone
         slices={page.data.slices}
         components={components}

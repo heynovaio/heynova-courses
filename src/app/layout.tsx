@@ -14,7 +14,10 @@ export default function RootLayout({
         {/* TODO: Add custom fonts */}
       </head>
       <body>
-        <ReactQueryProvider>{children}</ReactQueryProvider>
+        
+        <ReactQueryProvider>
+          {children}
+          </ReactQueryProvider>
         <PrismicPreview repositoryName={repositoryName} />
       </body>
     </html>

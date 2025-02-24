@@ -2,8 +2,12 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SliceZone } from "@prismicio/react";
 import { createClient } from "@/prismicio";
-//import { getLocales } from "@/utils/getLocales";
 import { components } from "@/slices";
+import { getLocales } from "@/utils/getLocales";
+import { ModuleFilterProvider} from "@/providers/ModuleFilterProvider";
+import ActiveModule from "@/components/ActiveModule";
+import SimpleLayout from "@/components/Layout/SimpleLayout";
+import ModulesList from "@/components/ModulesList";
 
 type Params = { lang: string };
 
@@ -34,6 +38,7 @@ export default async function Page({
   params: Promise<Params>;
 }) {
   const { lang } = await params;
+  
   const client = createClient();
   const page = await client.getSingle("module_hub_page", { lang });
 
@@ -42,14 +47,13 @@ export default async function Page({
     graphQuery: `
       {
         lesson_page {
-          meta_title
           uid
+          meta_title
           meta_description
-          data {
-            module {
-              ... on module {
-                uid
-              }
+          lesson_number
+          module {
+            ... on module {
+              uid
             }
           }
         }
@@ -62,31 +66,36 @@ export default async function Page({
       {
         module {
           uid
-          data {
-            module_number
-          }
+          module_number
         }
       }
     `,
   });
 
-  console.log('lessions', lessons);
-  console.log('modules', modules);
-  // const global = await client.getSingle("globals", { lang });
-  // const menus = await client.getSingle("menus", { lang });
+ 
+  const global = await client.getSingle("globals", { lang });
+  const menus = await client.getSingle("menus", { lang });
 
-  // const locales = await getLocales(page, client);
+  const locales = await getLocales(page, client);
 
+  console.log('all things', lessons, modules, global, menus, locales);
   return (
-    <>
-      <SliceZone
-        slices={page.data.slices}
-        components={components}
-        context={{ lang }}
-      />
-    </>
+    <ModuleFilterProvider
+      modules={modules}
+      lessons={lessons}
+    >
+      <SimpleLayout 
+        global={global} 
+        locales={locales}
+        sidebar={<ModulesList />}
+      >
+        <ActiveModule/>
+      </SimpleLayout>
+    </ModuleFilterProvider>
   );
 }
+
+
 
 export async function generateStaticParams() {
   const client = createClient();
