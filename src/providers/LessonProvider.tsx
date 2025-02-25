@@ -39,9 +39,10 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
           (p) => p.lesson_id === lesson.uid && p.completed,
         ),
       }))
-      .sort((a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0));
+      .sort(
+        (a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0),
+      );
   }, [lessons, progressData]);
-
 
   const nextLesson = useMemo(() => {
     const currentIndex = sortedLessons.findIndex(

@@ -12,9 +12,9 @@ const compat = new FlatCompat({
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript", {
     rules: {
-      '@typescript-eslint/no-explict-any': 'off',
-    }
-  })
+      "@typescript-eslint/no-explict-any": "off",
+    },
+  }),
 ];
 
 export default eslintConfig;

@@ -11,7 +11,11 @@ const LessonList = () => {
       <h2>Lesson List</h2>
       <ul>
         {lessons.map((lesson) => (
-          <li key={lesson.id} ><PrismicLink document={lesson} className="cursor-pointer">{lesson.uid}</PrismicLink></li>
+          <li key={lesson.id}>
+            <PrismicLink document={lesson} className="cursor-pointer">
+              {lesson.uid}
+            </PrismicLink>
+          </li>
         ))}
       </ul>
     </div>

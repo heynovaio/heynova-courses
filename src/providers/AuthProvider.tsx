@@ -18,12 +18,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     if (storedUserId) {
       setUserId(storedUserId);
     } else {
-      DEV_MODE ? 
-        router.replace(
-          `http://localhost:3000/auth/callback?token=${process.env.NEXT_PUBLIC_DEV_TOKEN}`,
-        )
-      : 
-        router.replace(`${LOGIN_URL}\?redirect=${window.location.href}`);
+      DEV_MODE
+        ? router.replace(
+            `http://localhost:3000/auth/callback?token=${process.env.NEXT_PUBLIC_DEV_TOKEN}`,
+          )
+        : router.replace(`${LOGIN_URL}\?redirect=${window.location.href}`);
     }
   }, []);
 

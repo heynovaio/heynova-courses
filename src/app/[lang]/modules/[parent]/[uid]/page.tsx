@@ -35,7 +35,9 @@ export async function generateMetadata({
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { uid, lang } = await params;
   const client = createClient();
-  const page = await client.getByUID("lesson_page", uid, { lang }).catch(() => notFound());
+  const page = await client
+    .getByUID("lesson_page", uid, { lang })
+    .catch(() => notFound());
   const global = await client.getSingle("globals", { lang });
 
   const lessonModule = page.data

@@ -5,9 +5,9 @@ import * as prismic from "@prismicio/client";
 import { createClient } from "@/prismicio";
 import { getLocales } from "@/utils/getLocales";
 import { components } from "@/slices";
+import { Layout } from "@/components/Layout/Layout";
 
 type Params = { uid: string; lang: string };
-
 
 export async function generateMetadata({
   params,
@@ -33,9 +33,11 @@ export async function generateMetadata({
 
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { uid, lang } = await params;
-  
+
   const client = createClient();
-  const page = await client.getByUID("page", uid, { lang }).catch(() => notFound());
+  const page = await client
+    .getByUID("page", uid, { lang })
+    .catch(() => notFound());
   const global = await client.getSingle("globals", { lang });
   const menus = await client.getSingle("menus", { lang });
 
@@ -43,13 +45,13 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   console.log("all things", page, global, menus, locales);
 
   return (
-    <>
+    <Layout locales={locales}>
       <SliceZone
         slices={page.data.slices}
         components={components}
         context={{ lang }}
       />
-    </>
+    </Layout>
   );
 }
 

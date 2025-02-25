@@ -44,14 +44,12 @@ export const useProgress = () => {
       moduleId: string;
     }) => {
       if (!userId) return;
-      const { error } = await supabase
-        .from("orientation_progress")
-        .upsert({
-          user_id: userId,
-          lesson_id: lessonId,
-          module_id: moduleId,
-          completed: true,
-        });
+      const { error } = await supabase.from("orientation_progress").upsert({
+        user_id: userId,
+        lesson_id: lessonId,
+        module_id: moduleId,
+        completed: true,
+      });
 
       if (error) throw new Error("Failed to mark lesson as completed");
     },

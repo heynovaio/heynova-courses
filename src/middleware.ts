@@ -10,11 +10,10 @@ function getLocale(request: NextRequest) {
   const headers = { "accept-language": acceptedLanguage };
   const languages = new Negotiator({ headers }).languages();
 
-  return match(languages, locales, defaultLocale); 
+  return match(languages, locales, defaultLocale);
 }
 
 export function middleware(request: NextRequest) {
-
   const pathname = request.nextUrl.pathname;
   const pathnameIsMissingLocale = locales.every(
     (locale) =>
@@ -31,7 +30,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    "/((?!api|assets|auth/.*|.*\\..*|_next).*)",
-  ],
+  matcher: ["/((?!api|assets|auth/.*|.*\\..*|_next).*)"],
 };

@@ -79,7 +79,9 @@ export const ModuleFilterProvider = ({
 
     const totalLessons = moduleLessons.length;
     const progressPercentage =
-      totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
+      totalLessons > 0
+        ? Math.round((completedLessons / totalLessons) * 100)
+        : 0;
 
     return {
       ...module,
@@ -106,7 +108,9 @@ export const ModuleFilterProvider = ({
       );
       const fallbackModule = modulesWithLessons[modulesWithLessons.length - 1];
 
-      setActiveModule(firstIncompleteModule?.uid || fallbackModule?.uid || null);
+      setActiveModule(
+        firstIncompleteModule?.uid || fallbackModule?.uid || null,
+      );
     }
 
     setIsLoading(false);

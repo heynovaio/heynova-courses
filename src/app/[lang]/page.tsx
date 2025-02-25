@@ -36,11 +36,12 @@ export async function generateMetadata({
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { lang } = await params;
   const client = createClient();
-  const page = await client.getByUID("page", "home", { lang }).catch(() => notFound());
+  const page = await client
+    .getByUID("page", "home", { lang })
+    .catch(() => notFound());
   // const global = await client.getSingle("globals", { lang });
   // const menus = await client.getSingle("menus", { lang });
   // const locales = await getLocales(page, client);
-
 
   return (
     <>

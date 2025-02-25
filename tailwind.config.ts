@@ -9,7 +9,7 @@ module.exports = {
       lg: "1240px",
       xl: "1440px",
     },
-    
+
     fontFamily: {
       title: ["polymath"],
       body: ["polymath"],

@@ -1,6 +1,4 @@
-
 export const fullLangList = {
   "en-ca": "English",
-  "fr-ca": "French"
-}
-
+  "fr-ca": "French",
+};

@@ -28,20 +28,26 @@ function AuthCallbackContent() {
     const isDevMode = process.env.NEXT_PUBLIC_ENABLE_DEV_MODE === "true";
     if (isDevMode && token === process.env.NEXT_PUBLIC_DEV_TOKEN) {
       console.log("Development mode enabled: Using test values");
-      sessionStorage.setItem("user_id", process.env.NEXT_PUBLIC_DEV_USER_ID || "recm6M3Q4p5nenI7Z");
-      sessionStorage.setItem("user_type", process.env.NEXT_PUBLIC_DEV_USER_TABLE || "Teacher");
+      sessionStorage.setItem(
+        "user_id",
+        process.env.NEXT_PUBLIC_DEV_USER_ID || "recm6M3Q4p5nenI7Z",
+      );
+      sessionStorage.setItem(
+        "user_type",
+        process.env.NEXT_PUBLIC_DEV_USER_TABLE || "Teacher",
+      );
       return router.replace("/");
     }
 
     fetch("/api/auth/verify", {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${token}`,
-        "Content-Type": "application/json"
-      }
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
     })
-      .then(response => response.json())
-      .then(data => {
+      .then((response) => response.json())
+      .then((data) => {
         if (data.valid) {
           sessionStorage.setItem("user_id", data.user.user_id);
           sessionStorage.setItem("user_type", data.user.user_type);
@@ -51,12 +57,11 @@ function AuthCallbackContent() {
           //router.replace("/login");
         }
       })
-      .catch(error => {
+      .catch((error) => {
         console.error("Error verifying token:", error);
         //router.replace("/login");
       })
       .finally(() => setLoading(false));
-
   }, []);
 
   return loading ? <p>Authenticating...</p> : null;

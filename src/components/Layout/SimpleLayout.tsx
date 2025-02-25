@@ -18,7 +18,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
 }) => {
   return (
     <div className="simple-layout">
-      <LanguageSwitcher locales={locales} currentLang={'en-ca'} />
+      <LanguageSwitcher locales={locales} />
       <header>bread/crumbs/lesson</header>
       <div className="flex">
         <aside className="sidebar">{sidebar}</aside>

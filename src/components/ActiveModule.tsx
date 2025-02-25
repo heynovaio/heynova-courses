@@ -6,9 +6,10 @@ import React from "react";
 const ActiveModule: React.FC = () => {
   const { activeModule, activeLessons, isLoading } = useModuleFilter();
   return (
-
     <div>
-      {isLoading ? <div>Loading...</div>:
+      {isLoading ? (
+        <div>Loading...</div>
+      ) : (
         <>
           <h3>{activeModule?.uid || "No active Module"} </h3>
           <div>
@@ -19,7 +20,7 @@ const ActiveModule: React.FC = () => {
             ))}
           </div>
         </>
-      }
+      )}
     </div>
   );
 };

@@ -19,15 +19,25 @@ export async function POST(req: Request) {
     }
 
     // Securely verify the JWT
-    const decoded = jwt.verify(token, secret) as { user_id: string; table: string; exp: number };
+    const decoded = jwt.verify(token, secret) as {
+      user_id: string;
+      table: string;
+      exp: number;
+    };
 
     if (!decoded || !decoded.user_id || !decoded.table) {
-      return NextResponse.json({ error: "Invalid token structure" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Invalid token structure" },
+        { status: 400 },
+      );
     }
 
     return NextResponse.json({ valid: true, user: decoded });
   } catch (err: any) {
     console.error("JWT Verification Failed:", err.message);
-    return NextResponse.json({ error: "Invalid or expired token" }, { status: 401 });
+    return NextResponse.json(
+      { error: "Invalid or expired token" },
+      { status: 401 },
+    );
   }
 }
