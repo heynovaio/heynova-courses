@@ -9,19 +9,7 @@ module.exports = {
       lg: "1240px",
       xl: "1440px",
     },
-    colors: {
-      primary: "#94E0F8", // Blue
-      secondary: "#693F8A", // Purple
-      "secondary-dark": "#4a2d61",
-      red: "#BB4A4C",
-      "red-dark": "#833435",
-      black: "#0D1120",
-      white: "#FFFFFF",
-      transparent: "transparent",
-      current: "currentColor",
-      "light-blue": "#F3F9FF",
-      focus: "#0091BF",
-    },
+    
     fontFamily: {
       title: ["polymath"],
       body: ["polymath"],
@@ -55,6 +43,19 @@ module.exports = {
       p: "1.6875rem",
     },
     extend: {
+      colors: {
+        primary: "#94E0F8", // Blue
+        secondary: "#693F8A", // Purple
+        "secondary-dark": "#4a2d61",
+        red: "#BB4A4C",
+        "red-dark": "#833435",
+        black: "#0D1120",
+        white: "#FFFFFF",
+        transparent: "transparent",
+        current: "currentColor",
+        "light-blue": "#F3F9FF",
+        focus: "#0091BF",
+      },
       maxWidth: {
         wide: "782px",
         standard: "685px",

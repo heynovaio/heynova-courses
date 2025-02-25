@@ -8,12 +8,14 @@ import { components } from "@/slices";
 
 type Params = { uid: string; lang: string };
 
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { uid, lang } = await params;
+
   const client = createClient();
   const page = await client
     .getByUID("page", uid, { lang })
@@ -31,8 +33,9 @@ export async function generateMetadata({
 
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { uid, lang } = await params;
+  
   const client = createClient();
-  const page = await client.getByUID("page", uid, { lang });
+  const page = await client.getByUID("page", uid, { lang }).catch(() => notFound());
   const global = await client.getSingle("globals", { lang });
   const menus = await client.getSingle("menus", { lang });
 

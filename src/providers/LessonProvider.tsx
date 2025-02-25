@@ -11,11 +11,14 @@ interface LessonProviderProps {
   activeLesson: LessonPageDocument;
 }
 
+interface LessonWithCompletion extends LessonPageDocument {
+  completed: boolean;
+}
+
 interface LessonContextProps {
-  lessons: LessonPageDocument[];
-  activeLesson: LessonPageDocument | undefined;
-  nextLesson: LessonPageDocument | undefined;
-  isCompleted: boolean;
+  lessons: LessonWithCompletion[];
+  activeLesson: LessonWithCompletion | undefined;
+  nextLesson: LessonWithCompletion | undefined;
   completeLesson: () => void;
 }
 
@@ -28,19 +31,17 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
 }) => {
   const { progressData, completeLesson } = useProgress();
 
-  const sortedLessons = useMemo(
-    () =>
-      lessons.sort(
-        (a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0),
-      ),
-    [lessons],
-  );
+  const sortedLessons: LessonWithCompletion[] = useMemo(() => {
+    return lessons
+      .map((lesson) => ({
+        ...lesson,
+        completed: progressData.some(
+          (p) => p.lesson_id === lesson.uid && p.completed,
+        ),
+      }))
+      .sort((a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0));
+  }, [lessons, progressData]);
 
-  const isCompleted = useMemo(() => {
-    return progressData.some(
-      (p) => p.lesson_id === activeLesson.uid && p.completed,
-    );
-  }, [progressData, activeLesson]);
 
   const nextLesson = useMemo(() => {
     const currentIndex = sortedLessons.findIndex(
@@ -53,9 +54,13 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     <LessonContext.Provider
       value={{
         lessons: sortedLessons,
-        activeLesson,
+        activeLesson: {
+          ...activeLesson,
+          completed: progressData.some(
+            (p) => p.lesson_id === activeLesson.uid && p.completed,
+          ),
+        },
         nextLesson,
-        isCompleted,
         completeLesson: () =>
           completeLesson({
             lessonId: activeLesson.uid,

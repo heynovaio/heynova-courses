@@ -3,6 +3,9 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
+const DEV_MODE = process.env.NEXT_PUBLIC_ENABLE_DEV_MODE === "true";
+const LOGIN_URL = process.env.NEXT_PUBLIC_LOGIN_URL || "/login";
+
 const AuthContext = createContext<{ userId: string | null }>({ userId: null });
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
@@ -15,10 +18,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     if (storedUserId) {
       setUserId(storedUserId);
     } else {
-      //go to login page, using the root url
-      router.replace(
-        `http://localhost:3000/auth/callback?user_id=recm6M3Q4p5nenI7Z`,
-      );
+      DEV_MODE ? 
+        router.replace(
+          `http://localhost:3000/auth/callback?token=${process.env.NEXT_PUBLIC_DEV_TOKEN}`,
+        )
+      : 
+        router.replace(`${LOGIN_URL}\?redirect=${window.location.href}`);
     }
   }, []);
 

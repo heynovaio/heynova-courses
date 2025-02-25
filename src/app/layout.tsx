@@ -9,7 +9,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="bg-primary">
       <head>{/* TODO: Add custom fonts */}</head>
       <body>
         <ReactQueryProvider>{children}</ReactQueryProvider>

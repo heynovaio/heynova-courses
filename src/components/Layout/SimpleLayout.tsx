@@ -1,6 +1,7 @@
 import React from "react";
 import { GlobalsDocument } from "../../../prismicio-types";
 import { PrismicDocument } from "@prismicio/client";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 interface SimpleLayoutProps {
   children: React.ReactNode;
@@ -15,11 +16,11 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   global,
   locales,
 }) => {
-  console.log("global", global, locales);
   return (
     <div className="simple-layout">
+      <LanguageSwitcher locales={locales} currentLang={'en-ca'} />
       <header>bread/crumbs/lesson</header>
-      <div>
+      <div className="flex">
         <aside className="sidebar">{sidebar}</aside>
         <main className="main-content">{children}</main>
       </div>

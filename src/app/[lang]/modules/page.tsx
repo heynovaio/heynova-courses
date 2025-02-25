@@ -35,7 +35,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const { lang } = await params;
 
   const client = createClient();
-  const page = await client.getSingle("module_hub_page", { lang });
+  const page = await client.getSingle("module_hub_page", { lang }).catch(() => notFound());
 
   const lessons = await client.getAllByType("lesson_page", {
     lang,

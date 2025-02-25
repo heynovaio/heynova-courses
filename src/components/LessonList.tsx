@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { useLesson } from "@/providers/LessonProvider";
+import { PrismicLink } from "@prismicio/react";
 
 const LessonList = () => {
   const { activeLesson, lessons } = useLesson();
@@ -10,7 +11,7 @@ const LessonList = () => {
       <h2>Lesson List</h2>
       <ul>
         {lessons.map((lesson) => (
-          <li key={lesson.id}>{lesson.uid}</li>
+          <li key={lesson.id} ><PrismicLink document={lesson} className="cursor-pointer">{lesson.uid}</PrismicLink></li>
         ))}
       </ul>
     </div>

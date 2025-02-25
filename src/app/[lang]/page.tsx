@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { SliceZone } from "@prismicio/react";
 import * as prismic from "@prismicio/client";
 import { createClient } from "@/prismicio";
-import { getLocales } from "@/utils/getLocales";
+//import { getLocales } from "@/utils/getLocales";
 import { components } from "@/slices";
 import { Metadata } from "next";
 
@@ -36,11 +36,12 @@ export async function generateMetadata({
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { lang } = await params;
   const client = createClient();
-  const page = await client.getByUID("page", "home", { lang });
-  const global = await client.getSingle("globals", { lang });
-  const menus = await client.getSingle("menus", { lang });
-  const locales = await getLocales(page, client);
-  console.log("all things", page, global, menus, locales);
+  const page = await client.getByUID("page", "home", { lang }).catch(() => notFound());
+  // const global = await client.getSingle("globals", { lang });
+  // const menus = await client.getSingle("menus", { lang });
+  // const locales = await getLocales(page, client);
+
+
   return (
     <>
       <h1>Home</h1>

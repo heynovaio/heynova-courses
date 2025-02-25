@@ -6,6 +6,8 @@ import React from "react";
 const ModulesList: React.FC = () => {
   const { filter, setFilter, filteredModules, setActiveModule } =
     useModuleFilter();
+
+  console.log("filteredModules", filteredModules);
   return (
     <div>
       <div>

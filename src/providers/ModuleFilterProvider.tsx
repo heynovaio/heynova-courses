@@ -7,7 +7,7 @@ import {
   useEffect,
   ReactNode,
 } from "react";
-import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useProgress } from "@/hooks/useProgress";
 import { LessonPageDocument, ModuleDocument } from "../../prismicio-types";
 import { FilledContentRelationshipField } from "@prismicio/client";
@@ -20,6 +20,7 @@ const ModuleFilterContext = createContext<{
   activeModule: ModuleDocument | null;
   setActiveModule: (moduleId: string | null) => void;
   activeLessons: LessonPageDocument[];
+  isLoading: boolean;
 }>({
   filter: "all",
   setFilter: () => {},
@@ -27,6 +28,7 @@ const ModuleFilterContext = createContext<{
   activeModule: null,
   setActiveModule: () => {},
   activeLessons: [],
+  isLoading: true,
 });
 
 export const ModuleFilterProvider = ({
@@ -39,28 +41,27 @@ export const ModuleFilterProvider = ({
   lessons: LessonPageDocument[];
 }) => {
   const [filter, setFilter] = useState<ModuleFilter>("all");
-  const searchParams = useSearchParams(); // ✅ Suspense issue occurs here
-  const router = useRouter();
-  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const { progressData } = useProgress();
 
-  // ✅ Store active module in state (avoids direct use of `useSearchParams()` in render)
   const [activeModule, setActiveModule] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [initialized, setInitialized] = useState(false);
 
-  // ✅ Use useEffect to safely update state when URL search params change
   useEffect(() => {
-    const moduleUidFromUrl = searchParams.get("module");
-    if (moduleUidFromUrl) {
-      setActiveModule(moduleUidFromUrl);
+    if (!initialized) {
+      const moduleUidFromUrl = searchParams.get("module");
+      if (moduleUidFromUrl) {
+        setActiveModule(moduleUidFromUrl);
+      }
+      setInitialized(true);
     }
-  }, [searchParams]);
+  }, [searchParams, initialized]);
 
-  // ✅ Sort modules by `module_number`
   const sortedModules = [...modules].sort(
     (a, b) => (a.data.module_number || 0) - (b.data.module_number || 0),
   );
 
-  // ✅ Merge modules with lessons & check progress
   const modulesWithLessons = sortedModules.map((module) => {
     const moduleLessons = lessons
       .filter(
@@ -76,38 +77,47 @@ export const ModuleFilterProvider = ({
       progressData.some((p) => p.lesson_id === lesson.uid && p.completed),
     ).length;
 
-    const moduleProgress =
-      completedLessons === 0
-        ? "not started"
-        : completedLessons === moduleLessons.length
-          ? "completed"
-          : "started";
+    const totalLessons = moduleLessons.length;
+    const progressPercentage =
+      totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
 
-    return { ...module, lessons: moduleLessons, progress: moduleProgress };
+    return {
+      ...module,
+      lessons: moduleLessons,
+      progressPercentage,
+    };
   });
 
-  // ✅ Apply filtering
   const filteredModules =
     filter === "all"
       ? modulesWithLessons
-      : modulesWithLessons.filter((m) => m.progress === filter);
+      : filter === "not-started"
+        ? modulesWithLessons.filter((m) => m.progressPercentage === 0)
+        : filter === "completed"
+          ? modulesWithLessons.filter((m) => m.progressPercentage === 100)
+          : modulesWithLessons.filter(
+              (m) => m.progressPercentage > 0 && m.progressPercentage < 100,
+            );
 
-  // ✅ Get lessons for the active module
+  useEffect(() => {
+    if (!activeModule) {
+      const firstIncompleteModule = modulesWithLessons.find(
+        (m) => m.progressPercentage < 100,
+      );
+      const fallbackModule = modulesWithLessons[modulesWithLessons.length - 1];
+
+      setActiveModule(firstIncompleteModule?.uid || fallbackModule?.uid || null);
+    }
+
+    setIsLoading(false);
+  }, [modulesWithLessons, activeModule]);
+
   const activeLessons = activeModule
     ? modulesWithLessons.find((m) => m.uid === activeModule)?.lessons || []
     : [];
 
-  // ✅ Handle setting active module and updating search params
   const handleSetActiveModule = (moduleId: string | null) => {
     setActiveModule(moduleId);
-
-    const newParams = new URLSearchParams(searchParams.toString());
-    if (moduleId) {
-      newParams.set("module", moduleId);
-    } else {
-      newParams.delete("module");
-    }
-    router.push(`${pathname}?${newParams.toString()}`, { scroll: false });
   };
 
   return (
@@ -120,6 +130,7 @@ export const ModuleFilterProvider = ({
           modulesWithLessons.find((m) => m.uid === activeModule) || null,
         setActiveModule: handleSetActiveModule,
         activeLessons,
+        isLoading,
       }}
     >
       {children}
