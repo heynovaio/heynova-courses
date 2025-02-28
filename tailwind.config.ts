@@ -66,7 +66,11 @@ module.exports = {
           "0px 222px 62px 0px rgba(32, 6, 59, 0.00), 0px 142px 57px 0px rgba(32, 6, 59, 0.01), 0px 80px 48px 0px rgba(32, 6, 59, 0.05), 0px 35px 35px 0px rgba(32, 6, 59, 0.09), 0px 9px 19px 0px rgba(32, 6, 59, 0.10), 0px 0px 0px 0px #20063B",
         focus: "0px 0px 6px 3px rgba(0, 145, 191, 0.73)",
       },
+      dropShadow: {
+        purple: "5px 0 0 #693F8A",
+        red: "5px 0 0 #BB4A4C",
+      },
     },
-    plugins: [],
   },
+  plugins: [],
 };

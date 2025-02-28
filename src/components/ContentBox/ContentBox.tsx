@@ -33,7 +33,7 @@ export const ContentBox: React.FC<ContentBoxProps> = ({
       {...props}
     >
       {typeof title === "string" ? (
-        <h2 className="mb-0">{title}</h2>
+        <h2>{title}</h2>
       ) : (
         <PrismicRichText field={title} />
       )}
