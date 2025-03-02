@@ -228,7 +228,7 @@
   }
 
   .module-tile.completed {
-    @apply bg-light-blue;
+    @apply bg-light-blue opacity-90;
   }
 
   .module-tile.in-progress {
