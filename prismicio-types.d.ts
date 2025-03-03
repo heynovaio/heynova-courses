@@ -123,28 +123,6 @@ interface LessonPageDocumentData {
   lesson_number: prismic.NumberField;
 
   /**
-   * Title field in *Lesson Page*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: lesson_page.title
-   * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#key-text
-   */
-  title: prismic.KeyTextField;
-
-  /**
-   * Description field in *Lesson Page*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: lesson_page.description
-   * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#key-text
-   */
-  description: prismic.KeyTextField;
-
-  /**
    * Time Estimate field in *Lesson Page*
    *
    * - **Field Type**: Text
@@ -156,15 +134,15 @@ interface LessonPageDocumentData {
   time_estimate: prismic.KeyTextField;
 
   /**
-   * Image field in *Lesson Page*
+   * Title field in *Lesson Page*
    *
-   * - **Field Type**: Image
+   * - **Field Type**: Text
    * - **Placeholder**: *None*
-   * - **API ID Path**: lesson_page.image
+   * - **API ID Path**: lesson_page.title
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/field#key-text
    */
-  image: prismic.ImageField<never>;
+  title: prismic.KeyTextField;
 
   /**
    * Slice Zone field in *Lesson Page*

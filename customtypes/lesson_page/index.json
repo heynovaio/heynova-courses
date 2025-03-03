@@ -28,20 +28,6 @@
           "placeholder": ""
         }
       },
-      "title": {
-        "type": "Text",
-        "config": {
-          "label": "Title",
-          "placeholder": ""
-        }
-      },
-      "description": {
-        "type": "Text",
-        "config": {
-          "label": "Description",
-          "placeholder": ""
-        }
-      },
       "time_estimate": {
         "type": "Text",
         "config": {
@@ -49,15 +35,11 @@
           "placeholder": "Time Estimate: "
         }
       },
-      "image": {
-        "type": "Image",
+      "title": {
+        "type": "Text",
         "config": {
-          "label": "Image",
-          "constraint": {
-            "width": 800,
-            "height": 800
-          },
-          "thumbnails": []
+          "label": "Title",
+          "placeholder": ""
         }
       },
       "slices": {
