@@ -12,10 +12,14 @@ const ActiveModule: React.FC = () => {
         <div>Loading...</div>
       ) : (
         <>
-          <h3>{activeModule?.uid || "No active Module"} </h3>
+          <h3>{activeModule?.uid || "No active Module"} Lessons </h3>
           <div className="flex flex-col gap-7">
             {activeLessons.map((lesson) => (
-              <PrismicLink document={lesson} key={lesson.uid} className="w-full">
+              <PrismicLink
+                document={lesson}
+                key={lesson.uid}
+                className="w-full"
+              >
                 <LessonTile
                   key={lesson.uid}
                   title={lesson.data.meta_title}
