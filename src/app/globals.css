@@ -133,6 +133,9 @@
   h6 {
     @apply font-body text-lg font-normal leading-h3;
   }
+  .body-large {
+    @apply text-xl font-bold;
+  }
   p,
   b {
     @apply font-body;
