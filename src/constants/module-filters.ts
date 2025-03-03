@@ -1,10 +1,10 @@
 export type ModuleFilter = "all" | "not-started" | "in-progress" | "completed";
-
-const module_filters: Record<ModuleFilter, ModuleFilter> = {
-  all: "all",
-  "not-started": "not-started",
-  "in-progress": "in-progress",
-  completed: "completed",
+export type ModuleFilterTranslated = "All" | "Not Started" | "In Progress" | "Completed";
+const module_filters: Record<ModuleFilter, ModuleFilterTranslated> = {
+  all : "All",
+  "not-started" : "Not Started",
+  "in-progress": "In Progress",
+  completed: "Completed",
 };
 
 const module_filters_list: ModuleFilter[] = Object.keys(

@@ -1,5 +1,9 @@
 "use client";
-import { ModuleFilter, module_filters_list } from "@/constants/module-filters";
+import {
+  ModuleFilter,
+  module_filters,
+  module_filters_list,
+} from "@/constants/module-filters";
 import { useModuleFilter } from "@/providers/ModuleFilterProvider";
 import React from "react";
 
@@ -10,17 +14,19 @@ const ModulesList: React.FC = () => {
   console.log("filteredModules", filteredModules);
   return (
     <div>
-      <div>
+      {/* Filter List */}
+      <div className="flex justify-evenly">
         {module_filters_list.map((filterKey: ModuleFilter) => (
           <button
             key={filterKey}
             onClick={() => setFilter(filterKey)}
-            className={filter === filterKey ? "bg-primary" : "bg-secondary"}
+            className={`${filter === filterKey ? "bg-light-blue" : ""} rounded-lg px-7 py-1`}
           >
-            {filterKey}
+            {module_filters[filterKey]}
           </button>
         ))}
       </div>
+
       <div>
         {filteredModules.map((module) => (
           <div key={module.uid}>
