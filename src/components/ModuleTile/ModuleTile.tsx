@@ -61,7 +61,7 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
       {/* Details */}
       <div className="flex flex-col w-full gap-2">
         {typeof title === "string" ? (
-          <h4 className="mb-0">{title}</h4>
+          <h3 className="mb-0">{title}</h3>
         ) : (
           <PrismicRichText field={title} />
         )}
