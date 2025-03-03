@@ -19,17 +19,6 @@
           "placeholder": ""
         }
       },
-      "image": {
-        "type": "Image",
-        "config": {
-          "label": "Image",
-          "constraint": {
-            "width": 800,
-            "height": 800
-          },
-          "thumbnails": []
-        }
-      },
       "title": {
         "type": "Text",
         "config": {
@@ -42,6 +31,17 @@
         "config": {
           "label": "Time Estimate",
           "placeholder": "Time Estimate: "
+        }
+      },
+      "image": {
+        "type": "Image",
+        "config": {
+          "label": "Image",
+          "constraint": {
+            "width": 800,
+            "height": 800
+          },
+          "thumbnails": []
         }
       },
       "slices": {

@@ -123,17 +123,6 @@ interface LessonPageDocumentData {
   lesson_number: prismic.NumberField;
 
   /**
-   * Image field in *Lesson Page*
-   *
-   * - **Field Type**: Image
-   * - **Placeholder**: *None*
-   * - **API ID Path**: lesson_page.image
-   * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#image
-   */
-  image: prismic.ImageField<never>;
-
-  /**
    * Title field in *Lesson Page*
    *
    * - **Field Type**: Text
@@ -165,6 +154,17 @@ interface LessonPageDocumentData {
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
   time_estimate: prismic.KeyTextField;
+
+  /**
+   * Image field in *Lesson Page*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_page.image
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  image: prismic.ImageField<never>;
 
   /**
    * Slice Zone field in *Lesson Page*
@@ -346,17 +346,6 @@ interface ModuleDocumentData {
   module_number: prismic.NumberField;
 
   /**
-   * Image field in *Module*
-   *
-   * - **Field Type**: Image
-   * - **Placeholder**: *None*
-   * - **API ID Path**: module.image
-   * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#image
-   */
-  image: prismic.ImageField<never>;
-
-  /**
    * Title field in *Module*
    *
    * - **Field Type**: Text
@@ -377,6 +366,17 @@ interface ModuleDocumentData {
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
   time_estimate: prismic.KeyTextField;
+
+  /**
+   * Image field in *Module*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: module.image
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  image: prismic.ImageField<never>;
 
   /**
    * Slice Zone field in *Module*
