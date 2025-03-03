@@ -53,8 +53,8 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
       {image && (
         <ResponsiveImage
           image={image}
-          imageHeightClassName="h-[135px] w-full"
-          containerClassName="rounded-2xl"
+          imageHeightClassName="max-w-[134px] w-full h-full"
+          containerClassName="rounded-2xl aspect-square"
         />
       )}
 
