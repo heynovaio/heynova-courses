@@ -11,6 +11,7 @@ import { PrismicRichText } from "@prismicio/react";
 export interface ModuleTileProps {
   title?: string | RichTextField | KeyTextField;
   time?: number | NumberField;
+  status?: "not-started" | "in-progress" | "completed";
   progress?: number;
   open?: boolean;
   image?: ImageField;
