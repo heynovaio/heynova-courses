@@ -48,6 +48,8 @@ export default async function Page({ params }: { params: Promise<Params> }) {
           uid
           meta_title
           meta_description
+          meta_image
+          time_estimate
           lesson_number
           module {
             ... on module {

@@ -13,22 +13,18 @@ const ActiveModule: React.FC = () => {
       ) : (
         <>
           <h3>{activeModule?.uid || "No active Module"} </h3>
-          <div>
-            {activeLessons.map((lesson) => {
-              console.log("Lesson Image:", lesson); // Log the image URL
-
-              return (
-                <PrismicLink document={lesson} key={lesson.uid}>
-                  <LessonTile
-                    key={lesson.uid}
-                    title={lesson.data.meta_title}
-                    content={lesson.data.meta_description}
-                    time={lesson.data.time_estimate}
-                    image={lesson.data.meta_image}
-                  />
-                </PrismicLink>
-              );
-            })}
+          <div className="flex flex-col gap-7">
+            {activeLessons.map((lesson) => (
+              <PrismicLink document={lesson} key={lesson.uid} className="w-full">
+                <LessonTile
+                  key={lesson.uid}
+                  title={lesson.data.meta_title}
+                  content={lesson.data.meta_description}
+                  time={lesson.data.time_estimate}
+                  image={lesson.data.meta_image}
+                />
+              </PrismicLink>
+            ))}
           </div>
         </>
       )}
