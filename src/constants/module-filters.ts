@@ -1,14 +1,18 @@
-export type ModuleFilter = "all" | "not-started" | "in-progress" | "completed";
-export type ModuleFilterTranslated = "All" | "Not Started" | "In Progress" | "Completed";
+export type ModuleFilter = "all" | "not-started" | "active" | "completed";
+export type ModuleFilterTranslated =
+  | "All"
+  | "Not Started"
+  | "Active"
+  | "Completed";
 const module_filters: Record<ModuleFilter, ModuleFilterTranslated> = {
-  all : "All",
-  "not-started" : "Not Started",
-  "in-progress": "In Progress",
+  all: "All",
+  active: "Active",
   completed: "Completed",
+  "not-started": "Not Started",
 };
 
 const module_filters_list: ModuleFilter[] = Object.keys(
-  module_filters,
+  module_filters
 ) as ModuleFilter[];
 
 export { module_filters, module_filters_list };
