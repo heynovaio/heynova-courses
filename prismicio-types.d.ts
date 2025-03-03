@@ -145,6 +145,28 @@ interface LessonPageDocumentData {
   title: prismic.KeyTextField;
 
   /**
+   * Description field in *Lesson Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_page.description
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  description: prismic.KeyTextField;
+
+  /**
+   * Time Estimate field in *Lesson Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Time Estimate:
+   * - **API ID Path**: lesson_page.time_estimate
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  time_estimate: prismic.KeyTextField;
+
+  /**
    * Slice Zone field in *Lesson Page*
    *
    * - **Field Type**: Slice Zone

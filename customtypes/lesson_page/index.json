@@ -42,6 +42,20 @@
           "placeholder": ""
         }
       },
+      "description": {
+        "type": "Text",
+        "config": {
+          "label": "Description",
+          "placeholder": ""
+        }
+      },
+      "time_estimate": {
+        "type": "Text",
+        "config": {
+          "label": "Time Estimate",
+          "placeholder": "Time Estimate: "
+        }
+      },
       "slices": {
         "type": "Slices",
         "fieldset": "Slice Zone",
