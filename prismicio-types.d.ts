@@ -89,7 +89,12 @@ export type GlobalsDocument<Lang extends string = string> =
     Lang
   >;
 
-type LessonPageDocumentDataSlicesSlice = never;
+type LessonPageDocumentDataSlicesSlice =
+  | RichTextSlice
+  | CallToActionSlice
+  | AudioEmbedSlice
+  | NumberListSlice
+  | ImageTextSlice;
 
 /**
  * Content for Lesson Page documents
@@ -116,6 +121,50 @@ interface LessonPageDocumentData {
    * - **Documentation**: https://prismic.io/docs/field#number
    */
   lesson_number: prismic.NumberField;
+
+  /**
+   * Image field in *Lesson Page*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_page.image
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Title field in *Lesson Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_page.title
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Description field in *Lesson Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_page.description
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  description: prismic.KeyTextField;
+
+  /**
+   * Time Estimate field in *Lesson Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Time Estimate:
+   * - **API ID Path**: lesson_page.time_estimate
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  time_estimate: prismic.KeyTextField;
 
   /**
    * Slice Zone field in *Lesson Page*
@@ -279,6 +328,8 @@ interface MenusDocumentData {
 export type MenusDocument<Lang extends string = string> =
   prismic.PrismicDocumentWithoutUID<Simplify<MenusDocumentData>, "menus", Lang>;
 
+type ModuleDocumentDataSlicesSlice = RichTextSlice;
+
 /**
  * Content for Module documents
  */
@@ -293,6 +344,50 @@ interface ModuleDocumentData {
    * - **Documentation**: https://prismic.io/docs/field#number
    */
   module_number: prismic.NumberField;
+
+  /**
+   * Image field in *Module*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: module.image
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Title field in *Module*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: module.title
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Time Estimate field in *Module*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Time Estimate:
+   * - **API ID Path**: module.time_estimate
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  time_estimate: prismic.KeyTextField;
+
+  /**
+   * Slice Zone field in *Module*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: module.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#slices
+   */
+  slices: prismic.SliceZone<ModuleDocumentDataSlicesSlice>;
 }
 
 /**
@@ -2408,6 +2503,7 @@ declare module "@prismicio/client" {
       MenusDocumentDataSlices1Slice,
       ModuleDocument,
       ModuleDocumentData,
+      ModuleDocumentDataSlicesSlice,
       ModuleHubPageDocument,
       ModuleHubPageDocumentData,
       ModuleHubPageDocumentDataSlicesSlice,
