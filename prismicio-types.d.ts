@@ -357,6 +357,17 @@ interface ModuleDocumentData {
   image: prismic.ImageField<never>;
 
   /**
+   * Image field in *Module*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: module.image
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
    * Slice Zone field in *Module*
    *
    * - **Field Type**: Slice Zone
