@@ -1,37 +1,61 @@
-import { ImageField, RichTextField } from "@prismicio/client";
+import {
+  ImageField,
+  KeyTextField,
+  NumberField,
+  RichTextField,
+} from "@prismicio/client";
 import { FaCheck } from "react-icons/fa";
 import { ResponsiveImage } from "../ResponsiveImage/ResponsiveImage";
 import { PrismicRichText } from "@prismicio/react";
 
 export interface ModuleTileProps {
-  title?: string | RichTextField;
-  time?: number;
+  title?: string | RichTextField | KeyTextField;
+  time?: number | NumberField;
   progress?: number;
-  status?: "completed" | "in-progress" | "not-started";
   open?: boolean;
   image?: ImageField;
+  onClick?: () => void;
 }
 
 export const ModuleTile: React.FC<ModuleTileProps> = ({
   title = "Module Title",
   time = "2",
-  progress = "50%",
-  status = "completed",
+  progress = "50",
   open = false,
   image,
+  onClick,
 }) => {
+  let status;
+
+  if (progress === 0) {
+    status = "not-started";
+  } else if (progress === 100) {
+    status = "completed";
+  } else {
+    status = "in-progress";
+  }
+
   const isCompleted = status === "completed";
   const isOpen = open ? "open" : "closed";
 
   return (
-    <div
-      className={`p-5 rounded-2xl flex flex-wrap relative module-tile ${status} ${isOpen}`}
+    <button
+      className={`p-5 rounded-2xl flex flex-wrap md:flex-nowrap gap-8 relative module-tile text-start ${status} ${isOpen}`}
+      onClick={onClick}
     >
       {/* Icon */}
-      {isCompleted && <FaCheck className="absolute top-5 right-5 text-black" />}
+      {isCompleted && (
+        <FaCheck className="absolute top-5 right-5 text-black rounded-" />
+      )}
 
       {/* Image */}
-      {image && <ResponsiveImage image={image} />}
+      {image && (
+        <ResponsiveImage
+          image={image}
+          imageHeightClassName="h-[135px] w-full"
+          containerClassName="rounded-2xl"
+        />
+      )}
 
       {/* Details */}
       <div className="flex flex-col w-full gap-2">
@@ -40,12 +64,12 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
         ) : (
           <PrismicRichText field={title} />
         )}
-        <p>Time Estimate: {time} hr</p>
+        <p>Time Estimate: {time}</p>
         {/* Progress Bar */}
         <span className={`rounded-2xl w-full progress-bar ${status} ${isOpen}`}>
           Progress: {progress}
         </span>
       </div>
-    </div>
+    </button>
   );
 };

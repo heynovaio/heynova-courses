@@ -337,13 +337,13 @@ interface ModuleDocumentData {
   /**
    * Time Estimate field in *Module*
    *
-   * - **Field Type**: Text
-   * - **Placeholder**: Time Estimate:
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
    * - **API ID Path**: module.time_estimate
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/field#number
    */
-  time_estimate: prismic.KeyTextField;
+  time_estimate: prismic.NumberField;
 
   /**
    * Image field in *Module*
