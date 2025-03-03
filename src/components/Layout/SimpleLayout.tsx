@@ -11,6 +11,7 @@ interface SimpleLayoutProps {
   global: GlobalsDocument;
   locales: PrismicDocument[];
   isLessonPage?: boolean;
+  contentWidth?: String;
 }
 
 const SimpleLayout: React.FC<SimpleLayoutProps> = ({
@@ -19,12 +20,13 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   global,
   locales,
   isLessonPage = false,
+  contentWidth = "w-3/4",
 }) => {
   return (
     <div className="simple-layout">
       <LanguageSwitcher locales={locales} />
       <header>bread/crumbs/lesson</header>
-      <div className="flex">
+      <div className="flex flex-col md:flex-row gap-8">
         <aside className="sidebar">{sidebar}</aside>
         <main className="main-content bg-black">
           {children}

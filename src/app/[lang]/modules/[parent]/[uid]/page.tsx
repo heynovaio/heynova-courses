@@ -66,7 +66,13 @@ export default async function Page({ params }: { params: Promise<Params> }) {
 
   return (
     <LessonProvider activeLesson={page} lessons={lessons}>
-      <SimpleLayout global={global} locales={locales} sidebar={<LessonList />} isLessonPage>
+      <SimpleLayout
+        global={global}
+        locales={locales}
+        sidebar={<LessonList />}
+        isLessonPage
+        contentWidth={"w-full"}
+      >
         <SliceZone
           slices={page.data.slices}
           components={components}
