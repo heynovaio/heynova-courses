@@ -1,3 +1,4 @@
+// Module Page
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/prismicio";
@@ -64,6 +65,9 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         module {
           uid
           module_number
+          title
+          time_estimate
+          image
         }
       }
     `,
