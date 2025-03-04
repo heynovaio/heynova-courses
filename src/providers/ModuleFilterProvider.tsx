@@ -75,12 +75,14 @@ export const ModuleFilterProvider = ({
 
     const completedLessons = moduleLessons.filter((lesson) =>
       progressData.some((p) => p.lesson_id === lesson.uid && p.completed),
-    ).length;
+    );
+
+    const completedLessonsLength = completedLessons.length;
 
     const totalLessons = moduleLessons.length;
     const progressPercentage =
       totalLessons > 0
-        ? Math.round((completedLessons / totalLessons) * 100)
+        ? Math.round((completedLessonsLength / totalLessons) * 100)
         : 0;
 
     return {
