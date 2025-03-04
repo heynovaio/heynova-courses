@@ -9,7 +9,7 @@ export const LessonButtons = () => {
     lessons,
     nextLesson,
     completeLesson,
-    uncompleteLesson,
+    incompleteLesson,
   } = useLesson();
 
   // To see if the lesson is completed
@@ -23,7 +23,7 @@ export const LessonButtons = () => {
   const handleToggleCompletion = () => {
     if (activeLesson) {
       if (activeLesson.completed) {
-        uncompleteLesson();
+        incompleteLesson();
       } else {
         completeLesson();
       }

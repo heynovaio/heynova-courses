@@ -20,6 +20,7 @@ interface LessonContextProps {
   activeLesson: LessonWithCompletion | undefined;
   nextLesson: LessonWithCompletion | undefined;
   completeLesson: () => void;
+  incompleteLesson: () => void;
 }
 
 const LessonContext = createContext<LessonContextProps | undefined>(undefined);
@@ -29,7 +30,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   lessons,
   activeLesson,
 }) => {
-  const { progressData, completeLesson } = useProgress();
+  const { progressData, completeLesson, incompleteLesson } = useProgress();
 
   const sortedLessons: LessonWithCompletion[] = useMemo(() => {
     return lessons
@@ -64,6 +65,13 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
         nextLesson,
         completeLesson: () =>
           completeLesson({
+            lessonId: activeLesson.uid,
+            moduleId:
+              (activeLesson.data.module as FilledContentRelationshipField)
+                ?.uid || "",
+          }),
+        incompleteLesson: () =>
+          incompleteLesson({
             lessonId: activeLesson.uid,
             moduleId:
               (activeLesson.data.module as FilledContentRelationshipField)
