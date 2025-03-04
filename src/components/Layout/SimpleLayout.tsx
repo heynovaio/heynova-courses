@@ -3,7 +3,7 @@ import React from "react";
 import { GlobalsDocument } from "../../../prismicio-types";
 import { PrismicDocument } from "@prismicio/client";
 import LanguageSwitcher from "./LanguageSwitcher";
-import LessonButtons from "../LessonButtons/LessonButtons";
+import LessonButtons from "../Buttons/LessonButtons";
 
 interface SimpleLayoutProps {
   children: React.ReactNode;

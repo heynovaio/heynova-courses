@@ -12,9 +12,6 @@ export const LessonButtons = () => {
     incompleteLesson,
   } = useLesson();
 
-  // To see if the lesson is completed
-  console.log("Is active lesson completed? ", activeLesson?.completed);
-
   // Find active lesson index
   const activeLessonIndex = lessons?.findIndex(
     (lesson) => lesson.uid === activeLesson?.uid
@@ -30,6 +27,9 @@ export const LessonButtons = () => {
     }
   };
 
+  // TODO: This doesn't work... I can console log the UID and its correct, but when I do it here, it doesn't work
+  const activeModuleUid = `/modules?moduleId=${activeLesson?.data.module.uid}`;
+
   return (
     <div className="flex flex-wrap md:gap-12 gap-5 justify-center">
       <button
@@ -41,9 +41,13 @@ export const LessonButtons = () => {
       </button>
 
       {/* Goes to next lesson in Module else it is hidden */}
-      {lessons && activeLessonIndex !== lessons.length - 1 && (
+      {lessons && activeLessonIndex !== lessons.length - 1 ? (
         <a className="btn btn-primary" href={nextLesson?.uid}>
           Next Lesson
+        </a>
+      ) : (
+        <a className="btn btn-secondary" href={activeModuleUid}>
+          Back to Modules
         </a>
       )}
     </div>
