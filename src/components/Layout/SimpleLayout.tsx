@@ -26,7 +26,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
       <header>bread/crumbs/lesson</header>
       <div className="flex">
         <aside className="sidebar">{sidebar}</aside>
-        <main className="main-content">
+        <main className="main-content bg-black">
           {children}
           {isLessonPage && <LessonButtons />}
         </main>
