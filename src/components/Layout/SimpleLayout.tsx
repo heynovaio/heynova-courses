@@ -27,7 +27,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
       <LanguageSwitcher locales={locales} />
       <header>bread/crumbs/lesson</header>
       <div className="flex flex-col md:flex-row gap-8">
-        <aside className="sidebar">{sidebar}</aside>
+        <aside className="sidebar flex-1">{sidebar}</aside>
         <main className={`main-content bg-black ${contentWidth}`}>
           {children}
           {isLessonPage && <LessonButtons />}
