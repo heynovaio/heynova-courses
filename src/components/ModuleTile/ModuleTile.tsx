@@ -7,6 +7,7 @@ import {
 import { FaCheck } from "react-icons/fa";
 import { ResponsiveImage } from "../ResponsiveImage/ResponsiveImage";
 import { PrismicRichText } from "@prismicio/react";
+import { ProgressBar } from "../ProgressBar";
 
 export interface ModuleTileProps {
   title?: string | RichTextField | KeyTextField;
@@ -67,9 +68,8 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
         )}
         <p>Time Estimate: {time}</p>
         {/* Progress Bar */}
-        <span className={`rounded-2xl w-full progress-bar ${status} ${isOpen}`}>
-          Progress: {progress}
-        </span>
+
+        <ProgressBar progress={25} color="#693F8A" />
       </div>
     </button>
   );
