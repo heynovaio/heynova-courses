@@ -85,6 +85,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         <SimpleLayout
           global={global}
           locales={locales}
+          contentWidth={"w-3/4"}
           sidebar={<ModulesList />}
         >
           <ActiveModule />
