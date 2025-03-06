@@ -1,18 +1,28 @@
 "use client";
+import { useSearchParams } from "next/navigation";
+import React, { useEffect } from "react";
 import {
   ModuleFilter,
   module_filters,
   module_filters_list,
 } from "@/constants/module-filters";
 import { useModuleFilter } from "@/providers/ModuleFilterProvider";
-import React from "react";
 import { ModuleTile } from "./ModuleTile";
 
 const ModulesList: React.FC = () => {
-  const { filter, setFilter, filteredModules, setActiveModule } =
+  const { filter, setFilter, filteredModules, setActiveModule, activeModule } =
     useModuleFilter();
+  const searchParams = useSearchParams();
+  const module = searchParams.get("moduleId"); // TODO: This doesn't work yet. Get the moduleId from the URL search params and it will set it as the active module.
 
-  console.log("filteredModules", filteredModules[0]);
+  useEffect(() => {
+    console.log("Module from URL:", module);
+    if (module) {
+      console.log("Setting active module:", module);
+      setActiveModule(module);
+    }
+  }, [module, setActiveModule]);
+
   return (
     <div className="flex gap-10 flex-col">
       {/* Filter List */}
@@ -23,7 +33,6 @@ const ModulesList: React.FC = () => {
             onClick={() => setFilter(filterKey)}
             className={`${filter === filterKey ? "bg-light-blue" : ""} rounded-lg px-7 py-1`}
           >
-            {/* TODO: Figure out translations */}
             {module_filters[filterKey]}
           </button>
         ))}
