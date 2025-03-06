@@ -6,6 +6,7 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import LessonButtons from "../Buttons/LessonButtons";
 import { Container } from "./Container";
 import { TitleBox } from "../TitleBox/TitleBox";
+import { Breadcrumb } from "../Breadcrumb";
 
 interface SimpleLayoutProps {
   children: React.ReactNode;
@@ -28,7 +29,9 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
     <Container>
       <div className="simple-layout">
         <LanguageSwitcher locales={locales} />
-        <header>bread/crumbs/lesson</header>
+        <header>
+          <Breadcrumb />
+        </header>
         <div className="flex flex-col md:flex-row gap-8">
           <aside className="sidebar flex-1 flex flex-col gap-8">
             <TitleBox
