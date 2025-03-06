@@ -5,6 +5,7 @@ import { PrismicDocument } from "@prismicio/client";
 import LanguageSwitcher from "./LanguageSwitcher";
 import LessonButtons from "../Buttons/LessonButtons";
 import { Container } from "./Container";
+import { TitleBox } from "../TitleBox/TitleBox";
 
 interface SimpleLayoutProps {
   children: React.ReactNode;
@@ -29,7 +30,10 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
         <LanguageSwitcher locales={locales} />
         <header>bread/crumbs/lesson</header>
         <div className="flex flex-col md:flex-row gap-8">
-          <aside className="sidebar flex-1">{sidebar}</aside>
+          <aside className="sidebar flex-1 flex flex-col">
+            <TitleBox title="Title" subtitle="Subtitle" />
+            {sidebar}
+          </aside>
           <main className={`main-content bg-black ${contentWidth}`}>
             {children}
             {isLessonPage && <LessonButtons />}
