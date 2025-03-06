@@ -8,6 +8,7 @@ import { FaCheck } from "react-icons/fa";
 import { ResponsiveImage } from "../ResponsiveImage/ResponsiveImage";
 import { PrismicRichText } from "@prismicio/react";
 import { ProgressBar } from "../ProgressBar";
+import { Breadcrumb } from "../Breadcrumb";
 
 export interface ModuleTileProps {
   title?: string | RichTextField | KeyTextField;

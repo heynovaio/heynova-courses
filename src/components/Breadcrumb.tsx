@@ -4,11 +4,25 @@ import { usePathname } from "next/navigation";
 
 export const Breadcrumb = () => {
   const pathName = usePathname();
-  const pathSegments = pathName.split("/").filter(Boolean);
-  console.log("Breadcrumb:", pathSegments);
+  const pathSegments = pathName.split("/").filter(Boolean).slice(1);
+
   return (
-    <div>
-      <p>{pathSegments}</p>
-    </div>
+    <nav>
+      <Link href="/">CN Portal </Link>
+      <span> / </span>
+      <Link href="/"> Teacher Orientation</Link>
+      {pathSegments.map((segment, index) => {
+        const isLast = index === pathSegments.length - 1;
+        const href = `/${pathSegments.slice(0, index + 1).join("/")}`;
+        return (
+          <span key={href}>
+            {" / "}
+            <Link className={isLast ? "font-bold" : ""} href={href}>
+              {decodeURIComponent(segment)}
+            </Link>
+          </span>
+        );
+      })}
+    </nav>
   );
 };
