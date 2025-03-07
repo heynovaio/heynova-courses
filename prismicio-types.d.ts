@@ -1852,6 +1852,67 @@ export type SingleLinkSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Default variation for TableOfContents Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type TableOfContentsSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Record<string, never>,
+  never
+>;
+
+/**
+ * Primary content in *TableOfContents → Table of Contents - Anchor → Primary*
+ */
+export interface TableOfContentsSliceTableOfContentsAnchorPrimary {
+  /**
+   * Anchor Id (No spaces) field in *TableOfContents → Table of Contents - Anchor → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: table_of_contents.tableOfContentsAnchor.primary.anchor_id
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  anchor_id: prismic.KeyTextField;
+}
+
+/**
+ * Table of Contents - Anchor variation for TableOfContents Slice
+ *
+ * - **API ID**: `tableOfContentsAnchor`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type TableOfContentsSliceTableOfContentsAnchor =
+  prismic.SharedSliceVariation<
+    "tableOfContentsAnchor",
+    Simplify<TableOfContentsSliceTableOfContentsAnchorPrimary>,
+    never
+  >;
+
+/**
+ * Slice variation for *TableOfContents*
+ */
+type TableOfContentsSliceVariation =
+  | TableOfContentsSliceDefault
+  | TableOfContentsSliceTableOfContentsAnchor;
+
+/**
+ * TableOfContents Shared Slice
+ *
+ * - **API ID**: `table_of_contents`
+ * - **Description**: TableOfContents
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type TableOfContentsSlice = prismic.SharedSlice<
+  "table_of_contents",
+  TableOfContentsSliceVariation
+>;
+
+/**
  * Item in *TeamList → Default → Primary → Team Member*
  */
 export interface TeamListSliceDefaultPrimaryTeamMemberItem {
@@ -2557,6 +2618,11 @@ declare module "@prismicio/client" {
       SingleLinkSliceVariation,
       SingleLinkSliceDefault,
       SingleLinkSliceSingleLinkButtonIcon,
+      TableOfContentsSlice,
+      TableOfContentsSliceTableOfContentsAnchorPrimary,
+      TableOfContentsSliceVariation,
+      TableOfContentsSliceDefault,
+      TableOfContentsSliceTableOfContentsAnchor,
       TeamListSlice,
       TeamListSliceDefaultPrimaryTeamMemberItem,
       TeamListSliceDefaultPrimary,
