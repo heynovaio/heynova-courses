@@ -43,12 +43,12 @@
 				"thumbnails": {}
 			},
 			"link": {
-				"key": "20a4d883-ec7a-45ff-9cc2-42f67adb24e7",
 				"__TYPE__": "LinkContent",
+				"key": "107da083-929d-46b1-b248-f381dbc87ae9",
 				"value": {
 					"__TYPE__": "ExternalLink",
-					"url": "http://google.com",
-					"text": "solve",
+					"url": "http://twitter.com",
+					"text": "vowel",
 					"variant": "Icon Only"
 				}
 			}
