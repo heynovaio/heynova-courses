@@ -156,17 +156,6 @@ interface LessonPageDocumentData {
   description: prismic.KeyTextField;
 
   /**
-   * Time Estimate field in *Lesson Page*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: Time Estimate:
-   * - **API ID Path**: lesson_page.time_estimate
-   * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#key-text
-   */
-  time_estimate: prismic.KeyTextField;
-
-  /**
    * Slice Zone field in *Lesson Page*
    *
    * - **Field Type**: Slice Zone
@@ -366,17 +355,6 @@ interface ModuleDocumentData {
    * - **Documentation**: https://prismic.io/docs/field#number
    */
   time_estimate: prismic.NumberField;
-
-  /**
-   * Image field in *Module*
-   *
-   * - **Field Type**: Image
-   * - **Placeholder**: *None*
-   * - **API ID Path**: module.image
-   * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#image
-   */
-  image: prismic.ImageField<never>;
 
   /**
    * Image field in *Module*
@@ -1837,7 +1815,7 @@ export interface SingleLinkSliceSingleLinkButtonIconPrimary {
     string,
     unknown,
     prismic.FieldState,
-    "Primary" | "Secondary" | "Icon Only"
+    "Primary" | "Secondary" | "Icon Only" | "Underline"
   >;
 }
 
