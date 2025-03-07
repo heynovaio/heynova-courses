@@ -5,7 +5,8 @@ import { createClient } from "@/prismicio";
 //import { getLocales } from "@/utils/getLocales";
 import { components } from "@/slices";
 import { Metadata } from "next";
-import { LessonTile, ModuleTile } from "@/components";
+import { Layout } from "@/components";
+import { getLocales } from "@/utils/getLocales";
 
 type Params = { lang: string };
 
@@ -40,56 +41,19 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const page = await client
     .getByUID("page", "home", { lang })
     .catch(() => notFound());
-  // const global = await client.getSingle("globals", { lang });
-  // const menus = await client.getSingle("menus", { lang });
-  // const locales = await getLocales(page, client);
+  const global = await client.getSingle("globals", { lang });
+  const menus = await client.getSingle("menus", { lang });
+  const locales = await getLocales(page, client);
 
   return (
     <>
-      <h1>Home</h1>
-      <SliceZone
-        slices={page.data.slices}
-        components={components}
-        context={{ lang }}
-      />
-            <div className="max-w-wide flex flex-wrap gap-5">
-        {/* Completed, not open */}
-        <ModuleTile />
-
-        {/* Completed, open */}
-        <ModuleTile status="completed" open />
-
-        {/* In progress, not open */}
-        <ModuleTile status="in-progress" />
-
-        {/* In progress, open */}
-        <ModuleTile status="in-progress" open />
-
-        {/* Not started, not open */}
-        <ModuleTile status="not-started" />
-
-        {/* Not started, open */}
-        <ModuleTile status="not-started" open />
-
-        {/* Lesson Tiles */}
-        {/* Completed, not open */}
-        <LessonTile />
-
-        {/* Completed, open */}
-        <LessonTile status="completed" open />
-
-        {/* In progress, not open */}
-        <LessonTile status="in-progress" />
-
-        {/* In progress, open */}
-        <LessonTile status="in-progress" open />
-
-        {/* Not started, not open */}
-        <LessonTile status="not-started" />
-
-        {/* Not started, open */}
-        <LessonTile status="not-started" open />
-      </div>
+      <Layout global={global.data} locales={locales} menus={menus.data}>
+        <SliceZone
+          slices={page.data.slices}
+          components={components}
+          context={{ lang }}
+        />
+      </Layout>
     </>
   );
 }

@@ -103,6 +103,7 @@ export const ModuleFilterProvider = ({
               (m) => m.progressPercentage > 0 && m.progressPercentage < 100,
             );
 
+  // If no URL, set to the first module (uncompleted) in the list
   useEffect(() => {
     if (!activeModule) {
       const firstIncompleteModule = modulesWithLessons.find(

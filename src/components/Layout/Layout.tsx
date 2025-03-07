@@ -1,26 +1,46 @@
-import React, { ReactNode } from "react";
+"use client";
+import React, { ReactNode, useEffect } from "react";
 import Link from "next/link";
 import LanguageSwitcher from "./LanguageSwitcher";
+import {
+  GlobalsDocumentData,
+  MenusDocumentData,
+} from "../../../prismicio-types";
+import { Header } from "../Menus";
 
 interface LayoutProps {
   locales?: any;
-
+  global?: GlobalsDocumentData;
+  menus?: MenusDocumentData;
   children: ReactNode;
 }
 
-export function Layout({ locales, children }: LayoutProps) {
+export function Layout({ locales, global, children, menus }: LayoutProps) {
+  // Will have a different coloured page than SimpleLayout
+  useEffect(() => {
+    document.body.id = "general-layout";
+
+    return () => {
+      document.body.id = "";
+    };
+  }, []);
+
+  console.log("Locales: ", locales);
+  console.log("Globals: ", global);
+  console.log("Menus: ", menus);
+
   return (
-    <>
+    <div data-testid="header" id="general-layout">
       <Link
         href="#main-content"
-        className="bg-purple text-white rounded p-2 text-center transition-transform duration-300 transform -translate-y-full -translate-x-1/2 fixed left-1/2 z-50 focus:translate-y-0"
+        className="bg-secondary text-white rounded p-2 text-center transition-transform duration-300 transform -translate-y-full -translate-x-1/2 fixed left-1/2 z-50 focus:translate-y-0"
         tabIndex={1}
       >
         Skip to Content
       </Link>
       <div className="flex flex-col relative">
-        <LanguageSwitcher locales={locales} />
-        <header>header</header>
+        {locales && <LanguageSwitcher locales={locales} />}
+        <Header logo={global?.site_logo} slices={menus?.slices} />
         <main
           id="main-content"
           className="relative focus:outline-0"
@@ -31,6 +51,6 @@ export function Layout({ locales, children }: LayoutProps) {
 
         <footer>footer</footer>
       </div>
-    </>
+    </div>
   );
 }

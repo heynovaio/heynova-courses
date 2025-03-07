@@ -111,9 +111,12 @@
 
 @layer base {
   body {
-    @apply md:text-lg text-base font-body text-black;
+    @apply md:text-lg text-base font-body text-black bg-primary;
     white-space: pre-line;
     line-height: 1.875;
+  }
+  body#general-layout {
+    @apply bg-white;
   }
   h1 {
     @apply font-title md:text-h1 text-4xl font-bold leading-h1;
