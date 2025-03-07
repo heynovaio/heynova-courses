@@ -23,10 +23,15 @@ export function middleware(request: NextRequest) {
   if (pathnameIsMissingLocale) {
     const locale = getLocale(request);
 
-    return NextResponse.redirect(
-      new URL(`/${locale}/${pathname}`, request.url),
-    );
+    // Clone request.nextUrl so we keep search params, host, etc.
+    const url = request.nextUrl.clone();
+    url.pathname = `/${locale}${pathname}`;
+
+    return NextResponse.redirect(url);
   }
+
+  // If no locale fix needed, just continue
+  return NextResponse.next();
 }
 
 export const config = {

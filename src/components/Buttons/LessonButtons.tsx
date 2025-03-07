@@ -1,4 +1,6 @@
 import { useLesson } from "@/providers/LessonProvider";
+import { FilledContentRelationshipField } from "@prismicio/client";
+import Link from "next/link";
 import React from "react";
 import { FaCheck } from "react-icons/fa";
 
@@ -28,7 +30,8 @@ export const LessonButtons = () => {
   };
 
   // TODO: This doesn't work... I can console log the UID and its correct, but when I do it here, it doesn't work
-  const activeModuleUid = `/modules?moduleId=${activeLesson?.data.module.uid}`;
+  const activeModuleUid = `/modules?module=${(activeLesson?.data.module as FilledContentRelationshipField).uid}`;
+  console.log('activeModuleUid:', activeModuleUid);
 
   return (
     <div className="flex flex-wrap md:gap-12 gap-5 justify-center">
@@ -46,9 +49,9 @@ export const LessonButtons = () => {
           Next Lesson
         </a>
       ) : (
-        <a className="btn btn-secondary" href={activeModuleUid}>
+        <Link className="btn btn-secondary" href={activeModuleUid}>
           Back to Modules
-        </a>
+        </Link>
       )}
     </div>
   );
