@@ -90,6 +90,7 @@ export type GlobalsDocument<Lang extends string = string> =
   >;
 
 type LessonPageDocumentDataSlicesSlice =
+  | TableOfContentsSlice
   | RichTextSlice
   | CallToActionSlice
   | AudioEmbedSlice

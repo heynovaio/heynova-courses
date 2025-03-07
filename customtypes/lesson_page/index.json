@@ -49,18 +49,14 @@
           "placeholder": ""
         }
       },
-      "time_estimate": {
-        "type": "Text",
-        "config": {
-          "label": "Time Estimate",
-          "placeholder": "Time Estimate: "
-        }
-      },
       "slices": {
         "type": "Slices",
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
+            "table_of_contents": {
+              "type": "SharedSlice"
+            },
             "rich_text": {
               "type": "SharedSlice"
             },
