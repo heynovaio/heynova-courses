@@ -1,8 +1,8 @@
+"use client";
 import { FC } from "react";
 import { Content } from "@prismicio/client";
-import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
-import { Container, ContentBox, Section } from "@/components";
-import { components } from "@/utils";
+import { SliceComponentProps } from "@prismicio/react";
+import { Container, NumberedList, Section } from "@/components";
 
 /**
  * Props for `NumberList`.
@@ -17,30 +17,14 @@ const NumberList: FC<NumberListProps> = ({ slice }) => {
     <Section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
+      data-test-id="numbered-list-slice"
+
     >
       <Container>
-        <div className="rounded-2xl bg-light-blue px-6 py-4 md:py-10 md:px-20">
-          <ContentBox
-            title={slice.primary.title}
-            width="standard"
-            containerClassName="w-full md:w-1/2 flex gap-10"
-          />
-          <ol className="list-none p-0 flex flex-col gap-10">
-            {slice.primary.list_items.map((item, index) => (
-              <li key={index} className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-red flex items-center justify-center">
-                  <span className="text-white font-semibold">{index + 1}</span>
-                </div>
-                <div className="items-center">
-                  <PrismicRichText
-                    field={item.list_item}
-                    components={components}
-                  />
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <NumberedList
+          title={slice.primary.title}
+          listItems={slice.primary.list_items}
+        />
       </Container>
     </Section>
   );

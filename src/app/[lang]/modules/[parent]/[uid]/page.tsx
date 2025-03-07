@@ -8,6 +8,7 @@ import * as prismic from "@prismicio/client";
 import SimpleLayout from "@/components/Layout/SimpleLayout";
 import LessonList from "@/components/LessonList";
 import { LessonProvider } from "@/providers/LessonProvider";
+import { TableOfContentsSlice } from "../../../../../../prismicio-types";
 
 type Params = { uid: string; lang: string };
 
@@ -64,6 +65,14 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   });
   const locales = await getLocales(page, client);
 
+  const anchorSlices = page.data.slices.filter(
+    (slice) => slice.slice_type === "table_of_contents"
+  ) as TableOfContentsSlice[];
+  const anchorIds = anchorSlices.map((slice) => ({
+    id: slice.id,
+    label: slice.primary?.anchor_id || ("" as string),
+  }));
+
   return (
     <LessonProvider activeLesson={page} lessons={lessons}>
       <SimpleLayout
@@ -76,7 +85,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         <SliceZone
           slices={page.data.slices}
           components={components}
-          context={{ lang }}
+          context={{ lang: "en-ca", anchorIds, global }}
         />
       </SimpleLayout>
     </LessonProvider>
