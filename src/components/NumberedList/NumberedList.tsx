@@ -22,7 +22,7 @@ export const NumberedList: FC<NumberListProps> = ({
 }) => {
   const [isSticky, setIsSticky] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
-  const OFFSET = 168;
+  const OFFSET = 0;
 
   useEffect(() => {
     if (!isAnchor) return; // Early return if no anchor
@@ -66,12 +66,12 @@ export const NumberedList: FC<NumberListProps> = ({
       />
       <ol className="list-none p-0 flex flex-col gap-10">
         {isAnchor
-          ? anchorIds.map((item, index) => (
-              <li key={index} className="flex items-start gap-4">
+          ? anchorIds.slice(1).map((item, index) => ( // Has to start at index 1 instead of 0 because of the default slice
+              <li key={index}>
                 <a
                   href={`#${item?.id}`}
                   style={{ scrollBehavior: "smooth" }}
-                  className={`block p-2 md:p-4 font-body ${
+                  className={`p-2 md:p-4 font-body flex items-start gap-4 ${
                     activeSection === item?.id ? "font-bold" : ""
                   }`}
                 >

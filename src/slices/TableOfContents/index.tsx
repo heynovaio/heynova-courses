@@ -34,9 +34,11 @@ export const TableOfContents = ({
 
   const isAnchor = slice.variation === "tableOfContentsAnchor";
 
+  console.log("Index", index);
+
   return (
     <>
-      {isAnchor ? (
+      {slice.variation === "default" ? (
         <section
           data-slice-type={slice.slice_type}
           data-slice-variation={slice.variation}
@@ -59,7 +61,10 @@ export const TableOfContents = ({
           </Section>
         </section>
       ) : (
-        <></>
+        <a
+          id={slice.id}
+          className="h-0 w-0 absolute transform translate-y-[-240px]"
+        />
       )}
     </>
   );
