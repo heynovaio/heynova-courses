@@ -22,7 +22,7 @@ export const NumberedList: FC<NumberListProps> = ({
 }) => {
   const [isSticky, setIsSticky] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
-  const OFFSET = 0;
+  const OFFSET = 168;
 
   useEffect(() => {
     if (!isAnchor) return; // Early return if no anchor
