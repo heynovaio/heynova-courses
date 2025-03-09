@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { useLesson } from "@/providers/LessonProvider";
 import { PrismicLink } from "@prismicio/react";
 import { FaCheck, FaChevronUp } from "react-icons/fa";
+import { useActiveAnchor } from "@/hooks/useActiveAnchor";
 
 export interface LessonListProps {
   context: {
@@ -15,6 +16,7 @@ export const LessonList = ({ context }: LessonListProps) => {
   const { anchorIds } = context;
   const { activeLesson, lessons } = useLesson();
   const [openDropdowns, setOpenDropdowns] = useState<Set<string>>(new Set());
+  const activeAnchor = useActiveAnchor(anchorIds);
 
   const toggleDropdown = (id: string) => {
     setOpenDropdowns((prev) => {
@@ -29,8 +31,8 @@ export const LessonList = ({ context }: LessonListProps) => {
   };
 
   return (
-    <div className="sticky top-0 rounded-2xl bg-white shadow-primary-shadow toc-header overflow-y-auto">
-      <nav className="toc">
+    <div className="sticky top-0 rounded-2xl flex-grow bg-white shadow-primary-shadow overflow-y-auto">
+      <nav>
         <ul className="flex flex-col list-none m-0 p-0">
           {lessons.map((item, index) => {
             const activeIndex = lessons.findIndex(
@@ -47,13 +49,13 @@ export const LessonList = ({ context }: LessonListProps) => {
             return (
               <li
                 key={item.id}
-                className={`p-0 list-none flex flex-col justify-start border-none relative transition-all duration-300 ease-in-out`}
+                className={`p-0 list-none flex flex-col justify-start border-none transition-all duration-300 ease-in-out`}
               >
                 <PrismicLink
                   document={item}
-                  className={`cursor-pointer flex gap-4 items-center ${
+                  className={`cursor-pointer flex gap-4 items-center focus:focus-background h-full ${
                     isActive
-                      ? "bg-light-blue shadow-toc-inset"
+                      ? "bg-light-blue shadow-active-inset"
                       : "bg-white hover:bg-light-blue"
                   }`}
                 >
@@ -73,48 +75,50 @@ export const LessonList = ({ context }: LessonListProps) => {
                   {/* Text */}
                   <p
                     className={`flex py-2 p-3 overflow-hidden transition-all duration-300 ease-in-out ${
-                      isActive
-                        ? "text-black font-semibold"
-                        : "text-gray-600"
+                      isActive ? "text-black font-semibold" : "text-gray-600"
                     }`}
                   >
                     {item.uid}
                   </p>
 
-                  {/* Render dropdown button only if anchors exist for this lesson */}
+                  {/* Dropdown */}
                   {hasAnchors && (
                     <button
                       onClick={(e) => {
-                        e.preventDefault(); // Prevent link navigation
+                        e.preventDefault();
                         e.stopPropagation();
                         toggleDropdown(item.id);
                       }}
-                      className="h-full flex-grow focus:toc-focus-dropdown flex items-center justify-center px-2"
+                      className="h-full focus:focus-background flex items-center justify-center px-2 py-4 transition-transform duration-300 ease-in-out"
                     >
-                      {openDropdowns.has(item.id) ? (
-                        <FaChevronUp
-                          className={`${
-                            isActive
-                              ? "text-black"
-                              : "text-gray-600"
-                          }`}
-                        />
-                      ) : (
-                        <FaChevronUp className="text-black rotate-180" />
-                      )}
+                      <FaChevronUp
+                        className={`${
+                          isActive ? "text-black" : "text-gray-600"
+                        } transform ${
+                          openDropdowns.has(item.id) ? "rotate-0" : "rotate-180"
+                        } transition-transform duration-300 ease-in-out`}
+                      />
                     </button>
                   )}
                 </PrismicLink>
 
-                {/* Render dropdown content if the dropdown is open for this lesson */}
-                {hasAnchors && openDropdowns.has(item.id) && (
-                  <div className="pl-12 pr-4 py-2">
-                    <ul className="list-none m-0 p-0">
-                      {lessonAnchors.map((anchor) => (
-                        <li key={anchor.id} className="py-1">
+                {/* Dropdown Content */}
+                {hasAnchors && (
+                  <div
+                    className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                      openDropdowns.has(item.id) ? "max-h-96" : "max-h-0"
+                    }`}
+                  >
+                    <ul className="list-none m-0 p-0 flex flex-col">
+                      {lessonAnchors.slice(1).map((anchor) => (
+                        <li key={anchor.id} className="p-0 m-0 flex">
                           <a
                             href={`#${anchor.id}`}
-                            className="text-gray-600 hover:text-black"
+                            className={`text-gray-600 w-full hover:text-black p-3 pl-24 overflow-hidden transition-all duration-300 ease-in-out focus:focus-background ${
+                              activeAnchor === anchor.id
+                                ? "text-black bg-light-blue shadow-active-deep-inset"
+                                : ""
+                            }`}
                           >
                             {anchor.label}
                           </a>
