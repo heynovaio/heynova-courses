@@ -80,11 +80,15 @@
 								}
 							],
 							[
-								"text",
+								"name",
 								{
-									"__TYPE__": "FieldContent",
-									"value": "third",
-									"type": "Text"
+									"__TYPE__": "LinkContent",
+									"key": "0430c171-ea8e-4853-a7d4-7104c0d66030",
+									"value": {
+										"__TYPE__": "ExternalLink",
+										"url": "http://twitter.com",
+										"text": "floating"
+									}
 								}
 							]
 						]

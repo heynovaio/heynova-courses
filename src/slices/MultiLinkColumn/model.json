@@ -66,11 +66,15 @@
                   "thumbnails": []
                 }
               },
-              "text": {
-                "type": "Text",
+              "name": {
+                "type": "Link",
                 "config": {
                   "label": "Name",
-                  "placeholder": ""
+                  "placeholder": "",
+                  "select": null,
+                  "allowTargetBlank": true,
+                  "allowText": true,
+                  "repeat": false
                 }
               }
             }

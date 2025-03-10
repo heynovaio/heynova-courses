@@ -22,46 +22,6 @@
       }
     },
     "Footer": {
-      "logos_label": {
-        "type": "StructuredText",
-        "config": {
-          "label": "Logos Label",
-          "placeholder": "",
-          "allowTargetBlank": true,
-          "multi": "heading2,heading3,heading4,heading5,heading6"
-        }
-      },
-      "logos": {
-        "type": "Group",
-        "config": {
-          "label": "Logos",
-          "repeat": true,
-          "fields": {
-            "link": {
-              "type": "Link",
-              "config": {
-                "label": "Link",
-                "placeholder": "",
-                "select": null,
-                "allowTargetBlank": true,
-                "allowText": true,
-                "repeat": true
-              }
-            },
-            "image": {
-              "type": "Image",
-              "config": {
-                "label": "Image",
-                "constraint": {
-                  "width": 800,
-                  "height": 800
-                },
-                "thumbnails": []
-              }
-            }
-          }
-        }
-      },
       "slices1": {
         "type": "Slices",
         "fieldset": "Slice Zone",

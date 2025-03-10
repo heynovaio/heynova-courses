@@ -228,33 +228,6 @@ export type LessonPageDocument<Lang extends string = string> =
 
 type MenusDocumentDataSlicesSlice = SingleLinkSlice | MenuPanelSlice;
 
-/**
- * Item in *Menus → Logos*
- */
-export interface MenusDocumentDataLogosItem {
-  /**
-   * Link field in *Menus → Logos*
-   *
-   * - **Field Type**: Link
-   * - **Placeholder**: *None*
-   * - **API ID Path**: menus.logos[].link
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
-   */
-  link: prismic.Repeatable<
-    prismic.LinkField<string, string, unknown, prismic.FieldState, never>
-  >;
-
-  /**
-   * Image field in *Menus → Logos*
-   *
-   * - **Field Type**: Image
-   * - **Placeholder**: *None*
-   * - **API ID Path**: menus.logos[].image
-   * - **Documentation**: https://prismic.io/docs/field#image
-   */
-  image: prismic.ImageField<never>;
-}
-
 type MenusDocumentDataSlices1Slice = MultiLinkColumnSlice;
 
 /**
@@ -271,28 +244,6 @@ interface MenusDocumentData {
    * - **Documentation**: https://prismic.io/docs/field#slices
    */
   slices: prismic.SliceZone<MenusDocumentDataSlicesSlice> /**
-   * Logos Label field in *Menus*
-   *
-   * - **Field Type**: Rich Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: menus.logos_label
-   * - **Tab**: Footer
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
-   */;
-  logos_label: prismic.RichTextField;
-
-  /**
-   * Logos field in *Menus*
-   *
-   * - **Field Type**: Group
-   * - **Placeholder**: *None*
-   * - **API ID Path**: menus.logos[]
-   * - **Tab**: Footer
-   * - **Documentation**: https://prismic.io/docs/field#group
-   */
-  logos: prismic.GroupField<Simplify<MenusDocumentDataLogosItem>>;
-
-  /**
    * Slice Zone field in *Menus*
    *
    * - **Field Type**: Slice Zone
@@ -300,7 +251,7 @@ interface MenusDocumentData {
    * - **API ID Path**: menus.slices1[]
    * - **Tab**: Footer
    * - **Documentation**: https://prismic.io/docs/field#slices
-   */
+   */;
   slices1: prismic.SliceZone<MenusDocumentDataSlices1Slice> /**
    * Banner Text field in *Menus*
    *
@@ -1513,12 +1464,12 @@ export interface MultiLinkColumnSliceMultiLinkColumnWithIconPrimaryLogoItem {
   /**
    * Name field in *MultiLinkColumn → MultiLinkColumn - With Icon → Primary → Logo*
    *
-   * - **Field Type**: Text
+   * - **Field Type**: Link
    * - **Placeholder**: *None*
-   * - **API ID Path**: multi_link_column.multiLinkColumnWithIcon.primary.logo[].text
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **API ID Path**: multi_link_column.multiLinkColumnWithIcon.primary.logo[].name
+   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
    */
-  text: prismic.KeyTextField;
+  name: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 }
 
 /**
@@ -2637,7 +2588,6 @@ declare module "@prismicio/client" {
       MenusDocument,
       MenusDocumentData,
       MenusDocumentDataSlicesSlice,
-      MenusDocumentDataLogosItem,
       MenusDocumentDataSlices1Slice,
       ModuleDocument,
       ModuleDocumentData,
