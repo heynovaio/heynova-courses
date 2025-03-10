@@ -3,7 +3,7 @@ import { PrismicNextImage } from "@prismicio/next";
 import clsx from "clsx";
 
 interface PrismicImageProps {
-  image: ImageField | undefined;
+  image?: ImageField;
   containerClassName?: string;
   className?: string;
   imageHeightClassName?: string;
