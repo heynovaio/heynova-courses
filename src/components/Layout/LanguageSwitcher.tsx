@@ -12,10 +12,10 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ locales }) => {
   const pathname = usePathname();
   const currentLang = pathname.split("/")[1];
   const handleLanguageChange = (
-    event: React.ChangeEvent<HTMLSelectElement>,
+    event: React.ChangeEvent<HTMLSelectElement>
   ) => {
     const selectedLocale = locales.find(
-      (locale) => locale.lang === event.target.value,
+      (locale) => locale.lang === event.target.value
     );
     if (selectedLocale && selectedLocale.url) {
       router.push(selectedLocale.url);
@@ -23,17 +23,19 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ locales }) => {
   };
 
   return (
-    <div className="absolute top-1 right-1">
-      <div className="inline-flex items-center border border-gray-300 bg-gray-300 text-sm rounded-lg overflow-hidden px-2 pt-1">
-        {/* Language label */}
-        <span className="px-1 py-1">Language:</span>
+    <div className="absolute top-0 right-0 z-[60]">
+      <div className="inline-flex items-center border border-gray-300 bg-light-blue text-sm rounded-bl-lg overflow-hidden px-2 pt-1">
+        {/* TODO: Language label */}
+        <span className="px-1 py-1">
+          <strong>Language:</strong>
+        </span>
 
         {/* Language select dropdown */}
         <select
           id="language-switcher"
           value={currentLang}
           onChange={handleLanguageChange}
-          className="bg-transparent px-1 py-1 outline-none"
+          className="bg-transparent px-1 py-1 rounded-lg outline-none focus:focus-background"
         >
           {locales.map((locale) => (
             <option key={locale.id} value={locale.lang}>

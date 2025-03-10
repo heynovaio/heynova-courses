@@ -22,10 +22,10 @@ export const Header = ({ slices, logo }: HeaderProps) => {
     <header>
       <nav
         aria-label="Main Nav"
-        className="flex bg-purple justify-between items-center px-5 lg:py-2 py-1 z-20"
+        className="flex bg-purple justify-between items-center px-5 pt-8 py-2"
       >
         <PrismicNextLink
-          className="max-w-28 py-2 focus focus:rounded-2xl"
+          className="max-w-28 py-2 focus rounded-2xl"
           aria-label="homepage link"
           prefetch={true}
           href={`/`}
@@ -34,7 +34,7 @@ export const Header = ({ slices, logo }: HeaderProps) => {
         </PrismicNextLink>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-3 z-50">
+        <div className="hidden md:flex items-center gap-2 z-50">
           <SliceZone slices={slices} components={components} />
         </div>
 
@@ -67,7 +67,6 @@ export const Header = ({ slices, logo }: HeaderProps) => {
                 <div className="flex flex-col items-center gap-10 mt-10">
                   <SliceZone slices={slices} components={components} />
                 </div>
-                {/* <Language className="bg-gray rounded-tl-lg pt-0 px-3 fixed bottom-0 right-0" /> */}
               </PopoverPanel>
             </Transition>
           </Popover>

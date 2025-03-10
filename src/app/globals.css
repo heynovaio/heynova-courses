@@ -156,6 +156,14 @@
       shadow-focus;
   }
 
+  .focus-background {
+    @apply border-transparent
+      outline-0
+      rounded-2xl
+      ring-focus ring-2 ring-inset
+      bg-primary;
+  }
+
   .btn {
     @apply inline-block
     rounded-xl 
