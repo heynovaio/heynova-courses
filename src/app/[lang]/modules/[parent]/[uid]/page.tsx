@@ -71,7 +71,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         locales={locales}
         sidebar={<LessonList />}
         isLessonPage
-        contentWidth={"w-full"}
+        contentWidth={"w-3/4"}
       >
         <SliceZone
           slices={page.data.slices}
