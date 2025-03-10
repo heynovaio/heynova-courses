@@ -16,12 +16,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   return (
     <div className="flex flex-col gap-5">
       {/* TODO: Add label */}
-      <h2 className="footer-header">Contact Us</h2>
+      <h2 className="footer-header pl-2">Contact Us</h2>
 
       {phone && (
         <ContactItem
+          isLink
+          href={`tel:${phone}`}
           icon={<FaPhone className="rotate-90" />}
-          content={<a href={`tel:${phone}`}>{phone}</a>}
+          content={phone}
         />
       )}
 
@@ -29,8 +31,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
       {email && (
         <ContactItem
+          isLink
+          href={`mailto:${email}`}
           icon={<FaEnvelope />}
-          content={<a href={`mailto:${email}`}>{email}</a>}
+          content={email}
         />
       )}
     </div>

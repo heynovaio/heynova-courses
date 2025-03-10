@@ -23,15 +23,13 @@ export const Footer = ({ global, slices }: FooterProps) => {
         <Grid maxColumns={numberOfSlices} gridClassName="md:gap-5 gap-12">
           <SliceZone slices={slices} components={components} />
 
-          {/* Added pl-2 for padding for links to look visually better. Also in SliceZone */}
-          <div className="pl-2">
+          {/* Added pl-2 for padding for links to look visually better inside ContactSection. Also in SliceZone */}
             {/* Contact Section */}
             <ContactSection
               phone={global?.phone}
               address={global?.address}
               email={global?.email}
             />
-          </div>
         </Grid>
         <ResponsiveImage
           image={global?.footer_image}

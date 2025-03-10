@@ -153,7 +153,8 @@
     @apply ring-2
       outline -outline-offset-1 outline-2 outline-focus
       ring-focus
-      shadow-focus;
+      shadow-focus
+      rounded-xl;
   }
 
   .focus-background {
@@ -168,7 +169,7 @@
     @apply text-white;
 
     &:hover {
-      @apply text-primary underline underline-offset-2;
+      @apply text-primary underline underline-offset-2 transition ease-in-out duration-300;
     }
   }
 
