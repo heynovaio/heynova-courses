@@ -1497,6 +1497,31 @@ export type MenuPanelSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Item in *MultiLinkColumn → MultiLinkColumn - With Icon → Primary → Logo*
+ */
+export interface MultiLinkColumnSliceMultiLinkColumnWithIconPrimaryLogoItem {
+  /**
+   * Image field in *MultiLinkColumn → MultiLinkColumn - With Icon → Primary → Logo*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: multi_link_column.multiLinkColumnWithIcon.primary.logo[].image
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Name field in *MultiLinkColumn → MultiLinkColumn - With Icon → Primary → Logo*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: multi_link_column.multiLinkColumnWithIcon.primary.logo[].text
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  text: prismic.KeyTextField;
+}
+
+/**
  * Primary content in *MultiLinkColumn → Default → Primary*
  */
 export interface MultiLinkColumnSliceDefaultPrimary {
@@ -1537,9 +1562,52 @@ export type MultiLinkColumnSliceDefault = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *MultiLinkColumn → MultiLinkColumn - With Icon → Primary*
+ */
+export interface MultiLinkColumnSliceMultiLinkColumnWithIconPrimary {
+  /**
+   * Title field in *MultiLinkColumn → MultiLinkColumn - With Icon → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: multi_link_column.multiLinkColumnWithIcon.primary.title
+   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Logo field in *MultiLinkColumn → MultiLinkColumn - With Icon → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: multi_link_column.multiLinkColumnWithIcon.primary.logo[]
+   * - **Documentation**: https://prismic.io/docs/field#group
+   */
+  logo: prismic.GroupField<
+    Simplify<MultiLinkColumnSliceMultiLinkColumnWithIconPrimaryLogoItem>
+  >;
+}
+
+/**
+ * MultiLinkColumn - With Icon variation for MultiLinkColumn Slice
+ *
+ * - **API ID**: `multiLinkColumnWithIcon`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type MultiLinkColumnSliceMultiLinkColumnWithIcon =
+  prismic.SharedSliceVariation<
+    "multiLinkColumnWithIcon",
+    Simplify<MultiLinkColumnSliceMultiLinkColumnWithIconPrimary>,
+    never
+  >;
+
+/**
  * Slice variation for *MultiLinkColumn*
  */
-type MultiLinkColumnSliceVariation = MultiLinkColumnSliceDefault;
+type MultiLinkColumnSliceVariation =
+  | MultiLinkColumnSliceDefault
+  | MultiLinkColumnSliceMultiLinkColumnWithIcon;
 
 /**
  * MultiLinkColumn Shared Slice
@@ -2617,8 +2685,11 @@ declare module "@prismicio/client" {
       MenuPanelSliceMenuPanelAccordion,
       MultiLinkColumnSlice,
       MultiLinkColumnSliceDefaultPrimary,
+      MultiLinkColumnSliceMultiLinkColumnWithIconPrimaryLogoItem,
+      MultiLinkColumnSliceMultiLinkColumnWithIconPrimary,
       MultiLinkColumnSliceVariation,
       MultiLinkColumnSliceDefault,
+      MultiLinkColumnSliceMultiLinkColumnWithIcon,
       NumberListSlice,
       NumberListSliceDefaultPrimaryListItemsItem,
       NumberListSliceDefaultPrimary,
