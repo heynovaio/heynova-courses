@@ -22,21 +22,19 @@
       }
     },
     "Footer": {
-      "policy_link": {
-        "type": "Link",
+      "logos_label": {
+        "type": "StructuredText",
         "config": {
-          "label": "Policy Link",
+          "label": "Logos Label",
           "placeholder": "",
-          "select": null,
           "allowTargetBlank": true,
-          "allowText": true,
-          "repeat": true
+          "multi": "heading2,heading3,heading4,heading5,heading6"
         }
       },
-      "partner_links": {
+      "logos": {
         "type": "Group",
         "config": {
-          "label": "Partner Links",
+          "label": "Logos",
           "repeat": true,
           "fields": {
             "link": {

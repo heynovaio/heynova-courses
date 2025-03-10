@@ -28,7 +28,18 @@ interface GlobalsDocumentData {
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
-  site_title: prismic.KeyTextField /**
+  site_title: prismic.KeyTextField;
+
+  /**
+   * Footer Image field in *Globals*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.footer_image
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  footer_image: prismic.ImageField<never> /**
    * Address field in *Globals*
    *
    * - **Field Type**: Text
@@ -218,15 +229,15 @@ export type LessonPageDocument<Lang extends string = string> =
 type MenusDocumentDataSlicesSlice = SingleLinkSlice | MenuPanelSlice;
 
 /**
- * Item in *Menus → Partner Links*
+ * Item in *Menus → Logos*
  */
-export interface MenusDocumentDataPartnerLinksItem {
+export interface MenusDocumentDataLogosItem {
   /**
-   * Link field in *Menus → Partner Links*
+   * Link field in *Menus → Logos*
    *
    * - **Field Type**: Link
    * - **Placeholder**: *None*
-   * - **API ID Path**: menus.partner_links[].link
+   * - **API ID Path**: menus.logos[].link
    * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
    */
   link: prismic.Repeatable<
@@ -234,11 +245,11 @@ export interface MenusDocumentDataPartnerLinksItem {
   >;
 
   /**
-   * Image field in *Menus → Partner Links*
+   * Image field in *Menus → Logos*
    *
    * - **Field Type**: Image
    * - **Placeholder**: *None*
-   * - **API ID Path**: menus.partner_links[].image
+   * - **API ID Path**: menus.logos[].image
    * - **Documentation**: https://prismic.io/docs/field#image
    */
   image: prismic.ImageField<never>;
@@ -260,30 +271,26 @@ interface MenusDocumentData {
    * - **Documentation**: https://prismic.io/docs/field#slices
    */
   slices: prismic.SliceZone<MenusDocumentDataSlicesSlice> /**
-   * Policy Link field in *Menus*
+   * Logos Label field in *Menus*
    *
-   * - **Field Type**: Link
+   * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
-   * - **API ID Path**: menus.policy_link
+   * - **API ID Path**: menus.logos_label
    * - **Tab**: Footer
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
    */;
-  policy_link: prismic.Repeatable<
-    prismic.LinkField<string, string, unknown, prismic.FieldState, never>
-  >;
+  logos_label: prismic.RichTextField;
 
   /**
-   * Partner Links field in *Menus*
+   * Logos field in *Menus*
    *
    * - **Field Type**: Group
    * - **Placeholder**: *None*
-   * - **API ID Path**: menus.partner_links[]
+   * - **API ID Path**: menus.logos[]
    * - **Tab**: Footer
    * - **Documentation**: https://prismic.io/docs/field#group
    */
-  partner_links: prismic.GroupField<
-    Simplify<MenusDocumentDataPartnerLinksItem>
-  >;
+  logos: prismic.GroupField<Simplify<MenusDocumentDataLogosItem>>;
 
   /**
    * Slice Zone field in *Menus*
@@ -2562,7 +2569,7 @@ declare module "@prismicio/client" {
       MenusDocument,
       MenusDocumentData,
       MenusDocumentDataSlicesSlice,
-      MenusDocumentDataPartnerLinksItem,
+      MenusDocumentDataLogosItem,
       MenusDocumentDataSlices1Slice,
       ModuleDocument,
       ModuleDocumentData,

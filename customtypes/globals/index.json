@@ -23,6 +23,14 @@
           "label": "Site Title",
           "placeholder": ""
         }
+      },
+      "footer_image": {
+        "type": "Image",
+        "config": {
+          "label": "Footer Image",
+          "constraint": {},
+          "thumbnails": []
+        }
       }
     },
     "Contact": {
