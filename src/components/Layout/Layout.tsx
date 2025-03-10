@@ -39,8 +39,8 @@ export function Layout({ locales, global, children, menus }: LayoutProps) {
         Skip to Content
       </Link>
       <div className="flex flex-col relative">
-        {locales && <LanguageSwitcher locales={locales} />}
         <div className="flex flex-col top-0 z-50 sticky">
+          {locales && <LanguageSwitcher locales={locales} />}
           <Header logo={global?.site_logo} slices={menus?.slices} />
         </div>
         <main

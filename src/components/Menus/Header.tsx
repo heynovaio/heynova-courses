@@ -22,7 +22,7 @@ export const Header = ({ slices, logo }: HeaderProps) => {
     <header>
       <nav
         aria-label="Main Nav"
-        className="flex bg-purple justify-between items-center px-5 pt-8 py-2"
+        className="flex bg-white justify-between items-center px-5 pt-8 py-2"
       >
         <PrismicNextLink
           className="max-w-28 py-2 focus rounded-2xl"
