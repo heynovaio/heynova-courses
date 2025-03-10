@@ -5,7 +5,6 @@ import { PrismicLink } from "@prismicio/react";
 
 const LessonList = () => {
   const { activeLesson, lessons } = useLesson();
-  console.log("lessons", activeLesson);
   return (
     <div>
       <h2>Lesson List</h2>

@@ -29,12 +29,7 @@ export const TableOfContents = ({
 }: TableOfContentsProps) => {
   const { anchorIds } = context;
   const navAnchorRef = useRef<HTMLDivElement>(null);
-
-  console.log("Table of contents slices: ", slice);
-
   const isAnchor = slice.variation === "tableOfContentsAnchor";
-
-  console.log("Index", index);
 
   return (
     <>
