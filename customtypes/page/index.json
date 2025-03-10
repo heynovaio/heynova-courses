@@ -39,6 +39,15 @@
           "multi": "preformatted,paragraph,hyperlink,image,embed,list-item,o-list-item,rtl,strong,em"
         }
       },
+      "image_left": {
+        "type": "Boolean",
+        "config": {
+          "label": "Image Left",
+          "placeholder_false": "false",
+          "placeholder_true": "true",
+          "default_value": true
+        }
+      },
       "image": {
         "type": "Image",
         "config": {

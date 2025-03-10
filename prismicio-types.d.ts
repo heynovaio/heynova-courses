@@ -508,6 +508,18 @@ interface PageDocumentData {
   body: prismic.RichTextField;
 
   /**
+   * Image Left field in *Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: page.image_left
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#boolean
+   */
+  image_left: prismic.BooleanField;
+
+  /**
    * Image field in *Page*
    *
    * - **Field Type**: Image
