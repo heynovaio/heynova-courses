@@ -5,17 +5,27 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import {
   GlobalsDocumentData,
   MenusDocumentData,
+  PageDocumentData,
+  PageDocumentDataSlicesSlice,
 } from "../../../prismicio-types";
 import { Header } from "../Menus";
+import { DefaultHero } from "../Hero";
 
 interface LayoutProps {
   locales?: any;
   global?: GlobalsDocumentData;
   menus?: MenusDocumentData;
+  page?: PageDocumentData | undefined;
   children: ReactNode;
 }
 
-export function Layout({ locales, global, children, menus }: LayoutProps) {
+export function Layout({
+  locales,
+  global,
+  children,
+  menus,
+  page,
+}: LayoutProps) {
   // Will have a different coloured page than SimpleLayout
   useEffect(() => {
     document.body.id = "general-layout";
@@ -39,6 +49,8 @@ export function Layout({ locales, global, children, menus }: LayoutProps) {
           {locales && <LanguageSwitcher locales={locales} />}
           <Header logo={global?.site_logo} slices={menus?.slices} />
         </div>
+        <DefaultHero page={page} />
+
         <main
           id="main-content"
           className="relative focus:outline-0"

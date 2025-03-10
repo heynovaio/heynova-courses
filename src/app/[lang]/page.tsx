@@ -47,7 +47,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
 
   return (
     <>
-      <Layout global={global.data} locales={locales} menus={menus.data}>
+      <Layout global={global.data} locales={locales} menus={menus.data} page={page.data}>
         <SliceZone
           slices={page.data.slices}
           components={components}

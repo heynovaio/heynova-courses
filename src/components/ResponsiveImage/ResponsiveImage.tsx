@@ -3,7 +3,7 @@ import { PrismicNextImage } from "@prismicio/next";
 import clsx from "clsx";
 
 interface PrismicImageProps {
-  image: ImageField;
+  image: ImageField | undefined;
   containerClassName?: string;
   className?: string;
   imageHeightClassName?: string;
@@ -23,7 +23,7 @@ export const ResponsiveImage: React.FC<PrismicImageProps> = ({
       <PrismicNextImage
         field={image}
         fallbackAlt=""
-        className={`object-cover w-full rounded-[10px] ${imageHeightClassName}`}
+        className={`object-cover w-full rounded-2xl ${imageHeightClassName}`}
         {...props}
       />
     </div>

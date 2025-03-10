@@ -26,21 +26,21 @@ export const ContentBox: React.FC<ContentBoxProps> = ({
     <div
       data-test-id="contentbox"
       className={clsx(
-        "flex flex-col gap-2 contentBox",
+        "flex flex-col gap-7 contentBox",
         widthClassName,
         containerClassName
       )}
       {...props}
     >
-      {typeof title === "string" ? (
-        <h2>{title}</h2>
-      ) : (
-        <PrismicRichText field={title} />
-      )}
-      <div className="section-content">{content}</div>
-      {buttons && buttons.length > 0 && (
-        <div className="section-buttons">{buttons}</div>
-      )}
+      <div>
+        {typeof title === "string" ? (
+          <h2>{title}</h2>
+        ) : (
+          <PrismicRichText field={title} />
+        )}
+        <div>{content}</div>
+      </div>
+      {buttons && buttons.length > 0 && <div>{buttons}</div>}
       {children}
     </div>
   );
