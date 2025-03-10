@@ -25,10 +25,6 @@ export function Layout({ locales, global, children, menus }: LayoutProps) {
     };
   }, []);
 
-  console.log("Locales: ", locales);
-  console.log("Globals: ", global);
-  console.log("Menus: ", menus);
-
   return (
     <div data-testid="header" id="general-layout">
       <Link

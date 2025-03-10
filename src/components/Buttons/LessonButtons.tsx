@@ -29,7 +29,6 @@ export const LessonButtons = () => {
     }
   };
 
-  // TODO: This doesn't work... I can console log the UID and its correct, but when I do it here, it doesn't work
   const activeModuleUid = `/modules?module=${(activeLesson?.data.module as FilledContentRelationshipField).uid}`;
 
   return (
