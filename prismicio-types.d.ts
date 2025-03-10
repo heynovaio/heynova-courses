@@ -278,6 +278,19 @@ export type MenusDocument<Lang extends string = string> =
 
 type ModuleDocumentDataSlicesSlice = RichTextSlice;
 
+type ModuleDocumentDataSlices1Slice =
+  | NumberListSlice
+  | TableOfContentsSlice
+  | ImageTextSlice
+  | RichTextSlice
+  | CallToActionSlice
+  | AccordionSlice;
+
+type ModuleDocumentDataSlices2Slice =
+  | ImageTextSlice
+  | RichTextSlice
+  | AccordionSlice;
+
 /**
  * Content for Module documents
  */
@@ -335,7 +348,25 @@ interface ModuleDocumentData {
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/field#slices
    */
-  slices: prismic.SliceZone<ModuleDocumentDataSlicesSlice>;
+  slices: prismic.SliceZone<ModuleDocumentDataSlicesSlice> /**
+   * Slice Zone field in *Module*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: module.slices1[]
+   * - **Tab**: Resources
+   * - **Documentation**: https://prismic.io/docs/field#slices
+   */;
+  slices1: prismic.SliceZone<ModuleDocumentDataSlices1Slice> /**
+   * Slice Zone field in *Module*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: module.slices2[]
+   * - **Tab**: FAQ
+   * - **Documentation**: https://prismic.io/docs/field#slices
+   */;
+  slices2: prismic.SliceZone<ModuleDocumentDataSlices2Slice>;
 }
 
 /**
@@ -2592,6 +2623,8 @@ declare module "@prismicio/client" {
       ModuleDocument,
       ModuleDocumentData,
       ModuleDocumentDataSlicesSlice,
+      ModuleDocumentDataSlices1Slice,
+      ModuleDocumentDataSlices2Slice,
       ModuleHubPageDocument,
       ModuleHubPageDocumentData,
       ModuleHubPageDocumentDataSlicesSlice,
