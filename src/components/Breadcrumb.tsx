@@ -7,8 +7,10 @@ export const Breadcrumb = () => {
   const pathSegments = pathName.split("/").filter(Boolean).slice(1);
 
   return (
-    <nav>
-      <Link href="/">CN Portal </Link>
+    <nav aria-label="Breadcrumb">
+      <Link href="https://sessions.connectednorth.org/cn/dashboard">
+        CN Portal{" "}
+      </Link>
       <span> / </span>
       <Link href="/"> Teacher Orientation</Link>
       {pathSegments.map((segment, index) => {
