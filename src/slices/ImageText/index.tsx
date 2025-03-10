@@ -60,7 +60,7 @@ const ImageText = ({ slice }: ImageTextProps): JSX.Element => {
           />
           <ResponsiveImage
             image={slice.primary.image}
-            containerClassName="w-full md:w-1/2 flex justify-center rounded-[10px] overflow-hidden drop-shadow-primary-shadow"
+            containerClassName="max-h-[700px] w-full md:w-1/2 flex justify-center object-fill rounded-[10px] overflow-hidden drop-shadow-primary-shadow"
           />
         </div>
       </Container>

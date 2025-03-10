@@ -16,7 +16,7 @@ export const Section: React.FC<SectionProps> = ({
 
   switch (backgroundColor) {
     case "Light":
-      background = "bg-light-blue light-background-text";
+      background = "bg-light-blue";
       break;
     case "Dark":
       background = "bg-primary";
