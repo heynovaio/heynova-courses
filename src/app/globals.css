@@ -128,7 +128,7 @@
     @apply font-body text-h3 font-bold leading-h3;
   }
   h4 {
-    @apply font-body text-h4 font-bold leading-h4;
+    @apply font-body text-xl font-bold leading-h4;
   }
   h5 {
     @apply font-body text-xl font-bold leading-h4;
@@ -162,6 +162,14 @@
       rounded-2xl
       ring-focus ring-2 ring-inset
       bg-primary;
+  }
+
+  .link-dark-bg {
+    @apply text-white;
+
+    &:hover {
+      @apply text-primary underline underline-offset-2;
+    }
   }
 
   .btn {
@@ -234,9 +242,9 @@
   }
 }
 
-/* Module + Lesson Tile Styling */
-
 @layer components {
+  /* Module + Lesson Tile Styling */
+
   .module-tile.open {
     @apply shadow-primary-shadow;
   }
@@ -271,5 +279,10 @@
 
   .module-tile.not-started .progress-bar {
     @apply bg-red;
+  }
+
+  /* Footer Styling */
+  .footer-header {
+    @apply text-primary text-xl;
   }
 }

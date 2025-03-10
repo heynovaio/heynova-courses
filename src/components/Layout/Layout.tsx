@@ -8,8 +8,9 @@ import {
   PageDocumentData,
   PageDocumentDataSlicesSlice,
 } from "../../../prismicio-types";
-import { Header } from "../Menus";
+
 import { DefaultHero } from "../Hero";
+import { Header, Footer } from "@/components";
 
 interface LayoutProps {
   locales?: any;
@@ -59,7 +60,7 @@ export function Layout({
           {children}
         </main>
 
-        <footer>footer</footer>
+        <Footer global={global} slices={menus?.slices1} />
       </div>
     </div>
   );

@@ -6,3 +6,5 @@ export * from "./ModuleTile";
 export { LessonButtons } from "./Buttons/LessonButtons";
 export { NumberedList } from "./NumberedList";
 export * from "./Hero";
+export * from "./Menus";
+export * from "./ContactSection";
