@@ -1,3 +1,4 @@
+import { getButtonVariants } from "@/utils";
 import { Content } from "@prismicio/client";
 import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
 import { SliceComponentProps } from "@prismicio/react";
@@ -12,23 +13,7 @@ export type SingleLinkProps = SliceComponentProps<Content.SingleLinkSlice>;
  * Component for "SingleLink" Slices.
  */
 const SingleLink = ({ slice }: SingleLinkProps): JSX.Element => {
-  console.log("Single Link: ", slice);
-  console.log("Single link with buttons ", slice.primary.link.variant);
   const IconOnly = slice.primary.link.variant === "Icon Only";
-
-  function getButtonVariants(variant: string | undefined): string {
-    switch (variant) {
-      case "Primary":
-        return "btn-primary";
-      case "Secondary":
-        return "btn-secondary";
-      case "Underline":
-        return "underline underline-offset-4 link";
-      case "Icon Only":
-      default:
-        return "";
-    }
-  }
 
   const buttonClass = getButtonVariants(slice.primary.link.variant);
 
