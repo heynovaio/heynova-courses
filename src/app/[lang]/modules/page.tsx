@@ -60,24 +60,13 @@ export default async function Page({ params }: { params: Promise<Params> }) {
       }
     `,
   });
-  const modules = await client.getAllByType("module", {
-    lang,
-    graphQuery: `
-      {
-        module {
-          uid
-          module_number
-          title
-          time_estimate
-          image
-        }
-      }
-    `,
-  });
-
+  const modules = await client.getAllByType("module", { lang });
   const global = await client.getSingle("globals", { lang });
 
   const locales = await getLocales(page, client);
+
+  console.log("Pages", page);
+  console.log("Modules", modules);
 
   return (
     <Suspense fallback="loading...">
