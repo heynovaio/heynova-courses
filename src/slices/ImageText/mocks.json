@@ -26,8 +26,8 @@
 				"type": "Link",
 				"value": [
 					{
-						"__TYPE__": "LinkContent",
 						"key": "564b0f83-57f5-444a-a3f8-2993f0f52bbe",
+						"__TYPE__": "LinkContent",
 						"value": {
 							"__TYPE__": "AnyLink",
 							"kind": "any",
@@ -35,8 +35,8 @@
 						}
 					},
 					{
-						"__TYPE__": "LinkContent",
 						"key": "ded9ea38-cb74-4a20-a15d-8168ef661a52",
+						"__TYPE__": "LinkContent",
 						"value": {
 							"__TYPE__": "AnyLink",
 							"kind": "any",
@@ -44,8 +44,8 @@
 						}
 					},
 					{
-						"__TYPE__": "LinkContent",
 						"key": "d2f664c6-5cb3-42e2-979a-d8a8696e3409",
+						"__TYPE__": "LinkContent",
 						"value": {
 							"__TYPE__": "AnyLink",
 							"kind": "any",
@@ -55,15 +55,16 @@
 				]
 			},
 			"image": {
+				"__TYPE__": "ImageContent",
 				"origin": {
 					"id": "main",
-					"url": "https://images.unsplash.com/photo-1607582278038-6bebbd4d7b72",
-					"width": 4010,
-					"height": 4010
+					"url": "https://images.unsplash.com/photo-1560457079-9a6532ccb118",
+					"width": 4160,
+					"height": 3120
 				},
-				"url": "https://images.unsplash.com/photo-1607582278038-6bebbd4d7b72?rect=0%2C0%2C4010%2C4010&w=800&h=800",
-				"width": 800,
-				"height": 800,
+				"url": "https://images.unsplash.com/photo-1560457079-9a6532ccb118",
+				"width": 4160,
+				"height": 3120,
 				"edit": {
 					"zoom": 1,
 					"crop": {
@@ -72,9 +73,6 @@
 					},
 					"background": "transparent"
 				},
-				"credits": null,
-				"alt": null,
-				"__TYPE__": "ImageContent",
 				"thumbnails": {}
 			},
 			"image_left": {
