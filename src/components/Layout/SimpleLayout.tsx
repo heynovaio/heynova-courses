@@ -4,6 +4,7 @@ import { GlobalsDocument } from "../../../prismicio-types";
 import { PrismicDocument } from "@prismicio/client";
 import LanguageSwitcher from "./LanguageSwitcher";
 import LessonButtons from "../Buttons/LessonButtons";
+import { Container } from "./Container";
 
 interface SimpleLayoutProps {
   children: React.ReactNode;
@@ -23,17 +24,19 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   contentWidth = "w-3/4",
 }) => {
   return (
-    <div className="simple-layout">
-      <LanguageSwitcher locales={locales} />
-      <header>bread/crumbs/lesson</header>
-      <div className="flex flex-col md:flex-row gap-8">
-        <aside className="sidebar flex-1">{sidebar}</aside>
-        <main className={`main-content bg-black ${contentWidth}`}>
-          {children}
-          {isLessonPage && <LessonButtons />}
-        </main>
+    <Container>
+      <div className="simple-layout">
+        <LanguageSwitcher locales={locales} />
+        <header>bread/crumbs/lesson</header>
+        <div className="flex flex-col md:flex-row gap-8">
+          <aside className="sidebar flex-1">{sidebar}</aside>
+          <main className={`main-content bg-black ${contentWidth}`}>
+            {children}
+            {isLessonPage && <LessonButtons />}
+          </main>
+        </div>
       </div>
-    </div>
+    </Container>
   );
 };
 
