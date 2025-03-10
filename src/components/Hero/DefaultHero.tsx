@@ -19,7 +19,7 @@ export const DefaultHero = ({ page }: DefaultHeroProps) => {
     <Section backgroundColor={page?.background_color}>
       <Container>
         <div
-          className={`flex items-center justify-end md:gap-14 gap-10 flex-col-reverse ${imageExists && imageLeft}`}
+          className={`min-h-[600px] flex items-center justify-center md:gap-14 gap-10 flex-col-reverse ${imageExists ? imageLeft : "text-center"}`}
         >
           <ContentBox
             title={page?.title || ""}
