@@ -80,14 +80,14 @@
 								}
 							],
 							[
-								"name",
+								"link",
 								{
 									"__TYPE__": "LinkContent",
-									"key": "0430c171-ea8e-4853-a7d4-7104c0d66030",
+									"key": "e2d7bfc9-93ef-4d40-a572-00a7b96092d1",
 									"value": {
 										"__TYPE__": "ExternalLink",
-										"url": "http://twitter.com",
-										"text": "floating"
+										"url": "https://slicemachine.dev",
+										"text": "replace"
 									}
 								}
 							]

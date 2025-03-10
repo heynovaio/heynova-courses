@@ -1462,14 +1462,14 @@ export interface MultiLinkColumnSliceMultiLinkColumnWithIconPrimaryLogoItem {
   image: prismic.ImageField<never>;
 
   /**
-   * Name field in *MultiLinkColumn → MultiLinkColumn - With Icon → Primary → Logo*
+   * Link field in *MultiLinkColumn → MultiLinkColumn - With Icon → Primary → Logo*
    *
    * - **Field Type**: Link
    * - **Placeholder**: *None*
-   * - **API ID Path**: multi_link_column.multiLinkColumnWithIcon.primary.logo[].name
+   * - **API ID Path**: multi_link_column.multiLinkColumnWithIcon.primary.logo[].link
    * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
    */
-  name: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+  link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 }
 
 /**

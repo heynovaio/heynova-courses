@@ -66,10 +66,10 @@
                   "thumbnails": []
                 }
               },
-              "name": {
+              "link": {
                 "type": "Link",
                 "config": {
-                  "label": "Name",
+                  "label": "Link",
                   "placeholder": "",
                   "select": null,
                   "allowTargetBlank": true,
