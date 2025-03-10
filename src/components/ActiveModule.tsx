@@ -9,7 +9,6 @@ import { components } from "@/slices";
 const ActiveModule: React.FC = () => {
   const { activeModule, activeLessons, isLoading } = useModuleFilter();
 
-  console.log("activeModule", activeModule);
   return (
     <div className="bg-white">
       {isLoading ? (
