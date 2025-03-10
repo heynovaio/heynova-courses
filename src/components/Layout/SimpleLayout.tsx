@@ -30,8 +30,12 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
         <LanguageSwitcher locales={locales} />
         <header>bread/crumbs/lesson</header>
         <div className="flex flex-col md:flex-row gap-8">
-          <aside className="sidebar flex-1 flex flex-col">
-            <TitleBox title="Title" subtitle="Subtitle" />
+          <aside className="sidebar flex-1 flex flex-col gap-8">
+            <TitleBox
+              title="Title"
+              subtitle="Subtitle"
+              image={global.data.site_logo}
+            />
             {sidebar}
           </aside>
           <main className={`main-content bg-black ${contentWidth}`}>

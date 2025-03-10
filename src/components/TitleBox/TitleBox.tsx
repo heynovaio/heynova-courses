@@ -13,8 +13,8 @@ export const TitleBox: React.FC<TitleBoxProps> = ({
   image = undefined,
 }) => {
   return (
-    <div className="flex flex row ">
-      <ResponsiveImage image={image} />
+    <div className="flex flex row gap-3">
+      <ResponsiveImage image={image} imageHeightClassName="h-[90px]" />
       <div>
         <p>{subtitle}</p>
         <h1>{title}</h1>
