@@ -66,11 +66,12 @@ const MultiLinkColumn = ({ slice }: MultiLinkColumnProps): JSX.Element => {
               <PrismicNextLink
                 field={item.link}
                 key={index}
-                className="p-2 link-dark-bg focus"
+                className="link-dark-bg focus p-2"
               >
                 {item.image && Object.keys(item.image).length !== 0 ? (
                   <ResponsiveImage
-                    imageHeightClassName="max-w-[288px]"
+                    imageHeightClassName="max-w-[288px] pr-2 rounded-xl"
+                    containerClassName=""
                     image={item.image}
                   />
                 ) : (
