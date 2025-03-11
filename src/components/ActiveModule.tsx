@@ -34,7 +34,7 @@ const ActiveModule: React.FC = () => {
             </TabList>
             <TabPanels>
               {/* Overview Tab */}
-              <TabPanel className="focus focus:rounded-2xl">
+              <TabPanel className="focus focus:rounded-2xl overflow-hidden">
                 <div className="flex flex-col">
                   <SliceZone
                     slices={activeModule?.data.slices}
