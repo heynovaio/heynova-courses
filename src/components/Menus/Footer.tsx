@@ -6,8 +6,6 @@ import {
 import { ContactSection, Grid, ResponsiveImage } from "..";
 import { SliceZone } from "@prismicio/react";
 import { components } from "@/slices";
-import { FaEnvelope, FaPhone } from "react-icons/fa";
-import { FaHouse } from "react-icons/fa6";
 
 interface FooterProps {
   global?: GlobalsDocumentData;
