@@ -2,7 +2,7 @@
 import { useModuleFilter } from "@/providers/ModuleFilterProvider";
 import { PrismicLink, SliceZone } from "@prismicio/react";
 import React from "react";
-import { LessonTile } from "@/components";
+import { Container, LessonTile, Section } from "@/components";
 import { TabGroup, Tab, TabList, TabPanel, TabPanels } from "@headlessui/react";
 import { components } from "@/slices";
 
@@ -19,7 +19,7 @@ const ActiveModule: React.FC = () => {
           <h3>{activeModule?.data.title || "No active Module"} Lessons</h3>
 
           {/* Tabs */}
-          <TabGroup className="flex flex-col gap-7">
+          <TabGroup className="flex flex-col">
             <TabList className="grid grid-cols-3 border-b-[1px]">
               {/* TODO: Add labels to Prismic */}
               <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none">
@@ -35,27 +35,33 @@ const ActiveModule: React.FC = () => {
             <TabPanels>
               {/* Overview Tab */}
               <TabPanel className="focus focus:rounded-2xl">
-                <div className="flex flex-col gap-7">
+                <div className="flex flex-col">
                   <SliceZone
                     slices={activeModule?.data.slices}
                     components={components}
                     context={{ lang: "en-ca" }}
                   />
-                  {activeLessons.map((lesson) => (
-                    <PrismicLink
-                      document={lesson}
-                      key={lesson.uid}
-                      className="w-full"
-                    >
-                      <LessonTile
-                        key={lesson.uid}
-                        title={lesson.data.meta_title}
-                        content={lesson.data.meta_description}
-                        time={lesson.data.time_estimate}
-                        image={lesson.data.meta_image}
-                      />
-                    </PrismicLink>
-                  ))}
+                  <Section>
+                    <Container containerClassName="flex flex-col gap-7">
+                      {/* TODO: Add label to prismic */}
+                      <h3>Module Lessons</h3>
+                      {activeLessons.map((lesson) => (
+                        <PrismicLink
+                          document={lesson}
+                          key={lesson.uid}
+                          className="w-full"
+                        >
+                          <LessonTile
+                            key={lesson.uid}
+                            title={lesson.data.meta_title}
+                            content={lesson.data.meta_description}
+                            time={lesson.data.time_estimate}
+                            image={lesson.data.meta_image}
+                          />
+                        </PrismicLink>
+                      ))}
+                    </Container>
+                  </Section>
                 </div>
               </TabPanel>
 
