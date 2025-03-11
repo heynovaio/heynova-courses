@@ -7,6 +7,7 @@ import LessonButtons from "../Buttons/LessonButtons";
 import { Container } from "./Container";
 import { TitleBox } from "../TitleBox/TitleBox";
 import { Breadcrumb } from "../Breadcrumb";
+import { LessonTitleBox } from "../TitleBox/LessonTitleBox";
 
 interface SimpleLayoutProps {
   children: React.ReactNode;
@@ -23,7 +24,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   global,
   locales,
   isLessonPage = false,
-  contentWidth = "w-3/4",
+  contentWidth = "md:w-3/4",
 }) => {
   return (
     <>
@@ -31,7 +32,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
         {locales && <LanguageSwitcher locales={locales} global={global} />}
       </div>
       <Container>
-        <div className="simple-layout">
+        <div className="simple-layout ">
           <header>
             <Breadcrumb />
           </header>
@@ -45,6 +46,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
               {sidebar}
             </aside>
             <main className={`main-content bg-black ${contentWidth}`}>
+              <LessonTitleBox title="Modules" progress={34} />
               {children}
               {isLessonPage && <LessonButtons global={global} />}
             </main>
