@@ -36,6 +36,11 @@ const ActiveModule: React.FC = () => {
               {/* Overview Tab */}
               <TabPanel className="focus focus:rounded-2xl">
                 <div className="flex flex-col gap-7">
+                  <SliceZone
+                    slices={activeModule?.data.slices}
+                    components={components}
+                    context={{ lang: "en-ca" }}
+                  />
                   {activeLessons.map((lesson) => (
                     <PrismicLink
                       document={lesson}
@@ -51,11 +56,6 @@ const ActiveModule: React.FC = () => {
                       />
                     </PrismicLink>
                   ))}
-                  <SliceZone
-                    slices={activeModule?.data.slices}
-                    components={components}
-                    context={{ lang: "en-ca" }}
-                  />
                 </div>
               </TabPanel>
 
