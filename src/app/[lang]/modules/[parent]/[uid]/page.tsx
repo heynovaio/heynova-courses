@@ -83,7 +83,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         locales={locales}
         sidebar={<LessonList context={{ anchorIds, lang }} />}
         isLessonPage
-        contentWidth={"w-3/4"}
+        contentWidth={"w-full md:w-3/4"}
       >
         <LessonHero
           page={page.data}
