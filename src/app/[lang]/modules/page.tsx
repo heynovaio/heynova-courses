@@ -7,7 +7,6 @@ import { ModuleFilterProvider } from "@/providers/ModuleFilterProvider";
 import ActiveModule from "@/components/ActiveModule";
 import SimpleLayout from "@/components/Layout/SimpleLayout";
 import ModulesList from "@/components/ModulesList";
-import { Suspense } from "react";
 
 type Params = { lang: string };
 
@@ -66,7 +65,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const locales = await getLocales(page, client);
 
   return (
-    <Suspense fallback="loading...">
+
       <ModuleFilterProvider modules={modules} lessons={lessons}>
         <SimpleLayout
           global={global}
@@ -77,10 +76,9 @@ export default async function Page({ params }: { params: Promise<Params> }) {
           <ActiveModule />
         </SimpleLayout>
       </ModuleFilterProvider>
-    </Suspense>
   );
 }
-
+export const dynamic = 'force-dynamic';
 export async function generateStaticParams() {
   const client = createClient();
   const pages = await client
