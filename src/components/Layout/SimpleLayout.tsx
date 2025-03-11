@@ -26,14 +26,17 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   contentWidth = "w-3/4",
 }) => {
   return (
-    <Container>
-      <div className="simple-layout">
-        <LanguageSwitcher locales={locales} />
-        <header>
+    <>
+      <div className="flex flex-col top-0 z-50 sticky">
+        {locales && <LanguageSwitcher locales={locales} />}
+      </div>
+      <Container>
+        <div className="simple-layout">
+          <header>
           <Breadcrumb />
         </header>
-        <div className="flex flex-col md:flex-row gap-8">
-          <aside className="sidebar flex-1 flex flex-col gap-8">
+          <div className="flex flex-col md:flex-row gap-8">
+            <aside className="sidebar flex-1 flex flex-col gap-8">
             <TitleBox
               title="Title"
               subtitle="Subtitle"
@@ -41,13 +44,14 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
             />
             {sidebar}
           </aside>
-          <main className={`main-content bg-black ${contentWidth}`}>
-            {children}
-            {isLessonPage && <LessonButtons />}
-          </main>
+            <main className={`main-content bg-black ${contentWidth}`}>
+              {children}
+              {isLessonPage && <LessonButtons />}
+            </main>
+          </div>
         </div>
-      </div>
-    </Container>
+      </Container>
+    </>
   );
 };
 

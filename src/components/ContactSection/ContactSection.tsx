@@ -14,7 +14,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   email,
 }) => {
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5 justify-center items-center md:justify-start md:items-start">
       {/* TODO: Add label */}
       <h2 className="footer-header pl-2">Contact Us</h2>
 

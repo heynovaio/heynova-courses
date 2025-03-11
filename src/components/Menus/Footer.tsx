@@ -19,10 +19,9 @@ export const Footer = ({ global, slices }: FooterProps) => {
 
   return (
     <footer className="bg-black text-white">
-      <nav className="py-14 px-5 mx-auto max-w-screen-xl w-full flex flex-col gap-5">
-        <Grid maxColumns={numberOfSlices} gridClassName="md:gap-5 gap-12">
+      <nav className="py-14 px-5 mx-auto max-w-screen-xl w-full flex flex-col gap-24">
+        <Grid maxColumns={numberOfSlices} gridClassName="md:gap-5 gap-12 justify-center text-center md:justify-start md:text-left">
           <SliceZone slices={slices} components={components} />
-
           {/* Added pl-2 for padding for links to look visually better inside ContactSection. Also in SliceZone */}
             {/* Contact Section */}
             <ContactSection
