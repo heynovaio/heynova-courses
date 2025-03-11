@@ -24,7 +24,6 @@ function AuthCallbackContent() {
       return router.replace("/login");
     }
 
-    // 🔹 Development Mode
     const isDevMode = process.env.NEXT_PUBLIC_ENABLE_DEV_MODE === "true";
     if (isDevMode && token === process.env.NEXT_PUBLIC_DEV_TOKEN) {
       console.log("Development mode enabled: Using test values");
@@ -36,7 +35,8 @@ function AuthCallbackContent() {
         "user_type",
         process.env.NEXT_PUBLIC_DEV_USER_TABLE || "Teacher",
       );
-      return router.replace("/");
+      redirectToOriginalOrFallback();
+      return;
     }
 
     fetch("/api/auth/verify", {
@@ -51,18 +51,25 @@ function AuthCallbackContent() {
         if (data.valid) {
           sessionStorage.setItem("user_id", data.user.user_id);
           sessionStorage.setItem("user_type", data.user.user_type);
-          router.replace("/");
+          redirectToOriginalOrFallback();
         } else {
           console.error("Invalid token:", data.error);
-          //router.replace("/login");
         }
       })
       .catch((error) => {
         console.error("Error verifying token:", error);
-        //router.replace("/login");
       })
       .finally(() => setLoading(false));
-  }, []);
+  }, [router, searchParams]);
+
+  const redirectToOriginalOrFallback = () => {
+    const originalUrl = sessionStorage.getItem("originalUrl");
+    if (originalUrl) {
+      router.replace(originalUrl);
+    } else {
+      router.replace("/");
+    }
+  };
 
   return loading ? <p>Authenticating...</p> : null;
 }
