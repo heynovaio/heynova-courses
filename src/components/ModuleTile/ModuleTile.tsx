@@ -10,6 +10,7 @@ import { PrismicRichText } from "@prismicio/react";
 import { ProgressBar } from "../ProgressBar";
 import { Breadcrumb } from "../Breadcrumb";
 import { GlobalsDocumentData } from "../../../prismicio-types";
+import { AudioButton } from "../Buttons/AudioButton";
 
 export interface ModuleTileProps {
   title?: string | RichTextField | KeyTextField;
@@ -73,8 +74,8 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
         <p>{global.time_estimate || "Time Estimate"}: {time}</p>
         {/* Progress Bar */}
 
-        {/* TODO: Placeholer for actual progress */}
         <ProgressBar progress={25} />
+        <AudioButton />
       </div>
     </button>
   );
