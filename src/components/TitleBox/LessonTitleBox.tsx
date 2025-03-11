@@ -12,9 +12,10 @@ export const LessonTitleBox: React.FC<LessonTitleBoxProps> = ({
 }) => {
   return (
     <div className="flex w-full bg-[#F3F9FF] p-[40px]">
-      <div className="flex flex-col w-full">
+      <div className="flex flex-col w-full md:gap-2">
         <h2>{title}</h2>
-        <ProgressBar progress={progress} color="#693F8A" />
+        {/** TODO: Hook up to progress color hook once that is set up */}
+        <ProgressBar progress={progress} color="#693F8A" progressLabel={true} />
       </div>
     </div>
   );

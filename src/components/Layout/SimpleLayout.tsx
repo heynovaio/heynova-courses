@@ -45,7 +45,9 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
               />
               {sidebar}
             </aside>
-            <main className={`main-content bg-black ${contentWidth}`}>
+            <main
+              className={`main-content bg-black ${contentWidth} rounded-[40px] overflow-hidden`}
+            >
               <LessonTitleBox title="Modules" progress={34} />
               {children}
               {isLessonPage && <LessonButtons global={global} />}
