@@ -168,6 +168,18 @@ interface LessonPageDocumentData {
   description: prismic.KeyTextField;
 
   /**
+   * Audio Button field in *Lesson Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: lesson_page.audio_button
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#boolean
+   */
+  audio_button: prismic.BooleanField;
+
+  /**
    * Slice Zone field in *Lesson Page*
    *
    * - **Field Type**: Slice Zone
