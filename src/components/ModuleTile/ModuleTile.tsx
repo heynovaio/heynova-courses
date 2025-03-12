@@ -11,6 +11,7 @@ import { ProgressBar } from "../ProgressBar";
 import { Breadcrumb } from "../Breadcrumb";
 import { GlobalsDocumentData } from "../../../prismicio-types";
 import { AudioButton } from "../Buttons/AudioButton";
+import { PrintButton } from "../Buttons/PrintButton";
 
 export interface ModuleTileProps {
   title?: string | RichTextField | KeyTextField;
@@ -76,6 +77,7 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
 
         <ProgressBar progress={25} />
         <AudioButton />
+        <PrintButton />
       </div>
     </button>
   );
