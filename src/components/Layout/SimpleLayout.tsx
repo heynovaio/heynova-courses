@@ -6,13 +6,10 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import LessonButtons from "../Buttons/LessonButtons";
 import { Container } from "./Container";
 import { TitleBox } from "../TitleBox/TitleBox";
-<<<<<<< HEAD
 import { Breadcrumb } from "../Breadcrumb";
 import { LessonTitleBox } from "../TitleBox/LessonTitleBox";
 import { AudioButton } from "../Buttons/AudioButton";
 import { PrintButton } from "../Buttons/PrintButton";
-=======
->>>>>>> 6af7596 (Hiding elements from print)
 
 interface SimpleLayoutProps {
   children: React.ReactNode;
@@ -21,6 +18,7 @@ interface SimpleLayoutProps {
   locales: PrismicDocument[];
   isLessonPage?: boolean;
   contentWidth?: String;
+  audioButton?: boolean;
 }
 
 const SimpleLayout: React.FC<SimpleLayoutProps> = ({
@@ -30,9 +28,9 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   locales,
   isLessonPage = false,
   contentWidth = "md:w-3/4",
+  audioButton = false,
 }) => {
   return (
-<<<<<<< HEAD
     <>
       <div className="flex flex-col top-0 z-50 sticky">
         {locales && <LanguageSwitcher locales={locales} global={global} />}
@@ -77,6 +75,12 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
               className={`main-content bg-black ${contentWidth} rounded-[40px] overflow-hidden`}
             >
               <LessonTitleBox title="Modules" progress={34} />
+              {isLessonPage && (
+                <div className="bg-white flex flex-row gap-2 p-4">
+                  {audioButton && <AudioButton />}
+                  <PrintButton />
+                </div>
+              )}
               {children}
               {isLessonPage && <LessonButtons global={global} />}
             </main>

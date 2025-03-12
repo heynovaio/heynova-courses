@@ -2,8 +2,6 @@
 import React from "react";
 import { useLesson } from "@/providers/LessonProvider";
 import { PrismicLink } from "@prismicio/react";
-import { AudioButton } from "./Buttons/AudioButton";
-import { PrintButton } from "./Buttons/PrintButton";
 
 const LessonList = () => {
   const { activeLesson, lessons } = useLesson();
@@ -19,8 +17,6 @@ const LessonList = () => {
           </li>
         ))}
       </ul>
-      <AudioButton />
-      <PrintButton />
     </div>
   );
 };
