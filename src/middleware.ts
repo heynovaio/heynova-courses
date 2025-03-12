@@ -35,5 +35,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|assets|auth/.*|.*\\..*|_next).*)"],
+  matcher: ["/((?!api|assets|slice-simulator|auth/.*|.*\\..*|_next).*)"],
 };
