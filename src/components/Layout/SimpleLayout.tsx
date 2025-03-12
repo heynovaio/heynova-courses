@@ -50,7 +50,9 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
             />
             {sidebar}
           </aside>
-          <main className={`main-content bg-black ${contentWidth}`}>
+          <main
+            className={`main-content bg-black ${contentWidth} print:w-full`}
+          >
             {children}
             {isLessonPage && <LessonButtons global={global}/>}
           </main>

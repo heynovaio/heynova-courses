@@ -37,6 +37,7 @@ export const TableOfContents = ({
           data-slice-variation={slice.variation}
           data-test-id="table-of-contents-slice"
           ref={navAnchorRef}
+          className="print:py-0  print:my-0"
         >
           <Section>
             <Container>
@@ -48,7 +49,7 @@ export const TableOfContents = ({
               />
               <a
                 id={slice.id}
-                className="h-0 w-0 absolute transform translate-y-[-168px]"
+                className="h-0 w-0 absolute transform translate-y-[-168px] "
               />
             </Container>
           </Section>

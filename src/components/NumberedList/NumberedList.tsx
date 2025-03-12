@@ -48,9 +48,9 @@ export const NumberedList: FC<NumberListProps> = ({
       <ContentBox
         title={title}
         width="standard"
-        containerClassName="w-full md:w-1/2 flex gap-10"
+        containerClassName="w-full md:w-1/2 flex gap-10 print:gap-0"
       />
-      <ol className="list-none p-0 flex flex-col gap-10">
+      <ol className="list-none p-0 flex flex-col gap-10 print:gap-2">
         {isAnchor
           ? anchorIds.slice(1).map((item, index) => (
               <li key={index}>
