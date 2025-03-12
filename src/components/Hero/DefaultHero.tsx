@@ -1,0 +1,65 @@
+import { components } from "@/utils";
+import { PrismicNextLink } from "@prismicio/next";
+import { PrismicRichText } from "@prismicio/react";
+import React from "react";
+import { ContentBox } from "../ContentBox/ContentBox";
+import { Section, Container } from "../Layout";
+import { ResponsiveImage } from "../ResponsiveImage/ResponsiveImage";
+import { PageDocumentData } from "../../../prismicio-types";
+
+interface DefaultHeroProps {
+  page: PageDocumentData | undefined;
+}
+
+export const DefaultHero = ({ page }: DefaultHeroProps) => {
+  const imageLeft = page?.image_left ? "md:flex-row" : "md:flex-row-reverse";
+  const imageExists = page?.image?.url;
+
+  return (
+    <Section backgroundColor={page?.background_color}>
+      <Container>
+        <div
+          className={`min-h-[600px] flex items-center justify-center md:gap-14 gap-10 flex-col-reverse ${imageExists ? imageLeft : "text-center"}`}
+        >
+          <ContentBox
+            title={page?.title || ""}
+            content={
+              <PrismicRichText field={page?.body} components={components} />
+            }
+            buttons={[
+              <div
+                className="flex flex-wrap gap-2 sm:justify-start justify-center"
+                key="buttons"
+              >
+                {page?.button.map(
+                  (item, index) =>
+                    item.text && (
+                      <PrismicNextLink
+                        key={index}
+                        field={item}
+                        className={`btn ${index === 0 ? "btn-primary" : "btn-outline"}`}
+                      >
+                        {item.text}
+                      </PrismicNextLink>
+                    )
+                )}
+              </div>,
+            ]}
+            width="standard"
+            containerClassName={
+              imageExists
+                ? "w-full md:w-1/2 gap-7"
+                : "w-full items-center justify-center"
+            }
+          />
+          {imageExists && (
+            <ResponsiveImage
+              image={page?.image}
+              containerClassName="w-full md:w-1/2 flex justify-center rounded-2xl"
+            />
+          )}
+        </div>
+      </Container>
+    </Section>
+  );
+};

@@ -17,11 +17,7 @@
           "config": {
             "label": "Background Color",
             "placeholder": "",
-            "options": [
-              "White",
-              "Light",
-              "Dark"
-            ]
+            "options": ["White", "Light", "Dark"]
           }
         },
         "title": {

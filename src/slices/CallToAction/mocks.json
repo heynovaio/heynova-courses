@@ -46,6 +46,15 @@
 							"url": "http://twitter.com",
 							"text": "halfway"
 						}
+					},
+					{
+						"key": "e15cb983-b68b-498d-a5ab-6fbea1492740",
+						"__TYPE__": "LinkContent",
+						"value": {
+							"__TYPE__": "AnyLink",
+							"kind": "any",
+							"text": "Button"
+						}
 					}
 				]
 			}

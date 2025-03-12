@@ -1,0 +1,87 @@
+import {
+  ImageField,
+  KeyTextField,
+  RichTextField,
+} from "@prismicio/client";
+import { FaCheck } from "react-icons/fa";
+import { ResponsiveImage } from "../ResponsiveImage/ResponsiveImage";
+import { PrismicLinkProps, PrismicRichText } from "@prismicio/react";
+
+export interface LessonTileProps {
+  title?: string | RichTextField | KeyTextField;
+  content?: string | RichTextField | KeyTextField;
+  time?: KeyTextField;
+  status?: "completed" | "in-progress" | "not-started";
+  open?: boolean;
+  image?: ImageField;
+}
+
+export const LessonTile: React.FC<LessonTileProps> = ({
+  title = "Lesson Title",
+  content = "Lesson Content",
+  time = "2",
+  status = "completed",
+  open = false,
+  image,
+}) => {
+  const isOpen = open ? "open" : "closed";
+
+  const getButtons = () => {
+    switch (status) {
+      case "completed":
+        return (
+          <button className="btn btn-outline flex gap-2 justify-center items-center border-2">
+            <FaCheck />
+            Completed
+          </button>
+        );
+      case "in-progress":
+        return <button className="btn btn-primary">Continue</button>;
+      case "not-started":
+        return <button className="btn btn-secondary">Start Now</button>;
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div
+      className={`p-5 rounded-2xl flex flex-wrap md:flex-nowrap gap-8 justify-center items-center module-tile w-full ${status} ${isOpen}`}
+    >
+      {/* Image */}
+      {image && (
+        <ResponsiveImage
+          image={image}
+          imageHeightClassName="max-w-[134px] w-full h-full"
+          containerClassName="rounded-2xl aspect-square"
+        />
+      )}
+
+      <div className="grid grid-cols-2 gap-1 w-full">
+        {/* Title and Time Estimate */}
+        <div className="order-1 col-span-2 md:col-span-1 flex flex-col gap-2">
+          <p>Time Estimate: {time}</p>
+          {typeof title === "string" ? (
+            <p className="body-large">{title}</p>
+          ) : (
+            <PrismicRichText field={title} />
+          )}
+        </div>
+
+        {/* Content */}
+        <div className="order-3 col-span-2">
+          {typeof content === "string" ? (
+            <p>{content}</p>
+          ) : (
+            <PrismicRichText field={content} />
+          )}
+        </div>
+
+        {/* Button */}
+        <div className="order-4 md:order-2 col-span-2 md:col-span-1 flex justify-center md:justify-end items-start">
+          {getButtons()}
+        </div>
+      </div>
+    </div>
+  );
+};

@@ -13,17 +13,18 @@ export const repositoryName =
  *
  * {@link https://prismic.io/docs/route-resolver#route-resolver}
  */
-// TODO: Update the routes array to match your project's route structure.
+
 const routes: prismic.ClientConfig["routes"] = [
-  // Examples:
-  // {
-  // 	type: "homepage",
-  // 	path: "/",
-  // },
-  // {
-  // 	type: "page",
-  // 	path: "/:uid",
-  // },
+  { type: "page", path: "/:lang?", uid: "home" },
+  { type: "page", path: "/:lang?/:uid" },
+  { type: "module_hub_page", path: "/:lang?/modules" },
+  {
+    type: "lesson_page",
+    resolvers: {
+      parent: "module",
+    },
+    path: "/:lang?/modules/:parent/:uid",
+  },
 ];
 
 /**

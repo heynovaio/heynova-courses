@@ -17,11 +17,7 @@
           "config": {
             "label": "Background Color",
             "placeholder": "",
-            "options": [
-              "White",
-              "Light",
-              "Dark"
-            ],
+            "options": ["White", "Light", "Dark"],
             "default_value": "White"
           }
         },
@@ -31,7 +27,7 @@
             "label": "Text Alignment",
             "placeholder_false": "Left",
             "placeholder_true": "Center",
-            "default_value": false
+            "default_value": true
           }
         },
         "title": {

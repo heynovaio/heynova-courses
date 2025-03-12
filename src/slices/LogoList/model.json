@@ -17,11 +17,7 @@
           "config": {
             "label": "Background Color",
             "placeholder": "",
-            "options": [
-              "White",
-              "Light",
-              "Dark"
-            ],
+            "options": ["White", "Light", "Dark"],
             "default_value": "White"
           }
         },
@@ -101,11 +97,7 @@
           "config": {
             "label": "Background Color",
             "placeholder": "",
-            "options": [
-              "White",
-              "Light",
-              "Dark"
-            ],
+            "options": ["White", "Light", "Dark"],
             "default_value": "White"
           }
         },

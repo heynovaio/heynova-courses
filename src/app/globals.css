@@ -111,7 +111,12 @@
 
 @layer base {
   body {
-    @apply md:text-lg text-base font-body text-black;
+    @apply md:text-lg text-base font-body text-black bg-primary;
+    white-space: pre-line;
+    line-height: 1.875;
+  }
+  body#general-layout {
+    @apply bg-white;
   }
   h1 {
     @apply font-title md:text-h1 text-4xl font-bold leading-h1;
@@ -123,13 +128,16 @@
     @apply font-body text-h3 font-bold leading-h3;
   }
   h4 {
-    @apply font-body text-h4 font-bold leading-h4;
+    @apply font-body text-xl font-bold leading-h4;
   }
   h5 {
     @apply font-body text-xl font-bold leading-h4;
   }
   h6 {
     @apply font-body text-lg font-normal leading-h3;
+  }
+  .body-large {
+    @apply text-xl font-bold;
   }
   p,
   b {
@@ -140,6 +148,31 @@
     opacity: 0.5;
   }
 
+  /* Focus Style */
+  .focus:focus {
+    @apply ring-2
+      outline -outline-offset-1 outline-2 outline-focus
+      ring-focus
+      shadow-focus
+      rounded-xl;
+  }
+
+  .focus-background {
+    @apply border-transparent
+      outline-0
+      rounded-2xl
+      ring-focus ring-2 ring-inset
+      bg-primary;
+  }
+
+  .link-dark-bg {
+    @apply text-white;
+
+    &:hover {
+      @apply text-primary underline underline-offset-2 transition ease-in-out duration-300;
+    }
+  }
+
   .btn {
     @apply inline-block
     rounded-xl 
@@ -147,8 +180,7 @@
     relative;
 
     &:focus {
-      @apply
-      ring-2
+      @apply ring-2
       outline -outline-offset-1 outline-2 outline-focus
       ring-focus
       shadow-focus;
@@ -194,5 +226,64 @@
     &:hover {
       @apply bg-primary transition duration-500;
     }
+  }
+
+  ul,
+  ol {
+    display: block;
+    list-style: disc outside none;
+    margin: 1em 0;
+    padding: 0 0 0 40px;
+    text-align: start;
+  }
+
+  ol {
+    list-style-type: decimal;
+    text-align: start;
+  }
+}
+
+@layer components {
+  /* Module + Lesson Tile Styling */
+
+  .module-tile.open {
+    @apply shadow-primary-shadow;
+  }
+
+  .module-tile.completed {
+    @apply bg-light-blue opacity-90;
+  }
+
+  .module-tile.in-progress {
+    @apply bg-white border-secondary border;
+
+    &.open {
+      @apply drop-shadow-purple border-2;
+    }
+  }
+
+  .module-tile.not-started {
+    @apply bg-white border-red border;
+
+    &.open {
+      @apply drop-shadow-red border-2;
+    }
+  }
+
+  .module-tile.completed .progress-bar {
+    @apply bg-primary;
+  }
+
+  .module-tile.in-progress .progress-bar {
+    @apply bg-secondary;
+  }
+
+  .module-tile.not-started .progress-bar {
+    @apply bg-red;
+  }
+
+  /* Footer Styling */
+  .footer-header {
+    @apply text-primary text-xl;
   }
 }

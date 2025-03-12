@@ -22,48 +22,6 @@
       }
     },
     "Footer": {
-      "policy_link": {
-        "type": "Link",
-        "config": {
-          "label": "Policy Link",
-          "placeholder": "",
-          "select": null,
-          "allowTargetBlank": true,
-          "allowText": true,
-          "repeat": true
-        }
-      },
-      "partner_links": {
-        "type": "Group",
-        "config": {
-          "label": "Partner Links",
-          "repeat": true,
-          "fields": {
-            "link": {
-              "type": "Link",
-              "config": {
-                "label": "Link",
-                "placeholder": "",
-                "select": null,
-                "allowTargetBlank": true,
-                "allowText": true,
-                "repeat": true
-              }
-            },
-            "image": {
-              "type": "Image",
-              "config": {
-                "label": "Image",
-                "constraint": {
-                  "width": 800,
-                  "height": 800
-                },
-                "thumbnails": []
-              }
-            }
-          }
-        }
-      },
       "slices1": {
         "type": "Slices",
         "fieldset": "Slice Zone",

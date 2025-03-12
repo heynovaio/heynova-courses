@@ -1,0 +1,36 @@
+{
+  "id": "table_of_contents",
+  "type": "SharedSlice",
+  "name": "TableOfContents",
+  "description": "TableOfContents",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {},
+      "items": {}
+    },
+    {
+      "id": "tableOfContentsAnchor",
+      "name": "Table of Contents - Anchor",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "anchor_id": {
+          "type": "Text",
+          "config": {
+            "label": "Anchor Id (No spaces)",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

@@ -17,11 +17,7 @@
           "config": {
             "label": "Background Color",
             "placeholder": "",
-            "options": [
-              "White",
-              "Light",
-              "Dark"
-            ],
+            "options": ["White", "Light", "Dark"],
             "default_value": "White"
           }
         },
@@ -30,11 +26,7 @@
           "config": {
             "label": "Columns",
             "placeholder": "",
-            "options": [
-              "2",
-              "3",
-              "4"
-            ],
+            "options": ["2", "3", "4"],
             "default_value": "2"
           }
         },
@@ -132,11 +124,7 @@
           "config": {
             "label": "Background Color",
             "placeholder": "",
-            "options": [
-              "White",
-              "Light",
-              "Dark"
-            ],
+            "options": ["White", "Light", "Dark"],
             "default_value": "White"
           }
         },
@@ -145,11 +133,7 @@
           "config": {
             "label": "Columns",
             "placeholder": "",
-            "options": [
-              "2",
-              "3",
-              "4"
-            ],
+            "options": ["2", "3", "4"],
             "default_value": "2"
           }
         },
@@ -238,11 +222,7 @@
           "config": {
             "label": "Background Color",
             "placeholder": "",
-            "options": [
-              "White",
-              "Light",
-              "Dark"
-            ],
+            "options": ["White", "Light", "Dark"],
             "default_value": "White"
           }
         },
@@ -251,11 +231,7 @@
           "config": {
             "label": "Columns",
             "placeholder": "",
-            "options": [
-              "2",
-              "3",
-              "4"
-            ],
+            "options": ["2", "3", "4"],
             "default_value": "2"
           }
         },

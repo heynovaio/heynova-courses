@@ -44,12 +44,12 @@
 			},
 			"link": {
 				"__TYPE__": "LinkContent",
-				"key": "042ce93a-4077-4b10-9e87-7262265b1132",
+				"key": "107da083-929d-46b1-b248-f381dbc87ae9",
 				"value": {
 					"__TYPE__": "ExternalLink",
 					"url": "http://twitter.com",
-					"text": "complete",
-					"variant": "Secondary"
+					"text": "vowel",
+					"variant": "Icon Only"
 				}
 			}
 		},

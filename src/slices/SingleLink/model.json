@@ -57,7 +57,8 @@
             "variants": [
               "Primary",
               "Secondary",
-              "Icon Only"
+              "Icon Only",
+              "Underline"
             ]
           }
         }

@@ -1,6 +1,8 @@
+"use client";
 import { FC } from "react";
 import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
+import { Container, NumberedList, Section } from "@/components";
 
 /**
  * Props for `NumberList`.
@@ -12,13 +14,19 @@ export type NumberListProps = SliceComponentProps<Content.NumberListSlice>;
  */
 const NumberList: FC<NumberListProps> = ({ slice }) => {
   return (
-    <section
+    <Section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
+      data-test-id="numbered-list-slice"
+
     >
-      Placeholder component for number_list (variation: {slice.variation})
-      Slices
-    </section>
+      <Container>
+        <NumberedList
+          title={slice.primary.title}
+          listItems={slice.primary.list_items}
+        />
+      </Container>
+    </Section>
   );
 };
 

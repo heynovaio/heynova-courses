@@ -1,6 +1,9 @@
 {
   "format": "page",
   "id": "lesson_page",
+  "label": "Lesson Page",
+  "repeatable": true,
+  "status": true,
   "json": {
     "Main": {
       "uid": {
@@ -9,12 +12,68 @@
           "label": "UID"
         }
       },
-      "slices": {
+      "module": {
+        "type": "Link",
         "config": {
-          "choices": {}
-        },
+          "label": "Module",
+          "select": "document",
+          "repeat": false,
+          "customtypes": ["module"]
+        }
+      },
+      "lesson_number": {
+        "type": "Number",
+        "config": {
+          "label": "Lesson Number",
+          "placeholder": ""
+        }
+      },
+      "time_estimate": {
+        "type": "Text",
+        "config": {
+          "label": "Time Estimate",
+          "placeholder": "Time Estimate: "
+        }
+      },
+      "title": {
+        "type": "Text",
+        "config": {
+          "label": "Title",
+          "placeholder": ""
+        }
+      },
+      "description": {
+        "type": "Text",
+        "config": {
+          "label": "Description",
+          "placeholder": ""
+        }
+      },
+      "slices": {
+        "type": "Slices",
         "fieldset": "Slice Zone",
-        "type": "Slices"
+        "config": {
+          "choices": {
+            "table_of_contents": {
+              "type": "SharedSlice"
+            },
+            "rich_text": {
+              "type": "SharedSlice"
+            },
+            "call_to_action": {
+              "type": "SharedSlice"
+            },
+            "audio_embed": {
+              "type": "SharedSlice"
+            },
+            "number_list": {
+              "type": "SharedSlice"
+            },
+            "image_text": {
+              "type": "SharedSlice"
+            }
+          }
+        }
       }
     },
     "SEO & Metadata": {
@@ -44,8 +103,5 @@
         "type": "Image"
       }
     }
-  },
-  "label": "Lesson Page",
-  "repeatable": true,
-  "status": true
+  }
 }

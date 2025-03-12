@@ -11,8 +11,8 @@
         "config": {
           "label": "Site Logo",
           "constraint": {
-            "width": 1200,
-            "height": 1200
+            "width": "",
+            "height": ""
           },
           "thumbnails": []
         }
@@ -22,6 +22,14 @@
         "config": {
           "label": "Site Title",
           "placeholder": ""
+        }
+      },
+      "footer_image": {
+        "type": "Image",
+        "config": {
+          "label": "Footer Image",
+          "constraint": {},
+          "thumbnails": []
         }
       }
     },
