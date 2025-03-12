@@ -8,6 +8,8 @@ import { Container } from "./Container";
 import { TitleBox } from "../TitleBox/TitleBox";
 import { Breadcrumb } from "../Breadcrumb";
 import { LessonTitleBox } from "../TitleBox/LessonTitleBox";
+import { AudioButton } from "../Buttons/AudioButton";
+import { PrintButton } from "../Buttons/PrintButton";
 
 interface SimpleLayoutProps {
   children: React.ReactNode;
