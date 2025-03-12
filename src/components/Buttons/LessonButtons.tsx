@@ -37,7 +37,7 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
   const activeModuleUid = `/modules?module=${(activeLesson?.data.module as FilledContentRelationshipField).uid}`;
 
   return (
-    <div className="flex flex-wrap md:gap-12 gap-5 justify-center">
+    <div className="flex flex-wrap md:gap-12 gap-5 justify-center print:hidden">
       <button
         onClick={handleToggleCompletion}
         className="flex justify-center items-center gap-2 btn btn-outline-secondary border-primary text-primary hover:text-black hover:border-black transition duration-500"

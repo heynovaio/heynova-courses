@@ -6,10 +6,13 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import LessonButtons from "../Buttons/LessonButtons";
 import { Container } from "./Container";
 import { TitleBox } from "../TitleBox/TitleBox";
+<<<<<<< HEAD
 import { Breadcrumb } from "../Breadcrumb";
 import { LessonTitleBox } from "../TitleBox/LessonTitleBox";
 import { AudioButton } from "../Buttons/AudioButton";
 import { PrintButton } from "../Buttons/PrintButton";
+=======
+>>>>>>> 6af7596 (Hiding elements from print)
 
 interface SimpleLayoutProps {
   children: React.ReactNode;
@@ -29,9 +32,30 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   contentWidth = "md:w-3/4",
 }) => {
   return (
+<<<<<<< HEAD
     <>
       <div className="flex flex-col top-0 z-50 sticky">
         {locales && <LanguageSwitcher locales={locales} global={global} />}
+=======
+    <Container>
+      <div className="simple-layout">
+        <LanguageSwitcher locales={locales} global={global} />
+        <header>bread/crumbs/lesson</header>
+        <div className="flex flex-col md:flex-row gap-8">
+          <aside className="sidebar flex-1 flex flex-col gap-8">
+            <TitleBox
+              title="Title"
+              subtitle="Subtitle"
+              image={global.site_logo}
+            />
+            {sidebar}
+          </aside>
+          <main className={`main-content bg-black ${contentWidth}`}>
+            {children}
+            {isLessonPage && <LessonButtons global={global}/>}
+          </main>
+        </div>
+>>>>>>> 6af7596 (Hiding elements from print)
       </div>
       <Container>
         <div className="simple-layout ">
