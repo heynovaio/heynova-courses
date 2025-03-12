@@ -31,7 +31,7 @@ export const LessonList = ({ context }: LessonListProps) => {
   };
 
   return (
-    <div className="sticky top-0 rounded-2xl flex-grow bg-white shadow-primary-shadow overflow-y-auto">
+    <div className="sticky top-0 rounded-2xl bg-white shadow-primary-shadow overflow-y-auto">
       <nav>
         <ul className="flex flex-col list-none m-0 p-0">
           {lessons.map((item, index) => {
