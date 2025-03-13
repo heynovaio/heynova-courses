@@ -8,8 +8,13 @@ import {
 } from "@/constants/module-filters";
 import { useModuleFilter } from "@/providers/ModuleFilterProvider";
 import { ModuleTile } from "./ModuleTile";
+import { GlobalsDocumentData } from "../../prismicio-types";
 
-const ModulesList: React.FC = () => {
+interface ModuleListProps {
+  global: GlobalsDocumentData;
+}
+
+const ModulesList: React.FC<ModuleListProps> = ({global}) => {
   const { filter, setFilter, filteredModules, setActiveModule, activeModule } =
     useModuleFilter();
 
@@ -36,6 +41,7 @@ const ModulesList: React.FC = () => {
             time={module.data.time_estimate}
             image={module.data.image}
             onClick={() => setActiveModule(module.uid)}
+            global={global}
             // TODO: Add progress
           />
         ))}

@@ -2,12 +2,14 @@
 import { PrismicDocument } from "@prismicio/client";
 import { useRouter, usePathname } from "next/navigation";
 import { fullLangList } from "@/constants/languages";
+import { GlobalsDocumentData } from "../../../prismicio-types";
 
 interface LanguageSwitcherProps {
   locales: PrismicDocument[];
+  global: GlobalsDocumentData | undefined;
 }
 
-const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ locales }) => {
+const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ locales, global }) => {
   const router = useRouter();
   const pathname = usePathname();
   const currentLang = pathname.split("/")[1];
@@ -25,9 +27,8 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ locales }) => {
   return (
     <div className="absolute top-0 right-0 z-[60]">
       <div className="inline-flex items-center border border-gray-300 bg-light-blue text-sm rounded-bl-lg overflow-hidden px-2 pt-1">
-        {/* TODO: Language label */}
         <span className="px-1 py-1">
-          <strong>Language:</strong>
+          <strong>{global?.language || "Language"}:</strong>
         </span>
 
         {/* Language select dropdown */}

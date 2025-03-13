@@ -23,6 +23,7 @@ export const Footer = ({ global, slices }: FooterProps) => {
           {/* Added pl-2 for padding for links to look visually better inside ContactSection. Also in SliceZone */}
             {/* Contact Section */}
             <ContactSection
+              contact_us={global?.contact_us}
               phone={global?.phone}
               address={global?.address}
               email={global?.email}

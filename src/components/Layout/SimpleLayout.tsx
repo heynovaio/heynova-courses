@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { GlobalsDocument } from "../../../prismicio-types";
+import { GlobalsDocument, GlobalsDocumentData } from "../../../prismicio-types";
 import { PrismicDocument } from "@prismicio/client";
 import LanguageSwitcher from "./LanguageSwitcher";
 import LessonButtons from "../Buttons/LessonButtons";
@@ -11,7 +11,7 @@ import { Breadcrumb } from "../Breadcrumb";
 interface SimpleLayoutProps {
   children: React.ReactNode;
   sidebar: React.ReactNode;
-  global: GlobalsDocument;
+  global: GlobalsDocumentData;
   locales: PrismicDocument[];
   isLessonPage?: boolean;
   contentWidth?: String;
@@ -28,25 +28,25 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   return (
     <>
       <div className="flex flex-col top-0 z-50 sticky">
-        {locales && <LanguageSwitcher locales={locales} />}
+        {locales && <LanguageSwitcher locales={locales} global={global} />}
       </div>
       <Container>
         <div className="simple-layout">
           <header>
-          <Breadcrumb />
-        </header>
+            <Breadcrumb />
+          </header>
           <div className="flex flex-col md:flex-row gap-8">
             <aside className="sidebar flex-1 flex flex-col gap-8">
-            <TitleBox
-              title="Title"
-              subtitle="Subtitle"
-              image={global.data.site_logo}
-            />
-            {sidebar}
-          </aside>
+              <TitleBox
+                title="Title"
+                subtitle="Subtitle"
+                image={global.site_logo}
+              />
+              {sidebar}
+            </aside>
             <main className={`main-content bg-black ${contentWidth}`}>
               {children}
-              {isLessonPage && <LessonButtons />}
+              {isLessonPage && <LessonButtons global={global} />}
             </main>
           </div>
         </div>

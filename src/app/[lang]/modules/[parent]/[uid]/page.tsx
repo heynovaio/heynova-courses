@@ -78,7 +78,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   return (
     <LessonProvider activeLesson={page} lessons={lessons}>
       <SimpleLayout
-        global={global}
+        global={global.data}
         locales={locales}
         sidebar={<LessonList context={{ anchorIds, lang }} />}
         isLessonPage
