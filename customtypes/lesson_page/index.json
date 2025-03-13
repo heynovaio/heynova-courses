@@ -42,11 +42,13 @@
           "placeholder": ""
         }
       },
-      "description": {
-        "type": "Text",
+      "body": {
+        "type": "StructuredText",
         "config": {
-          "label": "Description",
-          "placeholder": ""
+          "label": "Body",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "multi": "paragraph,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item"
         }
       },
       "image_left": {
@@ -64,6 +66,17 @@
           "label": "Image",
           "constraint": {},
           "thumbnails": []
+        }
+      },
+      "button": {
+        "type": "Link",
+        "config": {
+          "label": "Button",
+          "placeholder": "",
+          "select": null,
+          "allowTargetBlank": true,
+          "allowText": true,
+          "repeat": true
         }
       },
       "audio_button": {

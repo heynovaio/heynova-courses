@@ -496,15 +496,15 @@ interface LessonPageDocumentData {
   title: prismic.KeyTextField;
 
   /**
-   * Description field in *Lesson Page*
+   * Body field in *Lesson Page*
    *
-   * - **Field Type**: Text
+   * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
-   * - **API ID Path**: lesson_page.description
+   * - **API ID Path**: lesson_page.body
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
    */
-  description: prismic.KeyTextField;
+  body: prismic.RichTextField;
 
   /**
    * Image Side field in *Lesson Page*
@@ -528,6 +528,19 @@ interface LessonPageDocumentData {
    * - **Documentation**: https://prismic.io/docs/field#image
    */
   image: prismic.ImageField<never>;
+
+  /**
+   * Button field in *Lesson Page*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_page.button
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   */
+  button: prismic.Repeatable<
+    prismic.LinkField<string, string, unknown, prismic.FieldState, never>
+  >;
 
   /**
    * Audio Button field in *Lesson Page*
