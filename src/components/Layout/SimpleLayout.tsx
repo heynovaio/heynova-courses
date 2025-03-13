@@ -63,7 +63,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
             <Breadcrumb />
           </header>
           <div className="flex flex-col md:flex-row gap-8">
-            <aside className="sidebar flex-1 flex flex-col gap-8">
+            <aside className="sidebar flex-1 flex flex-col gap-8 print:hidden">
               <TitleBox
                 title="Title"
                 subtitle="Subtitle"
@@ -72,9 +72,8 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
               {sidebar}
             </aside>
             <main
-              className={`main-content bg-black ${contentWidth} rounded-[40px] overflow-hidden`}
+              className={`main-content bg-black ${contentWidth} print:w-full`}
             >
-              <LessonTitleBox title="Modules" progress={34} />
               {isLessonPage && (
                 <div className="bg-white flex flex-row gap-2 p-4">
                   {audioButton && <AudioButton />}
