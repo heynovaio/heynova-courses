@@ -19,7 +19,7 @@ export const LessonHero = ({ page }: LessonHero) => {
     <Section>
       <Container>
         <div
-          className={`flex items-center justify-center md:gap-14 gap-10 flex-col-reverse ${imageExists ? imageLeft : "text-center"}`}
+          className={`min-h-[600px] flex items-center justify-center md:gap-14 gap-10 flex-col-reverse ${imageExists ? imageLeft : "text-center"}`}
         >
           <ContentBox
             title={page?.title || ""}
@@ -48,11 +48,12 @@ export const LessonHero = ({ page }: LessonHero) => {
               </div>,
             ]}
             width="standard"
-            containerClassName={
+            containerClassName={`text-center itesm-center ${
               imageExists
                 ? "w-full md:w-1/2 gap-7"
                 : "w-full items-center justify-center"
             }
+          `}
           />
           {imageExists && (
             <ResponsiveImage
