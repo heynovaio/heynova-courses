@@ -49,6 +49,23 @@
           "placeholder": ""
         }
       },
+      "image_left": {
+        "type": "Boolean",
+        "config": {
+          "label": "Image Side",
+          "placeholder_false": "Right",
+          "placeholder_true": "Left",
+          "default_value": true
+        }
+      },
+      "image": {
+        "type": "Image",
+        "config": {
+          "label": "Image",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
       "audio_button": {
         "type": "Boolean",
         "config": {

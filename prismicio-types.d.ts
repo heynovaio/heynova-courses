@@ -507,6 +507,29 @@ interface LessonPageDocumentData {
   description: prismic.KeyTextField;
 
   /**
+   * Image Side field in *Lesson Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: lesson_page.image_left
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#boolean
+   */
+  image_left: prismic.BooleanField;
+
+  /**
+   * Image field in *Lesson Page*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_page.image
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
    * Audio Button field in *Lesson Page*
    *
    * - **Field Type**: Boolean
