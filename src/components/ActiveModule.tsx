@@ -1,35 +1,89 @@
 "use client";
 import { useModuleFilter } from "@/providers/ModuleFilterProvider";
-import { PrismicLink } from "@prismicio/react";
+import { PrismicLink, SliceZone } from "@prismicio/react";
 import React from "react";
-import { LessonTile } from "@/components";
+import { Container, LessonTile, Section } from "@/components";
+import { TabGroup, Tab, TabList, TabPanel, TabPanels } from "@headlessui/react";
+import { components } from "@/slices";
 
 const ActiveModule: React.FC = () => {
   const { activeModule, activeLessons, isLoading } = useModuleFilter();
+
   return (
-    <div>
+    <div className="bg-white">
       {isLoading ? (
         <div>Loading...</div>
       ) : (
         <>
-          <h3>{activeModule?.uid || "No active Module"} Lessons </h3>
-          <div className="flex flex-col gap-7">
-            {activeLessons.map((lesson) => (
-              <PrismicLink
-                document={lesson}
-                key={lesson.uid}
-                className="w-full"
-              >
-                <LessonTile
-                  key={lesson.uid}
-                  title={lesson.data.meta_title}
-                  content={lesson.data.meta_description}
-                  time={lesson.data.time_estimate}
-                  image={lesson.data.meta_image}
+          {/* Title */}
+          <h3>{activeModule?.data.title || "No active Module"} Lessons</h3>
+
+          {/* Tabs */}
+          <TabGroup className="flex flex-col">
+            <TabList className="grid grid-cols-3 border-b-[1px]">
+              {/* TODO: Add labels to Prismic */}
+              <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none">
+                Overview
+              </Tab>
+              <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none">
+                Resources
+              </Tab>
+              <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none">
+                FAQ
+              </Tab>
+            </TabList>
+            <TabPanels>
+              {/* Overview Tab */}
+              <TabPanel className="focus focus:rounded-2xl overflow-hidden">
+                <div className="flex flex-col">
+                  <SliceZone
+                    slices={activeModule?.data.slices}
+                    components={components}
+                    context={{ lang: "en-ca" }}
+                  />
+                  <Section>
+                    <Container containerClassName="flex flex-col gap-7">
+                      {/* TODO: Add label to prismic */}
+                      <h3>Module Lessons</h3>
+                      {activeLessons.map((lesson) => (
+                        <PrismicLink
+                          document={lesson}
+                          key={lesson.uid}
+                          className="w-full"
+                        >
+                          <LessonTile
+                            key={lesson.uid}
+                            title={lesson.data.meta_title}
+                            content={lesson.data.meta_description}
+                            time={lesson.data.time_estimate}
+                            image={lesson.data.meta_image}
+                          />
+                        </PrismicLink>
+                      ))}
+                    </Container>
+                  </Section>
+                </div>
+              </TabPanel>
+
+              {/* Resources Tab */}
+              <TabPanel className="focus focus:rounded-2xl overflow-hidden">
+                <SliceZone
+                  slices={activeModule?.data.slices1}
+                  components={components}
+                  context={{ lang: "en-ca" }}
                 />
-              </PrismicLink>
-            ))}
-          </div>
+              </TabPanel>
+
+              {/* FAQ Tab */}
+              <TabPanel className="focus focus:rounded-2xl overflow-hidden">
+                <SliceZone
+                  slices={activeModule?.data.slices2}
+                  components={components}
+                  context={{ lang: "en-ca" }}
+                />
+              </TabPanel>
+            </TabPanels>
+          </TabGroup>
         </>
       )}
     </div>
