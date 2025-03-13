@@ -245,6 +245,13 @@
           "label": "Module Lessons",
           "placeholder": ""
         }
+      },
+      "loading": {
+        "type": "Text",
+        "config": {
+          "label": "Loading",
+          "placeholder": ""
+        }
       }
     }
   }
