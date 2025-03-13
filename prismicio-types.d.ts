@@ -410,6 +410,17 @@ interface GlobalsDocumentData {
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
   contact_us: prismic.KeyTextField;
+
+  /**
+   * Time Estimate field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.time_estimate
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  time_estimate: prismic.KeyTextField;
 }
 
 /**

@@ -273,6 +273,13 @@
           "label": "Contact Us",
           "placeholder": ""
         }
+      },
+      "time_estimate": {
+        "type": "Text",
+        "config": {
+          "label": "Time Estimate",
+          "placeholder": ""
+        }
       }
     }
   }
