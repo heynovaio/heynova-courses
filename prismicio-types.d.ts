@@ -81,7 +81,280 @@ interface GlobalsDocumentData {
    * - **Tab**: Contact
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
-  fax_number: prismic.KeyTextField;
+  fax_number: prismic.KeyTextField /**
+   * Start Orientation field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.start_orientation
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */;
+  start_orientation: prismic.KeyTextField;
+
+  /**
+   * Continue Orientation field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.continue_orientation
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  continue_orientation: prismic.KeyTextField;
+
+  /**
+   * Start Now field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.start_now
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  start_now: prismic.KeyTextField;
+
+  /**
+   * Continue Lessons field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.continue_lessons
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  continue_lessons: prismic.KeyTextField;
+
+  /**
+   * Return to Start field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.return_to_start
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  return_to_start: prismic.KeyTextField;
+
+  /**
+   * All field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.all
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  all: prismic.KeyTextField;
+
+  /**
+   * Active field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.active
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  active: prismic.KeyTextField;
+
+  /**
+   * Completed field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.completed
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  completed: prismic.KeyTextField;
+
+  /**
+   * Not Started field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.not_started
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  not_started: prismic.KeyTextField;
+
+  /**
+   * CN Portal field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.cn_portal
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  cn_portal: prismic.KeyTextField;
+
+  /**
+   * Teacher Orientation field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.teacher_orientation
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  teacher_orientation: prismic.KeyTextField;
+
+  /**
+   * Modules field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.modules
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  modules: prismic.KeyTextField;
+
+  /**
+   * Lessons field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.lessons
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  lessons: prismic.KeyTextField;
+
+  /**
+   * Language field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.language
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  language: prismic.KeyTextField;
+
+  /**
+   * Overview field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.overview
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  overview: prismic.KeyTextField;
+
+  /**
+   * Resources field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.resources
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  resources: prismic.KeyTextField;
+
+  /**
+   * FAQ field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.faq
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  faq: prismic.KeyTextField;
+
+  /**
+   * Complete field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.complete
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  complete: prismic.KeyTextField;
+
+  /**
+   * Continue field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.continue
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  continue: prismic.KeyTextField;
+
+  /**
+   * Back to Modules field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.back_to_modules
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  back_to_modules: prismic.KeyTextField;
+
+  /**
+   * Need Help? field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.need_help
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  need_help: prismic.KeyTextField;
+
+  /**
+   * Play Audio field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.play_audio
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  play_audio: prismic.KeyTextField;
+
+  /**
+   * Print Lesson field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.print_lesson
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  print_lesson: prismic.KeyTextField;
+
+  /**
+   * Mark as Completed field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.mark_as_completed
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  mark_as_completed: prismic.KeyTextField;
+
+  /**
+   * Next Lesson field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.next_lesson
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  next_lesson: prismic.KeyTextField;
 }
 
 /**
