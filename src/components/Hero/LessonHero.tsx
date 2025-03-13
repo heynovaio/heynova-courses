@@ -48,7 +48,7 @@ export const LessonHero = ({ page }: LessonHero) => {
               </div>,
             ]}
             width="standard"
-            containerClassName={`text-center itesm-center ${
+            containerClassName={`text-center md:text-start ${
               imageExists
                 ? "w-full md:w-1/2 gap-7"
                 : "w-full items-center justify-center"

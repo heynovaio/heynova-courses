@@ -42,10 +42,18 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const menus = await client.getSingle("menus", { lang });
 
   const locales = await getLocales(page, client);
-  console.log("all things", page, global, menus, locales);
+  console.log("all things", page);
+
+  const isContactPage = page.uid === "contact" || page.uid === "contact-us";
 
   return (
-    <Layout locales={locales}>
+    <Layout
+      global={global.data}
+      locales={locales}
+      menus={menus.data}
+      page={page.data}
+      isContactPage={isContactPage}
+    >
       <SliceZone
         slices={page.data.slices}
         components={components}
