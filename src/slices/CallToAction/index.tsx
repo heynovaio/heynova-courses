@@ -53,7 +53,7 @@ const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
               </div>,
             ]}
             width="wide"
-            containerClassName={`${centerText} flex flex-col justify-center gap-7 sm:w-2/3 mx-auto md:py-12`}
+            containerClassName={`${centerText} flex flex-col justify-center gap-7 sm:w-2/3 mx-auto md:py-12 print:w-full`}
           />
         </div>
       </Container>
