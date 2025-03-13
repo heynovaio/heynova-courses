@@ -31,18 +31,20 @@ export const DefaultHero = ({ page }: DefaultHeroProps) => {
                 className="flex flex-wrap gap-2 sm:justify-start justify-center"
                 key="buttons"
               >
-                {page?.button.map(
-                  (item, index) =>
-                    item.text && (
-                      <PrismicNextLink
-                        key={index}
-                        field={item}
-                        className={`btn ${index === 0 ? "btn-primary" : "btn-outline"}`}
-                      >
-                        {item.text}
-                      </PrismicNextLink>
-                    )
-                )}
+                {page?.button &&
+                  Array.isArray(page.button) &&
+                  page.button.map(
+                    (item, index) =>
+                      item.text && (
+                        <PrismicNextLink
+                          key={index}
+                          field={item}
+                          className={`btn ${index === 0 ? "btn-primary" : "btn-outline"}`}
+                        >
+                          {item.text}
+                        </PrismicNextLink>
+                      )
+                  )}
               </div>,
             ]}
             width="standard"

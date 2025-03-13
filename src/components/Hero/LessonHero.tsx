@@ -19,7 +19,7 @@ export const LessonHero = ({ page }: LessonHero) => {
     <Section>
       <Container>
         <div
-          className={`min-h-[600px] flex items-center justify-center md:gap-14 gap-10 flex-col-reverse ${imageExists ? imageLeft : "text-center"}`}
+          className={`flex items-center justify-center md:gap-14 gap-10 flex-col-reverse ${imageExists ? imageLeft : "text-center"}`}
         >
           <ContentBox
             title={page?.title || ""}
@@ -31,18 +31,20 @@ export const LessonHero = ({ page }: LessonHero) => {
                 className="flex flex-wrap gap-2 sm:justify-start justify-center"
                 key="buttons"
               >
-                {page?.button.map(
-                  (item, index) =>
-                    item.text && (
-                      <PrismicNextLink
-                        key={index}
-                        field={item}
-                        className={`btn ${index === 0 ? "btn-primary" : "btn-outline"}`}
-                      >
-                        {item.text}
-                      </PrismicNextLink>
-                    )
-                )}
+                {page?.button &&
+                  Array.isArray(page.button) &&
+                  page.button.map(
+                    (item, index) =>
+                      item.text && (
+                        <PrismicNextLink
+                          key={index}
+                          field={item}
+                          className={`btn ${index === 0 ? "btn-primary" : "btn-outline"}`}
+                        >
+                          {item.text}
+                        </PrismicNextLink>
+                      )
+                  )}
               </div>,
             ]}
             width="standard"
@@ -55,7 +57,8 @@ export const LessonHero = ({ page }: LessonHero) => {
           {imageExists && (
             <ResponsiveImage
               image={page?.image}
-              containerClassName="w-full md:w-1/2 flex justify-center rounded-full"
+              imageHeightClassName="rounded-full aspect-square"
+              containerClassName="h-[450px] w-[450px] flex justify-center aspect-square"
             />
           )}
         </div>
