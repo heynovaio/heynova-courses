@@ -40,6 +40,17 @@ interface GlobalsDocumentData {
    * - **Documentation**: https://prismic.io/docs/field#image
    */
   footer_image: prismic.ImageField<never> /**
+   * Address Label field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.address_label
+   * - **Tab**: Contact
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */;
+  address_label: prismic.KeyTextField;
+
+  /**
    * Address field in *Globals*
    *
    * - **Field Type**: Text
@@ -47,8 +58,19 @@ interface GlobalsDocumentData {
    * - **API ID Path**: globals.address
    * - **Tab**: Contact
    * - **Documentation**: https://prismic.io/docs/field#key-text
-   */;
+   */
   address: prismic.KeyTextField;
+
+  /**
+   * Email Label field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.email_label
+   * - **Tab**: Contact
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  email_label: prismic.KeyTextField;
 
   /**
    * Email field in *Globals*
@@ -62,6 +84,17 @@ interface GlobalsDocumentData {
   email: prismic.KeyTextField;
 
   /**
+   * Phone Label field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.phone_label
+   * - **Tab**: Contact
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  phone_label: prismic.KeyTextField;
+
+  /**
    * Phone field in *Globals*
    *
    * - **Field Type**: Text
@@ -70,18 +103,7 @@ interface GlobalsDocumentData {
    * - **Tab**: Contact
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
-  phone: prismic.KeyTextField;
-
-  /**
-   * Fax Number field in *Globals*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: globals.fax_number
-   * - **Tab**: Contact
-   * - **Documentation**: https://prismic.io/docs/field#key-text
-   */
-  fax_number: prismic.KeyTextField /**
+  phone: prismic.KeyTextField /**
    * Start Orientation field in *Globals*
    *
    * - **Field Type**: Text
@@ -377,6 +399,17 @@ interface GlobalsDocumentData {
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
   loading: prismic.KeyTextField;
+
+  /**
+   * Contact Us field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.contact_us
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  contact_us: prismic.KeyTextField;
 }
 
 /**

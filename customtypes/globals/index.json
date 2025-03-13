@@ -34,10 +34,24 @@
       }
     },
     "Contact": {
+      "address_label": {
+        "type": "Text",
+        "config": {
+          "label": "Address Label",
+          "placeholder": ""
+        }
+      },
       "address": {
         "type": "Text",
         "config": {
           "label": "Address",
+          "placeholder": ""
+        }
+      },
+      "email_label": {
+        "type": "Text",
+        "config": {
+          "label": "Email Label",
           "placeholder": ""
         }
       },
@@ -48,17 +62,17 @@
           "placeholder": ""
         }
       },
+      "phone_label": {
+        "type": "Text",
+        "config": {
+          "label": "Phone Label",
+          "placeholder": ""
+        }
+      },
       "phone": {
         "type": "Text",
         "config": {
           "label": "Phone",
-          "placeholder": ""
-        }
-      },
-      "fax_number": {
-        "type": "Text",
-        "config": {
-          "label": "Fax Number",
           "placeholder": ""
         }
       }
@@ -250,6 +264,13 @@
         "type": "Text",
         "config": {
           "label": "Loading",
+          "placeholder": ""
+        }
+      },
+      "contact_us": {
+        "type": "Text",
+        "config": {
+          "label": "Contact Us",
           "placeholder": ""
         }
       }
