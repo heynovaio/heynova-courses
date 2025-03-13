@@ -55,6 +55,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
           meta_title
           meta_description
           lesson_number
+          audio_button
           module {
             ... on module {
               uid
@@ -69,7 +70,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const anchorSlices = page.data.slices.filter(
     (slice) => slice.slice_type === "table_of_contents"
   ) as TableOfContentsSlice[];
-  
+
   const anchorIds = anchorSlices.map((slice) => ({
     id: slice.id,
     label: slice.primary?.anchor_id || "",
@@ -84,6 +85,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         sidebar={<LessonList context={{ anchorIds, lang }} />}
         isLessonPage
         contentWidth={"w-full md:w-3/4"}
+        audioButton={page.data.audio_button}
       >
         <LessonHero
           page={page.data}
