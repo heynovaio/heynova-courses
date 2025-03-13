@@ -355,6 +355,17 @@ interface GlobalsDocumentData {
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
   next_lesson: prismic.KeyTextField;
+
+  /**
+   * Module Lessons field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.module_lessons
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  module_lessons: prismic.KeyTextField;
 }
 
 /**

@@ -238,6 +238,13 @@
           "label": "Next Lesson",
           "placeholder": ""
         }
+      },
+      "module_lessons": {
+        "type": "Text",
+        "config": {
+          "label": "Module Lessons",
+          "placeholder": ""
+        }
       }
     }
   }
