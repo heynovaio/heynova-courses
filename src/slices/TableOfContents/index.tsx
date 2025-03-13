@@ -3,8 +3,6 @@ import { FC, useRef } from "react";
 import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
 import { Container, NumberedList, Section } from "@/components";
-import { TableOfContentsSlice } from "../../../prismicio-types";
-import LessonList from "@/components/LessonList";
 
 /**
  * Props for `TableOfContents`.
