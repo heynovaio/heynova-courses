@@ -61,10 +61,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
                   )}
                   {children}
                 </div>
-
-                <div className="px-10 py-7">
                   {isLessonPage && <LessonButtons global={global} />}
-                </div>
               </main>
             </div>
           </div>
