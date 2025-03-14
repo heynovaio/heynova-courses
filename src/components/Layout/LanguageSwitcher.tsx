@@ -25,7 +25,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ locales, global }) 
   };
 
   return (
-    <div className="absolute top-0 right-0 z-[60]">
+    <div className="absolute top-0 right-0 z-[60] print:hidden">
       <div className="inline-flex items-center border border-gray-300 bg-light-blue text-sm rounded-bl-lg overflow-hidden px-2 pt-1">
         <span className="px-1 py-1">
           <strong>{global?.language || "Language"}:</strong>
