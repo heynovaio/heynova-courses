@@ -76,8 +76,6 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
         {/* Progress Bar */}
 
         <ProgressBar progress={25} />
-        <AudioButton />
-        <PrintButton />
       </div>
     </button>
   );
