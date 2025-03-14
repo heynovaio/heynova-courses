@@ -35,7 +35,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
       <div className="flex flex-col top-0 z-50 sticky">
         {locales && <LanguageSwitcher locales={locales} global={global} />}
         <Container>
-          <div className="simple-layout ">
+          <div className="py-12 pb-24 flex flex-col gap-10">
             <header>
               <Breadcrumb />
             </header>
@@ -49,16 +49,22 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
                 {sidebar}
               </aside>
               <main
-                className={`main-content bg-black ${contentWidth} print:w-full`}
+                className={`main-content ${contentWidth} rounded-[40px] overflow-hidden print:w-full bg-black`}
               >
-                {isLessonPage && (
-                  <div className="bg-white flex flex-row gap-2 p-4">
-                    {audioButton && <AudioButton />}
-                    <PrintButton />
-                  </div>
-                )}
-                {children}
-                {isLessonPage && <LessonButtons global={global} />}
+                <LessonTitleBox title="Modules" progress={34} />
+                <div className="px-6 bg-white">
+                  {isLessonPage && (
+                    <div className="bg-white flex flex-row gap-2 p-4">
+                      {audioButton && <AudioButton />}
+                      <PrintButton />
+                    </div>
+                  )}
+                  {children}
+                </div>
+
+                <div className="px-10 py-7">
+                  {isLessonPage && <LessonButtons global={global} />}
+                </div>
               </main>
             </div>
           </div>
