@@ -47,7 +47,7 @@ export function Layout({
       </Link>
       <div className="flex flex-col relative">
         <div className="flex flex-col top-0 z-50 sticky">
-          {locales && <LanguageSwitcher locales={locales} />}
+          {locales && <LanguageSwitcher locales={locales} global={global} />}
           <Header logo={global?.site_logo} slices={menus?.slices} />
         </div>
         <DefaultHero page={page} />

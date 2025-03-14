@@ -5,31 +5,35 @@ import React from "react";
 import { Container, LessonTile, Section } from "@/components";
 import { TabGroup, Tab, TabList, TabPanel, TabPanels } from "@headlessui/react";
 import { components } from "@/slices";
+import { GlobalsDocumentData } from "../../prismicio-types";
 
-const ActiveModule: React.FC = () => {
+interface ActiveModuleProps {
+  global: GlobalsDocumentData;
+}
+
+const ActiveModule: React.FC<ActiveModuleProps> = ({global}) => {
   const { activeModule, activeLessons, isLoading } = useModuleFilter();
 
   return (
     <div className="bg-white">
       {isLoading ? (
-        <div>Loading...</div>
+        <div>{global.loading || "Loading"}...</div>
       ) : (
         <>
           {/* Title */}
-          <h3>{activeModule?.data.title || "No active Module"} Lessons</h3>
+          <h3>{activeModule?.data.title || "No active Module"}</h3>
 
           {/* Tabs */}
           <TabGroup className="flex flex-col">
             <TabList className="grid grid-cols-3 border-b-[1px]">
-              {/* TODO: Add labels to Prismic */}
               <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none">
-                Overview
+                {global.overview || "Overview"}
               </Tab>
               <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none">
-                Resources
+                {global.resources || "Resources"}
               </Tab>
               <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none">
-                FAQ
+                {global.faq || "FAQ"}
               </Tab>
             </TabList>
             <TabPanels>
@@ -43,8 +47,7 @@ const ActiveModule: React.FC = () => {
                   />
                   <Section>
                     <Container containerClassName="flex flex-col gap-7">
-                      {/* TODO: Add label to prismic */}
-                      <h3>Module Lessons</h3>
+                      <h3>{global.module_lessons || "Module Lessons"}</h3>
                       {activeLessons.map((lesson) => (
                         <PrismicLink
                           document={lesson}
@@ -57,6 +60,7 @@ const ActiveModule: React.FC = () => {
                             content={lesson.data.meta_description}
                             time={lesson.data.time_estimate}
                             image={lesson.data.meta_image}
+                            global={global}
                           />
                         </PrismicLink>
                       ))}

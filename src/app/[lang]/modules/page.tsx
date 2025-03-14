@@ -64,21 +64,22 @@ export default async function Page({ params }: { params: Promise<Params> }) {
 
   const locales = await getLocales(page, client);
 
-  return (
+  console.log("Global: ", global);
 
-      <ModuleFilterProvider modules={modules} lessons={lessons}>
-        <SimpleLayout
-          global={global}
-          locales={locales}
-          contentWidth={"w-3/4"}
-          sidebar={<ModulesList />}
-        >
-          <ActiveModule />
-        </SimpleLayout>
-      </ModuleFilterProvider>
+  return (
+    <ModuleFilterProvider modules={modules} lessons={lessons}>
+      <SimpleLayout
+        global={global.data}
+        locales={locales}
+        contentWidth={"w-3/4"}
+        sidebar={<ModulesList global={global.data}/>}
+      >
+        <ActiveModule global={global.data} />
+      </SimpleLayout>
+    </ModuleFilterProvider>
   );
 }
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 export async function generateStaticParams() {
   const client = createClient();
   const pages = await client
