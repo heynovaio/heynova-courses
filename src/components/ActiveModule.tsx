@@ -20,11 +20,8 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({global}) => {
         <div>{global.loading || "Loading"}...</div>
       ) : (
         <>
-          {/* Title */}
-          <h3>{activeModule?.data.title || "No active Module"}</h3>
-
           {/* Tabs */}
-          <TabGroup className="flex flex-col">
+          <TabGroup className="flex flex-col mt-4">
             <TabList className="grid grid-cols-3 border-b-[1px]">
               <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none">
                 {global.overview || "Overview"}
