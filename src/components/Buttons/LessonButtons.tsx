@@ -3,8 +3,13 @@ import { FilledContentRelationshipField } from "@prismicio/client";
 import Link from "next/link";
 import React from "react";
 import { FaCheck } from "react-icons/fa";
+import { GlobalsDocumentData } from "../../../prismicio-types";
 
-export const LessonButtons = () => {
+interface LessonButtonsProps {
+  global: GlobalsDocumentData;
+}
+
+export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
   // If it is a lesson page
   const {
     activeLesson,
@@ -32,23 +37,25 @@ export const LessonButtons = () => {
   const activeModuleUid = `/modules?module=${(activeLesson?.data.module as FilledContentRelationshipField).uid}`;
 
   return (
-    <div className="flex flex-wrap md:gap-12 gap-5 justify-center">
+    <div className="flex flex-wrap md:gap-12 gap-5 justify-center print:hidden">
       <button
         onClick={handleToggleCompletion}
         className="flex justify-center items-center gap-2 btn btn-outline-secondary border-primary text-primary hover:text-black hover:border-black transition duration-500"
       >
         <FaCheck />
-        {activeLesson?.completed ? "Completed" : "Mark as Complete"}
+        {activeLesson?.completed
+          ? global.completed || "Completed"
+          : global.mark_as_completed || "Mark as Completed"}
       </button>
 
       {/* Goes to next lesson in Module else it is hidden */}
       {lessons && activeLessonIndex !== lessons.length - 1 ? (
         <a className="btn btn-primary" href={nextLesson?.uid}>
-          Next Lesson
+          {global.next_lesson || "Next Lesson"}
         </a>
       ) : (
         <Link className="btn btn-secondary" href={activeModuleUid}>
-          Back to Modules
+          {global.back_to_modules || "Back to Modules"}
         </Link>
       )}
     </div>

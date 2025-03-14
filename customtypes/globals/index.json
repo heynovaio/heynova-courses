@@ -11,8 +11,8 @@
         "config": {
           "label": "Site Logo",
           "constraint": {
-            "width": "",
-            "height": ""
+            "width": null,
+            "height": null
           },
           "thumbnails": []
         }
@@ -34,10 +34,24 @@
       }
     },
     "Contact": {
+      "address_label": {
+        "type": "Text",
+        "config": {
+          "label": "Address Label",
+          "placeholder": ""
+        }
+      },
       "address": {
         "type": "Text",
         "config": {
           "label": "Address",
+          "placeholder": ""
+        }
+      },
+      "email_label": {
+        "type": "Text",
+        "config": {
+          "label": "Email Label",
           "placeholder": ""
         }
       },
@@ -48,17 +62,222 @@
           "placeholder": ""
         }
       },
+      "phone_label": {
+        "type": "Text",
+        "config": {
+          "label": "Phone Label",
+          "placeholder": ""
+        }
+      },
       "phone": {
         "type": "Text",
         "config": {
           "label": "Phone",
           "placeholder": ""
         }
-      },
-      "fax_number": {
+      }
+    },
+    "Labels": {
+      "start_orientation": {
         "type": "Text",
         "config": {
-          "label": "Fax Number",
+          "label": "Start Orientation",
+          "placeholder": ""
+        }
+      },
+      "continue_orientation": {
+        "type": "Text",
+        "config": {
+          "label": "Continue Orientation",
+          "placeholder": ""
+        }
+      },
+      "start_now": {
+        "type": "Text",
+        "config": {
+          "label": "Start Now",
+          "placeholder": ""
+        }
+      },
+      "continue_lessons": {
+        "type": "Text",
+        "config": {
+          "label": "Continue Lessons",
+          "placeholder": ""
+        }
+      },
+      "return_to_start": {
+        "type": "Text",
+        "config": {
+          "label": "Return to Start",
+          "placeholder": ""
+        }
+      },
+      "all": {
+        "type": "Text",
+        "config": {
+          "label": "All",
+          "placeholder": ""
+        }
+      },
+      "active": {
+        "type": "Text",
+        "config": {
+          "label": "Active",
+          "placeholder": ""
+        }
+      },
+      "completed": {
+        "type": "Text",
+        "config": {
+          "label": "Completed",
+          "placeholder": ""
+        }
+      },
+      "not_started": {
+        "type": "Text",
+        "config": {
+          "label": "Not Started",
+          "placeholder": ""
+        }
+      },
+      "cn_portal": {
+        "type": "Text",
+        "config": {
+          "label": "CN Portal",
+          "placeholder": ""
+        }
+      },
+      "teacher_orientation": {
+        "type": "Text",
+        "config": {
+          "label": "Teacher Orientation",
+          "placeholder": ""
+        }
+      },
+      "modules": {
+        "type": "Text",
+        "config": {
+          "label": "Modules",
+          "placeholder": ""
+        }
+      },
+      "lessons": {
+        "type": "Text",
+        "config": {
+          "label": "Lessons",
+          "placeholder": ""
+        }
+      },
+      "language": {
+        "type": "Text",
+        "config": {
+          "label": "Language",
+          "placeholder": ""
+        }
+      },
+      "overview": {
+        "type": "Text",
+        "config": {
+          "label": "Overview",
+          "placeholder": ""
+        }
+      },
+      "resources": {
+        "type": "Text",
+        "config": {
+          "label": "Resources",
+          "placeholder": ""
+        }
+      },
+      "faq": {
+        "type": "Text",
+        "config": {
+          "label": "FAQ",
+          "placeholder": ""
+        }
+      },
+      "complete": {
+        "type": "Text",
+        "config": {
+          "label": "Complete",
+          "placeholder": ""
+        }
+      },
+      "continue": {
+        "type": "Text",
+        "config": {
+          "label": "Continue",
+          "placeholder": ""
+        }
+      },
+      "back_to_modules": {
+        "type": "Text",
+        "config": {
+          "label": "Back to Modules",
+          "placeholder": ""
+        }
+      },
+      "need_help": {
+        "type": "Text",
+        "config": {
+          "label": "Need Help?",
+          "placeholder": ""
+        }
+      },
+      "play_audio": {
+        "type": "Text",
+        "config": {
+          "label": "Play Audio",
+          "placeholder": ""
+        }
+      },
+      "print_lesson": {
+        "type": "Text",
+        "config": {
+          "label": "Print Lesson",
+          "placeholder": ""
+        }
+      },
+      "mark_as_completed": {
+        "type": "Text",
+        "config": {
+          "label": "Mark as Completed",
+          "placeholder": ""
+        }
+      },
+      "next_lesson": {
+        "type": "Text",
+        "config": {
+          "label": "Next Lesson",
+          "placeholder": ""
+        }
+      },
+      "module_lessons": {
+        "type": "Text",
+        "config": {
+          "label": "Module Lessons",
+          "placeholder": ""
+        }
+      },
+      "loading": {
+        "type": "Text",
+        "config": {
+          "label": "Loading",
+          "placeholder": ""
+        }
+      },
+      "contact_us": {
+        "type": "Text",
+        "config": {
+          "label": "Contact Us",
+          "placeholder": ""
+        }
+      },
+      "time_estimate": {
+        "type": "Text",
+        "config": {
+          "label": "Time Estimate",
           "placeholder": ""
         }
       }

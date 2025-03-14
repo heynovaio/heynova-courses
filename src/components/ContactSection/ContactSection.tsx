@@ -6,17 +6,18 @@ interface ContactSectionProps {
   phone?: string | null;
   address?: string | null;
   email?: string | null;
+  contact_us?: string | null;
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
   phone,
   address,
   email,
+  contact_us,
 }) => {
   return (
-    <div className="flex flex-col gap-5">
-      {/* TODO: Add label */}
-      <h2 className="footer-header pl-2">Contact Us</h2>
+    <div className="flex flex-col gap-5 justify-center items-center md:justify-start md:items-start">
+      <h2 className="footer-header pl-2">{contact_us || "Contact Us"}</h2>
 
       {phone && (
         <ContactItem

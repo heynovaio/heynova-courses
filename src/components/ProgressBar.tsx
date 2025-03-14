@@ -1,16 +1,19 @@
+import { getColor } from "@/utils/getColor";
+
 interface ProgressBarProps {
   progress: number;
-  color?: string;
   progressLabel?: boolean;
   border?: boolean;
 }
 
 export const ProgressBar: React.FC<ProgressBarProps> = ({
   progress,
-  color = "#2563eb",
   progressLabel = false,
   border = false,
 }) => {
+  const color = getColor(progress);
+  // Just to give the visual  the Figma shows for 0% so its not an empty bar
+  const progressShown = progress == 0 ? 2 : progress;
   return (
     <>
       {progressLabel && <span className="font-bold">{progress}% Complete</span>}
@@ -22,7 +25,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       >
         <div
           className="h-2.5 rounded-full"
-          style={{ width: `${progress}%`, backgroundColor: color }}
+          style={{ width: `${progressShown}%`, backgroundColor: color }}
         ></div>
       </div>
     </>

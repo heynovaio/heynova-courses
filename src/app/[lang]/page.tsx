@@ -46,15 +46,18 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const locales = await getLocales(page, client);
 
   return (
-    <>
-      <Layout global={global.data} locales={locales} menus={menus.data} page={page.data}>
-        <SliceZone
-          slices={page.data.slices}
-          components={components}
-          context={{ lang }}
-        />
-      </Layout>
-    </>
+    <Layout
+      global={global.data}
+      locales={locales}
+      menus={menus.data}
+      page={page.data}
+    >
+      <SliceZone
+        slices={page.data.slices}
+        components={components}
+        context={{ lang }}
+      />
+    </Layout>
   );
 }
 

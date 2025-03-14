@@ -5,13 +5,22 @@ import React from "react";
 import { ContentBox } from "../ContentBox/ContentBox";
 import { Section, Container } from "../Layout";
 import { ResponsiveImage } from "../ResponsiveImage/ResponsiveImage";
-import { PageDocumentData } from "../../../prismicio-types";
+import {
+  GlobalsDocumentData,
+  PageDocumentData,
+} from "../../../prismicio-types";
 
 interface DefaultHeroProps {
   page: PageDocumentData | undefined;
+  isContactPage?: boolean;
+  global?: GlobalsDocumentData | undefined;
 }
 
-export const DefaultHero = ({ page }: DefaultHeroProps) => {
+export const DefaultHero = ({
+  page,
+  global,
+  isContactPage = false,
+}: DefaultHeroProps) => {
   const imageLeft = page?.image_left ? "md:flex-row" : "md:flex-row-reverse";
   const imageExists = page?.image?.url;
 
@@ -24,33 +33,52 @@ export const DefaultHero = ({ page }: DefaultHeroProps) => {
           <ContentBox
             title={page?.title || ""}
             content={
-              <PrismicRichText field={page?.body} components={components} />
+              <div>
+                <PrismicRichText field={page?.body} components={components} />
+                {isContactPage && (
+                  <div className="mt-4">
+                    <p>
+                      <b>
+                        {global?.email_label || "Email"}: {global?.email}
+                      </b>
+                    </p>
+                    <p>
+                      <b>
+                        {global?.phone_label || "Phone"}: {global?.phone}
+                      </b>
+                    </p>
+                  </div>
+                )}
+              </div>
             }
             buttons={[
               <div
-                className="flex flex-wrap gap-2 sm:justify-start justify-center"
+                className="flex flex-wrap gap-2 md:justify-start justify-center"
                 key="buttons"
               >
-                {page?.button.map(
-                  (item, index) =>
-                    item.text && (
-                      <PrismicNextLink
-                        key={index}
-                        field={item}
-                        className={`btn ${index === 0 ? "btn-primary" : "btn-outline"}`}
-                      >
-                        {item.text}
-                      </PrismicNextLink>
-                    )
-                )}
+                {page?.button &&
+                  Array.isArray(page.button) &&
+                  page.button.map(
+                    (item, index) =>
+                      item.text && (
+                        <PrismicNextLink
+                          key={index}
+                          field={item}
+                          className={`btn ${index === 0 ? "btn-primary" : "btn-outline"}`}
+                        >
+                          {item.text}
+                        </PrismicNextLink>
+                      )
+                  )}
               </div>,
             ]}
             width="standard"
-            containerClassName={
+            containerClassName={`text-center md:text-start ${
               imageExists
                 ? "w-full md:w-1/2 gap-7"
                 : "w-full items-center justify-center"
             }
+          `}
           />
           {imageExists && (
             <ResponsiveImage

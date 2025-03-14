@@ -6,9 +6,10 @@ import { getLocales } from "@/utils/getLocales";
 import { components } from "@/slices";
 import * as prismic from "@prismicio/client";
 import SimpleLayout from "@/components/Layout/SimpleLayout";
-import LessonList from "@/components/LessonList";
+import { LessonList } from "@/components/LessonList/LessonList";
 import { LessonProvider } from "@/providers/LessonProvider";
 import { TableOfContentsSlice } from "../../../../../../prismicio-types";
+import { LessonHero } from "@/components";
 
 type Params = { uid: string; lang: string };
 
@@ -54,6 +55,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
           meta_title
           meta_description
           lesson_number
+          audio_button
           module {
             ... on module {
               uid
@@ -68,20 +70,26 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const anchorSlices = page.data.slices.filter(
     (slice) => slice.slice_type === "table_of_contents"
   ) as TableOfContentsSlice[];
+
   const anchorIds = anchorSlices.map((slice) => ({
     id: slice.id,
-    label: slice.primary?.anchor_id || ("" as string),
+    label: slice.primary?.anchor_id || "",
+    lessonUid: page.uid,
   }));
 
   return (
     <LessonProvider activeLesson={page} lessons={lessons}>
       <SimpleLayout
-        global={global}
+        global={global.data}
         locales={locales}
-        sidebar={<LessonList />}
+        sidebar={<LessonList context={{ anchorIds, lang }} />}
         isLessonPage
-        contentWidth={"w-3/4"}
+        contentWidth={"w-full md:w-3/4"}
+        audioButton={page.data.audio_button}
       >
+        <LessonHero
+          page={page.data}
+        />
         <SliceZone
           slices={page.data.slices}
           components={components}

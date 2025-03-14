@@ -16,7 +16,9 @@ export type CallToActionProps = SliceComponentProps<Content.CallToActionSlice>;
 const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
   const centerText = slice.primary.text_alignment === true ? "text-center" : "";
   const CTAColor =
-    slice.primary.background_color === "Light" ? "bg-white border-2 border-primary" : "bg-light-blue";
+    slice.primary.background_color === "Light"
+      ? "bg-white border-2 border-primary"
+      : "bg-light-blue";
   return (
     <Section
       data-slice-type={slice.slice_type}
@@ -24,7 +26,7 @@ const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
       backgroundColor={slice.primary.background_color}
     >
       <Container>
-        <div className={`rounded-2xl py-10 px-4 ${CTAColor} ${centerText}`}>
+        <div className={`rounded-2xl  py-10 px-4 ${CTAColor} ${centerText}`}>
           <ContentBox
             title={slice.primary.title}
             content={
@@ -51,7 +53,7 @@ const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
               </div>,
             ]}
             width="wide"
-            containerClassName={`${centerText} flex flex-col justify-center gap-7 sm:w-2/3 mx-auto md:py-12`}
+            containerClassName={`${centerText} flex flex-col justify-center gap-7 sm:w-2/3 mx-auto md:py-12 print:w-full`}
           />
         </div>
       </Container>

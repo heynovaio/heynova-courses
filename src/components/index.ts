@@ -8,3 +8,4 @@ export { NumberedList } from "./NumberedList";
 export * from "./Hero";
 export * from "./Menus";
 export * from "./ContactSection";
+export { LessonList } from "./LessonList/LessonList";

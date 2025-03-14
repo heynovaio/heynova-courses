@@ -5,6 +5,7 @@ import {
   useContext,
   useState,
   useEffect,
+  useMemo,
   ReactNode,
 } from "react";
 import { useSearchParams } from "next/navigation";
@@ -58,88 +59,101 @@ export const ModuleFilterProvider = ({
     }
   }, [searchParams, initialized]);
 
-  const sortedModules = [...modules].sort(
-    (a, b) => (a.data.module_number || 0) - (b.data.module_number || 0),
+  const sortedModules = useMemo(
+    () =>
+      [...modules].sort(
+        (a, b) => (a.data.module_number || 0) - (b.data.module_number || 0)
+      ),
+    [modules]
   );
 
-  const modulesWithLessons = sortedModules.map((module) => {
-    const moduleLessons = lessons
-      .filter(
-        (lesson) =>
-          (lesson.data.module as FilledContentRelationshipField).uid ===
-          module.uid,
-      )
-      .sort(
-        (a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0),
-      );
+  const modulesWithLessons = useMemo(
+    () =>
+      sortedModules.map((module) => {
+        const moduleLessons = lessons
+          .filter(
+            (lesson) =>
+              (lesson.data.module as FilledContentRelationshipField).uid ===
+              module.uid
+          )
+          .sort(
+            (a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0)
+          );
 
-    const completedLessons = moduleLessons.filter((lesson) =>
-      progressData.some((p) => p.lesson_id === lesson.uid && p.completed),
-    );
+        const completedLessons = moduleLessons.filter((lesson) =>
+          progressData.some((p) => p.lesson_id === lesson.uid && p.completed)
+        );
 
-    const completedLessonsLength = completedLessons.length;
+        const completedLessonsLength = completedLessons.length;
 
-    const totalLessons = moduleLessons.length;
-    const progressPercentage =
-      totalLessons > 0
-        ? Math.round((completedLessonsLength / totalLessons) * 100)
-        : 0;
+        const totalLessons = moduleLessons.length;
+        const progressPercentage =
+          totalLessons > 0
+            ? Math.round((completedLessonsLength / totalLessons) * 100)
+            : 0;
 
-    return {
-      ...module,
-      lessons: moduleLessons,
-      progressPercentage,
-    };
-  });
+        return {
+          ...module,
+          lessons: moduleLessons,
+          progressPercentage,
+        };
+      }),
+    [sortedModules, lessons, progressData]
+  );
 
-  const filteredModules =
-    filter === "all"
+  const filteredModules = useMemo(() => {
+    return filter === "all"
       ? modulesWithLessons
       : filter === "not-started"
         ? modulesWithLessons.filter((m) => m.progressPercentage === 0)
         : filter === "completed"
           ? modulesWithLessons.filter((m) => m.progressPercentage === 100)
           : modulesWithLessons.filter(
-              (m) => m.progressPercentage > 0 && m.progressPercentage < 100,
+              (m) => m.progressPercentage > 0 && m.progressPercentage < 100
             );
+  }, [filter, modulesWithLessons]);
 
-  // If no URL, set to the first module (uncompleted) in the list
   useEffect(() => {
     if (!activeModule) {
       const firstIncompleteModule = modulesWithLessons.find(
-        (m) => m.progressPercentage < 100,
+        (m) => m.progressPercentage < 100
       );
       const fallbackModule = modulesWithLessons[modulesWithLessons.length - 1];
 
       setActiveModule(
-        firstIncompleteModule?.uid || fallbackModule?.uid || null,
+        firstIncompleteModule?.uid || fallbackModule?.uid || null
       );
     }
 
     setIsLoading(false);
   }, [modulesWithLessons, activeModule]);
 
-  const activeLessons = activeModule
-    ? modulesWithLessons.find((m) => m.uid === activeModule)?.lessons || []
-    : [];
+  const activeLessons = useMemo(() => {
+    return activeModule
+      ? modulesWithLessons.find((m) => m.uid === activeModule)?.lessons || []
+      : [];
+  }, [activeModule, modulesWithLessons]);
 
   const handleSetActiveModule = (moduleId: string | null) => {
     setActiveModule(moduleId);
   };
 
+  const contextValue = useMemo(
+    () => ({
+      filter,
+      setFilter,
+      filteredModules,
+      activeModule:
+        modulesWithLessons.find((m) => m.uid === activeModule) || null,
+      setActiveModule: handleSetActiveModule,
+      activeLessons,
+      isLoading,
+    }),
+    [filter, filteredModules, activeModule, activeLessons, isLoading]
+  );
+
   return (
-    <ModuleFilterContext.Provider
-      value={{
-        filter,
-        setFilter,
-        filteredModules,
-        activeModule:
-          modulesWithLessons.find((m) => m.uid === activeModule) || null,
-        setActiveModule: handleSetActiveModule,
-        activeLessons,
-        isLoading,
-      }}
-    >
+    <ModuleFilterContext.Provider value={contextValue}>
       {children}
     </ModuleFilterContext.Provider>
   );

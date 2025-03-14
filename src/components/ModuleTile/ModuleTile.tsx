@@ -9,6 +9,9 @@ import { ResponsiveImage } from "../ResponsiveImage/ResponsiveImage";
 import { PrismicRichText } from "@prismicio/react";
 import { ProgressBar } from "../ProgressBar";
 import { Breadcrumb } from "../Breadcrumb";
+import { GlobalsDocumentData } from "../../../prismicio-types";
+import { AudioButton } from "../Buttons/AudioButton";
+import { PrintButton } from "../Buttons/PrintButton";
 
 export interface ModuleTileProps {
   title?: string | RichTextField | KeyTextField;
@@ -18,6 +21,7 @@ export interface ModuleTileProps {
   open?: boolean;
   image?: ImageField;
   onClick?: () => void;
+  global: GlobalsDocumentData;
 }
 
 export const ModuleTile: React.FC<ModuleTileProps> = ({
@@ -27,6 +31,7 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
   open = false,
   image,
   onClick,
+  global,
 }) => {
   let status;
 
@@ -67,10 +72,9 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
         ) : (
           <PrismicRichText field={title} />
         )}
-        <p>Time Estimate: {time}</p>
+        <p>{global.time_estimate || "Time Estimate"}: {time}</p>
         {/* Progress Bar */}
-
-        <ProgressBar progress={25} color="#693F8A" />
+        <ProgressBar progress={25} />
       </div>
     </button>
   );

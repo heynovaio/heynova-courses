@@ -31,7 +31,10 @@ export const Section: React.FC<SectionProps> = ({
 
   return (
     // Vertical Padding
-    <section className={`py-14 ${background} ${styling}`} {...props}>
+    <section
+      className={`py-14 print:py-0 print:my-0 ${background} ${styling}`}
+      {...props}
+    >
       {children}
     </section>
   );

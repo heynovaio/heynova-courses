@@ -42,11 +42,50 @@
           "placeholder": ""
         }
       },
-      "description": {
-        "type": "Text",
+      "body": {
+        "type": "StructuredText",
         "config": {
-          "label": "Description",
-          "placeholder": ""
+          "label": "Body",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "multi": "paragraph,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item"
+        }
+      },
+      "image_left": {
+        "type": "Boolean",
+        "config": {
+          "label": "Image Side",
+          "placeholder_false": "Right",
+          "placeholder_true": "Left",
+          "default_value": true
+        }
+      },
+      "image": {
+        "type": "Image",
+        "config": {
+          "label": "Image",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
+      "button": {
+        "type": "Link",
+        "config": {
+          "label": "Button",
+          "placeholder": "",
+          "select": null,
+          "allowTargetBlank": true,
+          "allowText": true,
+          "repeat": true
+        }
+      },
+      "audio_button": {
+        "type": "Boolean",
+        "config": {
+          "label": "Audio Button",
+          "placeholder_false": "false",
+          "placeholder_true": "true",
+          "default_value": false
         }
       },
       "slices": {

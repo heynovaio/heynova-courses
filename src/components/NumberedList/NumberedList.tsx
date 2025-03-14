@@ -4,6 +4,7 @@ import { Content, RichTextField } from "@prismicio/client";
 import { PrismicRichText } from "@prismicio/react";
 import { ContentBox } from "@/components";
 import { components } from "@/utils";
+import { useActiveAnchor } from "@/hooks/useActiveAnchor";
 
 interface NumberListProps {
   title: string | RichTextField;
@@ -22,10 +23,10 @@ export const NumberedList: FC<NumberListProps> = ({
 }) => {
   const [isSticky, setIsSticky] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
-  const OFFSET = 0;
+  const OFFSET = 168;
 
   useEffect(() => {
-    if (!isAnchor) return; // Early return if no anchor
+    if (!isAnchor) return;
 
     const handleScroll = () => {
       const currentScroll = window.scrollY;
@@ -33,47 +34,30 @@ export const NumberedList: FC<NumberListProps> = ({
 
       if (currentScroll > navStartHeight) {
         if (!isSticky) setIsSticky(true);
-        anchorIds?.forEach((anchor) => {
-          const section = document.getElementById(anchor.id);
-          if (section !== null) {
-            const sectionTop = section.offsetTop - OFFSET;
-            if (currentScroll >= sectionTop) {
-              setActiveSection(anchor.id);
-            }
-          }
-        });
       } else {
         setIsSticky(false);
-        setActiveSection(null);
       }
     };
 
-    // Attach the scroll event listener
     window.addEventListener("scroll", handleScroll);
-
-    // Cleanup the event listener on component unmount
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [isAnchor, isSticky, anchorIds, navAnchorRef, OFFSET]);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [isAnchor, isSticky, navAnchorRef, OFFSET]);
 
   return (
     <div className="rounded-2xl bg-light-blue px-6 py-4 md:py-10 md:px-20">
       <ContentBox
         title={title}
         width="standard"
-        containerClassName="w-full md:w-1/2 flex gap-10"
+        containerClassName="w-full md:w-1/2 flex gap-10 print:gap-0"
       />
-      <ol className="list-none p-0 flex flex-col gap-10">
+      <ol className="list-none p-0 flex flex-col gap-10 print:gap-2">
         {isAnchor
-          ? anchorIds.slice(1).map((item, index) => ( // Has to start at index 1 instead of 0 because of the default slice
+          ? anchorIds.slice(1).map((item, index) => (
               <li key={index}>
                 <a
                   href={`#${item?.id}`}
                   style={{ scrollBehavior: "smooth" }}
-                  className={`p-2 md:p-4 font-body flex items-start gap-4 ${
-                    activeSection === item?.id ? "font-bold" : ""
-                  }`}
+                  className="p-2 md:p-4 font-body flex items-start gap-4 focus:focus-background"
                 >
                   <div className="flex-shrink-0 w-8 h-8 rounded-full bg-red flex items-center justify-center">
                     <span className="text-white font-semibold">

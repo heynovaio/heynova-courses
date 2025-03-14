@@ -46,7 +46,7 @@ export const Header = ({ slices, logo }: HeaderProps) => {
               aria-label="Main Menu"
             >
               <HiBars2
-                className="h-10 w-10 hover:text-yellow"
+                className="h-10 w-10"
                 aria-hidden="true"
                 color="black"
               />

@@ -1,0 +1,69 @@
+import { components } from "@/utils";
+import { PrismicNextLink } from "@prismicio/next";
+import { PrismicRichText } from "@prismicio/react";
+import React from "react";
+import { ContentBox } from "../ContentBox/ContentBox";
+import { Section, Container } from "../Layout";
+import { ResponsiveImage } from "../ResponsiveImage/ResponsiveImage";
+import { LessonPageDocumentData } from "../../../prismicio-types";
+
+interface LessonHero {
+  page: LessonPageDocumentData | undefined;
+}
+
+export const LessonHero = ({ page }: LessonHero) => {
+  const imageLeft = page?.image_left ? "md:flex-row" : "md:flex-row-reverse";
+  const imageExists = page?.image?.url;
+
+  return (
+    <Section>
+      <Container>
+        <div
+          className={`min-h-[600px] flex items-center justify-center md:gap-14 gap-10 flex-col-reverse ${imageExists ? imageLeft : "text-center"}`}
+        >
+          <ContentBox
+            title={page?.title || ""}
+            content={
+              <PrismicRichText field={page?.body} components={components} />
+            }
+            buttons={[
+              <div
+                className="flex flex-wrap gap-2 sm:justify-start justify-center"
+                key="buttons"
+              >
+                {page?.button &&
+                  Array.isArray(page.button) &&
+                  page.button.map(
+                    (item, index) =>
+                      item.text && (
+                        <PrismicNextLink
+                          key={index}
+                          field={item}
+                          className={`btn ${index === 0 ? "btn-primary" : "btn-outline"}`}
+                        >
+                          {item.text}
+                        </PrismicNextLink>
+                      )
+                  )}
+              </div>,
+            ]}
+            width="standard"
+            containerClassName={`text-center md:text-start ${
+              imageExists
+                ? "w-full md:w-1/2 gap-7"
+                : "w-full items-center justify-center"
+            }
+          `}
+          />
+          {imageExists && (
+            <ResponsiveImage
+              image={page?.image}
+              imageHeightClassName="rounded-full aspect-square"
+              containerClassName="max-h-[450px] max-w-[450px] flex justify-center aspect-square"
+            />
+          )}
+        </div>
+      </Container>
+    </Section>
+  );
+};

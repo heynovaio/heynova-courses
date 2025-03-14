@@ -149,6 +149,14 @@
   }
 
   /* Focus Style */
+  button:focus {
+    @apply ring-2
+      outline -outline-offset-1 outline-2 outline-focus
+      ring-focus
+      shadow-focus
+      rounded-xl;
+  }
+
   .focus:focus {
     @apply ring-2
       outline -outline-offset-1 outline-2 outline-focus
@@ -173,17 +181,19 @@
     }
   }
 
+
   .btn {
     @apply inline-block
-    rounded-xl 
-    px-8 py-3
-    relative;
+      rounded-xl 
+      px-8 py-3
+      relative
+      print:hidden;
 
     &:focus {
       @apply ring-2
-      outline -outline-offset-1 outline-2 outline-focus
-      ring-focus
-      shadow-focus;
+        outline -outline-offset-1 outline-2 outline-focus
+        ring-focus
+        shadow-focus;
     }
 
     &:hover {
@@ -282,8 +292,27 @@
     @apply bg-red;
   }
 
+  /* LessonList Dropdown */
+  .focus-dropdown {
+    @apply bg-primary
+      border-transparent
+      outline-0
+      rounded-r-2xl
+      ring-focus ring-2 ring-inset;
+  }
+
+
+
+
   /* Footer Styling */
   .footer-header {
     @apply text-primary text-xl;
+  }
+
+  /* Tab Styling */
+  .module-tab {
+    @apply data-[selected]:bg-light-blue data-[selected]:border data-[selected]:border-b-0
+    py-3 rounded-t-3xl;
+    ;
   }
 }

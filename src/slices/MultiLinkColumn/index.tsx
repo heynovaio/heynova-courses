@@ -60,7 +60,7 @@ const MultiLinkColumn = ({ slice }: MultiLinkColumnProps): JSX.Element => {
 
       {/* Logo Variation */}
       {slice.variation === "multiLinkColumnWithIcon" && (
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5 justify-center items-center md:justify-start md:items-start">
           {slice.primary.logo.map((item, index) => {
             return (
               <PrismicNextLink
