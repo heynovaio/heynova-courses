@@ -13,7 +13,6 @@ interface ActiveModuleProps {
 
 const ActiveModule: React.FC<ActiveModuleProps> = ({global}) => {
   const { activeModule, activeLessons, isLoading } = useModuleFilter();
-
   return (
     <div className="bg-white">
       {isLoading ? (

@@ -10,6 +10,8 @@ import { Breadcrumb } from "../Breadcrumb";
 import { LessonTitleBox } from "../TitleBox/LessonTitleBox";
 import { AudioButton } from "../Buttons/AudioButton";
 import { PrintButton } from "../Buttons/PrintButton";
+import { useModuleFilter } from "@/providers/ModuleFilterProvider";
+import { useLesson } from "@/providers/LessonProvider";
 
 interface SimpleLayoutProps {
   children: React.ReactNode;
@@ -19,6 +21,7 @@ interface SimpleLayoutProps {
   isLessonPage?: boolean;
   contentWidth?: String;
   audioButton?: boolean;
+  moduleTitle?: string;
 }
 
 const SimpleLayout: React.FC<SimpleLayoutProps> = ({
@@ -29,7 +32,12 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   isLessonPage = false,
   contentWidth = "md:w-3/4",
   audioButton = false,
+  moduleTitle = "Unknown",
 }) => {
+  const { activeModule } = useModuleFilter();
+
+  const title = isLessonPage ? moduleTitle : activeModule?.data.title;
+
   return (
     <>
       <div className="flex flex-col top-0 z-50 sticky">
@@ -51,7 +59,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
               <main
                 className={`main-content ${contentWidth} rounded-[40px] overflow-hidden print:w-full bg-white`}
               >
-                <LessonTitleBox title="Modules" progress={34} />
+                <LessonTitleBox title={`Modules: ${title}`} progress={34} />
                 <div className="px-6 bg-white">
                   {isLessonPage && (
                     <div className="bg-white flex flex-row gap-2 p-4">
@@ -61,7 +69,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
                   )}
                   {children}
                 </div>
-                  {isLessonPage && <LessonButtons global={global} />}
+                {isLessonPage && <LessonButtons global={global} />}
               </main>
             </div>
           </div>
