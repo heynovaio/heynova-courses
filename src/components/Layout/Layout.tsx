@@ -18,6 +18,7 @@ interface LayoutProps {
   menus?: MenusDocumentData;
   page?: PageDocumentData | undefined;
   children: ReactNode;
+  isContactPage?: boolean;
 }
 
 export function Layout({
@@ -26,6 +27,7 @@ export function Layout({
   children,
   menus,
   page,
+  isContactPage = false,
 }: LayoutProps) {
   // Will have a different coloured page than SimpleLayout
   useEffect(() => {
@@ -50,8 +52,11 @@ export function Layout({
           {locales && <LanguageSwitcher locales={locales} global={global} />}
           <Header logo={global?.site_logo} slices={menus?.slices} />
         </div>
-        <DefaultHero page={page} />
-
+        <DefaultHero
+          page={page}
+          global={global}
+          isContactPage={isContactPage}
+        />
         <main
           id="main-content"
           className="relative focus:outline-0"
