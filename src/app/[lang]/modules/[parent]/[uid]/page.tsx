@@ -9,6 +9,7 @@ import SimpleLayout from "@/components/Layout/SimpleLayout";
 import { LessonList } from "@/components/LessonList/LessonList";
 import { LessonProvider } from "@/providers/LessonProvider";
 import { TableOfContentsSlice } from "../../../../../../prismicio-types";
+import { LessonHero } from "@/components";
 
 type Params = { uid: string; lang: string };
 
@@ -84,6 +85,9 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         isLessonPage
         contentWidth={"w-3/4"}
       >
+        <LessonHero
+          page={page.data}
+        />
         <SliceZone
           slices={page.data.slices}
           components={components}
