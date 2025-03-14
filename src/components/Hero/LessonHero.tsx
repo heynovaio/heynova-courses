@@ -59,7 +59,7 @@ export const LessonHero = ({ page }: LessonHero) => {
             <ResponsiveImage
               image={page?.image}
               imageHeightClassName="rounded-full aspect-square"
-              containerClassName="h-[450px] w-[450px] flex justify-center aspect-square"
+              containerClassName="max-h-[450px] max-w-[450px] flex justify-center aspect-square"
             />
           )}
         </div>
