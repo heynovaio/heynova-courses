@@ -73,7 +73,8 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
         <p>{global.time_estimate || "Time Estimate"}: {time}</p>
         {/* Progress Bar */}
 
-        <ProgressBar progress={25} color="#693F8A" />
+        {/* TODO: Placeholer for actual progress */}
+        <ProgressBar progress={25} />
       </div>
     </button>
   );
