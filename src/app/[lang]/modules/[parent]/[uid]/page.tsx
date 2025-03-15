@@ -37,13 +37,20 @@ export async function generateMetadata({
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { uid, lang } = await params;
   const client = createClient();
+
   const page = await client
-    .getByUID("lesson_page", uid, { lang })
+    .getByUID("lesson_page", uid, {
+      lang,
+      fetchLinks: ["module.title"],
+    })
     .catch(() => notFound());
+
   const global = await client.getSingle("globals", { lang });
 
   const lessonModule = page.data
-    .module as prismic.FilledContentRelationshipField;
+    .module as prismic.FilledContentRelationshipField & {
+    data: { title: string };
+  };
 
   const lessons = await client.getAllByType("lesson_page", {
     lang,
@@ -86,10 +93,9 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         isLessonPage
         contentWidth={"w-full md:w-3/4"}
         audioButton={page.data.audio_button}
+        moduleTitle={lessonModule?.data.title}
       >
-        <LessonHero
-          page={page.data}
-        />
+        <LessonHero page={page.data} />
         <SliceZone
           slices={page.data.slices}
           components={components}

@@ -2,7 +2,7 @@
 import { useModuleFilter } from "@/providers/ModuleFilterProvider";
 import { PrismicLink, SliceZone } from "@prismicio/react";
 import React from "react";
-import { Container, LessonTile, Section } from "@/components";
+import { Container, LessonTile, Loading, Section } from "@/components";
 import { TabGroup, Tab, TabList, TabPanel, TabPanels } from "@headlessui/react";
 import { components } from "@/slices";
 import { GlobalsDocumentData } from "../../prismicio-types";
@@ -11,20 +11,17 @@ interface ActiveModuleProps {
   global: GlobalsDocumentData;
 }
 
-const ActiveModule: React.FC<ActiveModuleProps> = ({global}) => {
+const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
   const { activeModule, activeLessons, isLoading } = useModuleFilter();
 
   return (
-    <div className="bg-white">
+    <div className="bg-white flex items-center justify-center">
       {isLoading ? (
-        <div>{global.loading || "Loading"}...</div>
+        <Loading text={global.loading} />
       ) : (
         <>
-          {/* Title */}
-          <h3>{activeModule?.data.title || "No active Module"}</h3>
-
           {/* Tabs */}
-          <TabGroup className="flex flex-col">
+          <TabGroup className="flex flex-col mb-7">
             <TabList className="grid grid-cols-3 border-b-[1px]">
               <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none">
                 {global.overview || "Overview"}

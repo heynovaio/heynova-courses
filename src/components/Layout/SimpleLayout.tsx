@@ -10,6 +10,8 @@ import { Breadcrumb } from "../Breadcrumb";
 import { LessonTitleBox } from "../TitleBox/LessonTitleBox";
 import { AudioButton } from "../Buttons/AudioButton";
 import { PrintButton } from "../Buttons/PrintButton";
+import { useModuleFilter } from "@/providers/ModuleFilterProvider";
+import { useLesson } from "@/providers/LessonProvider";
 
 interface SimpleLayoutProps {
   children: React.ReactNode;
@@ -19,6 +21,7 @@ interface SimpleLayoutProps {
   isLessonPage?: boolean;
   contentWidth?: String;
   audioButton?: boolean;
+  moduleTitle?: string;
 }
 
 const SimpleLayout: React.FC<SimpleLayoutProps> = ({
@@ -29,13 +32,19 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   isLessonPage = false,
   contentWidth = "md:w-3/4",
   audioButton = false,
+  moduleTitle = "Unknown",
 }) => {
+  const { activeModule, isLoading } = useModuleFilter();
+
+  const title =
+    !isLoading && isLessonPage ? moduleTitle : activeModule?.data.title;
+
   return (
     <>
       <div className="flex flex-col top-0 z-50 sticky">
         {locales && <LanguageSwitcher locales={locales} global={global} />}
         <Container>
-          <div className="simple-layout ">
+          <div className="py-12 pb-24 flex flex-col gap-10">
             <header>
               <Breadcrumb />
             </header>
@@ -49,15 +58,20 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
                 {sidebar}
               </aside>
               <main
-                className={`main-content bg-black ${contentWidth} print:w-full`}
+                className={`main-content ${contentWidth} rounded-[40px] overflow-hidden print:w-full bg-white`}
               >
-                {isLessonPage && (
-                  <div className="bg-white flex flex-row gap-2 p-4">
-                    {audioButton && <AudioButton />}
-                    <PrintButton />
-                  </div>
+                {!isLoading && (
+                  <LessonTitleBox title={`Modules: ${title}`} progress={34} />
                 )}
-                {children}
+                <div className="px-6 bg-white">
+                  {isLessonPage && (
+                    <div className="bg-white flex flex-row gap-2 p-4">
+                      {audioButton && <AudioButton />}
+                      <PrintButton />
+                    </div>
+                  )}
+                  {children}
+                </div>
                 {isLessonPage && <LessonButtons global={global} />}
               </main>
             </div>
