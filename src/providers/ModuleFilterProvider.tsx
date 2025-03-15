@@ -15,7 +15,7 @@ import { FilledContentRelationshipField } from "@prismicio/client";
 import { ModuleFilter } from "@/constants/module-filters";
 
 export type ExtendedModuleDocument = ModuleDocument & {
-  progressPercentage: number;
+  progressPercentage?: number;
 };
 
 const ModuleFilterContext = createContext<{
