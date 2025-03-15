@@ -140,7 +140,6 @@ export const ModuleFilterProvider = ({
       : [];
   }, [activeModule, modulesWithLessons]);
 
-  // Find the first incomplete lesson in the active module
   const incompleteLesson = useMemo(() => {
     if (!activeModule) return null;
 
@@ -149,7 +148,7 @@ export const ModuleFilterProvider = ({
     );
     
     if (!activeModuleData || activeModuleData.progressPercentage === 100) {
-      return null; // No incomplete lessons if module is fully completed
+      return null;
     }
 
     return (
@@ -174,7 +173,7 @@ export const ModuleFilterProvider = ({
         modulesWithLessons.find((m) => m.uid === activeModule) || null,
       setActiveModule: handleSetActiveModule,
       activeLessons,
-      incompleteLesson, // Add incompleteLesson to the context value
+      incompleteLesson,
       isLoading,
     }),
     [
