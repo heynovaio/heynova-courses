@@ -36,8 +36,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
 }) => {
   const { activeModule, isLoading } = useModuleFilter();
 
-  const title =
-    !isLoading && isLessonPage ? moduleTitle : activeModule?.data.title;
+  const title = isLessonPage ? moduleTitle : activeModule?.data.title;
 
   return (
     <>
@@ -60,7 +59,8 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
               <main
                 className={`main-content ${contentWidth} rounded-[40px] overflow-hidden print:w-full bg-white`}
               >
-                {!isLoading && (
+                {(isLessonPage || !isLoading) && (
+                  // TODO: Add label to Prismic
                   <LessonTitleBox title={`Modules: ${title}`} progress={34} />
                 )}
                 <div className="px-6 bg-white">
