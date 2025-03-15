@@ -2,24 +2,38 @@
 import { useModuleFilter } from "@/providers/ModuleFilterProvider";
 import { PrismicLink, SliceZone } from "@prismicio/react";
 import React from "react";
-import { Container, LessonTile, Loading, Section } from "@/components";
+import {
+  Container,
+  LessonTile,
+  Loading,
+  ModuleToLessonButton,
+  Section,
+} from "@/components";
 import { TabGroup, Tab, TabList, TabPanel, TabPanels } from "@headlessui/react";
 import { components } from "@/slices";
 import { GlobalsDocumentData } from "../../prismicio-types";
+import Link from "next/link";
+import { findProgressStatus } from "@/utils";
 
 interface ActiveModuleProps {
   global: GlobalsDocumentData;
 }
 
 const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
-  const { activeModule, activeLessons, isLoading } = useModuleFilter();
-
+  const { activeModule, activeLessons, isLoading, incompleteLesson } =
+    useModuleFilter();
+    
   return (
     <div className="bg-white flex items-center justify-center">
       {isLoading ? (
         <Loading text={global.loading} />
       ) : (
         <>
+          <ModuleToLessonButton
+            buttonState={findProgressStatus({ progressPercentage: activeModule?.progressPercentage || 0 })}
+            incompleteLessonUrl={incompleteLesson?.url}
+            firstLessonUrl={activeLessons[0].url}
+          />
           {/* Tabs */}
           <TabGroup className="flex flex-col mb-7">
             <TabList className="grid grid-cols-3 border-b-[1px]">

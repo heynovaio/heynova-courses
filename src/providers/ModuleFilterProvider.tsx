@@ -14,13 +14,18 @@ import { LessonPageDocument, ModuleDocument } from "../../prismicio-types";
 import { FilledContentRelationshipField } from "@prismicio/client";
 import { ModuleFilter } from "@/constants/module-filters";
 
+export type ExtendedModuleDocument = ModuleDocument & {
+  progressPercentage: number;
+};
+
 const ModuleFilterContext = createContext<{
   filter: ModuleFilter;
   setFilter: (filter: ModuleFilter) => void;
   filteredModules: ModuleDocument[];
-  activeModule: ModuleDocument | null;
+  activeModule: ExtendedModuleDocument | null;
   setActiveModule: (moduleId: string | null) => void;
   activeLessons: LessonPageDocument[];
+  incompleteLesson: LessonPageDocument | null;
   isLoading: boolean;
 }>({
   filter: "all",
@@ -29,6 +34,7 @@ const ModuleFilterContext = createContext<{
   activeModule: null,
   setActiveModule: () => {},
   activeLessons: [],
+  incompleteLesson: null,
   isLoading: true,
 });
 
@@ -38,7 +44,7 @@ export const ModuleFilterProvider = ({
   lessons,
 }: {
   children: ReactNode;
-  modules: ModuleDocument[];
+  modules: ExtendedModuleDocument[];
   lessons: LessonPageDocument[];
 }) => {
   const [filter, setFilter] = useState<ModuleFilter>("all");
@@ -134,6 +140,27 @@ export const ModuleFilterProvider = ({
       : [];
   }, [activeModule, modulesWithLessons]);
 
+  // Find the first incomplete lesson in the active module
+  const incompleteLesson = useMemo(() => {
+    if (!activeModule) return null;
+
+    const activeModuleData = modulesWithLessons.find(
+      (m) => m.uid === activeModule
+    );
+    
+    if (!activeModuleData || activeModuleData.progressPercentage === 100) {
+      return null; // No incomplete lessons if module is fully completed
+    }
+
+    return (
+      activeModuleData.lessons.find((lesson) => {
+        return !progressData.some(
+          (p) => p.lesson_id === lesson.uid && p.completed
+        );
+      }) || null
+    );
+  }, [activeModule, modulesWithLessons, progressData]);
+
   const handleSetActiveModule = (moduleId: string | null) => {
     setActiveModule(moduleId);
   };
@@ -147,9 +174,17 @@ export const ModuleFilterProvider = ({
         modulesWithLessons.find((m) => m.uid === activeModule) || null,
       setActiveModule: handleSetActiveModule,
       activeLessons,
+      incompleteLesson, // Add incompleteLesson to the context value
       isLoading,
     }),
-    [filter, filteredModules, activeModule, activeLessons, isLoading]
+    [
+      filter,
+      filteredModules,
+      activeModule,
+      activeLessons,
+      incompleteLesson,
+      isLoading,
+    ]
   );
 
   return (
