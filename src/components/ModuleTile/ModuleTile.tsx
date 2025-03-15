@@ -8,10 +8,7 @@ import { FaCheck } from "react-icons/fa";
 import { ResponsiveImage } from "../ResponsiveImage/ResponsiveImage";
 import { PrismicRichText } from "@prismicio/react";
 import { ProgressBar } from "../ProgressBar";
-import { Breadcrumb } from "../Breadcrumb";
 import { GlobalsDocumentData } from "../../../prismicio-types";
-import { AudioButton } from "../Buttons/AudioButton";
-import { PrintButton } from "../Buttons/PrintButton";
 
 export interface ModuleTileProps {
   title?: string | RichTextField | KeyTextField;
