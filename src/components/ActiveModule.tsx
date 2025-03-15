@@ -12,7 +12,6 @@ import {
 import { TabGroup, Tab, TabList, TabPanel, TabPanels } from "@headlessui/react";
 import { components } from "@/slices";
 import { GlobalsDocumentData } from "../../prismicio-types";
-import Link from "next/link";
 import { findProgressStatus } from "@/utils";
 
 interface ActiveModuleProps {

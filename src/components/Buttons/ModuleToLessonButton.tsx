@@ -15,22 +15,22 @@ export const ModuleToLessonButton = ({
   const buttonTypes = {
     completed: {
       label: "Return to Start",
-      href: () => firstLessonUrl || "/",
+      href: () => firstLessonUrl || "#",
       className: "btn btn-outline my-7",
     },
     notStarted: {
       label: "Start Lesson",
-      href: () => firstLessonUrl || "/",
+      href: () => firstLessonUrl || "#",
       className: "btn btn-secondary my-7",
     },
     incomplete: {
       label: "Continue Lesson",
-      href: () => incompleteLessonUrl || "/",
+      href: () => incompleteLessonUrl || "#",
       className: "btn btn-primary my-7",
     },
     default: {
       label: "Continue to Lesson",
-      href: () => "/",
+      href: () => "#",
       className: "btn btn-primary my-7",
     },
   };
