@@ -22,18 +22,23 @@ interface ActiveModuleProps {
 const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
   const { activeModule, activeLessons, isLoading, incompleteLesson } =
     useModuleFilter();
-    
+
   return (
-    <div className="bg-white flex items-center justify-center">
+    <div className="bg-white flex items-center justify-center flex-col">
       {isLoading ? (
         <Loading text={global.loading} />
       ) : (
         <>
-          <ModuleToLessonButton
-            buttonState={findProgressStatus({ progressPercentage: activeModule?.progressPercentage || 0 })}
-            incompleteLessonUrl={incompleteLesson?.url}
-            firstLessonUrl={activeLessons[0].url}
-          />
+          <div className="self-start">
+            <ModuleToLessonButton
+              buttonState={findProgressStatus({
+                progressPercentage: activeModule?.progressPercentage || 0,
+              })}
+              incompleteLessonUrl={incompleteLesson?.url}
+              firstLessonUrl={activeLessons[0].url}
+            />
+          </div>
+
           {/* Tabs */}
           <TabGroup className="flex flex-col mb-7">
             <TabList className="grid grid-cols-3 border-b-[1px]">
