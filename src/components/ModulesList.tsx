@@ -21,12 +21,12 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
   return (
     <div className="flex gap-10 flex-col" data-test-id="modules-list">
       {/* Filter List */}
-      <div className="flex flex-nowrap">
+      <div className="flex flex-wrap sm:flex-nowrap">
         {module_filters_list.map((filterKey: ModuleFilter) => (
           <button
             key={filterKey}
             onClick={() => setFilter(filterKey)}
-            className={`${filter === filterKey ? "bg-light-blue" : ""} btn hover:outline hover:outline-light-blue whitespace-nowrap`}
+            className={`${filter === filterKey ? "bg-light-blue" : ""} btn hover:outline hover:outline-light-blue md:whitespace-nowrap`}
           >
             <h4 className="!font-[500] text-xl">{module_filters[filterKey]}</h4>
           </button>
