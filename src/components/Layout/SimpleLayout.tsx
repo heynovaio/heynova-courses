@@ -44,7 +44,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
         <SkipToContent />
         {locales && <LanguageSwitcher locales={locales} global={global} />}
         <Container>
-          <div className="py-12 pb-24 flex flex-col gap-10">
+          <div className="py-5 pb-24 flex flex-col gap-5">
             <header>
               <Breadcrumb />
             </header>
