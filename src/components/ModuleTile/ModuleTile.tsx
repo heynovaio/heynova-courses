@@ -12,7 +12,7 @@ import { GlobalsDocumentData } from "../../../prismicio-types";
 
 export interface ModuleTileProps {
   title?: string | RichTextField | KeyTextField;
-  time?: number | NumberField;
+  time?: number | NumberField | String;
   status?: "not-started" | "in-progress" | "completed";
   progress?: number;
   open?: boolean;
@@ -23,7 +23,7 @@ export interface ModuleTileProps {
 
 export const ModuleTile: React.FC<ModuleTileProps> = ({
   title = "Module Title",
-  time = "2",
+  time = "None",
   progress = "50",
   open = false,
   image,
@@ -69,7 +69,9 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
         ) : (
           <PrismicRichText field={title} />
         )}
-        <p>{global.time_estimate || "Time Estimate"}: {time}</p>
+        <p>
+          {global.time_estimate || "Time Estimate"}: {time}
+        </p>
         {/* Progress Bar */}
         <ProgressBar progress={25} />
       </div>

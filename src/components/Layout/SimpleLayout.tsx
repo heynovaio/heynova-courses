@@ -36,7 +36,9 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
 }) => {
   const { activeModule, isLoading } = useModuleFilter();
 
-  const title = isLessonPage ? moduleTitle : activeModule?.data.title;
+
+  // ModuleTitle comes from LessonPage, activeModule comes from Module Pages
+  const title = isLessonPage ? moduleTitle : (activeModule?.data.title || activeModule?.uid);
 
   return (
     <>

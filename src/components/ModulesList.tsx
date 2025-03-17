@@ -18,8 +18,6 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
   const { filter, setFilter, filteredModules, setActiveModule, activeModule } =
     useModuleFilter();
 
-  console.log("Filtered Modules", filteredModules);
-
   return (
     <div className="flex gap-10 flex-col" data-test-id="modules-list">
       {/* Filter List */}
@@ -28,7 +26,7 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
           <button
             key={filterKey}
             onClick={() => setFilter(filterKey)}
-            className={`${filter === filterKey ? "bg-light-blue" : ""} btn hover:bg-light-blue whitespace-nowrap`}
+            className={`${filter === filterKey ? "bg-light-blue" : ""} btn hover:outline hover:outline-light-blue whitespace-nowrap`}
           >
             <h4 className="!font-[500] text-xl">{module_filters[filterKey]}</h4>
           </button>
@@ -41,7 +39,7 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
             <ModuleTile
               key={module.uid}
               title={module.data.title || module.uid || `Module ${index + 1}`} // TODO: Add label to Prismic
-              time={module.data.time_estimate}
+              time={module.data.time_estimate || "None"} // TODO: Add label to Prismic
               image={module.data.image}
               onClick={() => setActiveModule(module.uid)}
               global={global}
