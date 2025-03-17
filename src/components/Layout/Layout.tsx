@@ -46,16 +46,16 @@ export function Layout({
           {locales && <LanguageSwitcher locales={locales} global={global} />}
           <Header logo={global?.site_logo} slices={menus?.slices} />
         </div>
-        <DefaultHero
-          page={page}
-          global={global}
-          isContactPage={isContactPage}
-        />
         <main
           id="main-content"
           className="relative focus:outline-0"
           tabIndex={0}
         >
+          <DefaultHero
+            page={page}
+            global={global}
+            isContactPage={isContactPage}
+          />
           {children}
         </main>
 

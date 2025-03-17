@@ -14,37 +14,41 @@ interface ModuleListProps {
   global: GlobalsDocumentData;
 }
 
-const ModulesList: React.FC<ModuleListProps> = ({global}) => {
+const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
   const { filter, setFilter, filteredModules, setActiveModule, activeModule } =
     useModuleFilter();
 
+  console.log("Filtered Modules", filteredModules);
+
   return (
-    <div className="flex gap-10 flex-col">
+    <div className="flex gap-10 flex-col" data-test-id="modules-list">
       {/* Filter List */}
-      <div className="flex justify-evenly">
+      <div className="flex flex-nowrap">
         {module_filters_list.map((filterKey: ModuleFilter) => (
           <button
             key={filterKey}
             onClick={() => setFilter(filterKey)}
-            className={`${filter === filterKey ? "bg-light-blue" : ""} rounded-lg px-7 py-1`}
+            className={`${filter === filterKey ? "bg-light-blue" : ""} btn hover:bg-light-blue whitespace-nowrap`}
           >
-            {module_filters[filterKey]}
+            <h4 className="!font-[500] text-xl">{module_filters[filterKey]}</h4>
           </button>
         ))}
       </div>
 
       <div className="flex flex-col gap-7">
-        {filteredModules.map((module) => (
-          <ModuleTile
-            key={module.uid}
-            title={module.data.title || module.uid}
-            time={module.data.time_estimate}
-            image={module.data.image}
-            onClick={() => setActiveModule(module.uid)}
-            global={global}
-            // TODO: Add progress
-          />
-        ))}
+        {filteredModules.map((module, index) => {
+          return (
+            <ModuleTile
+              key={module.uid}
+              title={module.data.title || module.uid || `Module ${index + 1}`} // TODO: Add label to Prismic
+              time={module.data.time_estimate}
+              image={module.data.image}
+              onClick={() => setActiveModule(module.uid)}
+              global={global}
+              // TODO: Add progress
+            />
+          );
+        })}
       </div>
     </div>
   );

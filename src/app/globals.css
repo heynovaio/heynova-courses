@@ -313,6 +313,9 @@
   .module-tab {
     @apply data-[selected]:bg-light-blue data-[selected]:border data-[selected]:border-b-0
     py-3 rounded-t-3xl;
-    ;
+    
+    &:hover {
+      @apply border border-b-0;
+    }
   }
 }
