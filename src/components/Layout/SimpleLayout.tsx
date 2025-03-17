@@ -36,9 +36,10 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
 }) => {
   const { activeModule, isLoading } = useModuleFilter();
 
-
   // ModuleTitle comes from LessonPage, activeModule comes from Module Pages
-  const title = isLessonPage ? moduleTitle : (activeModule?.data.title || activeModule?.uid);
+  const title = isLessonPage
+    ? moduleTitle
+    : activeModule?.data.title || activeModule?.uid;
 
   return (
     <>
@@ -65,7 +66,10 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
             >
               {(isLessonPage || !isLoading) && (
                 // TODO: Add label to Prismic
-                <LessonTitleBox title={`Modules: ${title}`} progress={34} />
+                <LessonTitleBox
+                  title={`Modules: ${title}`}
+                  progress={activeModule?.progressPercentage || 0}
+                />
               )}
               {/* Print and Audio Button */}
               <div className="px-6 bg-white">

@@ -1,6 +1,5 @@
 "use client";
-import { useSearchParams } from "next/navigation";
-import React, { useEffect } from "react";
+import React from "react";
 import {
   ModuleFilter,
   module_filters,
@@ -45,7 +44,8 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
               image={module.data.image}
               onClick={() => setActiveModule(module.uid)}
               global={global}
-              // TODO: Add progress
+              progress={module?.progressPercentage || 0}
+              open={module.uid === activeModule?.uid}
             />
           );
         })}

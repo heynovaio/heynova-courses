@@ -14,7 +14,7 @@ export interface ModuleTileProps {
   title?: string | RichTextField | KeyTextField;
   time?: number | NumberField | String;
   status?: "not-started" | "in-progress" | "completed";
-  progress?: number;
+  progress?: number | undefined;
   open?: boolean;
   image?: ImageField;
   onClick?: () => void;
@@ -24,7 +24,7 @@ export interface ModuleTileProps {
 export const ModuleTile: React.FC<ModuleTileProps> = ({
   title = "Module Title",
   time = "None",
-  progress = "50",
+  progress = 0,
   open = false,
   image,
   onClick,
@@ -73,7 +73,7 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
           {global.time_estimate || "Time Estimate"}: {time}
         </p>
         {/* Progress Bar */}
-        <ProgressBar progress={25} />
+        <ProgressBar progress={progress} />
       </div>
     </button>
   );

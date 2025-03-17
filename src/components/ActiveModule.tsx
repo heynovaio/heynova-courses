@@ -12,15 +12,20 @@ import {
 import { TabGroup, Tab, TabList, TabPanel, TabPanels } from "@headlessui/react";
 import { components } from "@/slices";
 import { GlobalsDocumentData } from "../../prismicio-types";
-import { findProgressStatus } from "@/utils";
+import { findLessonStatus, findProgressStatus } from "@/utils";
 
 interface ActiveModuleProps {
   global: GlobalsDocumentData;
 }
 
 const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
-  const { activeModule, activeLessons, isLoading, incompleteLesson } =
-    useModuleFilter();
+  const {
+    activeModule,
+    activeLessons,
+    isLoading,
+    incompleteLesson,
+    completedLessons,
+  } = useModuleFilter();
 
   return (
     <div className="bg-white flex items-center justify-center flex-col w-full">
@@ -72,11 +77,24 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
                           >
                             <LessonTile
                               key={lesson.uid}
-                              title={lesson.data.meta_title || lesson.data.title || `Lesson ${index + 1}`} // TODO: Add label to Prismic
-                              content={lesson.data.meta_description || lesson.data.body}
+                              title={
+                                lesson.data.meta_title ||
+                                lesson.data.title ||
+                                `Lesson ${index + 1}`
+                              } // TODO: Add label to Prismic
+                              content={
+                                lesson.data.meta_description || lesson.data.body
+                              }
                               time={lesson.data.time_estimate || "None"} // TODO: Add label to Prismic
-                              image={lesson.data.meta_image || lesson.data.image}
+                              image={
+                                lesson.data.meta_image || lesson.data.image
+                              }
                               global={global}
+                              status={findLessonStatus(
+                                lesson,
+                                completedLessons,
+                                incompleteLesson
+                              )}
                             />
                           </PrismicLink>
                         ))
