@@ -39,7 +39,7 @@ export function Layout({
   }, []);
 
   return (
-    <div data-testid="header" id="general-layout" className="overflow-hidden">
+    <div data-testid="header" id="general-layout">
       <SkipToContent />
       <div className="flex flex-col relative">
         <div className="flex flex-col top-0 z-50 sticky">

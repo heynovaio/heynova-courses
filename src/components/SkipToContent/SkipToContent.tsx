@@ -6,7 +6,7 @@ export const SkipToContent = () => {
     // TODO: Add label to Prismic
     <Link
       href="#main-content"
-      className="bg-secondary text-white rounded p-2 text-center transition-transform duration-300 transform -translate-y-full -translate-x-1/2 fixed left-1/2 z-[100] focus:translate-y-0"
+      className="bg-secondary text-white rounded p-2 text-center transition-transform duration-300 transform -translate-y-full -translate-x-1/2 fixed left-1/2 z-[100] focus:translate-y-0 overflow-hidden"
       tabIndex={1}
     >
       Skip to Content
