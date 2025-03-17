@@ -10,7 +10,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head></head>
+      <head>
+        <link rel="stylesheet" href="https://use.typekit.net/pqe2wgj.css" />
+      </head>
       <body>
         <ReactQueryProvider>{children}</ReactQueryProvider>
         <PrismicPreview repositoryName={repositoryName} />

@@ -17,8 +17,8 @@ module.exports = {
     fontWeight: {
       light: "400",
       normal: "500",
-      bold: "800",
-      extrabold: "900",
+      bold: "700",
+      black: "800",
     },
     fontSize: {
       sm: "0.88rem",
