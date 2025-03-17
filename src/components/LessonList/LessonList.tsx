@@ -32,8 +32,6 @@ export const LessonList = ({ context }: LessonListProps) => {
     });
   };
 
-  console.log("activeLesson", activeLesson);
-
   return (
     <div className="sticky top-10 ">
       <nav>
