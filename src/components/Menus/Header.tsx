@@ -11,6 +11,7 @@ import {
   PopoverPanel,
 } from "@headlessui/react";
 import { HiBars2 } from "react-icons/hi2";
+import { Container } from "../Layout";
 
 interface HeaderProps {
   slices: MenusDocumentDataSlicesSlice[] | undefined;
@@ -20,57 +21,56 @@ interface HeaderProps {
 export const Header = ({ slices, logo }: HeaderProps) => {
   return (
     <header>
-      <nav
-        aria-label="Main Nav"
-        className="flex bg-white justify-between items-center px-5 pt-8 py-2"
-      >
-        <PrismicNextLink
-          className="max-w-28 py-2 focus rounded-2xl"
-          aria-label="homepage link"
-          prefetch={true}
-          href={`/`}
-        >
-          <PrismicNextImage field={logo} fallbackAlt="" className="pr-4" />
-        </PrismicNextLink>
+      <nav aria-label="Main Nav" className="flex bg-white py-2 md:pt-6">
+        <Container containerClassName="flex flex-start justify-between items-center">
+          <PrismicNextLink
+            className="max-w-20 focus"
+            aria-label="homepage link"
+            prefetch={true}
+            href={`/`}
+          >
+            <PrismicNextImage field={logo} className="rounded-2xl" fallbackAlt="" />
+          </PrismicNextLink>
 
-        {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-2 z-50">
-          <SliceZone slices={slices} components={components} />
-        </div>
+          {/* Desktop Menu */}
+          <div className="hidden md:flex items-center gap-2 z-50">
+            <SliceZone slices={slices} components={components} />
+          </div>
 
-        {/* Mobile Menu */}
-        <div className="md:hidden">
-          <Popover className="relative">
-            <PopoverButton
-              className="inline-flex justify-center w-full p-2 relative btn"
-              aria-label="Main Menu"
-            >
-              <HiBars2
-                className="h-10 w-10"
-                aria-hidden="true"
-                color="black"
-              />
-            </PopoverButton>
-            <Transition
-              as={Fragment}
-              enter="transition ease-out duration-200"
-              enterFrom="transform opacity-0 translate-x-full"
-              enterTo="transform opacity-100 translate-x-0"
-              leave="transition ease-in duration-150"
-              leaveFrom="transform opacity-100 translate-x-0"
-              leaveTo="transform opacity-0 translate-x-full"
-            >
-              <PopoverPanel
-                anchor="bottom"
-                className="w-screen h-screen bg-white mt-0 pb-10 z-10"
+          {/* Mobile Menu */}
+          <div className="md:hidden">
+            <Popover className="relative">
+              <PopoverButton
+                className="inline-flex justify-center w-full p-2 relative btn"
+                aria-label="Main Menu"
               >
-                <div className="flex flex-col items-center gap-10 mt-10">
-                  <SliceZone slices={slices} components={components} />
-                </div>
-              </PopoverPanel>
-            </Transition>
-          </Popover>
-        </div>
+                <HiBars2
+                  className="h-10 w-10"
+                  aria-hidden="true"
+                  color="black"
+                />
+              </PopoverButton>
+              <Transition
+                as={Fragment}
+                enter="transition ease-out duration-200"
+                enterFrom="transform opacity-0 translate-x-full"
+                enterTo="transform opacity-100 translate-x-0"
+                leave="transition ease-in duration-150"
+                leaveFrom="transform opacity-100 translate-x-0"
+                leaveTo="transform opacity-0 translate-x-full"
+              >
+                <PopoverPanel
+                  anchor="bottom"
+                  className="w-screen h-screen bg-white mt-0 pb-10 z-10"
+                >
+                  <div className="flex flex-col items-center gap-10 mt-10">
+                    <SliceZone slices={slices} components={components} />
+                  </div>
+                </PopoverPanel>
+              </Transition>
+            </Popover>
+          </div>
+        </Container>
       </nav>
     </header>
   );

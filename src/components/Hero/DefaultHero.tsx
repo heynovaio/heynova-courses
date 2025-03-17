@@ -79,6 +79,7 @@ export const DefaultHero = ({
                 : "w-full items-center justify-center"
             }
           `}
+          titleGap="gap-2"
           />
           {imageExists && (
             <ResponsiveImage

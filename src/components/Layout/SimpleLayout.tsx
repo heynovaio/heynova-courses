@@ -11,8 +11,7 @@ import { LessonTitleBox } from "../TitleBox/LessonTitleBox";
 import { AudioButton } from "../Buttons/AudioButton";
 import { PrintButton } from "../Buttons/PrintButton";
 import { useModuleFilter } from "@/providers/ModuleFilterProvider";
-import { useLesson } from "@/providers/LessonProvider";
-import Link from "next/link";
+import { SkipToContent } from "../SkipToContent/SkipToContent";
 
 interface SimpleLayoutProps {
   children: React.ReactNode;
@@ -42,6 +41,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   return (
     <>
       <div className="flex flex-col top-0 z-50 sticky">
+        <SkipToContent />
         {locales && <LanguageSwitcher locales={locales} global={global} />}
         <Container>
           <div className="py-12 pb-24 flex flex-col gap-10">
