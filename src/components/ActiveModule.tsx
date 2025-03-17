@@ -63,22 +63,30 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
                   <Section>
                     <Container containerClassName="flex flex-col gap-7">
                       <h3>{global.module_lessons || "Module Lessons"}</h3>
-                      {activeLessons.map((lesson) => (
-                        <PrismicLink
-                          document={lesson}
-                          key={lesson.uid}
-                          className="w-full"
-                        >
-                          <LessonTile
+                      {activeLessons.length > 0 ? (
+                        activeLessons.map((lesson, index) => (
+                          <PrismicLink
+                            document={lesson}
                             key={lesson.uid}
-                            title={lesson.data.meta_title}
-                            content={lesson.data.meta_description}
-                            time={lesson.data.time_estimate}
-                            image={lesson.data.meta_image}
-                            global={global}
-                          />
-                        </PrismicLink>
-                      ))}
+                            className="w-full"
+                          >
+                            <LessonTile
+                              key={lesson.uid}
+                              title={lesson.data.meta_title || lesson.data.title || `Lesson ${index + 1}`} // TODO: Add label to Prismic
+                              content={lesson.data.meta_description || lesson.data.body}
+                              time={lesson.data.time_estimate || "None"} // TODO: Add label to Prismic
+                              image={lesson.data.meta_image || lesson.data.image}
+                              global={global}
+                            />
+                          </PrismicLink>
+                        ))
+                      ) : (
+                        // TODO: Add labels to Prismic
+                        <p>
+                          No lessons available. Check back later for updated
+                          lessons.
+                        </p>
+                      )}
                     </Container>
                   </Section>
                 </div>
@@ -86,20 +94,40 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
 
               {/* Resources Tab */}
               <TabPanel className="focus focus:rounded-2xl overflow-hidden w-full">
-                <SliceZone
-                  slices={activeModule?.data.slices1}
-                  components={components}
-                  context={{ lang: "en-ca" }}
-                />
+                {activeModule?.data.slices1 !== undefined &&
+                activeModule?.data.slices1?.length > 0 ? (
+                  <SliceZone
+                    slices={activeModule?.data.slices1}
+                    components={components}
+                    context={{ lang: "en-ca" }}
+                  />
+                ) : (
+                  // TODO: Add label to Prismic.
+                  <Section>
+                    <Container>
+                      <p>No resources available.</p>
+                    </Container>
+                  </Section>
+                )}
               </TabPanel>
 
               {/* FAQ Tab */}
               <TabPanel className="focus focus:rounded-2xl overflow-hidden w-full">
-                <SliceZone
-                  slices={activeModule?.data.slices2}
-                  components={components}
-                  context={{ lang: "en-ca" }}
-                />
+                {activeModule?.data.slices1 !== undefined &&
+                activeModule?.data.slices1?.length > 0 ? (
+                  <SliceZone
+                    slices={activeModule?.data.slices2}
+                    components={components}
+                    context={{ lang: "en-ca" }}
+                  />
+                ) : (
+                  // TODO: Add label to Prismic.
+                  <Section>
+                    <Container>
+                      <p>No FAQs available.</p>
+                    </Container>
+                  </Section>
+                )}
               </TabPanel>
             </TabPanels>
           </TabGroup>

@@ -1,8 +1,4 @@
-import {
-  ImageField,
-  KeyTextField,
-  RichTextField,
-} from "@prismicio/client";
+import { ImageField, KeyTextField, RichTextField } from "@prismicio/client";
 import { FaCheck } from "react-icons/fa";
 import { ResponsiveImage } from "../ResponsiveImage/ResponsiveImage";
 import { PrismicLinkProps, PrismicRichText } from "@prismicio/react";
@@ -15,13 +11,13 @@ export interface LessonTileProps {
   status?: "completed" | "in-progress" | "not-started";
   open?: boolean;
   image?: ImageField;
-  global: GlobalsDocumentData
+  global: GlobalsDocumentData;
 }
 
 export const LessonTile: React.FC<LessonTileProps> = ({
   title = "Lesson Title",
   content = "Lesson Content",
-  time = "2",
+  time = "None",
   status = "completed",
   open = false,
   image,
@@ -39,9 +35,17 @@ export const LessonTile: React.FC<LessonTileProps> = ({
           </button>
         );
       case "in-progress":
-        return <button className="btn btn-primary">{global.continue || "Continue"}</button>;
+        return (
+          <button className="btn btn-primary">
+            {global.continue || "Continue"}
+          </button>
+        );
       case "not-started":
-        return <button className="btn btn-secondary">{global.start_now || "Start Now"}</button>;
+        return (
+          <button className="btn btn-secondary">
+            {global.start_now || "Start Now"}
+          </button>
+        );
       default:
         return null;
     }
@@ -63,7 +67,12 @@ export const LessonTile: React.FC<LessonTileProps> = ({
       <div className="grid grid-cols-2 gap-1 w-full">
         {/* Title and Time Estimate */}
         <div className="order-1 col-span-2 md:col-span-1 flex flex-col gap-2">
-          <p>{global.time_estimate}: {time}</p>
+          {time && (
+            <p>
+              {global.time_estimate || "Time Estimate"}: {time}
+            </p>
+          )}
+
           {typeof title === "string" ? (
             <p className="body-large">{title}</p>
           ) : (
