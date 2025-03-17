@@ -2,27 +2,45 @@
 import { useModuleFilter } from "@/providers/ModuleFilterProvider";
 import { PrismicLink, SliceZone } from "@prismicio/react";
 import React from "react";
-import { Container, LessonTile, Loading, Section } from "@/components";
+import {
+  Container,
+  LessonTile,
+  Loading,
+  ModuleToLessonButton,
+  Section,
+} from "@/components";
 import { TabGroup, Tab, TabList, TabPanel, TabPanels } from "@headlessui/react";
 import { components } from "@/slices";
 import { GlobalsDocumentData } from "../../prismicio-types";
+import { findProgressStatus } from "@/utils";
 
 interface ActiveModuleProps {
   global: GlobalsDocumentData;
 }
 
 const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
-  const { activeModule, activeLessons, isLoading } = useModuleFilter();
+  const { activeModule, activeLessons, isLoading, incompleteLesson } =
+    useModuleFilter();
 
   return (
-    <div className="bg-white flex items-center justify-center">
+    <div className="bg-white flex items-center justify-center flex-col w-full">
       {isLoading ? (
         <Loading text={global.loading} />
       ) : (
         <>
+          <div className="self-start">
+            <ModuleToLessonButton
+              buttonState={findProgressStatus({
+                progressPercentage: activeModule?.progressPercentage || 0,
+              })}
+              incompleteLessonUrl={incompleteLesson?.url}
+              firstLessonUrl={activeLessons[0]?.url}
+            />
+          </div>
+
           {/* Tabs */}
-          <TabGroup className="flex flex-col mb-7">
-            <TabList className="grid grid-cols-3 border-b-[1px]">
+          <TabGroup className="flex flex-col mb-7 w-full">
+            <TabList className="grid grid-cols-3 border-b-[1px] w-full">
               <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none">
                 {global.overview || "Overview"}
               </Tab>
@@ -33,9 +51,9 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
                 {global.faq || "FAQ"}
               </Tab>
             </TabList>
-            <TabPanels>
+            <TabPanels className="w-full">
               {/* Overview Tab */}
-              <TabPanel className="focus focus:rounded-2xl overflow-hidden">
+              <TabPanel className="focus focus:rounded-2xl overflow-hidden w-full">
                 <div className="flex flex-col">
                   <SliceZone
                     slices={activeModule?.data.slices}
@@ -67,7 +85,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
               </TabPanel>
 
               {/* Resources Tab */}
-              <TabPanel className="focus focus:rounded-2xl overflow-hidden">
+              <TabPanel className="focus focus:rounded-2xl overflow-hidden w-full">
                 <SliceZone
                   slices={activeModule?.data.slices1}
                   components={components}
@@ -76,7 +94,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
               </TabPanel>
 
               {/* FAQ Tab */}
-              <TabPanel className="focus focus:rounded-2xl overflow-hidden">
+              <TabPanel className="focus focus:rounded-2xl overflow-hidden w-full">
                 <SliceZone
                   slices={activeModule?.data.slices2}
                   components={components}

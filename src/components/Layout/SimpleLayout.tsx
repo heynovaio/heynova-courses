@@ -12,6 +12,7 @@ import { AudioButton } from "../Buttons/AudioButton";
 import { PrintButton } from "../Buttons/PrintButton";
 import { useModuleFilter } from "@/providers/ModuleFilterProvider";
 import { useLesson } from "@/providers/LessonProvider";
+import Link from "next/link";
 
 interface SimpleLayoutProps {
   children: React.ReactNode;
@@ -63,6 +64,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
                   // TODO: Add label to Prismic
                   <LessonTitleBox title={`Modules: ${title}`} progress={34} />
                 )}
+                {/* Print and Audio Button */}
                 <div className="px-6 bg-white">
                   {isLessonPage && (
                     <div className="bg-white flex flex-row gap-2 p-4">
