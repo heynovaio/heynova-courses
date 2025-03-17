@@ -74,7 +74,6 @@
     }
   }
 
-
   .btn {
     @apply inline-block
       rounded-xl 
@@ -149,8 +148,12 @@
 @layer components {
   /* Module + Lesson Tile Styling */
 
-  .module-tile.open {
+  .module-tile.open:not(.completed) {
     @apply shadow-primary-shadow;
+
+    &:focus {
+      @apply outline-none focus:ring-0;
+    }
   }
 
   .module-tile.completed {
@@ -173,18 +176,6 @@
     }
   }
 
-  .module-tile.completed .progress-bar {
-    @apply bg-primary;
-  }
-
-  .module-tile.in-progress .progress-bar {
-    @apply bg-secondary;
-  }
-
-  .module-tile.not-started .progress-bar {
-    @apply bg-red;
-  }
-
   /* LessonList Dropdown */
   .focus-dropdown {
     @apply bg-primary
@@ -193,9 +184,6 @@
       rounded-r-2xl
       ring-focus ring-2 ring-inset;
   }
-
-
-
 
   /* Footer Styling */
   .footer-header {
@@ -206,7 +194,7 @@
   .module-tab {
     @apply data-[selected]:bg-light-blue data-[selected]:border data-[selected]:border-b-0
     py-3 rounded-t-3xl;
-    
+
     &:hover {
       @apply border border-b-0;
     }
