@@ -18,6 +18,8 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
   const { filter, setFilter, filteredModules, setActiveModule, activeModule } =
     useModuleFilter();
 
+  console.log("Filtered Modules", filteredModules);
+
   return (
     <div className="flex gap-10 flex-col" data-test-id="modules-list">
       {/* Filter List */}
