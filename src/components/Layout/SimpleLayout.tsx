@@ -63,7 +63,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
             <main
               className={`main-content ${contentWidth} rounded-[40px] overflow-hidden print:w-full bg-white`}
             >
-              {!isLoading && (
+              {(isLessonPage || !isLoading) && (
                 // TODO: Add label to Prismic
                 <LessonTitleBox title={`Modules: ${title}`} progress={34} />
               )}
