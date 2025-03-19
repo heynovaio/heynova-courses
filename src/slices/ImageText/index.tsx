@@ -18,6 +18,8 @@ const ImageText = ({ slice }: ImageTextProps): JSX.Element => {
     ? "md:flex-row"
     : "md:flex-row-reverse";
 
+  const imageExists = slice.primary?.image?.url;
+
   return (
     <Section
       data-slice-type={slice.slice_type}
@@ -26,7 +28,7 @@ const ImageText = ({ slice }: ImageTextProps): JSX.Element => {
     >
       <Container>
         <div
-          className={`flex items-center justify-end md:gap-14 gap-10 flex-col-reverse ${imageLeft}`}
+          className={`flex flex-col-reverse ${imageExists && `${imageLeft} md:gap-14 gap-10 items-center justify-center`}`}
         >
           <ContentBox
             title={slice.primary.title}
@@ -53,10 +55,15 @@ const ImageText = ({ slice }: ImageTextProps): JSX.Element => {
                       </PrismicNextLink>
                     )
                 )}
-              </div>
+              </div>,
             ]}
-            width="standard"
-            containerClassName="w-full md:w-1/2 gap-7"
+            width="full"
+            containerClassName={`${
+              imageExists
+                ? "w-full md:w-1/2 gap-7 text-center md:text-start items-center justify-center"
+                : "w-full items-center justify-center"
+            }
+          `}
           />
           <ResponsiveImage
             image={slice.primary.image}
