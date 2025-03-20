@@ -37,6 +37,14 @@
     @apply font-body;
   }
 
+  .underlined-link {
+    @apply underline underline-offset-4 hover:text-focus;
+  }
+
+  .underlined-link-dark {
+    @apply underline underline-offset-2 hover:text-secondary;
+  }
+
   .btn:disabled {
     opacity: 0.5;
   }
@@ -50,7 +58,7 @@
       rounded-xl;
   }
 
-  .focus:focus {
+  .focus:focus, a:focus {
     @apply ring-2
       outline -outline-offset-1 outline-2 outline-focus
       ring-focus
@@ -96,7 +104,7 @@
       @apply bg-primary;
       border-radius: 25px;
     }
-}
+  }
 
   .btn-primary {
     @apply text-center

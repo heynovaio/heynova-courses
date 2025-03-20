@@ -96,6 +96,8 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         contentWidth={"w-full md:w-3/4"}
         audioButton={page.data.audio_button}
         moduleTitle={lessonModule?.data.title || "Lesson Module"}
+        lessonTitle={page.data.meta_title || "Lesson"}
+        moduleUid={lessonModule.uid}
       >
         <LessonHero page={page.data} />
         <SliceZone

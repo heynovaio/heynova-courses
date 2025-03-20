@@ -1,13 +1,13 @@
 import { ResponsiveImage } from "@/components";
 import { PrismicNextLink } from "@prismicio/next";
-import { JSXMapSerializer, PrismicImage } from "@prismicio/react";
+import { JSXMapSerializer } from "@prismicio/react";
 
 export const components: JSXMapSerializer = {
   hyperlink: ({ node, children }) => {
     return (
       <PrismicNextLink
         field={node.data}
-        className="underline underline-offset-4 hover:text-focus"
+        className="underlined-link"
       >
         {children}
       </PrismicNextLink>
