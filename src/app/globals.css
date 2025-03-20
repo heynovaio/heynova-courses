@@ -37,6 +37,14 @@
     @apply font-body;
   }
 
+  .underlined-link {
+    @apply underline underline-offset-4 hover:text-focus;
+  }
+
+  .underlined-link-dark {
+    @apply underline underline-offset-2 hover:text-secondary;
+  }
+
   .btn:disabled {
     opacity: 0.5;
   }
@@ -50,7 +58,7 @@
       rounded-xl;
   }
 
-  .focus:focus {
+  .focus:focus, a:focus {
     @apply ring-2
       outline -outline-offset-1 outline-2 outline-focus
       ring-focus
@@ -76,10 +84,14 @@
 
   .btn {
     @apply inline-block
-      rounded-xl 
       px-8 py-3
       relative
       print:hidden;
+
+    border-radius: 12px;
+    transition-property: background-color, border-radius;
+    transition-duration: 0.2s, 0.2s;
+    transition-timing-function: linear, ease-in-out;
 
     &:focus {
       @apply ring-2
@@ -89,7 +101,8 @@
     }
 
     &:hover {
-      @apply bg-primary transition duration-500;
+      @apply bg-primary;
+      border-radius: 25px;
     }
   }
 

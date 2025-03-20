@@ -81,7 +81,7 @@ export const LessonList = ({ context }: LessonListProps) => {
                         isActive ? "text-black font-semibold" : "text-gray-600"
                       }`}
                     >
-                      {item.data.title || item.uid || `Lesson ${index + 1}`}
+                      {item.data.meta_title || item.uid || `Lesson ${index + 1}`}
                     </p>
                   </div>
 

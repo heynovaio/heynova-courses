@@ -22,6 +22,8 @@ interface SimpleLayoutProps {
   contentWidth?: String;
   audioButton?: boolean;
   moduleTitle?: string;
+  lessonTitle?: string;
+  moduleUid?: string;
 }
 
 const SimpleLayout: React.FC<SimpleLayoutProps> = ({
@@ -33,6 +35,8 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   contentWidth = "md:w-3/4",
   audioButton = false,
   moduleTitle = "Unknown",
+  lessonTitle,
+  moduleUid, // Comes from lesson page
 }) => {
   const { activeModule, isLoading } = useModuleFilter();
 
@@ -50,7 +54,11 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
       <Container>
         <div className="py-5 pb-24 flex flex-col gap-5">
           <header>
-            <Breadcrumb />
+            <Breadcrumb
+              moduleTitle={title}
+              lessonTitle={lessonTitle}
+              moduleUid={activeModule?.uid || moduleUid}
+            />
           </header>
           <div className="flex flex-col md:flex-row gap-8">
             <aside className="sidebar flex-1 flex flex-col gap-8 print:hidden">
