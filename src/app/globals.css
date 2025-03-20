@@ -58,6 +58,10 @@
       rounded-xl;
   }
 
+  a {
+    @apply p-1;
+  }
+
   .focus:focus, a:focus {
     @apply ring-2
       outline -outline-offset-1 outline-2 outline-focus

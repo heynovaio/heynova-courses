@@ -73,7 +73,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
                           <PrismicLink
                             document={lesson}
                             key={lesson.uid}
-                            className="w-full"
+                            className="w-full !p-0 rounded-2xl"
                           >
                             <LessonTile
                               key={lesson.uid}
