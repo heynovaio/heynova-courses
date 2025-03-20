@@ -1,5 +1,6 @@
+import { ResponsiveImage } from "@/components";
 import { PrismicNextLink } from "@prismicio/next";
-import { JSXMapSerializer } from "@prismicio/react";
+import { JSXMapSerializer, PrismicImage } from "@prismicio/react";
 
 export const components: JSXMapSerializer = {
   hyperlink: ({ node, children }) => {
@@ -21,4 +22,9 @@ export const components: JSXMapSerializer = {
   oListItem: ({ children }) => <li>{children}</li>,
   list: ({ children }) => <ul>{children}</ul>,
   oList: ({ children }) => <ol>{children}</ol>,
+  image: ({ node }) => {
+    return (
+      <ResponsiveImage containerClassName="max-w-[500px] mx-auto" image={node} />
+    );
+  },
 };
