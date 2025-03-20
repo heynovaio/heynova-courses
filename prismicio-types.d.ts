@@ -663,7 +663,12 @@ interface MenusDocumentData {
 export type MenusDocument<Lang extends string = string> =
   prismic.PrismicDocumentWithoutUID<Simplify<MenusDocumentData>, "menus", Lang>;
 
-type ModuleDocumentDataSlicesSlice = RichTextSlice;
+type ModuleDocumentDataSlicesSlice =
+  | NumberListSlice
+  | ImageTextSlice
+  | AccordionSlice
+  | CallToActionSlice
+  | RichTextSlice;
 
 type ModuleDocumentDataSlices1Slice =
   | NumberListSlice
