@@ -3,8 +3,8 @@ import { ResponsiveImage } from "../ResponsiveImage/ResponsiveImage";
 import Link from "next/link";
 
 interface TitleBoxProps {
-  title: string;
-  subtitle: string;
+  title: string | undefined;
+  subtitle: string | undefined;
   image?: ImageField;
 }
 
@@ -14,12 +14,12 @@ export const TitleBox: React.FC<TitleBoxProps> = ({
   image = undefined,
 }) => {
   return (
-    <div className="flex row gap-3 print:hidden">
+    <div className="flex row gap-3 print:hidden items-center">
       <Link href="/" aria-label="Homepage">
-        <ResponsiveImage image={image} imageHeightClassName="h-[90px]" />
+        <ResponsiveImage image={image} containerClassName="h-full w-full rounded-xl" imageHeightClassName="basis"/>
       </Link>
       <div>
-        <p>{subtitle}</p>
+        <p className="font-bold">{subtitle}</p>
         <h1>{title}</h1>
       </div>
     </div>

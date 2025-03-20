@@ -63,8 +63,8 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
           <div className="flex flex-col md:flex-row gap-8">
             <aside className="sidebar flex-1 flex flex-col gap-8 print:hidden">
               <TitleBox
-                title="Title"
-                subtitle="Subtitle"
+                title={isLessonPage ? "Lessons" : "Modules"}
+                subtitle={isLessonPage ? lessonTitle : "Teacher Orientation"}
                 image={global.site_logo}
               />
               {sidebar}
