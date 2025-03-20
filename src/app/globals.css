@@ -76,10 +76,14 @@
 
   .btn {
     @apply inline-block
-      rounded-xl 
       px-8 py-3
       relative
       print:hidden;
+
+    border-radius: 12px;
+    transition-property: background-color, border-radius;
+    transition-duration: 0.2s, 0.2s;
+    transition-timing-function: linear, ease-in-out;
 
     &:focus {
       @apply ring-2
@@ -89,9 +93,10 @@
     }
 
     &:hover {
-      @apply bg-primary transition duration-500;
+      @apply bg-primary;
+      border-radius: 25px;
     }
-  }
+}
 
   .btn-primary {
     @apply text-center
