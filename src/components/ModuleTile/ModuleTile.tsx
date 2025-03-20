@@ -55,17 +55,19 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
 
       {/* Image */}
       {image && (
-        <ResponsiveImage
-          image={image}
-          imageHeightClassName="max-w-[134px] w-full h-full"
-          containerClassName="rounded-2xl aspect-square"
-        />
+        <div className="w-[125px] flex-shrink-0 self-center">
+          <ResponsiveImage
+            image={image}
+            imageHeightClassName="w-full h-full"
+            containerClassName="rounded-2xl aspect-square"
+          />
+        </div>
       )}
 
       {/* Details */}
       <div className="flex flex-col w-full gap-2">
         {typeof title === "string" ? (
-          <h3 className="mb-0">{title}</h3>
+          <h3 className="mb-0 leading-[21px]">{title}</h3>
         ) : (
           <PrismicRichText field={title} />
         )}

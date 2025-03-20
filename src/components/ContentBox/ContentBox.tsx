@@ -40,7 +40,7 @@ export const ContentBox: React.FC<ContentBoxProps> = ({
         ) : (
           <PrismicRichText field={title} />
         )}
-        <div>{content}</div>
+        {content && <div>{content}</div>}
       </div>
       {buttons && buttons.length > 0 && <div>{buttons}</div>}
       {children}

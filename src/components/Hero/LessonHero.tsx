@@ -19,12 +19,14 @@ export const LessonHero = ({ page }: LessonHero) => {
     <Section data-testid="lesson-hero">
       <Container>
         <div
-          className={`flex flex-col-reverse ${imageExists && `${imageLeft} md:gap-14 gap-10 items-center justify-center`}`}
+          className={`flex flex-col-reverse ${imageExists && `${imageLeft} md:gap-14 gap-10 items-center`}`}
         >
           <ContentBox
             title={page?.title || ""}
             content={
-              <PrismicRichText field={page?.body} components={components} />
+              page?.body && (
+                <PrismicRichText field={page?.body} components={components} />
+              )
             }
             buttons={[
               <div
@@ -51,7 +53,7 @@ export const LessonHero = ({ page }: LessonHero) => {
             containerClassName={`${
               imageExists
                 ? "w-full md:w-1/2 gap-7 text-center md:text-start items-center justify-center"
-                : "w-full items-center justify-center"
+                : "w-full"
             }
           `}
           />
