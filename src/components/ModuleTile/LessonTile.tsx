@@ -8,7 +8,7 @@ export interface LessonTileProps {
   title?: string | RichTextField | KeyTextField;
   content?: string | RichTextField | KeyTextField;
   time?: KeyTextField;
-  status?: "completed" | "in-progress" | "not-started";
+  status?: "completed" | "in-progress" | "not-started" | undefined;
   open?: boolean;
   image?: ImageField;
   global: GlobalsDocumentData;
@@ -47,7 +47,7 @@ export const LessonTile: React.FC<LessonTileProps> = ({
           </button>
         );
       default:
-        return null;
+        return undefined;
     }
   };
 

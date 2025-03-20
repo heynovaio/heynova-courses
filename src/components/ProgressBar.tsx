@@ -1,7 +1,7 @@
 import { getColor } from "@/utils/getColor";
 
 interface ProgressBarProps {
-  progress: number;
+  progress: number | undefined;
   progressLabel?: boolean;
   border?: boolean;
 }
