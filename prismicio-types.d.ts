@@ -440,6 +440,7 @@ export type GlobalsDocument<Lang extends string = string> =
   >;
 
 type LessonPageDocumentDataSlicesSlice =
+  | DownloadsLinkSlice
   | TableOfContentsSlice
   | RichTextSlice
   | CallToActionSlice
@@ -664,6 +665,7 @@ export type MenusDocument<Lang extends string = string> =
   prismic.PrismicDocumentWithoutUID<Simplify<MenusDocumentData>, "menus", Lang>;
 
 type ModuleDocumentDataSlicesSlice =
+  | DownloadsLinkSlice
   | NumberListSlice
   | ImageTextSlice
   | AccordionSlice
@@ -671,6 +673,7 @@ type ModuleDocumentDataSlicesSlice =
   | RichTextSlice;
 
 type ModuleDocumentDataSlices1Slice =
+  | DownloadsLinkSlice
   | NumberListSlice
   | TableOfContentsSlice
   | ImageTextSlice
@@ -679,6 +682,7 @@ type ModuleDocumentDataSlices1Slice =
   | AccordionSlice;
 
 type ModuleDocumentDataSlices2Slice =
+  | DownloadsLinkSlice
   | ImageTextSlice
   | RichTextSlice
   | AccordionSlice;
@@ -1266,6 +1270,73 @@ type CallToActionSliceVariation = CallToActionSliceDefault;
 export type CallToActionSlice = prismic.SharedSlice<
   "call_to_action",
   CallToActionSliceVariation
+>;
+
+/**
+ * Primary content in *DownloadsLink → Default → Primary*
+ */
+export interface DownloadsLinkSliceDefaultPrimary {
+  /**
+   * Title field in *DownloadsLink → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: downloads_link.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Body field in *DownloadsLink → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: downloads_link.default.primary.body
+   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   */
+  body: prismic.RichTextField;
+
+  /**
+   * PDF Upload field in *DownloadsLink → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: downloads_link.default.primary.pdf_upload
+   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   */
+  pdf_upload: prismic.Repeatable<
+    prismic.LinkField<string, string, unknown, prismic.FieldState, never>
+  >;
+}
+
+/**
+ * Default variation for DownloadsLink Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type DownloadsLinkSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<DownloadsLinkSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *DownloadsLink*
+ */
+type DownloadsLinkSliceVariation = DownloadsLinkSliceDefault;
+
+/**
+ * DownloadsLink Shared Slice
+ *
+ * - **API ID**: `downloads_link`
+ * - **Description**: DownloadsLink
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type DownloadsLinkSlice = prismic.SharedSlice<
+  "downloads_link",
+  DownloadsLinkSliceVariation
 >;
 
 /**
@@ -3037,6 +3108,10 @@ declare module "@prismicio/client" {
       CallToActionSliceDefaultPrimary,
       CallToActionSliceVariation,
       CallToActionSliceDefault,
+      DownloadsLinkSlice,
+      DownloadsLinkSliceDefaultPrimary,
+      DownloadsLinkSliceVariation,
+      DownloadsLinkSliceDefault,
       ImageTextSlice,
       ImageTextSliceDefaultPrimary,
       ImageTextSliceVariation,

@@ -49,6 +49,9 @@
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
+            "downloads_link": {
+              "type": "SharedSlice"
+            },
             "number_list": {
               "type": "SharedSlice"
             },
@@ -74,6 +77,9 @@
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
+            "downloads_link": {
+              "type": "SharedSlice"
+            },
             "number_list": {
               "type": "SharedSlice"
             },
@@ -102,6 +108,9 @@
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
+            "downloads_link": {
+              "type": "SharedSlice"
+            },
             "image_text": {
               "type": "SharedSlice"
             },
