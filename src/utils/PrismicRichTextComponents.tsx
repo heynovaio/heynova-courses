@@ -5,10 +5,7 @@ import { JSXMapSerializer } from "@prismicio/react";
 export const components: JSXMapSerializer = {
   hyperlink: ({ node, children }) => {
     return (
-      <PrismicNextLink
-        field={node.data}
-        className="underlined-link"
-      >
+      <PrismicNextLink field={node.data} className="underlined-link">
         {children}
       </PrismicNextLink>
     );
@@ -22,9 +19,26 @@ export const components: JSXMapSerializer = {
   oListItem: ({ children }) => <li>{children}</li>,
   list: ({ children }) => <ul>{children}</ul>,
   oList: ({ children }) => <ol>{children}</ol>,
+  // Image returns an Image or a linked Image
   image: ({ node }) => {
-    return (
-      <ResponsiveImage containerClassName="max-w-[500px] mx-auto" image={node} />
+    const imageElement = (
+      <ResponsiveImage
+        containerClassName="max-w-[500px] mx-auto"
+        image={node}
+      />
     );
+
+    if (node.linkTo) {
+      return (
+        <PrismicNextLink
+          field={node.linkTo}
+          className="flex flex-col justify-center items-center hover:outline hover:outline-primary rounded-2xl"
+        >
+          {imageElement}
+        </PrismicNextLink>
+      );
+    }
+
+    return imageElement;
   },
 };
