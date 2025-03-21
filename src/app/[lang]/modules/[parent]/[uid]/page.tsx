@@ -49,7 +49,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
 
   const lessonModule = page.data
     .module as prismic.FilledContentRelationshipField & {
-    data: { title: string };
+    data: { title: string | undefined };
   };
 
   const lessons = await client.getAllByType("lesson_page", {
@@ -84,6 +84,8 @@ export default async function Page({ params }: { params: Promise<Params> }) {
     lessonUid: page.uid,
   }));
 
+  console.log("Lesson Module: ", lessonModule);
+
   return (
     <LessonProvider activeLesson={page} lessons={lessons}>
       <SimpleLayout
@@ -93,7 +95,9 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         isLessonPage
         contentWidth={"w-full md:w-3/4"}
         audioButton={page.data.audio_button}
-        moduleTitle={lessonModule?.data.title}
+        moduleTitle={lessonModule?.data.title || "Lesson Module"}
+        lessonTitle={page.data.meta_title || "Lesson"}
+        moduleUid={lessonModule.uid}
       >
         <LessonHero page={page.data} />
         <SliceZone

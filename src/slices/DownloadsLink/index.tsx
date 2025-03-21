@@ -1,0 +1,57 @@
+import { FC } from "react";
+import { Content } from "@prismicio/client";
+import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
+import { Container, ContentBox, Section } from "@/components";
+import { PrismicNextLink } from "@prismicio/next";
+import { components } from "@/utils";
+import { FaExternalLinkAlt } from "react-icons/fa";
+
+/**
+ * Props for `DownloadsLink`.
+ */
+export type DownloadsLinkProps =
+  SliceComponentProps<Content.DownloadsLinkSlice>;
+
+/**
+ * Component for "DownloadsLink" Slices.
+ */
+const DownloadsLink: FC<DownloadsLinkProps> = ({ slice }) => {
+  return (
+    <Section
+      data-slice-type={slice.slice_type}
+      data-slice-variation={slice.variation}
+    >
+      <Container>
+        <ContentBox
+          title={slice.primary.title}
+          content={
+            <PrismicRichText
+              field={slice.primary.body}
+              components={components}
+            />
+          }
+          width="full"
+          containerClassName="w-full items-center justify-center"
+        />
+        <ul>
+          {slice.primary.pdf_upload.map(
+            (item, index) =>
+              item.text && (
+                <li key={index}>
+                  <PrismicNextLink
+                    field={item}
+                    className="underlined-link flex flex-row gap-2 items-center text-wrap"
+                  >
+                    {item.text}
+                    <FaExternalLinkAlt />
+                  </PrismicNextLink>
+                </li>
+              )
+          )}
+        </ul>
+      </Container>
+    </Section>
+  );
+};
+
+export default DownloadsLink;

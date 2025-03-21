@@ -93,6 +93,9 @@
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
+            "downloads_link": {
+              "type": "SharedSlice"
+            },
             "table_of_contents": {
               "type": "SharedSlice"
             },

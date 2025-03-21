@@ -12,9 +12,9 @@ import { GlobalsDocumentData } from "../../../prismicio-types";
 
 export interface ModuleTileProps {
   title?: string | RichTextField | KeyTextField;
-  time?: number | NumberField;
+  time?: number | NumberField | String;
   status?: "not-started" | "in-progress" | "completed";
-  progress?: number;
+  progress?: number | undefined;
   open?: boolean;
   image?: ImageField;
   onClick?: () => void;
@@ -23,8 +23,8 @@ export interface ModuleTileProps {
 
 export const ModuleTile: React.FC<ModuleTileProps> = ({
   title = "Module Title",
-  time = "2",
-  progress = "50",
+  time = "None",
+  progress = 0,
   open = false,
   image,
   onClick,
@@ -55,23 +55,27 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
 
       {/* Image */}
       {image && (
-        <ResponsiveImage
-          image={image}
-          imageHeightClassName="max-w-[134px] w-full h-full"
-          containerClassName="rounded-2xl aspect-square"
-        />
+        <div className="w-[125px] flex-shrink-0 self-center">
+          <ResponsiveImage
+            image={image}
+            imageHeightClassName="w-full h-full"
+            containerClassName="rounded-2xl aspect-square"
+          />
+        </div>
       )}
 
       {/* Details */}
       <div className="flex flex-col w-full gap-2">
         {typeof title === "string" ? (
-          <h3 className="mb-0">{title}</h3>
+          <h3 className="mb-0 leading-[21px]">{title}</h3>
         ) : (
           <PrismicRichText field={title} />
         )}
-        <p>{global.time_estimate || "Time Estimate"}: {time}</p>
+        <p>
+          {global.time_estimate || "Time Estimate"}: {time}
+        </p>
         {/* Progress Bar */}
-        <ProgressBar progress={25} />
+        <ProgressBar progress={progress} />
       </div>
     </button>
   );

@@ -28,7 +28,7 @@ export const DefaultHero = ({
     <Section backgroundColor={page?.background_color}>
       <Container>
         <div
-          className={`min-h-[600px] flex items-center justify-center md:gap-14 gap-10 flex-col-reverse ${imageExists ? imageLeft : "text-center"}`}
+          className={`min-h-[600px] items-center justify-center flex flex-col-reverse ${imageExists && `${imageLeft} md:gap-14 gap-10`}`}
         >
           <ContentBox
             title={page?.title || ""}
@@ -72,13 +72,14 @@ export const DefaultHero = ({
                   )}
               </div>,
             ]}
-            width="standard"
-            containerClassName={`text-center md:text-start ${
+            width="full"
+            containerClassName={`${
               imageExists
-                ? "w-full md:w-1/2 gap-7"
+                ? "w-full md:w-1/2 gap-7 text-center md:text-start items-center justify-center"
                 : "w-full items-center justify-center"
             }
           `}
+            titleGap="gap-2"
           />
           {imageExists && (
             <ResponsiveImage

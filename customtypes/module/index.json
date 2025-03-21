@@ -49,6 +49,21 @@
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
+            "downloads_link": {
+              "type": "SharedSlice"
+            },
+            "number_list": {
+              "type": "SharedSlice"
+            },
+            "image_text": {
+              "type": "SharedSlice"
+            },
+            "accordion": {
+              "type": "SharedSlice"
+            },
+            "call_to_action": {
+              "type": "SharedSlice"
+            },
             "rich_text": {
               "type": "SharedSlice"
             }
@@ -62,6 +77,9 @@
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
+            "downloads_link": {
+              "type": "SharedSlice"
+            },
             "number_list": {
               "type": "SharedSlice"
             },
@@ -90,6 +108,9 @@
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
+            "downloads_link": {
+              "type": "SharedSlice"
+            },
             "image_text": {
               "type": "SharedSlice"
             },

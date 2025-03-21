@@ -2,7 +2,7 @@ import { ProgressBar } from "../ProgressBar";
 
 interface LessonTitleBoxProps {
   title: string;
-  progress: number;
+  progress: number | undefined;
 }
 
 export const LessonTitleBox: React.FC<LessonTitleBoxProps> = ({

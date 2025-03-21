@@ -16,15 +16,17 @@ export const LessonHero = ({ page }: LessonHero) => {
   const imageExists = page?.image?.url;
 
   return (
-    <Section>
+    <Section data-testid="lesson-hero">
       <Container>
         <div
-          className={`flex items-center justify-center md:gap-14 gap-10 flex-col-reverse ${imageExists ? imageLeft : "text-center"}`}
+          className={`flex flex-col-reverse ${imageExists && `${imageLeft} md:gap-14 gap-10 items-center`}`}
         >
           <ContentBox
             title={page?.title || ""}
             content={
-              <PrismicRichText field={page?.body} components={components} />
+              page?.body && (
+                <PrismicRichText field={page?.body} components={components} />
+              )
             }
             buttons={[
               <div
@@ -47,11 +49,11 @@ export const LessonHero = ({ page }: LessonHero) => {
                   )}
               </div>,
             ]}
-            width="standard"
-            containerClassName={`text-center md:text-start ${
+            width="full"
+            containerClassName={`${
               imageExists
-                ? "w-full md:w-1/2 gap-7"
-                : "w-full items-center justify-center"
+                ? "w-full md:w-1/2 gap-7 text-center md:text-start items-center justify-center"
+                : "w-full"
             }
           `}
           />

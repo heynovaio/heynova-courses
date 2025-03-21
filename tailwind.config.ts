@@ -18,7 +18,7 @@ module.exports = {
       light: "400",
       normal: "500",
       bold: "700",
-      extrabold: "900",
+      black: "800",
     },
     fontSize: {
       sm: "0.88rem",

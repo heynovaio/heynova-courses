@@ -58,8 +58,8 @@
           "type": "Boolean",
           "config": {
             "label": "Image Side",
-            "placeholder_false": "Right",
-            "placeholder_true": "Left",
+            "placeholder_false": "Left",
+            "placeholder_true": "Right",
             "default_value": true
           }
         },
