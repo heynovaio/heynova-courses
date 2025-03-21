@@ -6,6 +6,7 @@ import { FaCheck, FaChevronUp } from "react-icons/fa";
 import { useActiveAnchor } from "@/hooks/useActiveAnchor";
 import Link from "next/link";
 import { FilledContentRelationshipField } from "@prismicio/client";
+import { Loading } from "../Loading/Loading";
 
 export interface LessonListProps {
   context: {
@@ -16,7 +17,7 @@ export interface LessonListProps {
 
 export const LessonList = ({ context }: LessonListProps) => {
   const { anchorIds } = context;
-  const { activeLesson, lessons } = useLesson();
+  const { activeLesson, lessons, isLoading } = useLesson();
   const [openDropdowns, setOpenDropdowns] = useState<Set<string>>(new Set());
   const activeAnchor = useActiveAnchor(anchorIds);
 
@@ -49,7 +50,9 @@ export const LessonList = ({ context }: LessonListProps) => {
           </Link>
         </div>
         <ul className="flex flex-col list-none m-0 px-0 rounded-2xl bg-white shadow-primary-shadow overflow-y-auto">
-          {lessons.map((item, index) => {
+          {isLoading ?
+            <Loading />
+          : lessons.map((item, index) => {
             const activeIndex = lessons.findIndex(
               (lesson) => lesson.uid === activeLesson?.uid
             );

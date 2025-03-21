@@ -1,14 +1,13 @@
 "use client";
-import { PrismicDocument } from "@prismicio/client";
-import { PrismicLink } from "@prismicio/react";
 import Link from "next/link";
+import { Fragment } from "react";
 
 type BreadcrumbLink = {
-  href?: PrismicDocument;
+  href?: string;
   label: string;
 }
 export interface BreadcrumbProps {
-  links: BreadcrumbLink[];
+  links?: BreadcrumbLink[];
 }
 
 export const Breadcrumb = ({
@@ -22,12 +21,12 @@ export const Breadcrumb = ({
       <span> / </span>
       <Link href="/" className="underlined-link-dark"> Teacher Orientation</Link>
       <span> / </span>
-      {links.map((link, index) => (
-        <>
-          <PrismicLink document={link.href
-          } className="underlined-link-dark">{link.label}</PrismicLink>
+      {links?.map((link, index) => (
+        <Fragment key={index}>
+          <Link href={link.href || "#"} className="underlined-link-dark">{link.label}
+          </Link>
           {index < links.length - 1 && <span> / </span>}
-        </>
+          </Fragment>
       ))}  
     </nav>
   );

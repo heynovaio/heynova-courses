@@ -10,6 +10,7 @@ import { LessonList } from "@/components/LessonList/LessonList";
 import { LessonProvider } from "@/providers/LessonProvider";
 import { TableOfContentsSlice } from "../../../../../../prismicio-types";
 import { LessonHero } from "@/components";
+import ActiveLesson from "@/components/ActiveLesson";
 
 type Params = { uid: string; lang: string };
 
@@ -41,7 +42,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const page = await client
     .getByUID("lesson_page", uid, {
       lang,
-      fetchLinks: ["module.title"],
+      fetchLinks: ["module.meta_title"],
     })
     .catch(() => notFound());
 
@@ -50,6 +51,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const lessonModule = page.data
     .module as prismic.FilledContentRelationshipField & {
     data: { title: string | undefined };
+    uid: string;
   };
 
   const lessons = await client.getAllByType("lesson_page", {
@@ -66,6 +68,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
           module {
             ... on module {
               uid
+              title
             }
           }
         }
@@ -90,19 +93,16 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         global={global.data}
         locales={locales}
         sidebar={<LessonList context={{ anchorIds, lang }} />}
-        isLessonPage
-        contentWidth={"w-full md:w-[70%]"}
-        audioButton={page.data.audio_button}
-        moduleTitle={lessonModule?.data.title || "Lesson Module"}
-        lessonTitle={page.data.meta_title || "Lesson"}
-        moduleUid={lessonModule.uid}
+        className={"w-full md:w-[70%]"}
+        title={page.data.meta_title || "Lesson"}
+        subtitle={page.data.meta_description as string}
+        links={[
+          { label: "Modules", href: "/modules" },
+          { label: lessonModule.data?.title || "Lesson Module", href:`/modules/${lessonModule.uid}`},
+          { label: page.data.meta_title || "Lesson" },
+        ]}
       >
-        <LessonHero page={page.data} />
-        <SliceZone
-          slices={page.data.slices}
-          components={components}
-          context={{ lang: "en-ca", anchorIds, global }}
-        />
+        <ActiveLesson global={global.data} />
       </SimpleLayout>
     </LessonProvider>
   );
