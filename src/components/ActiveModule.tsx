@@ -27,6 +27,10 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
     completedLessons,
   } = useModuleFilter();
 
+  const resourcesExist =
+    activeModule?.data.slices1 !== undefined &&
+    activeModule?.data.slices1?.length > 0;
+
   return (
     <div className="bg-white flex items-center justify-center flex-col w-full">
       {isLoading ? (
@@ -45,14 +49,16 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
 
           {/* Tabs */}
           <TabGroup className="flex flex-col mb-7 w-full">
-            <TabList className="grid grid-cols-3 border-b-[1px] w-full">
-              <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none">
+            <TabList className="flex border-b-[1px] w-full">
+              <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none w-full">
                 {global.overview || "Overview"}
               </Tab>
-              <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none">
-                {global.resources || "Resources"}
-              </Tab>
-              <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none">
+              {resourcesExist && (
+                <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none w-full">
+                  {global.resources || "Resources"}
+                </Tab>
+              )}
+              <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none w-full">
                 {global.faq || "FAQ"}
               </Tab>
             </TabList>
@@ -112,8 +118,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
 
               {/* Resources Tab */}
               <TabPanel className="focus focus:rounded-2xl overflow-hidden w-full">
-                {activeModule?.data.slices1 !== undefined &&
-                activeModule?.data.slices1?.length > 0 ? (
+                {resourcesExist ? (
                   <SliceZone
                     slices={activeModule?.data.slices1}
                     components={components}
@@ -131,8 +136,8 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
 
               {/* FAQ Tab */}
               <TabPanel className="focus focus:rounded-2xl overflow-hidden w-full">
-                {activeModule?.data.slices1 !== undefined &&
-                activeModule?.data.slices1?.length > 0 ? (
+                {activeModule?.data.slices2 !== undefined &&
+                activeModule?.data.slices2?.length > 0 ? (
                   <SliceZone
                     slices={activeModule?.data.slices2}
                     components={components}
