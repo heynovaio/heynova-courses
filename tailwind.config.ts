@@ -36,11 +36,11 @@ module.exports = {
       "6xl": "3.815rem",
     },
     lineHeight: {
-      h1: "3.75rem",
-      h2: "3.28rem",
-      h3: "2.25rem",
-      h4: "1.6875rem",
-      p: "1.6875rem",
+      h1: "1.3",
+      h2: "1.3",
+      h3: "1.3",
+      h4: "1.3",
+      p: "1.5",
     },
     extend: {
       colors: {

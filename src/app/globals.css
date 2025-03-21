@@ -34,7 +34,7 @@
   }
   p,
   b {
-    @apply font-body;
+    @apply font-body leading-p;
   }
 
   .underlined-link {
@@ -152,7 +152,7 @@
     display: block;
     list-style: disc outside none;
     margin: 1em 0;
-    padding: 0 0 0 40px;
+    padding: 0 0 0 1.5rem;
     text-align: start;
   }
 
@@ -160,7 +160,49 @@
     list-style-type: decimal;
     text-align: start;
   }
+
+  .contentBox h2,
+  .richtext h2{
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    max-width: 75ch;
+  }
+
+  .contentBox h3,
+  .contentBox h4,
+  .richtext h3,
+  .richtext h4 {
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+    max-width: 75ch;
+  }
+
+  .contentBox p,
+  .richtext p {
+    margin-bottom: 1.5rem;
+    max-width: 75ch;
+  }
+
+  .contentBox a,
+  .richtext a {
+    @apply underline underline-offset-4 hover:text-focus;
+  }
+
+  .contentBox ul,
+  .richtext ul,
+  .richtext ol,
+  .contentBox ol {
+    margin-bottom: 1.5rem;
+    margin-top: .5rem;
+  }
+  .richtext li,
+  .contentBox li {
+    margin-bottom: .5rem;
+    max-width: 75ch;
+  }
+
 }
+
 
 @layer components {
   /* Module + Lesson Tile Styling */
