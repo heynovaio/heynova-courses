@@ -31,6 +31,10 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
     activeModule?.data.slices1 !== undefined &&
     activeModule?.data.slices1?.length > 0;
 
+  const FAQExist =
+    activeModule?.data.slices2 !== undefined &&
+    activeModule?.data.slices2?.length > 0;
+
   return (
     <div className="bg-white flex items-center justify-center flex-col w-full">
       {isLoading ? (
@@ -58,9 +62,11 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
                   {global.resources || "Resources"}
                 </Tab>
               )}
-              <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none w-full">
-                {global.faq || "FAQ"}
-              </Tab>
+              {FAQExist && (
+                <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none w-full">
+                  {global.faq || "FAQ"}
+                </Tab>
+              )}
             </TabList>
             <TabPanels className="w-full">
               {/* Overview Tab */}
@@ -117,41 +123,26 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
               </TabPanel>
 
               {/* Resources Tab */}
-              <TabPanel className="focus focus:rounded-2xl overflow-hidden w-full">
-                {resourcesExist ? (
+              {resourcesExist && (
+                <TabPanel className="focus focus:rounded-2xl overflow-hidden w-full">
                   <SliceZone
                     slices={activeModule?.data.slices1}
                     components={components}
                     context={{ lang: "en-ca" }}
                   />
-                ) : (
-                  // TODO: Add label to Prismic.
-                  <Section>
-                    <Container>
-                      <p>No resources available.</p>
-                    </Container>
-                  </Section>
-                )}
-              </TabPanel>
+                </TabPanel>
+              )}
 
               {/* FAQ Tab */}
-              <TabPanel className="focus focus:rounded-2xl overflow-hidden w-full">
-                {activeModule?.data.slices2 !== undefined &&
-                activeModule?.data.slices2?.length > 0 ? (
+              {FAQExist && (
+                <TabPanel className="focus focus:rounded-2xl overflow-hidden w-full">
                   <SliceZone
                     slices={activeModule?.data.slices2}
                     components={components}
                     context={{ lang: "en-ca" }}
                   />
-                ) : (
-                  // TODO: Add label to Prismic.
-                  <Section>
-                    <Container>
-                      <p>No FAQs available.</p>
-                    </Container>
-                  </Section>
-                )}
-              </TabPanel>
+                </TabPanel>
+              )}
             </TabPanels>
           </TabGroup>
         </>
