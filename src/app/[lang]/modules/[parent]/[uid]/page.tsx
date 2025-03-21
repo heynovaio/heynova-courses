@@ -25,7 +25,7 @@ export async function generateMetadata({
     .catch(() => notFound());
 
   return {
-    title: "page",
+    title: page.data.meta_title || "Lessons | Teacher Orientation",
     description: page.data.meta_description,
     openGraph: {
       title: page.data.meta_title ?? undefined,
@@ -83,8 +83,6 @@ export default async function Page({ params }: { params: Promise<Params> }) {
     label: slice.primary?.anchor_id || "",
     lessonUid: page.uid,
   }));
-
-  console.log("Lesson Module: ", lessonModule);
 
   return (
     <LessonProvider activeLesson={page} lessons={lessons}>

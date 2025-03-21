@@ -22,7 +22,7 @@ export async function generateMetadata({
     .catch(() => notFound());
 
   return {
-    title: "page",
+    title: page.data.meta_title || "Modules | Teacher Orientation",
     description: page.data.meta_description,
     openGraph: {
       title: page.data.meta_title ?? undefined,
@@ -72,7 +72,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         global={global.data}
         locales={locales}
         contentWidth={"w-full md:w-5/6"}
-        sidebar={<ModulesList global={global.data}/>}
+        sidebar={<ModulesList global={global.data} />}
       >
         <ActiveModule global={global.data} />
       </SimpleLayout>
