@@ -1,48 +1,34 @@
 "use client";
+import { PrismicDocument } from "@prismicio/client";
+import { PrismicLink } from "@prismicio/react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
-interface BreadcrumbProps {
-  moduleTitle: string | undefined;
-  lessonTitle?: string | undefined;
-  moduleUid: string | undefined;
+type BreadcrumbLink = {
+  href?: PrismicDocument;
+  label: string;
+}
+export interface BreadcrumbProps {
+  links: BreadcrumbLink[];
 }
 
 export const Breadcrumb = ({
-  moduleTitle,
-  lessonTitle,
-  moduleUid,
+  links
 }: BreadcrumbProps) => {
-  const pathName = usePathname();
-  const pathSegments = pathName.split("/").filter(Boolean).slice(1);
-
   return (
     <nav aria-label="Breadcrumb" className="print:hidden">
-      <Link href="https://sessions.connectednorth.org/cn/dashboard" className="underlined-link-dark">
+      <a href="https://sessions.connectednorth.org/cn/dashboard" className="underlined-link-dark">
         CN Portal
-      </Link>
+      </a>
       <span> / </span>
       <Link href="/" className="underlined-link-dark"> Teacher Orientation</Link>
       <span> / </span>
-      {moduleTitle && (
-        <Link
-          href={`/modules?module=${moduleUid}`}
-          className="last:font-bold last:no-underline underlined-link-dark"
-        >
-          {moduleTitle}
-        </Link>
-      )}
-      {lessonTitle && (
+      {links.map((link, index) => (
         <>
-          <span> / </span>
-          <Link
-            href="#"
-            className="last:font-bold last:no-underline underlined-link-dark"
-          >
-            {lessonTitle}
-          </Link>
+          <PrismicLink document={link.href
+          } className="underlined-link-dark">{link.label}</PrismicLink>
+          {index < links.length - 1 && <span> / </span>}
         </>
-      )}
+      ))}  
     </nav>
   );
 };

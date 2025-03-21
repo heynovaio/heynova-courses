@@ -54,7 +54,7 @@ export const LessonList = ({ context }: LessonListProps) => {
               (lesson) => lesson.uid === activeLesson?.uid
             );
             const isActive = activeIndex === index;
-
+            const isCompleted = item.completed;
             // Filter anchors for the current lesson
             const lessonAnchors = anchorIds.filter(
               (anchor) => anchor.lessonUid === item.uid
@@ -76,7 +76,7 @@ export const LessonList = ({ context }: LessonListProps) => {
                 >
                   <div className="flex gap-4 items-center">
                     {/* Number/Check Circle */}
-                    {index < activeIndex ? (
+                    {isCompleted ? (
                       <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-4 transition-all duration-300 ease-in-out">
                         <FaCheck className="text-black" />
                       </div>

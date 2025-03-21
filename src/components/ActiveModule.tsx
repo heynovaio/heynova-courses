@@ -5,6 +5,7 @@ import React from "react";
 import {
   Container,
   LessonTile,
+  LessonTitleBox,
   Loading,
   ModuleToLessonButton,
   Section,
@@ -36,20 +37,28 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
     activeModule?.data.slices2?.length > 0;
 
   return (
-    <div className="bg-white flex items-center justify-center flex-col w-full">
-      {isLoading ? (
-        <Loading text={global.loading} />
-      ) : (
-        <>
-          <div className="self-start">
-            <ModuleToLessonButton
-              buttonState={findProgressStatus({
-                progressPercentage: activeModule?.progressPercentage || 0,
-              })}
-              incompleteLessonUrl={incompleteLesson?.url}
-              firstLessonUrl={activeLessons[0]?.url}
-            />
-          </div>
+    <>
+    <div>
+      <LessonTitleBox
+        title={`Modules: ${activeModule?.data.title}`}
+        progress={activeModule?.progressPercentage || 0}
+      />
+    </div>
+    <div className="px-6 bg-white" >
+      <div className="bg-white flex items-center justify-center flex-col w-full">
+        {isLoading ? (
+          <Loading text={global.loading} />
+        ) : (
+          <>
+            <div className="self-start">
+              <ModuleToLessonButton
+                buttonState={findProgressStatus({
+                  progressPercentage: activeModule?.progressPercentage || 0,
+                })}
+                incompleteLessonUrl={incompleteLesson?.url}
+                firstLessonUrl={activeLessons[0]?.url}
+              />
+            </div>
 
           {/* Tabs */}
           <TabGroup className="flex flex-col mb-7 w-full">
@@ -148,6 +157,9 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
         </>
       )}
     </div>
+    
+    </div>
+    </>
   );
 };
 

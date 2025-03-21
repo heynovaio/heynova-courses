@@ -7,7 +7,6 @@ interface LessonTitleBoxProps {
 
 export const LessonTitleBox: React.FC<LessonTitleBoxProps> = ({
   title,
-
   progress,
 }) => {
   return (
