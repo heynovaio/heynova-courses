@@ -19,7 +19,6 @@ export const TitleBox: React.FC<TitleBoxProps> = ({
         <ResponsiveImage image={image} containerClassName="h-auto w-[80px] rounded-xl" imageHeightClassName="w-[80px] basis"/>
       </Link>
       <div>
-        <p className="font-bold">{subtitle}</p>
         <h1>{title}</h1>
       </div>
     </div>

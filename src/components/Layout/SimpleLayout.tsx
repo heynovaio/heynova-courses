@@ -75,7 +75,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
               {(isLessonPage || !isLoading) && (
                 // TODO: Add label to Prismic
                 <LessonTitleBox
-                  title={`Modules: ${title}`}
+                  title={`${title}`}
                   progress={activeModule?.progressPercentage || 0}
                 />
               )}

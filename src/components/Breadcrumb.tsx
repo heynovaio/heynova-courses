@@ -29,7 +29,7 @@ export const Breadcrumb = ({
           href={`/modules?module=${moduleUid}`}
           className="last:font-bold last:no-underline underlined-link-dark"
         >
-          Modules - {moduleTitle}
+          {moduleTitle}
         </Link>
       )}
       {lessonTitle && (
