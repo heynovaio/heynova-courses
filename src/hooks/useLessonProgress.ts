@@ -3,20 +3,30 @@
 import { useCallback } from "react";
 
 export function useLessonProgress() {
+  // True only in the browser; false in SSR builds
+  const isBrowser = typeof window !== "undefined";
+
   const saveLessonUids = useCallback(
     (moduleUid: string, lessonUid: string | null) => {
-      const data = { moduleUid, lessonUid };
+      // Only do sessionStorage if we are in the browser
+      if (!isBrowser) return;
+
       if (!lessonUid) {
         sessionStorage.removeItem("currentLesson");
-        return;
       } else {
+        const data = { moduleUid, lessonUid };
         sessionStorage.setItem("currentLesson", JSON.stringify(data));
       }
     },
-    [],
+    [isBrowser],
   );
 
   const getLessonLink = useCallback((): string => {
+    // If server side, just return a fallback
+    if (!isBrowser) {
+      return "/modules";
+    }
+
     const stored = sessionStorage.getItem("currentLesson");
     if (!stored) {
       return "/modules";
@@ -33,11 +43,13 @@ export function useLessonProgress() {
     } catch {
       return "/modules";
     }
-  }, []);
+  }, [isBrowser]);
 
   const removeLesson = useCallback(() => {
-    sessionStorage.removeItem("currentLesson");
-  }, []);
+    if (isBrowser) {
+      sessionStorage.removeItem("currentLesson");
+    }
+  }, [isBrowser]);
 
   return {
     saveLessonUids,
