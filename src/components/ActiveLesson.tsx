@@ -16,10 +16,15 @@ import { AudioButton } from "./Buttons/AudioButton";
 import { isFilled } from "@prismicio/client";
 
 interface ActiveLessonProps {
-  global: GlobalsDocumentData;
+  context: {
+    lang: string;
+    anchorIds: { id: string; label: string; lessonUid: string }[];
+    global: GlobalsDocumentData;
+  };
 }
 
-const ActiveLesson: React.FC<ActiveLessonProps> = ({ global }) => {
+const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
+  const { global, anchorIds, lang } = context;
   const { activeLesson, completionPercentage, isLoading } = useLesson();
 
   const moduleTitle = isFilled.contentRelationship(activeLesson?.data.module)
@@ -48,6 +53,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ global }) => {
               <SliceZone
                 slices={activeLesson?.data.slices}
                 components={components}
+                context={context}
               />
             </>
           )}

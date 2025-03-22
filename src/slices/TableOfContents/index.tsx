@@ -27,8 +27,10 @@ export const TableOfContents = ({
 }: TableOfContentsProps) => {
   const { anchorIds } = context;
   const navAnchorRef = useRef<HTMLDivElement>(null);
-  const isAnchor = slice.variation === "tableOfContentsAnchor";
+  const isAnchor = slice.variation === "default";
 
+  console.log("Table of content slice: ", slice);
+  console.log("Table of content context: ", anchorIds);
   return (
     <>
       {slice.variation === "default" ? (
@@ -37,15 +39,15 @@ export const TableOfContents = ({
           data-slice-variation={slice.variation}
           data-test-id="table-of-contents-slice"
           ref={navAnchorRef}
-          className="print:py-0  print:my-0"
+          className="flex w-full print:py-0 print:my-0"
         >
-          <Section>
-            <Container>
+          <Section styling="flex w-full">
+            <Container containerClassName="flex w-full">
               <NumberedList
                 title={"Lesson Content"}
                 anchorIds={anchorIds}
                 navAnchorRef={navAnchorRef}
-                isAnchor={true}
+                isAnchor={isAnchor}
               />
               <a
                 id={slice.id}

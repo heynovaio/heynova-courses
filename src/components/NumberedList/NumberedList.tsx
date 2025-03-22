@@ -44,11 +44,13 @@ export const NumberedList: FC<NumberListProps> = ({
   }, [isAnchor, isSticky, navAnchorRef, OFFSET]);
 
   return (
-    <div className="rounded-2xl bg-light-blue px-6 py-4 md:py-10">
+    <div
+      className={`rounded-2xl px-6 py-4 md:py-10 flex flex-col w-full ${isAnchor ? "bg-light-blue" : "bg-[#f2eef5] border-secondary border"}`}
+    >
       <ContentBox
         title={title}
-        width="standard"
-        containerClassName="w-full md:w-1/2 flex gap-10 print:gap-0"
+        width="full"
+        containerClassName="w-full flex gap-10 print:gap-0"
       />
       <ol className="list-none p-0 flex flex-col gap-10 print:gap-2">
         {isAnchor
@@ -57,7 +59,7 @@ export const NumberedList: FC<NumberListProps> = ({
                 <a
                   href={`#${item?.id}`}
                   style={{ scrollBehavior: "smooth" }}
-                  className="p-2 md:p-4 font-body flex items-start gap-4 focus:focus-background"
+                  className="p-2 md:p-4 font-body flex items-start gap-4 focus:focus-background hover:underlined-link-dark"
                 >
                   <div className="flex-shrink-0 w-8 h-8 rounded-full bg-red flex items-center justify-center">
                     <span className="text-white font-semibold">

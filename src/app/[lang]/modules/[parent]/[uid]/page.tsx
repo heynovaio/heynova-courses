@@ -78,7 +78,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const locales = await getLocales(page, client);
 
   const anchorSlices = page.data.slices.filter(
-    (slice) => slice.slice_type === "table_of_contents",
+    (slice) => slice.slice_type === "table_of_contents"
   ) as TableOfContentsSlice[];
 
   const anchorIds = anchorSlices.map((slice) => ({
@@ -101,7 +101,9 @@ export default async function Page({ params }: { params: Promise<Params> }) {
           { label: page.data.meta_title || "Lesson" },
         ]}
       >
-        <ActiveLesson global={global.data} />
+        <ActiveLesson
+          context={{ lang: "en-ca", anchorIds, global: global.data }}
+        />
       </SimpleLayout>
     </LessonProvider>
   );
