@@ -15,7 +15,6 @@ interface SimpleLayoutProps {
   locales: PrismicDocument[];
   className?: String;
   title: string;
-  subtitle: string;
   links: BreadcrumbProps["links"];
 }
 
@@ -26,10 +25,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   locales,
 
   className = "md:w-[70%]",
-
-
   title,
-  subtitle,
   links,
 }) => {
 
@@ -50,7 +46,6 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
             <aside className="sidebar flex-1 flex flex-col gap-8 print:hidden">
               <TitleBox
                 title={title}
-                subtitle={subtitle}
                 image={global.site_logo}
               />
               {sidebar}

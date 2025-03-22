@@ -1,15 +1,12 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SliceZone } from "@prismicio/react";
 import { createClient } from "@/prismicio";
 import { getLocales } from "@/utils/getLocales";
-import { components } from "@/slices";
 import * as prismic from "@prismicio/client";
 import SimpleLayout from "@/components/Layout/SimpleLayout";
 import { LessonList } from "@/components/LessonList/LessonList";
 import { LessonProvider } from "@/providers/LessonProvider";
 import { TableOfContentsSlice } from "../../../../../../prismicio-types";
-import { LessonHero } from "@/components";
 import ActiveLesson from "@/components/ActiveLesson";
 
 type Params = { uid: string; lang: string };
@@ -42,21 +39,21 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const page = await client
     .getByUID("lesson_page", uid, {
       lang,
-      fetchLinks: ["module.meta_title"],
+      fetchLinks: ["module.title", "module.uid"],
     })
     .catch(() => notFound());
 
   const global = await client.getSingle("globals", { lang });
 
-  const lessonModule = page.data
-    .module as prismic.FilledContentRelationshipField & {
-    data: { title: string | undefined };
-    uid: string;
-  };
+
+  const lessonModule = page.data.module as (prismic.FilledContentRelationshipField & { data: { title: string } }) | null;
+  const moduleTitle = lessonModule?.data?.title || "Lesson Module";
+
+  const moduleUid = lessonModule?.uid;
 
   const lessons = await client.getAllByType("lesson_page", {
     lang,
-    filters: [prismic.filter.at("my.lesson_page.module", lessonModule.id)],
+    filters: [prismic.filter.at("my.lesson_page.module", lessonModule?.id || "")],
     graphQuery: `
       {
         lesson_page {
@@ -94,11 +91,10 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         locales={locales}
         sidebar={<LessonList context={{ anchorIds, lang }} />}
         className={"w-full md:w-[70%]"}
-        title={page.data.meta_title || "Lesson"}
-        subtitle={page.data.meta_description as string}
+        title={"Lessons"}
         links={[
           { label: "Modules", href: "/modules" },
-          { label: lessonModule.data?.title || "Lesson Module", href:`/modules/${lessonModule.uid}`},
+          { label: moduleTitle, href: `/modules?module=${moduleUid}` },
           { label: page.data.meta_title || "Lesson" },
         ]}
       >

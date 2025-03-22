@@ -4,13 +4,11 @@ import Link from "next/link";
 
 interface TitleBoxProps {
   title: string | undefined;
-  subtitle: string | undefined;
   image?: ImageField;
 }
 
 export const TitleBox: React.FC<TitleBoxProps> = ({
   title,
-  subtitle,
   image = undefined,
 }) => {
   return (

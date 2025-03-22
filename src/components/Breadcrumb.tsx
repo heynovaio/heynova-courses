@@ -23,8 +23,11 @@ export const Breadcrumb = ({
       <span> / </span>
       {links?.map((link, index) => (
         <Fragment key={index}>
-          <Link href={link.href || "#"} className="underlined-link-dark">{link.label}
-          </Link>
+          { link.href ? 
+            <Link href={link.href} className="underlined-link-dark">{link.label}</Link>
+            : 
+            <span className="font-bold">{link.label}</span>
+          }
           {index < links.length - 1 && <span> / </span>}
           </Fragment>
       ))}  
