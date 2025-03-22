@@ -1,3 +1,4 @@
+'use client';
 import React, { Fragment } from "react";
 import { MenusDocumentDataSlicesSlice } from "../../../prismicio-types";
 import { ImageField } from "@prismicio/client";
@@ -21,7 +22,7 @@ interface HeaderProps {
 }
 
 export const Header = ({ slices, logo }: HeaderProps) => {
-  const { getLessonLink } = useLessonProgress();
+  const { lessonLink } = useLessonProgress();
   return (
     <header>
       <nav aria-label="Main Nav" className="flex bg-white py-2 md:pt-6">
@@ -42,7 +43,7 @@ export const Header = ({ slices, logo }: HeaderProps) => {
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-2 z-50">
             <SliceZone slices={slices} components={components} />
-            <Link href={getLessonLink()} className="btn btn-primary">
+            <Link href={lessonLink} className="btn btn-primary">
               Continue Orientation
             </Link>
           </div>
@@ -75,7 +76,7 @@ export const Header = ({ slices, logo }: HeaderProps) => {
                 >
                   <div className="flex flex-col items-center gap-10 mt-10">
                     <SliceZone slices={slices} components={components} />
-                    <Link href={getLessonLink()} className="btn btn-primary">
+                    <Link href={lessonLink} className="btn btn-primary">
                       Continue Orientation
                     </Link>
                   </div>

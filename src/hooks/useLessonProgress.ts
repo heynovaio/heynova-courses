@@ -1,59 +1,52 @@
 "use client";
 
-import { useCallback } from "react";
+import { useEffect, useState, useCallback } from "react";
 
 export function useLessonProgress() {
-  // True only in the browser; false in SSR builds
-  const isBrowser = typeof window !== "undefined";
+  // Store the lesson link in state, default to "/modules" so SSR matches
+  const [lessonLink, setLessonLink] = useState("/modules");
 
-  const saveLessonUids = useCallback(
-    (moduleUid: string, lessonUid: string | null) => {
-      // Only do sessionStorage if we are in the browser
-      if (!isBrowser) return;
-
-      if (!lessonUid) {
-        sessionStorage.removeItem("currentLesson");
-      } else {
-        const data = { moduleUid, lessonUid };
-        sessionStorage.setItem("currentLesson", JSON.stringify(data));
-      }
-    },
-    [isBrowser],
-  );
-
-  const getLessonLink = useCallback((): string => {
-    // If server side, just return a fallback
-    if (!isBrowser) {
-      return "/modules";
-    }
-
+  // After mount, update from sessionStorage
+  useEffect(() => {
     const stored = sessionStorage.getItem("currentLesson");
-    if (!stored) {
-      return "/modules";
-    }
+    if (!stored) return;
+
     try {
       const { moduleUid, lessonUid } = JSON.parse(stored) as {
         moduleUid?: string;
         lessonUid?: string;
       };
-      if (!moduleUid || !lessonUid) {
-        return "/modules";
+      if (moduleUid && lessonUid) {
+        setLessonLink(`/modules/${moduleUid}/${lessonUid}`);
       }
-      return `/modules/${moduleUid}/${lessonUid}`;
     } catch {
-      return "/modules";
+      // If invalid JSON or something else goes wrong, keep the default link
     }
-  }, [isBrowser]);
+  }, []);
+
+  // You can still provide a function to update storage
+  const saveLessonUids = useCallback(
+    (moduleUid: string, lessonUid: string | null) => {
+      if (!lessonUid) {
+        sessionStorage.removeItem("currentLesson");
+        setLessonLink("/modules"); // reset fallback
+      } else {
+        const data = { moduleUid, lessonUid };
+        sessionStorage.setItem("currentLesson", JSON.stringify(data));
+        setLessonLink(`/modules/${moduleUid}/${lessonUid}`);
+      }
+    },
+    [],
+  );
 
   const removeLesson = useCallback(() => {
-    if (isBrowser) {
-      sessionStorage.removeItem("currentLesson");
-    }
-  }, [isBrowser]);
+    sessionStorage.removeItem("currentLesson");
+    setLessonLink("/modules");
+  }, []);
 
   return {
+    lessonLink,
     saveLessonUids,
-    getLessonLink,
     removeLesson,
   };
 }
