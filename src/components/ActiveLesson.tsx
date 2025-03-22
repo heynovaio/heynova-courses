@@ -31,7 +31,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ global }) => {
       <div>
         <LessonTitleBox
           title={`${moduleTitle}`}
-          progress={completionPercentage || 0}
+          progress={Math.round(completionPercentage || 0)}
         />
       </div>
       <div className="px-6 bg-white pb-8">
