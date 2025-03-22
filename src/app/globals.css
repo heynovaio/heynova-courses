@@ -182,13 +182,13 @@
   .richtext img,
   .richtext iframe {
     max-width: 100%;
-    margin: 1.5rem 0;
+    margin: 2rem 0 1.5rem;
   }
 
   .contentBox p,
   .richtext p {
     margin-bottom: 1.2rem;
-    max-width: 75ch;
+    max-width: 70ch;
   }
 
   .contentBox p > a,
@@ -206,7 +206,7 @@
   .richtext li,
   .contentBox li {
     margin-bottom: .5rem;
-    max-width: 75ch;
+    max-width: 70ch;
   }
 
 }

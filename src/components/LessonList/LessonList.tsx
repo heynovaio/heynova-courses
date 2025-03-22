@@ -35,6 +35,19 @@ export const LessonList = ({ context }: LessonListProps) => {
   return (
     <div className="sticky top-10 ">
       <nav>
+        {/* Buttons */}
+        <div className="flex gap-4 flex-wrap lg:flex-nowrap justify-start pb-8">
+          {/* TODO: Add labels to prismic. Add button linking to need help button */}
+          <Link
+            href={`/modules?module=${(activeLesson?.data.module as FilledContentRelationshipField).uid}`}
+            className="btn p-0 py-3 btn-secondary grow"
+          >
+            Back to Modules
+          </Link>
+          <Link href="#" className="btn p-0 py-3 btn-outline-secondary grow">
+            Need Help?
+          </Link>
+        </div>
         <ul className="flex flex-col list-none m-0 p-0 rounded-2xl bg-white shadow-primary-shadow overflow-y-auto">
           {lessons.map((item, index) => {
             const activeIndex = lessons.findIndex(
@@ -135,20 +148,6 @@ export const LessonList = ({ context }: LessonListProps) => {
             );
           })}
         </ul>
-
-        {/* Buttons */}
-        <div className="flex gap-4 flex-wrap lg:flex-nowrap justify-start pt-8">
-          {/* TODO: Add labels to prismic. Add button linking to need help button */}
-          <Link
-            href={`/modules?module=${(activeLesson?.data.module as FilledContentRelationshipField).uid}`}
-            className="btn p-0 py-3 btn-secondary grow"
-          >
-            Back to Modules
-          </Link>
-          <Link href="#" className="btn p-0 py-3 btn-outline-secondary grow">
-            Need Help?
-          </Link>
-        </div>
       </nav>
     </div>
   );
