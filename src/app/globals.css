@@ -315,3 +315,15 @@
     border-radius: 4px;
   }
 }
+
+/* Hiding scrollbar */
+/* Chrome, Safari, and Opera */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* IE, Edge, and Firefox */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
