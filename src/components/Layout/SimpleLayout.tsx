@@ -30,8 +30,8 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
 }) => {
   return (
     <>
+      <SkipToContent />
       <div className="flex flex-col top-0 z-50 sticky">
-        <SkipToContent />
         {locales && <LanguageSwitcher locales={locales} global={global} />}
       </div>
       <Container>

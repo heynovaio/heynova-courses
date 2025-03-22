@@ -23,18 +23,18 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ global }) => {
   const { activeLesson, completionPercentage, isLoading } = useLesson();
 
   const moduleTitle = isFilled.contentRelationship(activeLesson?.data.module)
-    ? activeLesson?.data.module.uid
+    ? (activeLesson?.data.module as any).data?.title || ""
     : "";
 
   return (
     <>
       <div>
         <LessonTitleBox
-          title={`Modules: ${moduleTitle}`}
-          progress={completionPercentage}
+          title={`${moduleTitle}`}
+          progress={completionPercentage || 0}
         />
       </div>
-      <div className="px-6 bg-white">
+      <div className="px-6 bg-white pb-8">
         <div className="bg-white flex flex-row gap-2 p-4">
           {activeLesson?.data.audio_button && <AudioButton />}
           <PrintButton />
