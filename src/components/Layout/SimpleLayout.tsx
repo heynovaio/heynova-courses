@@ -28,7 +28,6 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   title,
   links,
 }) => {
-
   return (
     <>
       <div className="flex flex-col top-0 z-50 sticky">
@@ -38,16 +37,11 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
       <Container>
         <div className="py-5 pb-24 flex flex-col gap-8">
           <header>
-            <Breadcrumb
-              links={links}
-            />
+            <Breadcrumb links={links} />
           </header>
           <div className="flex flex-col md:flex-row gap-8">
             <aside className="sidebar flex-1 flex flex-col gap-8 print:hidden">
-              <TitleBox
-                title={title}
-                image={global.site_logo}
-              />
+              <TitleBox title={title} image={global.site_logo} />
               {sidebar}
             </aside>
             <main

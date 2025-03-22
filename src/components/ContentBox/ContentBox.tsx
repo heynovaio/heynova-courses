@@ -30,7 +30,7 @@ export const ContentBox: React.FC<ContentBoxProps> = ({
       className={clsx(
         "flex flex-col gap-7 contentBox",
         widthClassName,
-        containerClassName
+        containerClassName,
       )}
       {...props}
     >

@@ -41,7 +41,6 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   lessons,
   activeLesson,
 }) => {
-  
   const {
     progressData,
     completeLesson: markComplete,
@@ -49,10 +48,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     isLoading: progressLoading,
   } = useProgress();
 
-  const {
-    saveLessonUids,
-    removeLesson
-  } = useLessonProgress();
+  const { saveLessonUids, removeLesson } = useLessonProgress();
 
   const [isLoading, setIsLoading] = useState(true);
 
@@ -62,11 +58,11 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
       .map((lesson) => ({
         ...lesson,
         completed: progressData.some(
-          (p) => p.lesson_id === lesson.uid && p.completed
+          (p) => p.lesson_id === lesson.uid && p.completed,
         ),
       }))
       .sort(
-        (a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0)
+        (a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0),
       );
   }, [lessons, progressData]);
 
@@ -78,18 +74,20 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   const completionPercentage = useMemo(() => {
     if (!sortedLessons.length) return 0;
     const percentage = (completedLessonsCount / sortedLessons.length) * 100;
-    if(percentage === 100)  {
+    if (percentage === 100) {
       removeLesson();
     }
     return percentage;
   }, [sortedLessons, completedLessonsCount]);
 
-  const activeLessonWithCompletion = useMemo<LessonWithCompletion | undefined>(() => {
+  const activeLessonWithCompletion = useMemo<
+    LessonWithCompletion | undefined
+  >(() => {
     if (!activeLesson || !progressData) return undefined;
     return {
       ...activeLesson,
       completed: progressData.some(
-        (p) => p.lesson_id === activeLesson.uid && p.completed
+        (p) => p.lesson_id === activeLesson.uid && p.completed,
       ),
     };
   }, [activeLesson, progressData]);
@@ -97,7 +95,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   const nextLesson = useMemo<LessonWithCompletion | undefined>(() => {
     if (!activeLesson) return undefined;
     const currentIndex = sortedLessons.findIndex(
-      (l) => l.uid === activeLesson.uid
+      (l) => l.uid === activeLesson.uid,
     );
     return sortedLessons[currentIndex + 1] || undefined;
   }, [sortedLessons, activeLesson]);
@@ -105,30 +103,32 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   const handleCompleteLesson = () => {
     if (activeLesson) {
       const lessonId = activeLesson.uid;
-      const moduleId = (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
+      const moduleId =
+        (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
       const nextLessonId = nextLesson?.uid || null;
 
       markComplete({
         lessonId,
-        moduleId
+        moduleId,
       });
 
       saveLessonUids(moduleId, nextLessonId);
     }
-  }
+  };
 
   useEffect(() => {
-    if(activeLesson){
+    if (activeLesson) {
       const lessonId = activeLesson?.uid;
-      const moduleId = (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
-      saveLessonUids(moduleId, lessonId); 
-    } 
+      const moduleId =
+        (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
+      saveLessonUids(moduleId, lessonId);
+    }
   }, [activeLesson]);
-  
+
   useEffect(() => {
     const allReady =
       !progressLoading &&
-      sortedLessons.length > 0 && 
+      sortedLessons.length > 0 &&
       !!activeLessonWithCompletion;
 
     if (allReady) {
@@ -150,7 +150,8 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
             ? markIncomplete({
                 lessonId: activeLesson.uid,
                 moduleId:
-                  (activeLesson.data.module as FilledContentRelationshipField)?.uid || "",
+                  (activeLesson.data.module as FilledContentRelationshipField)
+                    ?.uid || "",
               })
             : undefined,
         completedLessonsCount,

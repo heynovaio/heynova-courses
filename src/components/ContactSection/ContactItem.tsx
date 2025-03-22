@@ -16,7 +16,10 @@ export const ContactItem: React.FC<ContactItemProps> = ({
   return (
     <>
       {isLink ? (
-        <a href={href} className="flex items-center gap-2 link-dark-bg focus pl-2">
+        <a
+          href={href}
+          className="flex items-center gap-2 link-dark-bg focus pl-2"
+        >
           {icon}
           {content}
         </a>

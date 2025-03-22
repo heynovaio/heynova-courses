@@ -53,7 +53,7 @@ const ImageText = ({ slice }: ImageTextProps): JSX.Element => {
                       >
                         {item.text}
                       </PrismicNextLink>
-                    )
+                    ),
                 )}
               </div>,
             ]}

@@ -45,15 +45,18 @@ export default async function Page({ params }: { params: Promise<Params> }) {
 
   const global = await client.getSingle("globals", { lang });
 
-
-  const lessonModule = page.data.module as (prismic.FilledContentRelationshipField & { data: { title: string } }) | null;
+  const lessonModule = page.data.module as
+    | (prismic.FilledContentRelationshipField & { data: { title: string } })
+    | null;
   const moduleTitle = lessonModule?.data?.title || "Lesson Module";
 
   const moduleUid = lessonModule?.uid;
 
   const lessons = await client.getAllByType("lesson_page", {
     lang,
-    filters: [prismic.filter.at("my.lesson_page.module", lessonModule?.id || "")],
+    filters: [
+      prismic.filter.at("my.lesson_page.module", lessonModule?.id || ""),
+    ],
     graphQuery: `
       {
         lesson_page {
@@ -75,7 +78,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const locales = await getLocales(page, client);
 
   const anchorSlices = page.data.slices.filter(
-    (slice) => slice.slice_type === "table_of_contents"
+    (slice) => slice.slice_type === "table_of_contents",
   ) as TableOfContentsSlice[];
 
   const anchorIds = anchorSlices.map((slice) => ({

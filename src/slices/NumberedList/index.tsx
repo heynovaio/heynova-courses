@@ -18,7 +18,6 @@ const NumberList: FC<NumberListProps> = ({ slice }) => {
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
       data-test-id="numbered-list-slice"
-
     >
       <Container>
         <NumberedList

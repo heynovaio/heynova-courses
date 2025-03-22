@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 export const useActiveAnchor = (
   anchorIds: { id: string }[],
-  offset: number = 0
+  offset: number = 0,
 ) => {
   const [activeAnchor, setActiveAnchor] = useState<string | null>(null);
 
@@ -40,7 +40,7 @@ export const useActiveAnchor = (
 
   // Effect to detect the active anchor on initial load
   useEffect(() => {
-    const hash = window.location.hash.slice(1); 
+    const hash = window.location.hash.slice(1);
     if (hash) {
       setActiveAnchor(hash);
     }

@@ -3,18 +3,17 @@
 import { useCallback } from "react";
 
 export function useLessonProgress() {
-
   const saveLessonUids = useCallback(
     (moduleUid: string, lessonUid: string | null) => {
       const data = { moduleUid, lessonUid };
-      if(!lessonUid) {
+      if (!lessonUid) {
         sessionStorage.removeItem("currentLesson");
         return;
       } else {
         sessionStorage.setItem("currentLesson", JSON.stringify(data));
-      }   
+      }
     },
-    []
+    [],
   );
 
   const getLessonLink = useCallback((): string => {
@@ -35,7 +34,6 @@ export function useLessonProgress() {
       return "/modules";
     }
   }, []);
-
 
   const removeLesson = useCallback(() => {
     sessionStorage.removeItem("currentLesson");

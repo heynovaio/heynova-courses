@@ -46,7 +46,7 @@ const DownloadsLink: FC<DownloadsLinkProps> = ({ slice }) => {
                     <FaExternalLinkAlt className="h-5 w-5 flex-shrink-0" />
                   </PrismicNextLink>
                 </li>
-              )
+              ),
           )}
         </ul>
       </Container>

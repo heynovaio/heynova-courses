@@ -12,7 +12,7 @@ const module_filters: Record<ModuleFilter, ModuleFilterTranslated> = {
 };
 
 const module_filters_list: ModuleFilter[] = Object.keys(
-  module_filters
+  module_filters,
 ) as ModuleFilter[];
 
 export { module_filters, module_filters_list };

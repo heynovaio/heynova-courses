@@ -48,7 +48,7 @@ const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
                         field={item}
                         className={`btn grow md:grow-0 ${index === 0 ? "btn-secondary" : "btn-outline"}`}
                       />
-                    )
+                    ),
                 )}
               </div>,
             ]}

@@ -62,7 +62,8 @@
     @apply p-1;
   }
 
-  .focus:focus, a:focus {
+  .focus:focus,
+  a:focus {
     @apply ring-2
       outline -outline-offset-1 outline-2 outline-focus
       ring-focus
@@ -168,7 +169,7 @@
 
 
   .contentBox h2,
-  .richtext h2{
+  .richtext h2 {
     margin-top: 2.5rem;
     margin-bottom: 1rem;
     max-width: 75ch;
@@ -207,16 +208,14 @@
   .richtext ol,
   .contentBox ol {
     margin-bottom: 1.5rem;
-    margin-top: .5rem;
+    margin-top: 0.5rem;
   }
   .richtext li,
   .contentBox li {
-    margin-bottom: .5rem;
+    margin-bottom: 0.5rem;
     max-width: 70ch;
   }
-
 }
-
 
 @layer components {
   /* Module + Lesson Tile Styling */

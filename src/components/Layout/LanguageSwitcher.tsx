@@ -9,15 +9,18 @@ interface LanguageSwitcherProps {
   global: GlobalsDocumentData | undefined;
 }
 
-const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ locales, global }) => {
+const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
+  locales,
+  global,
+}) => {
   const router = useRouter();
   const pathname = usePathname();
   const currentLang = pathname.split("/")[1];
   const handleLanguageChange = (
-    event: React.ChangeEvent<HTMLSelectElement>
+    event: React.ChangeEvent<HTMLSelectElement>,
   ) => {
     const selectedLocale = locales.find(
-      (locale) => locale.lang === event.target.value
+      (locale) => locale.lang === event.target.value,
     );
     if (selectedLocale && selectedLocale.url) {
       router.push(selectedLocale.url);

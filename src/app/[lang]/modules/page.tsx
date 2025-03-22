@@ -72,9 +72,9 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         global={global.data}
         locales={locales}
         className="w-full md:w-5/6"
-        sidebar={<ModulesList global={global.data}/>}
+        sidebar={<ModulesList global={global.data} />}
         title={"Modules"}
-        links={[{ label: "Modules"}]}
+        links={[{ label: "Modules" }]}
       >
         <ActiveModule global={global.data} />
       </SimpleLayout>

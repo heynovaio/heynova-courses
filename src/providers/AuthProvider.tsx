@@ -22,10 +22,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
       if (DEV_MODE) {
         router.replace(
-          `${window.location.origin}/auth/callback?token=${process.env.NEXT_PUBLIC_DEV_TOKEN}`
+          `${window.location.origin}/auth/callback?token=${process.env.NEXT_PUBLIC_DEV_TOKEN}`,
         );
       } else {
-        router.replace(`${LOGIN_URL}?redirect=${window.location.origin}/auth/callback`);
+        router.replace(
+          `${LOGIN_URL}?redirect=${window.location.origin}/auth/callback`,
+        );
       }
     }
   }, [router]);

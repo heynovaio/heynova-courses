@@ -54,12 +54,7 @@
             "allowTargetBlank": true,
             "allowText": true,
             "repeat": false,
-            "variants": [
-              "Primary",
-              "Secondary",
-              "Icon Only",
-              "Underline"
-            ]
+            "variants": ["Primary", "Secondary", "Icon Only", "Underline"]
           }
         }
       },

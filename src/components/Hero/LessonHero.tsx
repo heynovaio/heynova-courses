@@ -45,7 +45,7 @@ export const LessonHero = ({ page }: LessonHero) => {
                         >
                           {item.text}
                         </PrismicNextLink>
-                      )
+                      ),
                   )}
               </div>,
             ]}

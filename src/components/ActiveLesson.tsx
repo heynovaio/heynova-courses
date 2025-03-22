@@ -12,7 +12,7 @@ import { components } from "@/slices";
 import { GlobalsDocumentData } from "../../prismicio-types";
 import { useLesson } from "@/providers/LessonProvider";
 import { PrintButton } from "./Buttons/PrintButton";
-import { AudioButton } from './Buttons/AudioButton';
+import { AudioButton } from "./Buttons/AudioButton";
 import { isFilled } from "@prismicio/client";
 
 interface ActiveLessonProps {
@@ -20,31 +20,28 @@ interface ActiveLessonProps {
 }
 
 const ActiveLesson: React.FC<ActiveLessonProps> = ({ global }) => {
+  const { activeLesson, completionPercentage, isLoading } = useLesson();
 
-  const {
-    activeLesson,
-    completionPercentage,
-    isLoading,
-  } = useLesson();
-
-  const moduleTitle = isFilled.contentRelationship(activeLesson?.data.module) ? activeLesson?.data.module.uid : "";
+  const moduleTitle = isFilled.contentRelationship(activeLesson?.data.module)
+    ? activeLesson?.data.module.uid
+    : "";
 
   return (
-    <> 
+    <>
       <div>
         <LessonTitleBox
           title={`Modules: ${moduleTitle}`}
           progress={completionPercentage}
         />
       </div>
-      <div className="px-6 bg-white" >
+      <div className="px-6 bg-white">
         <div className="bg-white flex flex-row gap-2 p-4">
-          {activeLesson?.data.audio_button && <AudioButton  />}
+          {activeLesson?.data.audio_button && <AudioButton />}
           <PrintButton />
         </div>
         <div className="bg-white flex items-center justify-center flex-col w-full">
           {isLoading ? (
-            <Loading text={global.loading} fullHeight={true}/>
+            <Loading text={global.loading} fullHeight={true} />
           ) : (
             <>
               <LessonHero page={activeLesson?.data} />
@@ -53,7 +50,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ global }) => {
                 components={components}
               />
             </>
-        )}
+          )}
         </div>
       </div>
       <LessonButtons global={global} />
