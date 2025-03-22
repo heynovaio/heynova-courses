@@ -16,7 +16,7 @@ interface ContentBoxProps {
 export const ContentBox: React.FC<ContentBoxProps> = ({
   children,
   title,
-  titleGap = "gap-7",
+  titleGap = "gap-2",
   content,
   buttons,
   width = "full",
@@ -42,7 +42,7 @@ export const ContentBox: React.FC<ContentBoxProps> = ({
         )}
         {content && <div>{content}</div>}
       </div>
-      {buttons && buttons.length > 0 && <div>{buttons}</div>}
+      {buttons && buttons.length > 0 && <div className="w-full">{buttons}</div>}
       {children}
     </div>
   );
