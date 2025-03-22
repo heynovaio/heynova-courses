@@ -91,7 +91,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         locales={locales}
         sidebar={<LessonList context={{ anchorIds, lang }} />}
         isLessonPage
-        contentWidth={"w-full md:w-3/4"}
+        contentWidth={"w-full md:w-[70%]"}
         audioButton={page.data.audio_button}
         moduleTitle={lessonModule?.data.title || "Lesson Module"}
         lessonTitle={page.data.meta_title || "Lesson"}

@@ -32,7 +32,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   global,
   locales,
   isLessonPage = false,
-  contentWidth = "md:w-3/4",
+  contentWidth = "md:w-[70%]",
   audioButton = false,
   moduleTitle = "Unknown",
   lessonTitle,

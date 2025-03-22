@@ -18,7 +18,7 @@
     @apply font-title text-h2 font-black md:leading-h2 text-black;
   }
   h3 {
-    @apply font-body text-h3 font-black leading-h3;
+    @apply font-body text-h3 font-bold leading-h3;
   }
   h4 {
     @apply font-body text-xl font-bold leading-h4;
@@ -160,6 +160,12 @@
     list-style-type: decimal;
     text-align: start;
   }
+
+  .contentBox h2:first-child,
+  .richtext h2:first-child {
+    margin-top: 0;
+  }
+
 
   .contentBox h2,
   .richtext h2{

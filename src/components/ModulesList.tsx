@@ -17,24 +17,22 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
   const { filter, setFilter, filteredModules, setActiveModule, activeModule } =
     useModuleFilter();
 
-  console.log("Filtered Modules", filteredModules);
-
   return (
-    <div className="flex gap-10 flex-col" data-test-id="modules-list">
+    <div className="flex gap-6 flex-col" data-test-id="modules-list">
       {/* Filter List */}
-      <div className="flex flex-wrap sm:flex-nowrap">
+      <div className="flex flex-wrap sm:flex-nowrap gap-1">
         {module_filters_list.map((filterKey: ModuleFilter) => (
           <button
             key={filterKey}
             onClick={() => setFilter(filterKey)}
-            className={`${filter === filterKey ? "bg-light-blue" : ""} btn hover:outline hover:outline-light-blue md:whitespace-nowrap`}
+            className={`${filter === filterKey ? "bg-light-blue" : ""} btn hover:outline hover:outline-black hover:bg-white md:whitespace-nowrap`}
           >
-            <h4 className="!font-[500] text-xl">{module_filters[filterKey]}</h4>
+            <span className="!font-[700] text-large">{module_filters[filterKey]}</span>
           </button>
         ))}
       </div>
 
-      <div className="flex flex-col gap-7">
+      <div className="flex flex-col gap-5">
         {filteredModules.map((module, index) => {
           return (
             <ModuleTile

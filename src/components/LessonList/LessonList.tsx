@@ -48,7 +48,7 @@ export const LessonList = ({ context }: LessonListProps) => {
             Need Help?
           </Link>
         </div>
-        <ul className="flex flex-col list-none m-0 p-0 rounded-2xl bg-white shadow-primary-shadow overflow-y-auto">
+        <ul className="flex flex-col list-none m-0 px-0 rounded-2xl bg-white shadow-primary-shadow overflow-y-auto">
           {lessons.map((item, index) => {
             const activeIndex = lessons.findIndex(
               (lesson) => lesson.uid === activeLesson?.uid
@@ -90,8 +90,8 @@ export const LessonList = ({ context }: LessonListProps) => {
 
                     {/* Text */}
                     <p
-                      className={`flex py-2 p-3 overflow-hidden transition-all duration-300 ease-in-out ${
-                        isActive ? "text-black font-semibold" : "text-gray-600"
+                      className={`flex py-3 leading-h3 pl-0 pr-2 overflow-hidden transition-all duration-300 ease-in-out ${
+                        isActive ? "text-black font-bold" : "text-gray-600"
                       }`}
                     >
                       {item.data.meta_title || item.uid || `Lesson ${index + 1}`}

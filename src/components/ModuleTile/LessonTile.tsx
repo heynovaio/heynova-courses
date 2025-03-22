@@ -17,7 +17,7 @@ export interface LessonTileProps {
 export const LessonTile: React.FC<LessonTileProps> = ({
   title = "Lesson Title",
   content = "",
-  time = "None",
+  time = "",
   status = "completed",
   open = false,
   image,
@@ -67,16 +67,17 @@ export const LessonTile: React.FC<LessonTileProps> = ({
       <div className="grid grid-cols-2 gap-1 w-full">
         {/* Title and Time Estimate */}
         <div className="order-1 col-span-2 md:col-span-1 flex flex-col gap-2">
-          {time && (
-            <p>
-              {global.time_estimate || "Time Estimate"}: {time}
-            </p>
-          )}
 
           {typeof title === "string" ? (
-            <p className="body-large">{title}</p>
+            <h3 className="text-xl text-bold">{title}</h3>
           ) : (
             <PrismicRichText field={title} />
+          )}
+
+          {time && (
+            <p>
+              <strong>{global.time_estimate || "Time"}:</strong> {time}
+            </p>
           )}
         </div>
 
@@ -90,7 +91,7 @@ export const LessonTile: React.FC<LessonTileProps> = ({
         </div>
 
         {/* Button */}
-        <div className="order-4 md:order-2 col-span-2 md:col-span-1 flex justify-center md:justify-end items-start">
+        <div className="order-4 md:order-2 col-span-2 md:col-span-1 flex justify-center md:justify-end items-start mb-2">
           {getButtons()}
         </div>
       </div>
