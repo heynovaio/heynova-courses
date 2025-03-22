@@ -1143,14 +1143,14 @@ export interface AudioEmbedSliceDefaultPrimary {
   body: prismic.RichTextField;
 
   /**
-   * Audio Embed field in *AudioEmbed → Default → Primary*
+   * Audio field in *AudioEmbed → Default → Primary*
    *
-   * - **Field Type**: Embed
+   * - **Field Type**: Link
    * - **Placeholder**: *None*
-   * - **API ID Path**: audio_embed.default.primary.audio_embed
-   * - **Documentation**: https://prismic.io/docs/field#embed
+   * - **API ID Path**: audio_embed.default.primary.audio
+   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
    */
-  audio_embed: prismic.EmbedField;
+  audio: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 }
 
 /**

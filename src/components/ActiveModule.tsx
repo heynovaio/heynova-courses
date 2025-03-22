@@ -40,7 +40,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
     <>
       <div>
         <LessonTitleBox
-          title={`Modules: ${activeModule?.data.title}`}
+          title={`${activeModule?.data.title}`}
           progress={activeModule?.progressPercentage || 0}
         />
       </div>

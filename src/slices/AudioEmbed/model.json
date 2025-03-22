@@ -30,11 +30,15 @@
             "multi": "paragraph,preformatted,hyperlink,image,embed,list-item,o-list-item,rtl,strong,em"
           }
         },
-        "audio_embed": {
-          "type": "Embed",
+        "audio": {
+          "type": "Link",
           "config": {
-            "label": "Audio Embed",
-            "placeholder": ""
+            "label": "Audio",
+            "placeholder": "",
+            "select": null,
+            "allowTargetBlank": true,
+            "allowText": true,
+            "repeat": false
           }
         }
       },

@@ -1,3 +1,4 @@
+
 import { useLesson } from "@/providers/LessonProvider";
 import { FilledContentRelationshipField } from "@prismicio/client";
 import Link from "next/link";
@@ -10,7 +11,6 @@ interface LessonButtonsProps {
 }
 
 export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
-  // If it is a lesson page
   const {
     activeLesson,
     lessons,
@@ -19,7 +19,6 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
     incompleteLesson,
   } = useLesson();
 
-  // Find active lesson index
   const activeLessonIndex = lessons?.findIndex(
     (lesson) => lesson.uid === activeLesson?.uid,
   );
@@ -36,23 +35,33 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
 
   const activeModuleUid = `/modules?module=${(activeLesson?.data.module as FilledContentRelationshipField).uid}`;
 
+  // Truncate lessonTitle to 20 characters and add ellipsis if needed
+  const lessonTitle = (activeLesson?.data.title || "Lesson").length > 20
+    ? `${(activeLesson?.data.title || "Lesson").slice(0, 17)}...`
+    : activeLesson?.data.title || "Lesson";
+
   return (
-    <div className="flex flex-wrap bg-black px-10 py-7 md:gap-12 gap-5 justify-center print:hidden">
+    <div className="flex flex-wrap bg-black px-10 py-7 md:gap-12 gap-5 justify-between print:hidden">
       <button
         onClick={handleToggleCompletion}
-        className="flex justify-center items-center gap-2 btn btn-outline-secondary border-primary text-primary hover:text-black hover:border-black transition duration-500"
+        className="flex justify-center items-center gap-2 btn btn-secondary hover:border-black transition duration-500"
       >
-        <FaCheck />
-        {activeLesson?.completed
-          ? global.completed || "Completed"
-          : global.mark_as_completed || "Mark as Completed"}
+        {activeLesson?.completed ? (
+          <>
+            <FaCheck /> {lessonTitle} {global.completed || "is Complete!"}
+          </>
+        ) : (
+          <>
+          <FaCheck />
+          Mark <strong>{lessonTitle}</strong> complete
+          </>
+        )}
       </button>
 
-      {/* Goes to next lesson in Module else it is hidden */}
       {lessons && activeLessonIndex !== lessons.length - 1 ? (
-        <a className="btn btn-primary" href={nextLesson?.uid}>
+        <Link className="btn btn-primary" href={nextLesson?.uid || "#"}>
           {global.next_lesson || "Next Lesson"}
-        </a>
+        </Link>
       ) : (
         <Link className="btn btn-secondary" href={activeModuleUid}>
           {global.back_to_modules || "Back to Modules"}
