@@ -1,3 +1,4 @@
+
 import { useLesson } from "@/providers/LessonProvider";
 import { FilledContentRelationshipField } from "@prismicio/client";
 import Link from "next/link";
@@ -58,7 +59,7 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
       </button>
 
       {lessons && activeLessonIndex !== lessons.length - 1 ? (
-        <Link className="btn btn-primary" href={nextLesson?.uid}>
+        <Link className="btn btn-primary" href={nextLesson?.uid || "#"}>
           {global.next_lesson || "Next Lesson"}
         </Link>
       ) : (
