@@ -11,6 +11,7 @@ import React, {
 import { LessonPageDocument } from "../../prismicio-types";
 import { useProgress } from "@/hooks/useProgress";
 import { FilledContentRelationshipField } from "@prismicio/client";
+import { useLessonProgress } from "@/hooks/useLessonProgress";
 
 interface LessonProviderProps {
   children: ReactNode;
@@ -40,7 +41,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   lessons,
   activeLesson,
 }) => {
-  // Suppose useProgress returns { progressData, completeLesson, incompleteLesson, isLoading: progressLoading }
+  
   const {
     progressData,
     completeLesson: markComplete,
@@ -48,11 +49,13 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     isLoading: progressLoading,
   } = useProgress();
 
-  // Local state for isLoading
-  // Start as true, so on first render we show a loading state
+  const {
+    saveLessonUids,
+    removeLesson
+  } = useLessonProgress();
+
   const [isLoading, setIsLoading] = useState(true);
 
-  // Generate your derived data
   const sortedLessons = useMemo<LessonWithCompletion[]>(() => {
     if (!lessons || !progressData) return [];
     return lessons
@@ -74,7 +77,11 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
 
   const completionPercentage = useMemo(() => {
     if (!sortedLessons.length) return 0;
-    return (completedLessonsCount / sortedLessons.length) * 100;
+    const percentage = (completedLessonsCount / sortedLessons.length) * 100;
+    if(percentage === 100)  {
+      removeLesson();
+    }
+    return percentage;
   }, [sortedLessons, completedLessonsCount]);
 
   const activeLessonWithCompletion = useMemo<LessonWithCompletion | undefined>(() => {
@@ -95,22 +102,38 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     return sortedLessons[currentIndex + 1] || undefined;
   }, [sortedLessons, activeLesson]);
 
-  // A simple effect to determine "are we still loading?"
-  // If we define "ready" as:
-  //  1) progressLoading = false
-  //  2) we have at least one lesson
-  //  3) we have an activeLesson
-  // Adjust this logic to match what "ready" means in your scenario.
+  const handleCompleteLesson = () => {
+    if (activeLesson) {
+      const lessonId = activeLesson.uid;
+      const moduleId = (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
+      const nextLessonId = nextLesson?.uid || null;
+
+      markComplete({
+        lessonId,
+        moduleId
+      });
+
+      saveLessonUids(moduleId, nextLessonId);
+    }
+  }
+
+  useEffect(() => {
+    if(activeLesson){
+      const lessonId = activeLesson?.uid;
+      const moduleId = (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
+      saveLessonUids(moduleId, lessonId); 
+    } 
+  }, [activeLesson]);
+  
   useEffect(() => {
     const allReady =
       !progressLoading &&
-      sortedLessons.length > 0 && // if you allow zero-length lessons, remove this check
+      sortedLessons.length > 0 && 
       !!activeLessonWithCompletion;
 
     if (allReady) {
       setIsLoading(false);
     } else {
-      // If we lose data or if progressLoading flips back to true, we can re-trigger loading if desired:
       setIsLoading(true);
     }
   }, [progressLoading, sortedLessons, activeLessonWithCompletion]);
@@ -121,14 +144,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
         lessons: sortedLessons,
         activeLesson: activeLessonWithCompletion,
         nextLesson,
-        completeLesson: () =>
-          activeLesson
-            ? markComplete({
-                lessonId: activeLesson.uid,
-                moduleId:
-                  (activeLesson.data.module as FilledContentRelationshipField)?.uid || "",
-              })
-            : undefined,
+        completeLesson: handleCompleteLesson,
         incompleteLesson: () =>
           activeLesson
             ? markIncomplete({
