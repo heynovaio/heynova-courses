@@ -17,17 +17,30 @@ import { ModuleFilter } from "@/constants/module-filters";
 export type ExtendedModuleDocument = ModuleDocument & {
   progressPercentage?: number;
 };
-const ModuleFilterContext = createContext<{
+
+interface ModuleFilterContextValue {
   filter: ModuleFilter;
   setFilter: (filter: ModuleFilter) => void;
+
+  /** The array of modules after applying the current filter */
   filteredModules: ExtendedModuleDocument[];
+
+  /** The active module (based on URL param or fallback) */
   activeModule: ExtendedModuleDocument | null;
   setActiveModule: (moduleId: string | null) => void;
+
   activeLessons: LessonPageDocument[];
   incompleteLesson: LessonPageDocument | null;
   completedLessons: LessonPageDocument[] | null;
+
+  /** Are we still initializing/fetching data? */
   isLoading: boolean;
-}>({
+
+  /** Counts how many modules fall under each filter (all/active/not-started/completed). */
+  filterCounts: Record<ModuleFilter, number>;
+}
+
+const ModuleFilterContext = createContext<ModuleFilterContextValue>({
   filter: "all",
   setFilter: () => {},
   filteredModules: [],
@@ -37,6 +50,12 @@ const ModuleFilterContext = createContext<{
   incompleteLesson: null,
   completedLessons: [],
   isLoading: true,
+  filterCounts: {
+    all: 0,
+    active: 0,
+    completed: 0,
+    "not-started": 0,
+  },
 });
 
 export const ModuleFilterProvider = ({
@@ -55,49 +74,46 @@ export const ModuleFilterProvider = ({
   const [activeModule, setActiveModule] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const sortedModules = useMemo(
-    () =>
-      [...modules].sort(
-        (a, b) => (a.data.module_number || 0) - (b.data.module_number || 0),
-      ),
-    [modules],
-  );
+  // Sort modules by module_number
+  const sortedModules = useMemo(() => {
+    return [...modules].sort(
+      (a, b) => (a.data.module_number || 0) - (b.data.module_number || 0)
+    );
+  }, [modules]);
 
-  const modulesWithLessons = useMemo(
-    () =>
-      sortedModules.map((module) => {
-        const moduleLessons = lessons
-          .filter(
-            (lesson) =>
-              (lesson.data.module as FilledContentRelationshipField).uid ===
-              module.uid,
-          )
-          .sort(
-            (a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0),
-          );
-
-        // Find completed lessons for this module
-        const completedLessons = moduleLessons.filter((lesson) =>
-          progressData.some((p) => p.lesson_id === lesson.uid && p.completed),
+  // Merge each module with its lessons + compute progressPercentage
+  const modulesWithLessons = useMemo(() => {
+    return sortedModules.map((module) => {
+      const moduleLessons = lessons
+        .filter(
+          (lesson) =>
+            (lesson.data.module as FilledContentRelationshipField).uid ===
+            module.uid
+        )
+        .sort(
+          (a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0)
         );
 
-        const completedLessonsLength = completedLessons.length;
-        const totalLessons = moduleLessons.length;
-        const progressPercentage =
-          totalLessons > 0
-            ? Math.round((completedLessonsLength / totalLessons) * 100)
-            : 0;
+      const completedLessons = moduleLessons.filter((lesson) =>
+        progressData.some((p) => p.lesson_id === lesson.uid && p.completed)
+      );
 
-        return {
-          ...module,
-          lessons: moduleLessons,
-          completedLessons, // Add completed lessons to the module
-          progressPercentage,
-        };
-      }),
-    [sortedModules, lessons, progressData],
-  );
+      const completedCount = completedLessons.length;
+      const total = moduleLessons.length;
+      const progressPercentage = total > 0 
+        ? Math.round((completedCount / total) * 100) 
+        : 0;
 
+      return {
+        ...module,
+        lessons: moduleLessons,
+        completedLessons,
+        progressPercentage,
+      };
+    });
+  }, [sortedModules, lessons, progressData]);
+
+  // Filter modules based on current filter
   const filteredModules = useMemo(() => {
     switch (filter) {
       case "all":
@@ -109,32 +125,57 @@ export const ModuleFilterProvider = ({
       case "active":
       default:
         return modulesWithLessons.filter(
-          (m) => m.progressPercentage > 0 && m.progressPercentage < 100,
+          (m) => m.progressPercentage > 0 && m.progressPercentage < 100
         );
     }
   }, [filter, modulesWithLessons]);
 
+  // Compute how many modules fall under each filter
+  const filterCounts = useMemo(() => {
+    const counts: Record<ModuleFilter, number> = {
+      all: modulesWithLessons.length,
+      active: 0,
+      completed: 0,
+      "not-started": 0,
+    };
+
+    // Tally each category
+    for (const mod of modulesWithLessons) {
+      if (mod.progressPercentage === 100) {
+        counts.completed += 1;
+      } else if (mod.progressPercentage === 0) {
+        counts["not-started"] += 1;
+      } else {
+        // if >0 and <100
+        counts.active += 1;
+      }
+    }
+
+    return counts;
+  }, [modulesWithLessons]);
+
+  // On mount, figure out which module is "active"
   useEffect(() => {
     if (!modulesWithLessons.length) return;
 
     const moduleUidFromUrl = searchParams.get("module");
-
     if (moduleUidFromUrl) {
       setActiveModule(moduleUidFromUrl);
     } else {
+      // fallback: pick first incomplete module, else last one
       const firstIncompleteModule = modulesWithLessons.find(
-        (m) => m.progressPercentage < 100,
+        (m) => m.progressPercentage < 100
       );
       const fallbackModule = modulesWithLessons[modulesWithLessons.length - 1];
-
       setActiveModule(
-        firstIncompleteModule?.uid || fallbackModule?.uid || null,
+        firstIncompleteModule?.uid || fallbackModule?.uid || null
       );
     }
 
     setIsLoading(false);
   }, [searchParams, modulesWithLessons]);
 
+  // The lessons for the currently active module
   const activeLessons = useMemo(() => {
     if (!activeModule) return [];
     return (
@@ -142,57 +183,61 @@ export const ModuleFilterProvider = ({
     );
   }, [activeModule, modulesWithLessons]);
 
+  // The first incomplete lesson in the active module (if any)
   const incompleteLesson = useMemo(() => {
     if (!activeModule) return null;
 
-    const activeModuleData = modulesWithLessons.find(
-      (m) => m.uid === activeModule,
-    );
-    if (!activeModuleData || activeModuleData.progressPercentage === 100) {
+    const activeModData = modulesWithLessons.find((m) => m.uid === activeModule);
+    if (!activeModData || activeModData.progressPercentage === 100) {
       return null;
     }
 
     return (
-      activeModuleData.lessons.find(
-        (lesson) =>
-          !progressData.some((p) => p.lesson_id === lesson.uid && p.completed),
+      activeModData.lessons.find((lesson) =>
+        !progressData.some((p) => p.lesson_id === lesson.uid && p.completed)
       ) || null
     );
   }, [activeModule, modulesWithLessons, progressData]);
 
-  // Get all completed lessons across all modules
+  // All completed lessons across modules
   const completedLessons = useMemo(() => {
-    return modulesWithLessons.flatMap((module) => module.completedLessons);
+    return modulesWithLessons.flatMap((m) => m.completedLessons);
   }, [modulesWithLessons]);
 
+  // Handle setting the active module
   const handleSetActiveModule = (moduleId: string | null) => {
     setActiveModule(moduleId);
   };
 
-  const contextValue = useMemo(
-    () => ({
+  const contextValue = useMemo<ModuleFilterContextValue>(() => {
+    const currentActiveModule =
+      modulesWithLessons.find((m) => m.uid === activeModule) || null;
+
+    return {
       filter,
       setFilter,
+
       filteredModules,
-      activeModule:
-        modulesWithLessons.find((m) => m.uid === activeModule) || null,
+      activeModule: currentActiveModule,
       setActiveModule: handleSetActiveModule,
+
       activeLessons,
       incompleteLesson,
       completedLessons,
       isLoading,
-    }),
-    [
-      filter,
-      filteredModules,
-      activeModule,
-      modulesWithLessons,
-      activeLessons,
-      incompleteLesson,
-      completedLessons,
-      isLoading,
-    ],
-  );
+      filterCounts,
+    };
+  }, [
+    filter,
+    filteredModules,
+    activeModule,
+    modulesWithLessons,
+    activeLessons,
+    incompleteLesson,
+    completedLessons,
+    isLoading,
+    filterCounts,
+  ]);
 
   return (
     <ModuleFilterContext.Provider value={contextValue}>

@@ -26,7 +26,7 @@ const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
       backgroundColor={slice.primary.background_color}
     >
       <Container>
-        <div className={`rounded-2xl  py-10 ${CTAColor} ${centerText}`}>
+        <div className={`rounded-2xl w-full py-10 ${CTAColor} ${centerText}`}>
           <ContentBox
             title={slice.primary.title}
             content={
