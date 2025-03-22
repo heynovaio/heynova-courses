@@ -18,7 +18,7 @@
     @apply font-title text-h2 font-black md:leading-h2 text-black;
   }
   h3 {
-    @apply font-body text-h3 font-black leading-h3;
+    @apply font-body text-h3 font-bold leading-h3;
   }
   h4 {
     @apply font-body text-xl font-bold leading-h4;
@@ -34,7 +34,7 @@
   }
   p,
   b {
-    @apply font-body;
+    @apply font-body leading-p;
   }
 
   .underlined-link {
@@ -62,7 +62,8 @@
     @apply p-1;
   }
 
-  .focus:focus, a:focus {
+  .focus:focus,
+  a:focus {
     @apply ring-2
       outline -outline-offset-1 outline-2 outline-focus
       ring-focus
@@ -152,13 +153,67 @@
     display: block;
     list-style: disc outside none;
     margin: 1em 0;
-    padding: 0 0 0 40px;
+    padding: 0 0 0 1.5rem;
     text-align: start;
   }
 
   ol {
     list-style-type: decimal;
     text-align: start;
+  }
+
+  .contentBox h2:first-child,
+  .richtext h2:first-child {
+    margin-top: 0;
+  }
+
+
+  .contentBox h2,
+  .richtext h2 {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    max-width: 75ch;
+  }
+
+  .contentBox h3,
+  .contentBox h4,
+  .richtext h3,
+  .richtext h4 {
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+    max-width: 75ch;
+  }
+
+  .contentBox iframe,
+  .contentBox img,
+  .richtext img,
+  .richtext iframe {
+    max-width: 100%;
+    margin: 2rem 0 1.5rem;
+  }
+
+  .contentBox p,
+  .richtext p {
+    margin-bottom: 1.2rem;
+    max-width: 70ch;
+  }
+
+  .contentBox p > a,
+  .richtext p > a {
+    @apply underline underline-offset-4 hover:text-focus;
+  }
+
+  .contentBox ul,
+  .richtext ul,
+  .richtext ol,
+  .contentBox ol {
+    margin-bottom: 1.5rem;
+    margin-top: 0.5rem;
+  }
+  .richtext li,
+  .contentBox li {
+    margin-bottom: 0.5rem;
+    max-width: 70ch;
   }
 }
 

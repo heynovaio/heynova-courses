@@ -40,13 +40,13 @@ const DownloadsLink: FC<DownloadsLinkProps> = ({ slice }) => {
                 <li key={index}>
                   <PrismicNextLink
                     field={item}
-                    className="underlined-link flex flex-row gap-2 items-center text-wrap"
+                    className="underlined-link flex flex-row justify-between items-center w-full"
                   >
-                    {item.text}
-                    <FaExternalLinkAlt />
+                    <span className="flex-1 text-wrap">{item.text}</span>
+                    <FaExternalLinkAlt className="h-5 w-5 flex-shrink-0" />
                   </PrismicNextLink>
                 </li>
-              )
+              ),
           )}
         </ul>
       </Container>

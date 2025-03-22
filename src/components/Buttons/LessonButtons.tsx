@@ -21,7 +21,7 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
 
   // Find active lesson index
   const activeLessonIndex = lessons?.findIndex(
-    (lesson) => lesson.uid === activeLesson?.uid
+    (lesson) => lesson.uid === activeLesson?.uid,
   );
 
   const handleToggleCompletion = () => {

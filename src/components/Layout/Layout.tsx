@@ -48,7 +48,7 @@ export function Layout({
         </div>
         <main
           id="main-content"
-          className="relative focus:outline-0"
+          className="relative focus:outline-0 pb-24"
           tabIndex={0}
         >
           <DefaultHero

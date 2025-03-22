@@ -1,14 +1,22 @@
 "use client";
 
-import React, { createContext, useContext, ReactNode, useMemo } from "react";
+import React, {
+  createContext,
+  useContext,
+  ReactNode,
+  useMemo,
+  useState,
+  useEffect,
+} from "react";
 import { LessonPageDocument } from "../../prismicio-types";
 import { useProgress } from "@/hooks/useProgress";
 import { FilledContentRelationshipField } from "@prismicio/client";
+import { useLessonProgress } from "@/hooks/useLessonProgress";
 
 interface LessonProviderProps {
   children: ReactNode;
-  lessons: LessonPageDocument[];
-  activeLesson: LessonPageDocument;
+  lessons?: LessonPageDocument[];
+  activeLesson?: LessonPageDocument;
 }
 
 interface LessonWithCompletion extends LessonPageDocument {
@@ -23,6 +31,7 @@ interface LessonContextProps {
   incompleteLesson: () => void;
   completedLessonsCount: number;
   completionPercentage: number;
+  isLoading: boolean;
 }
 
 const LessonContext = createContext<LessonContextProps | undefined>(undefined);
@@ -32,65 +41,122 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   lessons,
   activeLesson,
 }) => {
-  const { progressData, completeLesson, incompleteLesson } = useProgress();
+  const {
+    progressData,
+    completeLesson: markComplete,
+    incompleteLesson: markIncomplete,
+    isLoading: progressLoading,
+  } = useProgress();
 
-  const sortedLessons: LessonWithCompletion[] = useMemo(() => {
+  const { saveLessonUids, removeLesson } = useLessonProgress();
+
+  const [isLoading, setIsLoading] = useState(true);
+
+  const sortedLessons = useMemo<LessonWithCompletion[]>(() => {
+    if (!lessons || !progressData) return [];
     return lessons
       .map((lesson) => ({
         ...lesson,
         completed: progressData.some(
-          (p) => p.lesson_id === lesson.uid && p.completed
+          (p) => p.lesson_id === lesson.uid && p.completed,
         ),
       }))
       .sort(
-        (a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0)
+        (a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0),
       );
   }, [lessons, progressData]);
 
-  const completedLessonsCount = useMemo(() => {
-    return sortedLessons.filter((lesson) => lesson.completed).length;
-  }, [sortedLessons]);
+  const completedLessonsCount = useMemo(
+    () => sortedLessons.filter((lesson) => lesson.completed).length,
+    [sortedLessons],
+  );
 
   const completionPercentage = useMemo(() => {
-    return sortedLessons.length > 0
-      ? (completedLessonsCount / sortedLessons.length) * 100
-      : 0;
-  }, [completedLessonsCount, sortedLessons.length]);
+    if (!sortedLessons.length) return 0;
+    const percentage = (completedLessonsCount / sortedLessons.length) * 100;
+    if (percentage === 100) {
+      removeLesson();
+    }
+    return percentage;
+  }, [sortedLessons, completedLessonsCount]);
 
-  const nextLesson = useMemo(() => {
+  const activeLessonWithCompletion = useMemo<
+    LessonWithCompletion | undefined
+  >(() => {
+    if (!activeLesson || !progressData) return undefined;
+    return {
+      ...activeLesson,
+      completed: progressData.some(
+        (p) => p.lesson_id === activeLesson.uid && p.completed,
+      ),
+    };
+  }, [activeLesson, progressData]);
+
+  const nextLesson = useMemo<LessonWithCompletion | undefined>(() => {
+    if (!activeLesson) return undefined;
     const currentIndex = sortedLessons.findIndex(
-      (lesson) => lesson.uid === activeLesson.uid
+      (l) => l.uid === activeLesson.uid,
     );
     return sortedLessons[currentIndex + 1] || undefined;
   }, [sortedLessons, activeLesson]);
+
+  const handleCompleteLesson = () => {
+    if (activeLesson) {
+      const lessonId = activeLesson.uid;
+      const moduleId =
+        (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
+      const nextLessonId = nextLesson?.uid || null;
+
+      markComplete({
+        lessonId,
+        moduleId,
+      });
+
+      saveLessonUids(moduleId, nextLessonId);
+    }
+  };
+
+  useEffect(() => {
+    if (activeLesson) {
+      const lessonId = activeLesson?.uid;
+      const moduleId =
+        (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
+      saveLessonUids(moduleId, lessonId);
+    }
+  }, [activeLesson]);
+
+  useEffect(() => {
+    const allReady =
+      !progressLoading &&
+      sortedLessons.length > 0 &&
+      !!activeLessonWithCompletion;
+
+    if (allReady) {
+      setIsLoading(false);
+    } else {
+      setIsLoading(true);
+    }
+  }, [progressLoading, sortedLessons, activeLessonWithCompletion]);
 
   return (
     <LessonContext.Provider
       value={{
         lessons: sortedLessons,
-        activeLesson: {
-          ...activeLesson,
-          completed: progressData.some(
-            (p) => p.lesson_id === activeLesson.uid && p.completed
-          ),
-        },
+        activeLesson: activeLessonWithCompletion,
         nextLesson,
-        completeLesson: () =>
-          completeLesson({
-            lessonId: activeLesson.uid,
-            moduleId:
-              (activeLesson.data.module as FilledContentRelationshipField)
-                ?.uid || "",
-          }),
+        completeLesson: handleCompleteLesson,
         incompleteLesson: () =>
-          incompleteLesson({
-            lessonId: activeLesson.uid,
-            moduleId:
-              (activeLesson.data.module as FilledContentRelationshipField)
-                ?.uid || "",
-          }),
+          activeLesson
+            ? markIncomplete({
+                lessonId: activeLesson.uid,
+                moduleId:
+                  (activeLesson.data.module as FilledContentRelationshipField)
+                    ?.uid || "",
+              })
+            : undefined,
         completedLessonsCount,
         completionPercentage,
+        isLoading,
       }}
     >
       {children}

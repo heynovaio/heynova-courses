@@ -18,16 +18,19 @@ export const Footer = ({ global, slices }: FooterProps) => {
   return (
     <footer className="bg-black text-white">
       <nav className="py-14 px-5 mx-auto max-w-screen-xl w-full flex flex-col gap-24">
-        <Grid maxColumns={numberOfSlices} gridClassName="!gap-12 justify-center text-center md:justify-start md:text-left">
+        <Grid
+          maxColumns={numberOfSlices}
+          gridClassName="!gap-12 justify-center text-center md:justify-start md:text-left"
+        >
           <SliceZone slices={slices} components={components} />
           {/* Added pl-2 for padding for links to look visually better inside ContactSection. Also in SliceZone */}
-            {/* Contact Section */}
-            <ContactSection
-              contact_us={global?.contact_us}
-              phone={global?.phone}
-              address={global?.address}
-              email={global?.email}
-            />
+          {/* Contact Section */}
+          <ContactSection
+            contact_us={global?.contact_us}
+            phone={global?.phone}
+            address={global?.address}
+            email={global?.email}
+          />
         </Grid>
         <ResponsiveImage
           image={global?.footer_image}

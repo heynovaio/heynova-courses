@@ -16,7 +16,7 @@ interface ContentBoxProps {
 export const ContentBox: React.FC<ContentBoxProps> = ({
   children,
   title,
-  titleGap = "gap-7",
+  titleGap = "gap-2",
   content,
   buttons,
   width = "full",
@@ -30,11 +30,11 @@ export const ContentBox: React.FC<ContentBoxProps> = ({
       className={clsx(
         "flex flex-col gap-7 contentBox",
         widthClassName,
-        containerClassName
+        containerClassName,
       )}
       {...props}
     >
-      <div className={`flex flex-col ${titleGap}`}>
+      <div className={`flex flex-col w-full ${titleGap}`}>
         {typeof title === "string" ? (
           <h2>{title}</h2>
         ) : (
@@ -42,7 +42,7 @@ export const ContentBox: React.FC<ContentBoxProps> = ({
         )}
         {content && <div>{content}</div>}
       </div>
-      {buttons && buttons.length > 0 && <div>{buttons}</div>}
+      {buttons && buttons.length > 0 && <div className="w-full">{buttons}</div>}
       {children}
     </div>
   );

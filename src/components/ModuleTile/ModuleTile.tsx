@@ -23,7 +23,7 @@ export interface ModuleTileProps {
 
 export const ModuleTile: React.FC<ModuleTileProps> = ({
   title = "Module Title",
-  time = "None",
+  time = "",
   progress = 0,
   open = false,
   image,
@@ -45,7 +45,7 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
 
   return (
     <button
-      className={`p-5 rounded-2xl flex flex-wrap md:flex-nowrap gap-8 relative module-tile text-start ${status} ${isOpen}`}
+      className={`px-5 py-3 pr-10 rounded-2xl flex flex-wrap md:flex-nowrap gap-8 relative module-tile justify-center text-start ${status} ${isOpen}`}
       onClick={onClick}
     >
       {/* Icon */}
@@ -55,7 +55,7 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
 
       {/* Image */}
       {image && (
-        <div className="w-[125px] flex-shrink-0 self-center">
+        <div className="w-[95px] flex-shrink-0 self-center">
           <ResponsiveImage
             image={image}
             imageHeightClassName="w-full h-full"
@@ -65,15 +65,17 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
       )}
 
       {/* Details */}
-      <div className="flex flex-col w-full gap-2">
+      <div className="flex flex-col w-full justify-center gap-4">
         {typeof title === "string" ? (
-          <h3 className="mb-0 leading-[21px]">{title}</h3>
+          <h3 className="mb-0 text-xl">{title}</h3>
         ) : (
           <PrismicRichText field={title} />
         )}
+        {time != "None" && (
         <p>
           {global.time_estimate || "Time Estimate"}: {time}
         </p>
+        )}
         {/* Progress Bar */}
         <ProgressBar progress={progress} />
       </div>

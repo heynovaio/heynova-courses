@@ -68,7 +68,7 @@ export const DefaultHero = ({
                         >
                           {item.text}
                         </PrismicNextLink>
-                      )
+                      ),
                   )}
               </div>,
             ]}

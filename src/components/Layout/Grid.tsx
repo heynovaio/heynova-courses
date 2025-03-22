@@ -28,7 +28,9 @@ export const Grid: React.FC<GridProps> = ({
   };
 
   return (
-    <div className={clsx(gridClasses.base, gridClasses.responsive, gridClassName)}>
+    <div
+      className={clsx(gridClasses.base, gridClasses.responsive, gridClassName)}
+    >
       {children}
     </div>
   );

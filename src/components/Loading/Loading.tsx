@@ -2,12 +2,20 @@ import { KeyTextField } from "@prismicio/client";
 import React from "react";
 
 interface LoadingProps {
-  text: string | KeyTextField;
+  text?: string | KeyTextField;
+  hasText?: boolean;
+  fullHeight?: boolean;
 }
 
-export const Loading = ({ text = "Loading..." }: LoadingProps) => {
+export const Loading = ({
+  text = "Loading...",
+  hasText = false,
+  fullHeight = false,
+}: LoadingProps) => {
   return (
-    <div className="flex flex-col items-center justify-center h-screen w-full">
+    <div
+      className={`flex flex-col items-center justify-center my-10 w-full ${fullHeight ? "h-screen" : "h-auto"}`}
+    >
       <div
         role="status"
         className="flex flex-col items-center justify-center gap-2"
@@ -29,7 +37,7 @@ export const Loading = ({ text = "Loading..." }: LoadingProps) => {
           />
         </svg>
         <span className="sr-only">{text}</span>
-        <p>{text || "Loading... "}</p>
+        {hasText && <p>{text || "Loading... "}</p>}
       </div>
     </div>
   );

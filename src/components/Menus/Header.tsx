@@ -1,3 +1,4 @@
+'use client';
 import React, { Fragment } from "react";
 import { MenusDocumentDataSlicesSlice } from "../../../prismicio-types";
 import { ImageField } from "@prismicio/client";
@@ -12,6 +13,8 @@ import {
 } from "@headlessui/react";
 import { HiBars2 } from "react-icons/hi2";
 import { Container } from "../Layout";
+import { useLessonProgress } from "@/hooks/useLessonProgress";
+import Link from "next/link";
 
 interface HeaderProps {
   slices: MenusDocumentDataSlicesSlice[] | undefined;
@@ -19,6 +22,7 @@ interface HeaderProps {
 }
 
 export const Header = ({ slices, logo }: HeaderProps) => {
+  const { lessonLink } = useLessonProgress();
   return (
     <header>
       <nav aria-label="Main Nav" className="flex bg-white py-2 md:pt-6">
@@ -29,12 +33,19 @@ export const Header = ({ slices, logo }: HeaderProps) => {
             prefetch={true}
             href={`/`}
           >
-            <PrismicNextImage field={logo} className="rounded-2xl" fallbackAlt="" />
+            <PrismicNextImage
+              field={logo}
+              className="rounded-2xl"
+              fallbackAlt=""
+            />
           </PrismicNextLink>
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-2 z-50">
             <SliceZone slices={slices} components={components} />
+            <Link href={lessonLink} className="btn btn-primary">
+              Continue Orientation
+            </Link>
           </div>
 
           {/* Mobile Menu */}
@@ -65,6 +76,9 @@ export const Header = ({ slices, logo }: HeaderProps) => {
                 >
                   <div className="flex flex-col items-center gap-10 mt-10">
                     <SliceZone slices={slices} components={components} />
+                    <Link href={lessonLink} className="btn btn-primary">
+                      Continue Orientation
+                    </Link>
                   </div>
                 </PopoverPanel>
               </Transition>

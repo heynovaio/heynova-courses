@@ -58,9 +58,9 @@ export const ModuleFilterProvider = ({
   const sortedModules = useMemo(
     () =>
       [...modules].sort(
-        (a, b) => (a.data.module_number || 0) - (b.data.module_number || 0)
+        (a, b) => (a.data.module_number || 0) - (b.data.module_number || 0),
       ),
-    [modules]
+    [modules],
   );
 
   const modulesWithLessons = useMemo(
@@ -70,15 +70,15 @@ export const ModuleFilterProvider = ({
           .filter(
             (lesson) =>
               (lesson.data.module as FilledContentRelationshipField).uid ===
-              module.uid
+              module.uid,
           )
           .sort(
-            (a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0)
+            (a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0),
           );
 
         // Find completed lessons for this module
         const completedLessons = moduleLessons.filter((lesson) =>
-          progressData.some((p) => p.lesson_id === lesson.uid && p.completed)
+          progressData.some((p) => p.lesson_id === lesson.uid && p.completed),
         );
 
         const completedLessonsLength = completedLessons.length;
@@ -95,7 +95,7 @@ export const ModuleFilterProvider = ({
           progressPercentage,
         };
       }),
-    [sortedModules, lessons, progressData]
+    [sortedModules, lessons, progressData],
   );
 
   const filteredModules = useMemo(() => {
@@ -109,7 +109,7 @@ export const ModuleFilterProvider = ({
       case "active":
       default:
         return modulesWithLessons.filter(
-          (m) => m.progressPercentage > 0 && m.progressPercentage < 100
+          (m) => m.progressPercentage > 0 && m.progressPercentage < 100,
         );
     }
   }, [filter, modulesWithLessons]);
@@ -123,12 +123,12 @@ export const ModuleFilterProvider = ({
       setActiveModule(moduleUidFromUrl);
     } else {
       const firstIncompleteModule = modulesWithLessons.find(
-        (m) => m.progressPercentage < 100
+        (m) => m.progressPercentage < 100,
       );
       const fallbackModule = modulesWithLessons[modulesWithLessons.length - 1];
 
       setActiveModule(
-        firstIncompleteModule?.uid || fallbackModule?.uid || null
+        firstIncompleteModule?.uid || fallbackModule?.uid || null,
       );
     }
 
@@ -137,15 +137,16 @@ export const ModuleFilterProvider = ({
 
   const activeLessons = useMemo(() => {
     if (!activeModule) return [];
-    return modulesWithLessons.find((m) => m.uid === activeModule)?.lessons || [];
+    return (
+      modulesWithLessons.find((m) => m.uid === activeModule)?.lessons || []
+    );
   }, [activeModule, modulesWithLessons]);
-
 
   const incompleteLesson = useMemo(() => {
     if (!activeModule) return null;
 
     const activeModuleData = modulesWithLessons.find(
-      (m) => m.uid === activeModule
+      (m) => m.uid === activeModule,
     );
     if (!activeModuleData || activeModuleData.progressPercentage === 100) {
       return null;
@@ -154,7 +155,7 @@ export const ModuleFilterProvider = ({
     return (
       activeModuleData.lessons.find(
         (lesson) =>
-          !progressData.some((p) => p.lesson_id === lesson.uid && p.completed)
+          !progressData.some((p) => p.lesson_id === lesson.uid && p.completed),
       ) || null
     );
   }, [activeModule, modulesWithLessons, progressData]);
@@ -190,7 +191,7 @@ export const ModuleFilterProvider = ({
       incompleteLesson,
       completedLessons,
       isLoading,
-    ]
+    ],
   );
 
   return (

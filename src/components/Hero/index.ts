@@ -1,2 +1,2 @@
-export { DefaultHero }  from './DefaultHero';
-export { LessonHero }  from './LessonHero';
+export { DefaultHero } from "./DefaultHero";
+export { LessonHero } from "./LessonHero";

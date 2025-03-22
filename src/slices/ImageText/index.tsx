@@ -53,14 +53,14 @@ const ImageText = ({ slice }: ImageTextProps): JSX.Element => {
                       >
                         {item.text}
                       </PrismicNextLink>
-                    )
+                    ),
                 )}
               </div>,
             ]}
             width="full"
             containerClassName={`${
               imageExists
-                ? "w-full md:w-1/2 gap-7 text-center md:text-start items-center justify-center"
+                ? "w-full md:w-1/2 gap-5 text-center md:text-start items-center justify-center"
                 : "w-full items-center justify-center"
             }
           `}

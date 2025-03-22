@@ -26,7 +26,7 @@ const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
       backgroundColor={slice.primary.background_color}
     >
       <Container>
-        <div className={`rounded-2xl  py-10 px-4 ${CTAColor} ${centerText}`}>
+        <div className={`rounded-2xl  py-10 ${CTAColor} ${centerText}`}>
           <ContentBox
             title={slice.primary.title}
             content={
@@ -48,12 +48,12 @@ const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
                         field={item}
                         className={`btn grow md:grow-0 ${index === 0 ? "btn-secondary" : "btn-outline"}`}
                       />
-                    )
+                    ),
                 )}
               </div>,
             ]}
             width="wide"
-            containerClassName={`${centerText} flex flex-col justify-center gap-7 sm:w-2/3 mx-auto md:py-12 print:w-full`}
+            containerClassName={`${centerText} flex flex-col justify-center gap-7 mx-auto md:py-8 print:w-full`}
           />
         </div>
       </Container>
