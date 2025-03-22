@@ -53,7 +53,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
 
           {/* Tabs */}
           <TabGroup className="flex flex-col mb-7 w-full">
-            <TabList className="flex border-b-[1px] w-full">
+            <TabList className="flex border-b-[1px] w-full mb-6">
               <Tab className="module-tab focus:rounded-t-3xl focus:rounded-b-none w-full">
                 {global.overview || "Overview"}
               </Tab>

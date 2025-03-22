@@ -44,7 +44,7 @@ export const NumberedList: FC<NumberListProps> = ({
   }, [isAnchor, isSticky, navAnchorRef, OFFSET]);
 
   return (
-    <div className="rounded-2xl bg-light-blue px-6 py-4 md:py-10 md:px-20">
+    <div className="rounded-2xl bg-light-blue px-6 py-4 md:py-10">
       <ContentBox
         title={title}
         width="standard"

@@ -52,7 +52,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
         {locales && <LanguageSwitcher locales={locales} global={global} />}
       </div>
       <Container>
-        <div className="py-5 pb-24 flex flex-col gap-5">
+        <div className="py-5 pb-24 flex flex-col gap-8">
           <header>
             <Breadcrumb
               moduleTitle={title}
@@ -70,6 +70,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
               {sidebar}
             </aside>
             <main
+              id="main-content"
               className={`main-content ${contentWidth} rounded-[40px] overflow-hidden print:w-full bg-white`}
             >
               {(isLessonPage || !isLoading) && (

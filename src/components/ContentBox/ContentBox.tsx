@@ -34,7 +34,7 @@ export const ContentBox: React.FC<ContentBoxProps> = ({
       )}
       {...props}
     >
-      <div className={`flex flex-col ${titleGap}`}>
+      <div className={`flex flex-col w-full ${titleGap}`}>
         {typeof title === "string" ? (
           <h2>{title}</h2>
         ) : (

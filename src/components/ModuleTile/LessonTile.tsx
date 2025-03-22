@@ -16,7 +16,7 @@ export interface LessonTileProps {
 
 export const LessonTile: React.FC<LessonTileProps> = ({
   title = "Lesson Title",
-  content = "Lesson Content",
+  content = "",
   time = "None",
   status = "completed",
   open = false,

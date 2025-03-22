@@ -172,19 +172,27 @@
   .contentBox h4,
   .richtext h3,
   .richtext h4 {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
     margin-top: 2rem;
     max-width: 75ch;
   }
 
+  .contentBox iframe,
+  .contentBox img,
+  .richtext img,
+  .richtext iframe {
+    max-width: 100%;
+    margin: 1.5rem 0;
+  }
+
   .contentBox p,
   .richtext p {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.2rem;
     max-width: 75ch;
   }
 
-  .contentBox a,
-  .richtext a {
+  .contentBox p > a,
+  .richtext p > a {
     @apply underline underline-offset-4 hover:text-focus;
   }
 

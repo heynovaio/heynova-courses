@@ -23,7 +23,7 @@ export const components: JSXMapSerializer = {
   image: ({ node }) => {
     const imageElement = (
       <ResponsiveImage
-        containerClassName="max-w-[500px] mx-auto"
+        containerClassName="w-auto"
         image={node}
       />
     );

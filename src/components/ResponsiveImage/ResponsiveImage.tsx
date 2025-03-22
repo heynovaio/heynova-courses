@@ -23,7 +23,7 @@ export const ResponsiveImage: React.FC<PrismicImageProps> = ({
       <PrismicNextImage
         field={image}
         fallbackAlt=""
-        className={`object-cover w-full rounded-2xl ${imageHeightClassName}`}
+        className={`object-cover rounded-2xl ${imageHeightClassName}`}
         {...props}
       />
     </div>
