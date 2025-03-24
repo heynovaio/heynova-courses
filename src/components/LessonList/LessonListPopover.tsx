@@ -18,7 +18,7 @@ interface LessonListPopoverProps {
 
 export const LessonListPopover = ({ context }: LessonListPopoverProps) => {
   return (
-    <Popover>
+    <Popover className="print:hidden">
       <PopoverButton className="block md:hidden fixed bottom-4 right-4 btn btn-secondary z-20 shadow-primary-shadow data-[active]:btn-primary">
         Lessons
       </PopoverButton>
