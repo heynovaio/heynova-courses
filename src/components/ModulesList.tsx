@@ -1,10 +1,5 @@
 "use client";
-import React, {
-  useRef,
-  useState,
-  useCallback,
-  useEffect,
-} from "react";
+import React, { useRef, useState, useCallback, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { GlobalsDocumentData } from "../../prismicio-types";
 import {
@@ -16,6 +11,7 @@ import { useModuleFilter } from "@/providers/ModuleFilterProvider";
 import { ModuleTile } from "./ModuleTile";
 import { FaChevronUp, FaChevronDown } from "react-icons/fa";
 import throttle from "@/utils/throttle";
+import { ModuleFiltersButtons } from "./ModulesList/ModuleFilterButtons";
 
 interface ModuleListProps {
   global: GlobalsDocumentData;
@@ -144,7 +140,9 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
     if (currentModule) {
       requestAnimationFrame(() => {
         if (!scrollContainerRef.current) return;
-        const tileElement = document.getElementById(`module-tile-${currentModule}`);
+        const tileElement = document.getElementById(
+          `module-tile-${currentModule}`
+        );
         if (tileElement) {
           const stickyHeaderHeight = 60;
           const tileOffset = tileElement.offsetTop;
@@ -158,7 +156,7 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
   }, [searchParams]);
 
   return (
-    <div className="sticky top-0">
+    <div className="sticky top-0 md:block hidden">
       <div
         ref={scrollContainerRef}
         className="
@@ -170,23 +168,7 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
         data-test-id="modules-list"
       >
         <div className="sticky top-0 z-10 bg-primary">
-          <div className="flex flex-wrap sm:flex-nowrap gap-2 p-2">
-            {module_filters_list.map((filterKey: ModuleFilter) => (
-              <button
-                key={filterKey}
-                onClick={() => setFilter(filterKey)}
-                className={`
-                  ${filter === filterKey ? "bg-light-blue" : ""}
-                  btn hover:outline hover:outline-black hover:bg-white
-                  md:whitespace-nowrap p-4
-                `}
-              >
-                <span className="!font-[700] text-large">
-                  {module_filters[filterKey]} ({filterCounts[filterKey]})
-                </span>
-              </button>
-            ))}
-          </div>
+          <ModuleFiltersButtons />
         </div>
 
         {showScrollUp && (
@@ -204,7 +186,6 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
             <FaChevronUp className="text-black" />
           </button>
         )}
-
         <div className="flex flex-col gap-5 px-2 pb-2">
           {filteredModules.map((module, index) => (
             <div
