@@ -197,6 +197,18 @@
     max-width: 70ch;
   }
 
+  .richtext p:last-of-type, 
+  .contentBox p:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .richtext h2:only-child,
+  .richtext h3:only-child,
+  .contentBox h3:only-child,
+  .contentBox h2:only-child {
+    margin: 0;
+  }
+
   .contentBox p > a,
   .richtext p > a {
     @apply underline underline-offset-4 hover:text-focus;

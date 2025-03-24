@@ -39,7 +39,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
           progress={Math.round(completionPercentage || 0)}
         />
       </div>
-      <div className="px-6 bg-white pb-8">
+      <div className="md:px-6 bg-white pb-8">
         <div className="bg-white flex flex-row gap-2 p-4">
           {activeLesson?.data.audio_button && <AudioButton />}
           <PrintButton />
