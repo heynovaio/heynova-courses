@@ -26,7 +26,7 @@ export const ModulesListPopover = ({ global }: ModulesListPopoverProps) => {
   };
 
   return (
-    <div>
+    <div className="block md:hidden">
       <ModuleFiltersButtons />
       <div className="flex flex-col gap-7">
         {filteredModules.map((module, index) => (
