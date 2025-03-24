@@ -8,6 +8,9 @@ import { LessonList } from "@/components/LessonList/LessonList";
 import { LessonProvider } from "@/providers/LessonProvider";
 import { TableOfContentsSlice } from "../../../../../../prismicio-types";
 import ActiveLesson from "@/components/ActiveLesson";
+import Link from "next/link";
+import { LessonNavButtons } from "@/components";
+import { LessonListPopover } from "@/components/LessonList/LessonListPopover";
 
 type Params = { uid: string; lang: string };
 
@@ -92,7 +95,14 @@ export default async function Page({ params }: { params: Promise<Params> }) {
       <SimpleLayout
         global={global.data}
         locales={locales}
-        sidebar={<LessonList context={{ anchorIds, lang }} />}
+        sidebar={
+          <nav className="flex gap-4 flex-col sticky top-4">
+            <LessonNavButtons moduleUid={moduleUid} />
+            <div className="hidden w-full md:block">
+              <LessonList context={{ anchorIds, lang }} />
+            </div>
+          </nav>
+        }
         className={"w-full md:w-[70%]"}
         title={"Lessons"}
         links={[
@@ -100,6 +110,8 @@ export default async function Page({ params }: { params: Promise<Params> }) {
           { label: moduleTitle, href: `/modules?module=${moduleUid}` },
           { label: page.data.meta_title || "Lesson" },
         ]}
+        isLessonPage
+        context={{ anchorIds, lang }}
       >
         <ActiveLesson
           context={{ lang: "en-ca", anchorIds, global: global.data }}

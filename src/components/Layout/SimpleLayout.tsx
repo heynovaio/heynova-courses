@@ -7,6 +7,7 @@ import { Container } from "./Container";
 import { TitleBox } from "../TitleBox/TitleBox";
 import { Breadcrumb, BreadcrumbProps } from "../Breadcrumb";
 import { SkipToContent } from "../SkipToContent/SkipToContent";
+import { LessonListPopover } from "../LessonList/LessonListPopover";
 
 interface SimpleLayoutProps {
   children: React.ReactNode;
@@ -16,6 +17,11 @@ interface SimpleLayoutProps {
   className?: String;
   title: string;
   links: BreadcrumbProps["links"];
+  context?: {
+    anchorIds: { id: string; label: string; lessonUid: string }[];
+    lang: string;
+  };
+  isLessonPage?: boolean;
 }
 
 const SimpleLayout: React.FC<SimpleLayoutProps> = ({
@@ -23,15 +29,16 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   sidebar,
   global,
   locales,
-
   className = "md:w-[70%]",
   title,
   links,
+  isLessonPage,
+  context,
 }) => {
   return (
     <>
       <SkipToContent />
-      <div className="flex flex-col top-0 z-50 sticky">
+      <div className="flex-col top-0 z-50 sticky md:flex hidden">
         {locales && <LanguageSwitcher locales={locales} global={global} />}
       </div>
       <Container>
@@ -44,6 +51,11 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
               <TitleBox title={title} image={global.site_logo} />
               {sidebar}
             </aside>
+            {isLessonPage && context && (
+              <div className="block md:hidden">
+                <LessonListPopover context={context} />
+              </div>
+            )}
             <main
               id="main-content"
               className={`main-content ${className} rounded-[40px] overflow-hidden print:w-full bg-white`}
