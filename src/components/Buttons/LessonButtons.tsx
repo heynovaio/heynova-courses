@@ -1,4 +1,3 @@
-
 import { useLesson } from "@/providers/LessonProvider";
 import { FilledContentRelationshipField } from "@prismicio/client";
 import Link from "next/link";
@@ -20,7 +19,7 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
   } = useLesson();
 
   const activeLessonIndex = lessons?.findIndex(
-    (lesson) => lesson.uid === activeLesson?.uid,
+    (lesson) => lesson.uid === activeLesson?.uid
   );
 
   const handleToggleCompletion = () => {
@@ -36,9 +35,10 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
   const activeModuleUid = `/modules?module=${(activeLesson?.data.module as FilledContentRelationshipField).uid}`;
 
   // Truncate lessonTitle to 20 characters and add ellipsis if needed
-  const lessonTitle = (activeLesson?.data.title || "Lesson").length > 20
-    ? `${(activeLesson?.data.title || "Lesson").slice(0, 17)}...`
-    : activeLesson?.data.title || "Lesson";
+  const lessonTitle =
+    (activeLesson?.data.title || "Lesson").length > 20
+      ? `${(activeLesson?.data.title || "Lesson").slice(0, 17)}...`
+      : activeLesson?.data.title || "Lesson";
 
   return (
     <div className="flex flex-wrap bg-black px-10 py-7 md:gap-12 gap-5 justify-between print:hidden">
@@ -52,8 +52,8 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
           </>
         ) : (
           <>
-          <FaCheck />
-          Mark <strong>{lessonTitle}</strong> complete
+            <FaCheck />
+            Mark <strong>{lessonTitle}</strong> complete
           </>
         )}
       </button>
