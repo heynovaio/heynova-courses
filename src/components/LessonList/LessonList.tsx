@@ -8,12 +8,12 @@ import React, {
 } from "react";
 import throttle from "@/utils/throttle";
 import { useLesson } from "@/providers/LessonProvider";
-// import { PrismicLink } from "@prismicio/react"; // Removed
 import Link from "next/link";
 import { FaCheck, FaChevronUp, FaChevronDown } from "react-icons/fa";
 import { useActiveAnchor } from "@/hooks/useActiveAnchor";
 import { FilledContentRelationshipField } from "@prismicio/client";
 import { Loading } from "../Loading/Loading";
+import { useWindowSize } from "@/hooks/useWindowsSize";
 
 export interface LessonListProps {
   context: {
@@ -73,16 +73,6 @@ export const LessonList = ({ context }: LessonListProps) => {
     }
   }, []);
 
-  const updateContainerHeight = useCallback(() => {
-    if (scrollContainerRef.current) {
-      const viewportHeight = window.innerHeight;
-      const containerTop =
-        scrollContainerRef.current.getBoundingClientRect().top;
-      const availableHeight = Math.max(viewportHeight - containerTop - 20, 0);
-      setContainerHeight(`${availableHeight}px`);
-    }
-  }, []);
-
   const handleClickScroll = useCallback((direction: "up" | "down") => {
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollBy({
@@ -129,6 +119,44 @@ export const LessonList = ({ context }: LessonListProps) => {
     []
   );
 
+  // Add window size detection
+  const windowSize = useWindowSize();
+  const isMobile = windowSize.width < 768;
+
+  // Modified updateContainerHeight function
+  const updateContainerHeight = useCallback(() => {
+    if (scrollContainerRef.current) {
+      if (isMobile) {
+        // For mobile, use 100vh minus some padding
+        setContainerHeight(`calc(100vh - 100px)`);
+      } else {
+        // Keep existing desktop calculation
+        const viewportHeight = window.innerHeight;
+        const containerTop =
+          scrollContainerRef.current.getBoundingClientRect().top;
+        const availableHeight = Math.max(viewportHeight - containerTop - 20, 0);
+        setContainerHeight(`${availableHeight}px`);
+      }
+    }
+  }, [isMobile]);
+
+  useEffect(() => {
+    if (!isMobile) return;
+
+    const handleViewportChange = throttle(() => {
+      updateContainerHeight();
+      updateScrollButtons();
+    }, 100);
+
+    window.addEventListener("resize", handleViewportChange);
+    window.addEventListener("orientationchange", handleViewportChange);
+
+    return () => {
+      window.removeEventListener("resize", handleViewportChange);
+      window.removeEventListener("orientationchange", handleViewportChange);
+    };
+  }, [isMobile, updateContainerHeight, updateScrollButtons]);
+
   useEffect(() => {
     const links = listRef.current?.querySelectorAll("a");
     links?.forEach((link) => {
@@ -169,14 +197,15 @@ export const LessonList = ({ context }: LessonListProps) => {
   }, [updateContainerHeight, updateScrollButtons]);
 
   return (
-    <div className="sticky top-10">
+    <div className={`sticky top-10 ${isMobile ? "!relative !top-0" : ""}`}>
       <div
         ref={scrollContainerRef}
-        className="
-            relative flex flex-col items-stretch
-            rounded-2xl bg-white shadow-primary-shadow
-            overflow-y-auto scrollbar-hide
-          "
+        className={`
+          relative flex flex-col items-stretch
+          rounded-2xl bg-white shadow-primary-shadow
+          overflow-y-auto scrollbar-hide
+          ${isMobile ? "max-h-[calc(100vh-100px)]" : ""}
+        `}
         style={{ maxHeight: containerHeight }}
       >
         <div className="sticky top-0 px-5 py-2 bg-light-blue rounded-t-2xl shadow-sm font-bold z-[5]">
