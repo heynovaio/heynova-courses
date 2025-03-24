@@ -76,7 +76,7 @@ export const AudioPlayer: FC<AudioPlayerProps> = ({ audioUrl }) => {
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4" role="group" aria-label="Audio player">
       {/* Play Bar with Start and End Time */}
       <div className="flex items-center gap-4">
         <span className="text-sm text-black sm:inline-block hidden">
@@ -89,6 +89,10 @@ export const AudioPlayer: FC<AudioPlayerProps> = ({ audioUrl }) => {
           max={duration}
           value={currentTime}
           onChange={handleSeek}
+          aria-label="Seek audio"
+          aria-valuemin={0}
+          aria-valuemax={duration}
+          aria-valuenow={currentTime}
           style={{ "--progress": `${progress}%` } as React.CSSProperties}
         />
         <span className="text-sm text-black sm:inline-block hidden">
@@ -98,27 +102,40 @@ export const AudioPlayer: FC<AudioPlayerProps> = ({ audioUrl }) => {
 
       {/* Control Buttons */}
       <div className="flex self-center justify-between max-w-72 w-full">
-        <button onClick={() => skip(-5)} className="p-2 text-black">
+        <button
+          onClick={() => skip(-5)}
+          className="p-2 text-black"
+          aria-label="Skip backward 5 seconds"
+        >
           <FaStepBackward className="w-4 h-4" />
         </button>
-        <button onClick={togglePlayPause} className="p-2 text-black">
+        <button
+          onClick={togglePlayPause}
+          className="p-2 text-black"
+          aria-label={isPlaying ? "Pause audio" : "Play audio"}
+          aria-pressed={isPlaying}
+        >
           {isPlaying ? (
             <FaPause className="w-4 h-4" />
           ) : (
             <FaPlay className="w-4 h-4" />
           )}
         </button>
-        <button onClick={() => skip(5)} className="p-2 text-black">
+        <button
+          onClick={() => skip(5)}
+          className="p-2 text-black"
+          aria-label="Skip forward 5 seconds"
+        >
           <FaStepForward className="w-4 h-4" />
         </button>
       </div>
 
-      {/* Hidden Audio Element */}
       <audio
         ref={audioRef}
         src={audioUrl}
         onTimeUpdate={handleTimeUpdate}
         onLoadedMetadata={handleLoadedMetadata}
+        aria-hidden="true"
       />
     </div>
   );

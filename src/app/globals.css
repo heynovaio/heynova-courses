@@ -271,11 +271,11 @@
     }
   }
 
-  /* Styled Input */
+  /* Styled Input (For Audio Buttons) */
 
   /* Remove all default styling */
   .styled-range-input {
-    -webkit-appearance: none; 
+    -webkit-appearance: none;
     appearance: none;
     background: transparent;
     width: 100%;

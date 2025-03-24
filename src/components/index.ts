@@ -12,4 +12,4 @@ export { LessonList } from "./LessonList/LessonList";
 export * from "./TitleBox";
 export { Loading } from "./Loading/Loading";
 export { SkipToContent } from "./SkipToContent/SkipToContent";
-export { AudioPlayer } from "./AudioPlayer";
+export * from "./AudioPlayer";
