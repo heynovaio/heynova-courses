@@ -1,3 +1,4 @@
+"use client";
 import { useRef, useState, useEffect, FC } from "react";
 import { FaPlay, FaPause, FaStepBackward, FaStepForward } from "react-icons/fa";
 
