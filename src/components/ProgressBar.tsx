@@ -15,12 +15,12 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   // Just to give the visual  the Figma shows for 0% so its not an empty bar
   const progressShown = progress == 0 ? 2 : progress;
   return (
-    <>
+    <div className="print:hidden">
       {progressLabel && <span className="font-bold">{progress}% Complete</span>}
       <div
         className="w-full bg-light-blue rounded-full h-3.5 overflow-hidden border-gray-400"
         style={{
-          border:`1px solid rgba(66, 66, 66, .5)`,
+          border: `1px solid rgba(66, 66, 66, .5)`,
         }}
       >
         <div
@@ -28,6 +28,6 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
           style={{ width: `${progressShown}%`, backgroundColor: color }}
         ></div>
       </div>
-    </>
+    </div>
   );
 };

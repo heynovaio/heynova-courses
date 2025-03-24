@@ -19,6 +19,7 @@ const ImageText = ({ slice }: ImageTextProps): JSX.Element => {
     : "md:flex-row-reverse";
 
   const imageExists = slice.primary?.image?.url;
+  const buttonsExist = slice.primary.button && slice.primary.button.length > 0;
 
   return (
     <Section
@@ -38,25 +39,29 @@ const ImageText = ({ slice }: ImageTextProps): JSX.Element => {
                 components={components}
               />
             }
-            buttons={[
-              <div
-                className="flex flex-wrap gap-2 sm:justify-start justify-center"
-                key="buttons"
-              >
-                {slice.primary.button.map(
-                  (item, index) =>
-                    item.text && (
-                      <PrismicNextLink
-                        key={index}
-                        field={item}
-                        className={`btn ${index === 0 ? "btn-primary" : "btn-outline"}`}
-                      >
-                        {item.text}
-                      </PrismicNextLink>
-                    ),
-                )}
-              </div>,
-            ]}
+            buttons={
+              buttonsExist
+                ? [
+                    <div
+                      className="flex flex-wrap gap-2 sm:justify-start justify-center"
+                      key="buttons"
+                    >
+                      {slice.primary.button.map(
+                        (item, index) =>
+                          item.text && (
+                            <PrismicNextLink
+                              key={index}
+                              field={item}
+                              className={`btn ${index === 0 ? "btn-primary" : "btn-outline"}`}
+                            >
+                              {item.text}
+                            </PrismicNextLink>
+                          ),
+                      )}
+                    </div>,
+                  ]
+                : []
+            }
             width="full"
             containerClassName={`${
               imageExists
