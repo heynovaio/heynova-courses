@@ -76,7 +76,9 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         sidebar={
           <div>
             <ModulesList global={global.data} />
-            <ModulesListPopover global={global.data} />
+            <div className="md:hidden">
+              <ModulesListPopover global={global.data} />
+            </div>
           </div>
         }
         title={"Modules"}
