@@ -1,9 +1,35 @@
-import { ResponsiveImage } from "@/components";
+import { InlineAudioPlayer, ResponsiveImage } from "@/components";
 import { PrismicNextLink } from "@prismicio/next";
 import { JSXMapSerializer } from "@prismicio/react";
 
 export const components: JSXMapSerializer = {
   hyperlink: ({ node, children }) => {
+    const url = node.data.url;
+
+    // Check if the URL ends with audio file extension
+    const isAudioFile = url ? /\.(mp3|wav|ogg|m4a)$/i.test(url) : false;
+
+    // If it is an audio file
+    if (isAudioFile) {
+      // Extract the file extension from the URL
+      const fileExtension = url ? url.split(".").pop()?.toLowerCase() : "";
+
+      // Map file extensions to MIME types
+      const mimeTypes = {
+        mp3: "audio/mpeg",
+        wav: "audio/wav",
+        ogg: "audio/ogg",
+        m4a: "audio/mp4",
+      };
+
+      // Get the MIME type for the file extension
+      const mimeType =
+        mimeTypes[fileExtension as keyof typeof mimeTypes] || "audio/mpeg"; // Default to 'audio/mpeg'
+
+      return <InlineAudioPlayer src={url} mimeType={mimeType} />;
+    }
+
+    // Regular Link
     return (
       <PrismicNextLink field={node.data} className="underlined-link">
         {children}
@@ -22,10 +48,7 @@ export const components: JSXMapSerializer = {
   // Image returns an Image or a linked Image
   image: ({ node }) => {
     const imageElement = (
-      <ResponsiveImage
-        containerClassName="w-auto"
-        image={node}
-      />
+      <ResponsiveImage containerClassName="w-auto" image={node} />
     );
 
     if (node.linkTo) {
