@@ -44,7 +44,7 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
   const isOpen = open ? "open" : "closed";
 
   return (
-    <button
+    <div
       className={`px-5 py-3 pr-10 w-full rounded-2xl flex flex-wrap md:flex-nowrap gap-8 relative module-tile justify-center text-start ${status} ${isOpen}`}
       onClick={onClick}
     >
@@ -72,13 +72,13 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
           <PrismicRichText field={title} />
         )}
         {time != "None" && (
-        <p>
-          {global.time_estimate || "Time Estimate"}: {time}
-        </p>
+          <p>
+            {global.time_estimate || "Time Estimate"}: {time}
+          </p>
         )}
         {/* Progress Bar */}
         <ProgressBar progress={progress} />
       </div>
-    </button>
+    </div>
   );
 };

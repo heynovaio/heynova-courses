@@ -7,6 +7,7 @@ import { ModuleFilterProvider } from "@/providers/ModuleFilterProvider";
 import ActiveModule from "@/components/ActiveModule";
 import SimpleLayout from "@/components/Layout/SimpleLayout";
 import ModulesList from "@/components/ModulesList";
+import { ModulesListPopover } from "@/components/ModulesList/ModulesListDialog";
 
 type Params = { lang: string };
 
@@ -72,11 +73,18 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         global={global.data}
         locales={locales}
         className="w-full md:w-5/6"
-        sidebar={<ModulesList global={global.data} />}
+        sidebar={
+          <div>
+            <ModulesList global={global.data} />
+            <ModulesListPopover global={global.data} />
+          </div>
+        }
         title={"Modules"}
         links={[{ label: "Modules" }]}
       >
-        <ActiveModule global={global.data} />
+        <div className="md:block hidden">
+          <ActiveModule global={global.data} />
+        </div>
       </SimpleLayout>
     </ModuleFilterProvider>
   );

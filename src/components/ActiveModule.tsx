@@ -37,7 +37,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
     activeModule?.data.slices2?.length > 0;
 
   return (
-    <>
+    <div>
       <div>
         <LessonTitleBox
           title={`${activeModule?.data.title}`}
@@ -115,7 +115,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
                                   status={findLessonStatus(
                                     lesson,
                                     completedLessons,
-                                    incompleteLesson,
+                                    incompleteLesson
                                   )}
                                 />
                               </PrismicLink>
@@ -159,7 +159,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
           )}
         </div>
       </div>
-    </>
+    </div>
   );
 };
 
