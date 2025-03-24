@@ -19,6 +19,10 @@ const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
     slice.primary.background_color === "Light"
       ? "bg-white border-2 border-primary"
       : "bg-light-blue";
+
+  // Check if there are any buttons to display
+  const hasButtons = slice.primary.button && slice.primary.button.length > 0;
+
   return (
     <Section
       data-slice-type={slice.slice_type}
@@ -26,7 +30,7 @@ const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
       backgroundColor={slice.primary.background_color}
     >
       <Container>
-        <div className={`rounded-2xl w-full py-10 ${CTAColor} ${centerText}`}>
+        <div className={`rounded-2xl w-full px-4 py-10 ${CTAColor} ${centerText}`}>
           <ContentBox
             title={slice.primary.title}
             content={
@@ -35,23 +39,31 @@ const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
                 components={components}
               />
             }
-            buttons={[
-              <div
-                className={`flex gap-2 flex-wrap ${centerText && "justify-center"}`}
-                key="buttons"
-              >
-                {slice.primary.button.map(
-                  (item, index) =>
-                    item.text && (
-                      <PrismicNextLink
-                        key={index}
-                        field={item}
-                        className={`btn grow md:grow-0 ${index === 0 ? "btn-secondary" : "btn-outline"}`}
-                      />
-                    ),
-                )}
-              </div>,
-            ]}
+            buttons={
+              hasButtons
+                ? [
+                    <div
+                      className={`flex gap-2 flex-wrap ${
+                        centerText && "justify-center"
+                      }`}
+                      key="buttons"
+                    >
+                      {slice.primary.button.map(
+                        (item, index) =>
+                          item.text && (
+                            <PrismicNextLink
+                              key={index}
+                              field={item}
+                              className={`btn grow md:grow-0 ${
+                                index === 0 ? "btn-secondary" : "btn-outline"
+                              }`}
+                            />
+                          ),
+                      )}
+                    </div>,
+                  ]
+                : undefined
+            }
             width="wide"
             containerClassName={`${centerText} flex flex-col justify-center gap-7 mx-auto md:py-8 print:w-full`}
           />
