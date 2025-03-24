@@ -14,6 +14,7 @@ interface LessonHero {
 export const LessonHero = ({ page }: LessonHero) => {
   const imageLeft = page?.image_left ? "md:flex-row" : "md:flex-row-reverse";
   const imageExists = page?.image?.url;
+  const buttonsExist = page?.button && Array.isArray(page.button) && page.button.length > 0;
 
   return (
     <Section data-testid="lesson-hero">
@@ -28,27 +29,29 @@ export const LessonHero = ({ page }: LessonHero) => {
                 <PrismicRichText field={page?.body} components={components} />
               )
             }
-            buttons={[
-              <div
-                className="flex flex-wrap gap-2 sm:justify-start justify-center"
-                key="buttons"
-              >
-                {page?.button &&
-                  Array.isArray(page.button) &&
-                  page.button.map(
-                    (item, index) =>
-                      item.text && (
-                        <PrismicNextLink
-                          key={index}
-                          field={item}
-                          className={`btn ${index === 0 ? "btn-primary" : "btn-outline"}`}
-                        >
-                          {item.text}
-                        </PrismicNextLink>
-                      ),
-                  )}
-              </div>,
-            ]}
+            buttons={
+              buttonsExist
+                ? [
+                    <div
+                      className="flex flex-wrap gap-2 sm:justify-start justify-center"
+                      key="buttons"
+                    >
+                      {page.button.map(
+                        (item, index) =>
+                          item.text && (
+                            <PrismicNextLink
+                              key={index}
+                              field={item}
+                              className={`btn ${index === 0 ? "btn-primary" : "btn-outline"}`}
+                            >
+                              {item.text}
+                            </PrismicNextLink>
+                          ),
+                      )}
+                    </div>,
+                  ]
+                : []
+            }
             width="full"
             containerClassName={`${
               imageExists
