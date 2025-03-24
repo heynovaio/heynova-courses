@@ -87,7 +87,7 @@ export const InlineAudioPlayer = ({
         )}
         <span>
           <strong>
-            <em className="text-wrap">{text}</em>
+            <em>{text}</em>
           </strong>
         </span>
       </button>
