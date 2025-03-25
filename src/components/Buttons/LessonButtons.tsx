@@ -1,3 +1,4 @@
+"use client";
 import { useLesson } from "@/providers/LessonProvider";
 import { FilledContentRelationshipField } from "@prismicio/client";
 import Link from "next/link";
