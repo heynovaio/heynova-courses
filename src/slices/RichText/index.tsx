@@ -17,7 +17,7 @@ const RichText = ({ slice }: RichTextProps): JSX.Element => {
     <Section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="richtext"
+      className="richtext w-full py-4"
     >
       <Container
         containerClassName={
