@@ -77,7 +77,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
                     </Tab>
                   )}
                 </TabList>
-                <TabPanels className="w-full py-14 print:py-0 print:my-0 bg-white">
+                <TabPanels className="w-full py-3 print:py-0 print:my-0 bg-white">
                   {/* Overview Tab */}
                   <TabPanel className="focus focus:rounded-2xl overflow-hidden w-full">
                     <div className="flex flex-col">

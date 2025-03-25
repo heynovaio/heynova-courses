@@ -2,11 +2,6 @@
 import React, { useRef, useState, useCallback, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { GlobalsDocumentData } from "../../prismicio-types";
-import {
-  ModuleFilter,
-  module_filters,
-  module_filters_list,
-} from "@/constants/module-filters";
 import { useModuleFilter } from "@/providers/ModuleFilterProvider";
 import { ModuleTile } from "./ModuleTile";
 import { FaChevronUp, FaChevronDown } from "react-icons/fa";
@@ -19,9 +14,6 @@ interface ModuleListProps {
 
 const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
   const {
-    filter,
-    setFilter,
-    filterCounts,
     filteredModules,
     setActiveModule,
     activeModule,
@@ -49,8 +41,13 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
     const { scrollHeight, clientHeight, scrollTop } =
       scrollContainerRef.current;
     const isOverflowing = scrollHeight > clientHeight;
-    setShowScrollUp(isOverflowing && scrollTop > 0);
-    setShowScrollDown(isOverflowing && scrollTop + clientHeight < scrollHeight);
+
+    // Add a small threshold to prevent flickering
+    const scrollThreshold = 5;
+    setShowScrollUp(isOverflowing && scrollTop > scrollThreshold);
+    setShowScrollDown(
+      isOverflowing && scrollTop + clientHeight < scrollHeight - scrollThreshold
+    );
   }, []);
 
   const handleClickScroll = useCallback(
@@ -92,46 +89,33 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
   );
 
   useEffect(() => {
-    updateContainerHeight();
-    updateScrollButtons();
+    const scrollEl = scrollContainerRef.current;
+    if (!scrollEl) return;
 
     const handleScroll = throttle(() => {
       updateScrollButtons();
     }, 100);
 
-    const scrollEl = scrollContainerRef.current;
-    if (scrollEl) {
-      scrollEl.addEventListener("scroll", handleScroll);
-    }
-    return () => {
-      if (scrollEl) {
-        scrollEl.removeEventListener("scroll", handleScroll);
-      }
-    };
-  }, [filteredModules, updateContainerHeight, updateScrollButtons]);
-
-  useEffect(() => {
-    const handleWindowScroll = throttle(() => {
+    const handleResize = throttle(() => {
       updateContainerHeight();
       updateScrollButtons();
     }, 100);
 
-    window.addEventListener("scroll", handleWindowScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", handleWindowScroll);
-    };
-  }, [updateContainerHeight, updateScrollButtons]);
-
-  useEffect(() => {
-    const handleResize = () => {
-      updateContainerHeight();
-      updateScrollButtons();
-    };
+    // Use ResizeObserver for more efficient resize tracking
     const resizeObserver = new ResizeObserver(handleResize);
-    if (scrollContainerRef.current) {
-      resizeObserver.observe(scrollContainerRef.current);
-    }
-    return () => resizeObserver.disconnect();
+    resizeObserver.observe(scrollEl);
+
+    // Add scroll listener to the container
+    scrollEl.addEventListener("scroll", handleScroll);
+
+    // Add window resize listener
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    return () => {
+      resizeObserver.disconnect();
+      scrollEl.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
+    };
   }, [updateContainerHeight, updateScrollButtons]);
 
   // Auto-scroll to the module if ?module=uid is set
@@ -179,7 +163,7 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
               left-0 w-full flex items-center justify-center 
               p-2 bg-light-blue shadow-md hover:bg-blue transition-all 
               duration-300 ease-in-out opacity-100 focus:opacity-100 
-              z-10 rounded-none
+              z-10 rounded-2xl focus:rounded-2xl
             "
             aria-label="Scroll up"
           >
@@ -213,7 +197,7 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
               sticky bottom-0 left-0 w-full flex items-center justify-center 
               p-2 bg-light-blue shadow-md hover:bg-blue 
               transition-all duration-300 ease-in-out opacity-100 
-              focus:opacity-100 z-10 rounded-none
+              focus:opacity-100 z-10 rounded-2xl focus:rounded-2xl
             "
             aria-label="Scroll down"
           >

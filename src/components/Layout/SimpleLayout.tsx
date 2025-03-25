@@ -49,7 +49,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
           <div className="flex flex-col md:flex-row gap-8">
             <aside className="sidebar flex-1 flex flex-col gap-8 print:hidden">
               <TitleBox title={title} image={global.site_logo} />
-              {sidebar}
+              <div className="sticky top-10">{sidebar}</div>
             </aside>
             {isLessonPage && context && (
               <div className="block md:hidden">

@@ -26,7 +26,7 @@ export const LessonListPopover = ({ context }: LessonListPopoverProps) => {
       <PopoverPanel
         transition
         anchor="bottom"
-        className="p-4 z-20 transition duration-200 ease-in-out [--anchor-gap:var(--spacing-5)] data-[closed]:opacity-0"
+        className="p-4 z-20 w-full transition duration-200 ease-in-out [--anchor-gap:var(--spacing-5)] data-[closed]:opacity-0"
       >
         <LessonList context={context} />
       </PopoverPanel>

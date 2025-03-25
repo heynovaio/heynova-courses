@@ -32,7 +32,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
     : "";
 
   return (
-    <>
+    <div>
       <div>
         <LessonTitleBox
           title={`${moduleTitle}`}
@@ -40,7 +40,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
         />
       </div>
       <div className="md:px-6 bg-white pb-8">
-        <div className="bg-white flex flex-row gap-2 p-4">
+        <div className="bg-white flex flex-row md:justify-start justify-center gap-2 p-4">
           {activeLesson?.data.audio_button && <AudioButton />}
           <PrintButton />
         </div>
@@ -60,7 +60,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
         </div>
       </div>
       <LessonButtons global={global} />
-    </>
+    </div>
   );
 };
 
