@@ -7,6 +7,7 @@ import { GlobalsDocumentData } from "../../../prismicio-types";
 import ActiveModule from "../ActiveModule";
 import { FaXmark } from "react-icons/fa6";
 import { ModuleFiltersButtons } from "./ModuleFilterButtons";
+import { useWindowSize } from "@/hooks/useWindowsSize";
 
 export interface ModulesListPopoverProps {
   global: GlobalsDocumentData;
@@ -14,7 +15,8 @@ export interface ModulesListPopoverProps {
 
 export const ModulesListPopover = ({ global }: ModulesListPopoverProps) => {
   const { filteredModules, setActiveModule, activeModule } = useModuleFilter();
-  const isMobile = window.innerWidth < 768;
+  const windowSize = useWindowSize();
+  const isMobile = windowSize.width < 768;
   let [isOpen, setIsOpen] = useState(false);
 
   const handleModuleClick = (moduleId: string) => {
