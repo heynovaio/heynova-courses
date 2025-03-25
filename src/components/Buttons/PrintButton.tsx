@@ -1,3 +1,4 @@
+"use client";
 import { IoMdCloudDownload, IoMdPrint } from "react-icons/io";
 interface PrintButtonProps {}
 

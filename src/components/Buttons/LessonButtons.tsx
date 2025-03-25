@@ -1,9 +1,11 @@
+"use client";
 import { useLesson } from "@/providers/LessonProvider";
 import { FilledContentRelationshipField } from "@prismicio/client";
 import Link from "next/link";
 import React from "react";
 import { FaCheck } from "react-icons/fa";
 import { GlobalsDocumentData } from "../../../prismicio-types";
+import { useWindowSize } from "@/hooks/useWindowsSize";
 
 interface LessonButtonsProps {
   global: GlobalsDocumentData;
@@ -17,8 +19,8 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
     completeLesson,
     incompleteLesson,
   } = useLesson();
-
-  const isMobile = window.innerWidth < 768;
+  const windowSize = useWindowSize();
+  const isMobile = windowSize.width < 768;
 
   const activeLessonIndex = lessons?.findIndex(
     (lesson) => lesson.uid === activeLesson?.uid

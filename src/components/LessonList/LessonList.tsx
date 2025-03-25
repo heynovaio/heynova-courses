@@ -119,7 +119,6 @@ export const LessonList = ({ context }: LessonListProps) => {
     []
   );
 
-  // Add window size detection
   const windowSize = useWindowSize();
   const isMobile = windowSize.width < 768;
 
