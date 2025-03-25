@@ -55,6 +55,7 @@ module.exports = {
         current: "currentColor",
         "light-blue": "#dcf6fd",
         focus: "#0091BF",
+        "light-purple" : "#e9e3ee",
       },
       maxWidth: {
         wide: "782px",

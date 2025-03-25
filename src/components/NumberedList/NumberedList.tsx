@@ -52,21 +52,21 @@ export const NumberedList: FC<NumberListProps> = ({
         width="full"
         containerClassName="w-full flex gap-10 print:gap-0"
       />
-      <ol className="list-none p-0 flex flex-col gap-10 print:gap-2">
+      <ol className="list-none p-0 flex flex-col gap-5 print:gap-2">
         {isAnchor
           ? anchorIds.slice(1).map((item, index) => (
               <li key={index}>
                 <a
                   href={`#${item?.id}`}
                   style={{ scrollBehavior: "smooth" }}
-                  className="p-2 md:p-4 font-body flex items-start gap-4 focus:focus-background hover:underlined-link-dark"
+                  className="p-2 md:p-4 font-body flex items-start gap-4 focus:focus-background "
                 >
                   <div className="flex-shrink-0 w-8 h-8 rounded-full bg-red flex items-center justify-center">
-                    <span className="text-white font-semibold">
+                    <span className="text-white font-semibold no-underline">
                       {index + 1}
                     </span>
                   </div>
-                  <div className="items-center">{item?.label}</div>
+                  <div className="items-center underlined-link">{item?.label}</div>
                 </a>
               </li>
             ))

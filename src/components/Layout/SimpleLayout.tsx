@@ -42,14 +42,14 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
         {locales && <LanguageSwitcher locales={locales} global={global} />}
       </div>
       <Container>
-        <div className="py-5 pb-24 flex flex-col gap-8">
+        <div className="py-5 pb-24 flex flex-col gap-8 print:gap-0">
           <header>
             <Breadcrumb links={links} />
           </header>
           <div className="flex flex-col md:flex-row gap-8">
-            <aside className="sidebar flex-1 flex flex-col gap-8 print:hidden">
+            <aside className="sidebar flex-1 flex flex-col gap-8 print:m-0 print:p-0 print:gap-0">
               <TitleBox title={title} image={global.site_logo} />
-              {sidebar}
+              <div className="sticky top-10">{sidebar}</div>
             </aside>
             {isLessonPage && context && (
               <div className="block md:hidden">
