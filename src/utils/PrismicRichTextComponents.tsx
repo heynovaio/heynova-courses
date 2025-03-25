@@ -5,16 +5,16 @@ import { JSXMapSerializer } from "@prismicio/react";
 export const components: JSXMapSerializer = {
   hyperlink: ({ node, children }) => {
     const url = node.data.url;
+    const text = (node as any).text || "";
 
+    console.log("Text: ", node);
+    console.log("Chidlren: ", children);
     // Check if the URL ends with audio file extension
     const isAudioFile = url ? /\.(mp3|wav|ogg|m4a)$/i.test(url) : false;
 
-    // If it is an audio file
     if (isAudioFile) {
-      // Extract the file extension from the URL
       const fileExtension = url ? url.split(".").pop()?.toLowerCase() : "";
 
-      // Map file extensions to MIME types
       const mimeTypes = {
         mp3: "audio/mpeg",
         wav: "audio/wav",
@@ -22,11 +22,17 @@ export const components: JSXMapSerializer = {
         m4a: "audio/mp4",
       };
 
-      // Get the MIME type for the file extension
       const mimeType =
-        mimeTypes[fileExtension as keyof typeof mimeTypes] || "audio/mpeg"; // Default to 'audio/mpeg'
+        mimeTypes[fileExtension as keyof typeof mimeTypes] || "audio/mpeg";
 
-      return <InlineAudioPlayer src={url} mimeType={mimeType} />;
+      return (
+        <InlineAudioPlayer
+          key={url}
+          src={url}
+          mimeType={mimeType}
+          text={text}
+        />
+      );
     }
 
     // Regular Link
@@ -36,6 +42,7 @@ export const components: JSXMapSerializer = {
       </PrismicNextLink>
     );
   },
+  // ... keep your other serializers the same ...
   label: ({ node, children }) => {
     if (node.data.label === "codespan") {
       return <code>{children}</code>;
@@ -45,7 +52,6 @@ export const components: JSXMapSerializer = {
   oListItem: ({ children }) => <li>{children}</li>,
   list: ({ children }) => <ul>{children}</ul>,
   oList: ({ children }) => <ol>{children}</ol>,
-  // Image returns an Image or a linked Image
   image: ({ node }) => {
     const imageElement = (
       <ResponsiveImage containerClassName="w-auto" image={node} />

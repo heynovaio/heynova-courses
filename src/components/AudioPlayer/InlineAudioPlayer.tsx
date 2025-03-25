@@ -1,46 +1,97 @@
 "use client";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { HiMiniSpeakerWave, HiMiniSpeakerXMark } from "react-icons/hi2";
 
 export const InlineAudioPlayer = ({
   src,
   mimeType,
+  text,
 }: {
   src: string | undefined;
   mimeType: string;
+  text?: string | undefined;
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isPaused, setIsPaused] = useState(false); // Track paused state
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   const togglePlay = () => {
-    const audioElement = document.getElementById(
-      "inline-audio"
-    ) as HTMLAudioElement;
-    if (audioElement) {
-      if (isPlaying) {
-        audioElement.pause();
-      } else {
-        audioElement.play();
+    if (!audioRef.current) return;
+
+    // Pause all other audio elements
+    document.querySelectorAll("audio").forEach((audio) => {
+      if (audio !== audioRef.current) {
+        audio.pause();
+        audio.dispatchEvent(new Event("pause"));
       }
-      setIsPlaying(!isPlaying);
+    });
+
+    if (isPlaying) {
+      audioRef.current.pause();
+      setIsPaused(true); // Mark as paused
+    } else {
+      audioRef.current.play();
+      setIsPaused(false); // Not paused when playing
     }
+    setIsPlaying(!isPlaying);
   };
 
+  // Handle when audio ends or is paused externally
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const handleEnded = () => {
+      setIsPlaying(false);
+      setIsPaused(false); // Reset on end
+    };
+
+    const handlePause = () => {
+      if (isPlaying) {
+        setIsPaused(true); // Only mark as paused if playing
+      }
+      setIsPlaying(false);
+    };
+
+    audio.addEventListener("ended", handleEnded);
+    audio.addEventListener("pause", handlePause);
+
+    return () => {
+      audio.removeEventListener("ended", handleEnded);
+      audio.removeEventListener("pause", handlePause);
+    };
+  }, [isPlaying]);
+
+  // Reset on src change
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+      setIsPaused(false);
+    }
+  }, [src]);
+
+  if (!src) return null;
+
   return (
-    <span className="inline">
+    <span className="inline-flex flex-wrap">
       <button
         onClick={togglePlay}
-        className="p-1"
-        aria-label={isPlaying ? "Pause audio" : "Play audio"}
-        aria-pressed={isPlaying}
-        aria-controls="inline-audio"
+        className="flex flex-wrap text-wrap px-1 gap-2 items-baseline rounded hover:bg-light-blue transition-colors"
+        aria-label={isPlaying ? "Pause pronunciation" : "Play pronunciation"}
       >
-        {isPlaying ? (
-          <HiMiniSpeakerWave aria-hidden="true" className="h-4 w-4" />
+        {isPaused ? (
+          <HiMiniSpeakerXMark className="h-4 w-4" />
         ) : (
-          <HiMiniSpeakerXMark aria-hidden="true" className="h-4 w-4" />
+          <HiMiniSpeakerWave className="h-4 w-4" />
         )}
+        <span>
+          <strong>
+            <em>{text}</em>
+          </strong>
+        </span>
       </button>
-      <audio id="inline-audio" className="opacity-0" aria-hidden="true">
+      <audio ref={audioRef} className="hidden">
         <source src={src} type={mimeType} />
         Your browser does not support the audio element.
       </audio>
