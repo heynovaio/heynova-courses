@@ -1,11 +1,7 @@
 "use client";
 import { useModuleFilter } from "@/providers/ModuleFilterProvider";
-import {
-  CloseButton,
-  Dialog,
-  DialogPanel,
-} from "@headlessui/react";
-import React, { useState } from "react";
+import { CloseButton, Dialog, DialogPanel } from "@headlessui/react";
+import React, { useEffect, useState } from "react";
 import { ModuleTile } from "../ModuleTile";
 import { GlobalsDocumentData } from "../../../prismicio-types";
 import ActiveModule from "../ActiveModule";
@@ -18,12 +14,19 @@ export interface ModulesListPopoverProps {
 
 export const ModulesListPopover = ({ global }: ModulesListPopoverProps) => {
   const { filteredModules, setActiveModule, activeModule } = useModuleFilter();
+  const isMobile = window.innerWidth < 768;
   let [isOpen, setIsOpen] = useState(false);
 
   const handleModuleClick = (moduleId: string) => {
     setIsOpen(true);
     setActiveModule(moduleId);
   };
+
+  useEffect(() => {
+    if (isMobile) {
+      setIsOpen(false);
+    }
+  }, [isMobile]);
 
   return (
     <div className="flex flex-col md:hidden">

@@ -53,7 +53,7 @@ export const LessonTile: React.FC<LessonTileProps> = ({
 
   return (
     <div
-      className={`p-5 rounded-2xl flex flex-wrap md:flex-nowrap gap-8 justify-center items-center module-tile w-full ${status} ${isOpen}`}
+      className={`p-5 hover:bg-light-purple rounded-xl flex flex-wrap md:flex-nowrap gap-8 justify-center items-center module-tile w-full ${status} ${isOpen}`}
     >
       {/* Image */}
       {image && (

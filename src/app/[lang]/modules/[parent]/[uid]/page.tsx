@@ -8,9 +8,7 @@ import { LessonList } from "@/components/LessonList/LessonList";
 import { LessonProvider } from "@/providers/LessonProvider";
 import { TableOfContentsSlice } from "../../../../../../prismicio-types";
 import ActiveLesson from "@/components/ActiveLesson";
-import Link from "next/link";
 import { LessonNavButtons } from "@/components";
-import { LessonListPopover } from "@/components/LessonList/LessonListPopover";
 
 type Params = { uid: string; lang: string };
 
