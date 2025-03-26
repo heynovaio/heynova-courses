@@ -197,7 +197,7 @@
     max-width: 70ch;
   }
 
-  .richtext p:last-of-type, 
+  .richtext p:last-of-type,
   .contentBox p:last-of-type {
     margin-bottom: 0;
   }
@@ -350,4 +350,12 @@
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+iframe {
+  width: 100%;
+  height: 250px;
+  @media screen and (min-width: 768px) {
+    height: 350px;
+  }
 }
