@@ -120,7 +120,7 @@ export const LessonList = ({ context }: LessonListProps) => {
   );
 
   const windowSize = useWindowSize();
-  const isMobile = windowSize.width < 768;
+  const isMobile = typeof window !== "undefined" && windowSize.width < 768;
 
   // Modified updateContainerHeight function
   const updateContainerHeight = useCallback(() => {

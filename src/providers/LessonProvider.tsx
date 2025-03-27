@@ -100,7 +100,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     return sortedLessons[currentIndex + 1] || undefined;
   }, [sortedLessons, activeLesson]);
 
-  const handleCompleteLesson = () => {
+  const handleCompleteLesson = async() => {
     if (activeLesson) {
       const lessonId = activeLesson.uid;
       const moduleId =
@@ -115,6 +115,18 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
       saveLessonUids(moduleId, nextLessonId);
     }
   };
+
+  const handleRemoveLesson = async() => {
+    if (activeLesson) {
+      const lessonId = activeLesson.uid;
+      const moduleId =
+        (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
+      markIncomplete({
+        lessonId,
+        moduleId,
+      });
+    }
+  }
 
   useEffect(() => {
     if (activeLesson) {
@@ -145,15 +157,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
         activeLesson: activeLessonWithCompletion,
         nextLesson,
         completeLesson: handleCompleteLesson,
-        incompleteLesson: () =>
-          activeLesson
-            ? markIncomplete({
-                lessonId: activeLesson.uid,
-                moduleId:
-                  (activeLesson.data.module as FilledContentRelationshipField)
-                    ?.uid || "",
-              })
-            : undefined,
+        incompleteLesson: handleRemoveLesson,
         completedLessonsCount,
         completionPercentage,
         isLoading,

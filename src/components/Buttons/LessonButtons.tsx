@@ -3,9 +3,8 @@ import { useLesson } from "@/providers/LessonProvider";
 import { FilledContentRelationshipField } from "@prismicio/client";
 import Link from "next/link";
 import React from "react";
-import { FaCheck } from "react-icons/fa";
 import { GlobalsDocumentData } from "../../../prismicio-types";
-import { useWindowSize } from "@/hooks/useWindowsSize";
+import { FaRedo } from "react-icons/fa";
 
 interface LessonButtonsProps {
   global: GlobalsDocumentData;
@@ -19,61 +18,48 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
     completeLesson,
     incompleteLesson,
   } = useLesson();
-  const windowSize = useWindowSize();
-  const isMobile = windowSize.width < 768;
 
   const activeLessonIndex = lessons?.findIndex(
     (lesson) => lesson.uid === activeLesson?.uid
   );
 
-  const handleToggleCompletion = () => {
-    if (activeLesson) {
-      if (activeLesson.completed) {
-        incompleteLesson();
-      } else {
-        completeLesson();
-      }
+  const isLastLesson = lessons && activeLessonIndex === lessons.length - 1;
+  const moduleUID = (activeLesson?.data.module as FilledContentRelationshipField)?.uid;
+  const destinationHref = isLastLesson
+    ? `/modules?module=${(moduleUID || "")}`
+    : `/modules/${moduleUID}/${nextLesson?.uid}`;
+
+  const buttonLabel = isLastLesson
+    ? global.back_to_modules || "Back to Modules"
+    : global.next_lesson || "Next Lesson";
+
+  const handleClick = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (activeLesson && !activeLesson.completed) {
+      e.preventDefault();
+      completeLesson();
+      window.location.href = destinationHref; 
     }
   };
 
-  const activeModuleUid = `/modules?module=${(activeLesson?.data.module as FilledContentRelationshipField).uid}`;
-
-  // Truncate lessonTitle with different lengths based on device
-  const lessonTitle = (() => {
-    const title = activeLesson?.data.title || "Lesson";
-    const maxLength = isMobile ? 10 : 20;
-    return title.length > maxLength
-      ? `${title.slice(0, maxLength - 3)}...`
-      : title;
-  })();
-
   return (
-    <div className="flex flex-wrap bg-black px-10 py-7 md:gap-12 gap-5 justify-between print:hidden">
-      <button
-        onClick={handleToggleCompletion}
-        className="flex justify-center items-center gap-2 btn btn-secondary hover:border-black transition duration-500"
-      >
-        {activeLesson?.completed ? (
-          <>
-            <FaCheck /> {lessonTitle} {global.completed || "is Complete!"}
-          </>
-        ) : (
-          <>
-            <FaCheck />
-            Mark <strong>{lessonTitle}</strong> complete
-          </>
-        )}
-      </button>
-
-      {lessons && activeLessonIndex !== lessons.length - 1 ? (
-        <Link className="btn btn-primary" href={nextLesson?.uid || "#"}>
-          {global.next_lesson || "Next Lesson"}
-        </Link>
-      ) : (
-        <Link className="btn btn-secondary" href={activeModuleUid}>
-          {global.back_to_modules || "Back to Modules"}
-        </Link>
+    <div className="flex flex-wrap bg-black px-10 py-7 justify-center print:hidden">
+      {activeLesson?.completed && (
+        <button
+          onClick={incompleteLesson}
+          className="mr-auto"
+        >
+          <FaRedo className="inline-block transition duration-500 text-white hover:rotate-90 hover:scale-11" />
+        </button>
       )}
+      <Link
+        href={destinationHref}
+        onClick={handleClick}
+        className="btn btn-primary transition duration-500 ml-auto"
+      >
+        {buttonLabel}
+      </Link>
+
+      
     </div>
   );
 };
