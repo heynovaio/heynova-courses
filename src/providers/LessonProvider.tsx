@@ -61,7 +61,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
       .map((lesson) => ({
         ...lesson,
         completed: progressData.some(
-          (p) => p.lesson_id === lesson.uid && p.completed,
+          (p) => p.lesson_id === lesson.id && p.completed,
         ),
       }))
       .sort(
@@ -90,7 +90,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     return {
       ...activeLesson,
       completed: progressData.some(
-        (p) => p.lesson_id === activeLesson.uid && p.completed,
+        (p) => p.lesson_id === activeLesson.id && p.completed,
       ),
     };
   }, [activeLesson, progressData]);
@@ -105,25 +105,27 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
 
   const handleCompleteLesson = async() => {
     if (activeLesson) {
-      const lessonId = activeLesson.uid;
+      const lessonId = activeLesson.id;
       const moduleId =
-        (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
+        (activeLesson.data.module as FilledContentRelationshipField)?.id || "";
       const nextLessonId = nextLesson?.uid || null;
 
       markComplete({
         lessonId,
         moduleId,
       });
-
+      console.log("moduleId", moduleId);
+      console.log("nextLessonId", nextLessonId);
+      console.log("lessonId", lessonId);
       saveLessonUids(moduleId, nextLessonId);
     }
   };
 
   const handleRemoveLesson = async() => {
     if (activeLesson) {
-      const lessonId = activeLesson.uid;
+      const lessonId = activeLesson.id;
       const moduleId =
-        (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
+        (activeLesson.data.module as FilledContentRelationshipField)?.id || "";
       markIncomplete({
         lessonId,
         moduleId,

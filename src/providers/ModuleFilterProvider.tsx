@@ -95,7 +95,7 @@ export const ModuleFilterProvider = ({
         );
 
       const completedLessons = moduleLessons.filter((lesson) =>
-        progressData.some((p) => p.lesson_id === lesson.uid && p.completed)
+        progressData.some((p) => p.lesson_id === lesson.id && p.completed)
       );
 
       const completedCount = completedLessons.length;
@@ -194,7 +194,7 @@ export const ModuleFilterProvider = ({
 
     return (
       activeModData.lessons.find((lesson) =>
-        !progressData.some((p) => p.lesson_id === lesson.uid && p.completed)
+        !progressData.some((p) => p.lesson_id === lesson.id && p.completed)
       ) || null
     );
   }, [activeModule, modulesWithLessons, progressData]);
