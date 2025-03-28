@@ -13,12 +13,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();
 
   useEffect(() => {
-    const storedUserId = sessionStorage.getItem("user_id");
+    const storedUserId = localStorage.getItem("user_id");
 
     if (storedUserId) {
       setUserId(storedUserId);
     } else {
-      sessionStorage.setItem("originalUrl", window.location.href);
+      localStorage.setItem("originalUrl", window.location.href);
 
       if (DEV_MODE) {
         router.replace(

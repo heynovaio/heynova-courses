@@ -6,9 +6,9 @@ export function useLessonProgress() {
   // Store the lesson link in state, default to "/modules" so SSR matches
   const [lessonLink, setLessonLink] = useState("/modules");
 
-  // After mount, update from sessionStorage
+  // After mount, update from localStorage
   useEffect(() => {
-    const stored = sessionStorage.getItem("currentLesson");
+    const stored = localStorage.getItem("currentLesson");
     if (!stored) return;
 
     try {
@@ -28,11 +28,11 @@ export function useLessonProgress() {
   const saveLessonUids = useCallback(
     (moduleUid: string, lessonUid: string | null) => {
       if (!lessonUid) {
-        sessionStorage.removeItem("currentLesson");
+        localStorage.removeItem("currentLesson");
         setLessonLink("/modules"); // reset fallback
       } else {
         const data = { moduleUid, lessonUid };
-        sessionStorage.setItem("currentLesson", JSON.stringify(data));
+        localStorage.setItem("currentLesson", JSON.stringify(data));
         setLessonLink(`/modules/${moduleUid}/${lessonUid}`);
       }
     },
@@ -40,7 +40,7 @@ export function useLessonProgress() {
   );
 
   const removeLesson = useCallback(() => {
-    sessionStorage.removeItem("currentLesson");
+    localStorage.removeItem("currentLesson");
     setLessonLink("/modules");
   }, []);
 

@@ -114,9 +114,6 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
         lessonId,
         moduleId,
       });
-      console.log("moduleId", moduleId);
-      console.log("nextLessonId", nextLessonId);
-      console.log("lessonId", lessonId);
       saveLessonUids(moduleId, nextLessonId);
     }
   };
