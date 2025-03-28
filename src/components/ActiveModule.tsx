@@ -88,9 +88,10 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
                       />
                       <Section>
                         <Container containerClassName="flex flex-col gap-7">
+                          {activeLessons.length > 0 && (
+                          <>
                           <h3>{global.module_lessons || "Module Lessons"}</h3>
-                          {activeLessons.length > 0 &&
-                            activeLessons.map((lesson, index) => (
+                            {activeLessons.map((lesson, index) => (
                               <PrismicLink
                                 document={lesson}
                                 key={lesson.uid}
@@ -120,6 +121,8 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
                                 />
                               </PrismicLink>
                             ))}
+                             </> 
+                            )}
                         </Container>
                       </Section>
                     </div>

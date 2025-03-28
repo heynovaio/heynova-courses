@@ -165,8 +165,8 @@
     text-align: start;
   }
 
-  .contentBox h2:first-child,
-  .richtext h2:first-child {
+  .contentBox > div > :first-child,
+  .richtext > div > :first-child {
     margin-top: 0;
   }
 
