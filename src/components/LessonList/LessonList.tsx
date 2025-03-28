@@ -14,6 +14,7 @@ import { useActiveAnchor } from "@/hooks/useActiveAnchor";
 import { FilledContentRelationshipField } from "@prismicio/client";
 import { Loading } from "../Loading/Loading";
 import { useWindowSize } from "@/hooks/useWindowsSize";
+import { PrismicNextLink } from "@prismicio/next";
 
 export interface LessonListProps {
   context: {
@@ -208,6 +209,7 @@ export const LessonList = ({ context }: LessonListProps) => {
         style={{ maxHeight: containerHeight }}
       >
         <div className="sticky top-0 px-5 py-2 bg-light-blue rounded-t-2xl shadow-sm font-bold z-[5]">
+          {/* TODO: global lessons */}
           Lessons Complete: {completedLessons} / {lessons.length}
         </div>
 
@@ -247,13 +249,8 @@ export const LessonList = ({ context }: LessonListProps) => {
                   className="p-0 list-none flex flex-col justify-start
                                border-none transition-all duration-300 ease-in-out"
                 >
-                  <Link
-                    href={`/modules/${
-                      (
-                        activeLesson?.data
-                          .module as FilledContentRelationshipField
-                      )?.uid
-                    }/${item.uid}`}
+                  <PrismicNextLink
+                    document={item}
                     className={`
                         cursor-pointer flex gap-4 items-center justify-between
                         h-full focus:focus-background
@@ -322,7 +319,7 @@ export const LessonList = ({ context }: LessonListProps) => {
                         />
                       </button>
                     )}
-                  </Link>
+                  </PrismicNextLink>
 
                   {hasAnchors && (
                     <div
