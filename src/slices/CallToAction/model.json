@@ -45,7 +45,7 @@
             "label": "Body",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "paragraph,strong,em,hyperlink,list-item,o-list-item,image"
+            "multi": "paragraph,strong,em,hyperlink,list-item,o-list-item,image,embed"
           }
         },
         "button": {
