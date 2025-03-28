@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     @apply md:text-lg text-base font-body text-black bg-primary;
     white-space: pre-line;

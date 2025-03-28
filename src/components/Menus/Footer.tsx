@@ -27,7 +27,7 @@ export const Footer = ({ global, slices }: FooterProps) => {
           {/* Contact Section */}
           <ContactSection
             contact_us={global?.contact_us}
-            phone={global?.phone}
+            phone={null} //global?.phone if needed
             address={global?.address}
             email={global?.email}
           />

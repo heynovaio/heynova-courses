@@ -6,7 +6,7 @@ import * as prismic from "@prismicio/client";
 import SimpleLayout from "@/components/Layout/SimpleLayout";
 import { LessonList } from "@/components/LessonList/LessonList";
 import { LessonProvider } from "@/providers/LessonProvider";
-import { TableOfContentsSlice } from "../../../../../../prismicio-types";
+import { LessonPageDocument, TableOfContentsSlice } from "../../../../../../prismicio-types";
 import ActiveLesson from "@/components/ActiveLesson";
 import { LessonNavButtons } from "@/components";
 
@@ -40,18 +40,19 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const page = await client
     .getByUID("lesson_page", uid, {
       lang,
-      fetchLinks: ["module.title", "module.uid"],
+      fetchLinks: ["module.title", "module.uid", "module.module_number"],
     })
     .catch(() => notFound());
 
   const global = await client.getSingle("globals", { lang });
 
   const lessonModule = page.data.module as
-    | (prismic.FilledContentRelationshipField & { data: { title: string } })
+    | (prismic.FilledContentRelationshipField & { data: { title: string, module_number: number } })
     | null;
   const moduleTitle = lessonModule?.data?.title || "Lesson Module";
 
   const moduleUid = lessonModule?.uid;
+  const moduleNumber = lessonModule?.data?.module_number || -1;
 
   const lessons = await client.getAllByType("lesson_page", {
     lang,
@@ -76,6 +77,40 @@ export default async function Page({ params }: { params: Promise<Params> }) {
       }
     `,
   });
+
+  const nextModule = await client.getFirst({
+    filters: [
+      prismic.filter.at("my.module.module_number", Number(moduleNumber) + 1),
+    ],
+    lang,
+  });
+
+  const nextModuleLesson = nextModule
+  ? await client.getFirst({
+      filters: [
+        prismic.filter.at("my.lesson_page.module", nextModule.id),
+      ],
+      orderings: [
+        { field: "my.lesson_page.lesson_number", direction: "asc" },
+      ],
+      graphQuery: `
+        {
+          lesson_page {
+            uid
+            title
+            lesson_number
+            module {
+              ... on module {
+                module_number
+              }
+            }
+          }
+        }
+      `,
+      lang,
+    }).catch(() => null)
+  : null;
+
   const locales = await getLocales(page, client);
 
   const anchorSlices = page.data.slices.filter(
@@ -89,7 +124,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   }));
 
   return (
-    <LessonProvider activeLesson={page} lessons={lessons}>
+    <LessonProvider activeLesson={page} lessons={lessons} nextModuleLesson={nextModuleLesson  ? nextModuleLesson as LessonPageDocument : undefined}>
       <SimpleLayout
         global={global.data}
         locales={locales}

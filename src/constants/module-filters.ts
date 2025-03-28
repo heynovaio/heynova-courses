@@ -2,11 +2,11 @@ export type ModuleFilter = "all" | "not-started" | "active" | "completed";
 export type ModuleFilterTranslated =
   | "All"
   | "Not Started"
-  | "Active"
+  | "In Progress"
   | "Completed";
 const module_filters: Record<ModuleFilter, ModuleFilterTranslated> = {
   all: "All",
-  active: "Active",
+  active: "In Progress",
   completed: "Completed",
   "not-started": "Not Started",
 };
