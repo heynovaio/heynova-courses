@@ -102,7 +102,7 @@ export const ModuleFilterProvider = ({
       const total = moduleLessons.length;
       const progressPercentage = total > 0 
         ? Math.round((completedCount / total) * 100) 
-        : 0;
+        : 100;
 
       return {
         ...module,
