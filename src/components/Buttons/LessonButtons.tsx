@@ -1,7 +1,9 @@
 "use client";
 import { useLesson } from "@/providers/LessonProvider";
-import { FilledContentRelationshipField } from "@prismicio/client";
+import { FilledContentRelationshipField, asLink } from "@prismicio/client";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { PrismicNextLink } from "@prismicio/next";
 import React from "react";
 import { GlobalsDocumentData } from "../../../prismicio-types";
 import { FaRedo } from "react-icons/fa";
@@ -15,9 +17,12 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
     activeLesson,
     lessons,
     nextLesson,
+    nextModuleLesson,
     completeLesson,
     incompleteLesson,
   } = useLesson();
+
+  const router = useRouter();
 
   const activeLessonIndex = lessons?.findIndex(
     (lesson) => lesson.uid === activeLesson?.uid
@@ -25,41 +30,71 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
 
   const isLastLesson = lessons && activeLessonIndex === lessons.length - 1;
   const moduleUID = (activeLesson?.data.module as FilledContentRelationshipField)?.uid;
-  const destinationHref = isLastLesson
-    ? `/modules?module=${(moduleUID || "")}`
-    : `/modules/${moduleUID}/${nextLesson?.uid}`;
+  const backToModulesHref = `/modules?module=${moduleUID || ""}`;
 
-  const buttonLabel = isLastLesson
-    ? global.back_to_modules || "Back to Modules"
-    : global.next_lesson || "Next Lesson";
-
-  const handleClick = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleInterceptedClick = async (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
     if (activeLesson && !activeLesson.completed) {
       e.preventDefault();
       completeLesson();
-      window.location.href = destinationHref; 
+      router.push(href);
     }
   };
 
   return (
-    <div className="flex flex-wrap bg-black px-10 py-7 justify-center print:hidden">
+    <div className="flex flex-wrap bg-black px-10 py-7 justify-between flex-row-reverse print:hidden">
+      
+
+      {isLastLesson ? (
+        <>
+          {nextModuleLesson && (
+            <PrismicNextLink
+              document={nextModuleLesson}
+              onClick={(e) => {
+                const href = asLink(nextModuleLesson);
+                if (href) handleInterceptedClick(e, href);
+              }}
+              className="btn btn-primary transition duration-500"
+            >
+              {/* TODO: Global label */}
+              {"Next Module"}
+            </PrismicNextLink>
+          )}
+          <Link
+            href={backToModulesHref}
+            onClick={(e) => handleInterceptedClick(e, backToModulesHref)}
+            className="btn btn-secondary transition duration-500"
+          >
+            {global.back_to_modules || "Back to Modules"}
+          </Link>
+        </>
+      ) : (
+        <PrismicNextLink
+          document={nextLesson}
+          onClick={(e) => {
+            const href = asLink(nextLesson);
+            if (href) handleInterceptedClick(e, href);
+          }}
+          className="btn btn-primary transition duration-500"
+        >
+          {global.next_lesson || "Next Lesson"}
+        </PrismicNextLink>
+      )}
+
       {activeLesson?.completed && (
         <button
-          onClick={incompleteLesson}
-          className="mr-auto"
+          onClick={() => {
+            incompleteLesson();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          className="px-16 mx-1 group"
+          title="Redo Lesson"
         >
-          <FaRedo className="inline-block transition duration-500 text-white hover:rotate-90 hover:scale-11" />
+          <FaRedo className="inline-block transition-transform duration-500 text-white group-hover:rotate-180 group-hover:scale-110 mx-2" />
         </button>
       )}
-      <Link
-        href={destinationHref}
-        onClick={handleClick}
-        className="btn btn-primary transition duration-500 ml-auto"
-      >
-        {buttonLabel}
-      </Link>
-
-      
     </div>
   );
 };

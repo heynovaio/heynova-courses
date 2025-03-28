@@ -8,7 +8,7 @@ import React, {
   useState,
   useEffect,
 } from "react";
-import { LessonPageDocument } from "../../prismicio-types";
+import { LessonPageDocument, ModuleDocument } from "../../prismicio-types";
 import { useProgress } from "@/hooks/useProgress";
 import { FilledContentRelationshipField } from "@prismicio/client";
 import { useLessonProgress } from "@/hooks/useLessonProgress";
@@ -17,6 +17,7 @@ interface LessonProviderProps {
   children: ReactNode;
   lessons?: LessonPageDocument[];
   activeLesson?: LessonPageDocument;
+  nextModuleLesson?: LessonPageDocument ;
 }
 
 interface LessonWithCompletion extends LessonPageDocument {
@@ -27,6 +28,7 @@ interface LessonContextProps {
   lessons: LessonWithCompletion[];
   activeLesson: LessonWithCompletion | undefined;
   nextLesson: LessonWithCompletion | undefined;
+  nextModuleLesson: LessonPageDocument | undefined;
   completeLesson: () => void;
   incompleteLesson: () => void;
   completedLessonsCount: number;
@@ -40,6 +42,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   children,
   lessons,
   activeLesson,
+  nextModuleLesson,
 }) => {
   const {
     progressData,
@@ -156,6 +159,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
         lessons: sortedLessons,
         activeLesson: activeLessonWithCompletion,
         nextLesson,
+        nextModuleLesson,
         completeLesson: handleCompleteLesson,
         incompleteLesson: handleRemoveLesson,
         completedLessonsCount,
