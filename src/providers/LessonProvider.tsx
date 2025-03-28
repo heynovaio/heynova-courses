@@ -61,7 +61,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
       .map((lesson) => ({
         ...lesson,
         completed: progressData.some(
-          (p) => p.lesson_id === lesson.id && p.completed,
+          (p) => p.lesson_id === lesson.uid && p.completed,
         ),
       }))
       .sort(
@@ -90,7 +90,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     return {
       ...activeLesson,
       completed: progressData.some(
-        (p) => p.lesson_id === activeLesson.id && p.completed,
+        (p) => p.lesson_id === activeLesson.uid && p.completed,
       ),
     };
   }, [activeLesson, progressData]);
@@ -105,9 +105,9 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
 
   const handleCompleteLesson = async() => {
     if (activeLesson) {
-      const lessonId = activeLesson.id;
+      const lessonId = activeLesson.uid;
       const moduleId =
-        (activeLesson.data.module as FilledContentRelationshipField)?.id || "";
+        (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
       const nextLessonId = nextLesson?.uid || null;
 
       markComplete({
@@ -123,9 +123,9 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
 
   const handleRemoveLesson = async() => {
     if (activeLesson) {
-      const lessonId = activeLesson.id;
+      const lessonId = activeLesson.uid;
       const moduleId =
-        (activeLesson.data.module as FilledContentRelationshipField)?.id || "";
+        (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
       markIncomplete({
         lessonId,
         moduleId,
