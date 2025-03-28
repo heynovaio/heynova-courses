@@ -1,22 +1,23 @@
 import Link from "next/link";
 import React from "react";
+import { GlobalsDocumentData } from "../../../prismicio-types";
 
 interface LessonNavButtonsProps {
   moduleUid: string | undefined;
+  global: GlobalsDocumentData;
 }
 
-// TODO: Add labels to Prismic
-export const LessonNavButtons = ({ moduleUid }: LessonNavButtonsProps) => {
+export const LessonNavButtons = ({ moduleUid, global }: LessonNavButtonsProps) => {
   return (
     <div className="flex flex-wrap gap-4">
       <Link
         href={`/modules?module=${moduleUid}`}
         className="btn p-0 py-3 btn-secondary grow"
       >
-        Back to Modules
+        {global.back_to_modules || "Back to Modules"}
       </Link>
       <Link href="#" className="btn p-0 py-3 btn-outline-secondary grow">
-        Need Help?
+        {global.need_help || "Need Help?"}
       </Link>
     </div>
   );

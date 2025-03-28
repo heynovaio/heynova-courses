@@ -11,10 +11,11 @@ import {
 
 import { DefaultHero } from "../Hero";
 import { Header, Footer, SkipToContent } from "@/components";
+import { LabelProvider } from "@/providers/LabelProvider";
 
 interface LayoutProps {
   locales?: any;
-  global?: GlobalsDocumentData;
+  global: GlobalsDocumentData;
   menus?: MenusDocumentData;
   page?: PageDocumentData | undefined;
   children: ReactNode;
@@ -39,6 +40,7 @@ export function Layout({
   }, []);
 
   return (
+    <LabelProvider labels={global}>
     <div data-testid="header" id="general-layout">
       <SkipToContent />
       <div className="flex flex-col relative">
@@ -62,5 +64,6 @@ export function Layout({
         <Footer global={global} slices={menus?.slices1} />
       </div>
     </div>
+    </LabelProvider>
   );
 }

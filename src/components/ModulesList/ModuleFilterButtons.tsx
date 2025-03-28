@@ -1,13 +1,21 @@
 import {
   module_filters_list,
   ModuleFilter,
-  module_filters,
 } from "@/constants/module-filters";
+import { useLabels } from "@/providers/LabelProvider";
 import { useModuleFilter } from "@/providers/ModuleFilterProvider";
 import React from "react";
 
 export const ModuleFiltersButtons = () => {
   const { filter, setFilter, filterCounts } = useModuleFilter();
+  const { all, active, completed, not_started } = useLabels();
+  
+  const module_filters: Record<ModuleFilter, string> = {
+    all: all || "All",
+    active: active || "In Progress",
+    completed: completed || "Completed",
+    "not-started": not_started || "Not Started",
+  };
 
   return (
     <div className="flex sm:flex-nowrap gap-2 p-2">

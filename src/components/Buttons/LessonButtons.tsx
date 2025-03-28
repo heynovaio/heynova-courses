@@ -58,8 +58,7 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
               }}
               className="btn btn-primary transition duration-500"
             >
-              {/* TODO: Global label */}
-              {"Next Module"}
+              {global.next_module || "Next Module"}
             </PrismicNextLink>
           )}
           <Link

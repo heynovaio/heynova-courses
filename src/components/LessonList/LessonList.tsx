@@ -15,6 +15,7 @@ import { FilledContentRelationshipField } from "@prismicio/client";
 import { Loading } from "../Loading/Loading";
 import { useWindowSize } from "@/hooks/useWindowsSize";
 import { PrismicNextLink } from "@prismicio/next";
+import { useLabels } from "@/providers/LabelProvider";
 
 export interface LessonListProps {
   context: {
@@ -25,6 +26,7 @@ export interface LessonListProps {
 
 export const LessonList = ({ context }: LessonListProps) => {
   const { anchorIds } = context;
+  const { lessons_complete } = useLabels();
   const { activeLesson, lessons = [], isLoading } = useLesson();
 
   const completedLessons = lessons.filter((lesson) => lesson.completed).length;
@@ -209,8 +211,8 @@ export const LessonList = ({ context }: LessonListProps) => {
         style={{ maxHeight: containerHeight }}
       >
         <div className="sticky top-0 px-5 py-2 bg-light-blue rounded-t-2xl shadow-sm font-bold z-[5]">
-          {/* TODO: global lessons */}
-          Lessons Complete: {completedLessons} / {lessons.length}
+          {lessons_complete}: {completedLessons} / {lessons.length}
+          
         </div>
 
         {showScrollUp && (

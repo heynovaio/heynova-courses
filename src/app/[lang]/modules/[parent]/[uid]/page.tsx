@@ -130,7 +130,10 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         locales={locales}
         sidebar={
           <nav className="flex gap-4 flex-col sticky top-4">
-            <LessonNavButtons moduleUid={moduleUid} />
+            <LessonNavButtons 
+              moduleUid={moduleUid} 
+              global={global.data}
+            />
             <div className="hidden w-full md:block">
               <LessonList context={{ anchorIds, lang }} />
             </div>

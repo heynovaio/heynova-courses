@@ -15,6 +15,7 @@ import { HiBars2 } from "react-icons/hi2";
 import { Container } from "../Layout";
 import { useLessonProgress } from "@/hooks/useLessonProgress";
 import Link from "next/link";
+import { useLabels } from "@/providers/LabelProvider";
 
 interface HeaderProps {
   slices: MenusDocumentDataSlicesSlice[] | undefined;
@@ -23,6 +24,7 @@ interface HeaderProps {
 
 export const Header = ({ slices, logo }: HeaderProps) => {
   const { lessonLink } = useLessonProgress();
+  const { continue_orientation } = useLabels();
   return (
     <header>
       <nav aria-label="Main Nav" className="flex bg-white py-2 md:pt-6">
@@ -44,7 +46,7 @@ export const Header = ({ slices, logo }: HeaderProps) => {
           <div className="hidden md:flex items-center gap-2 z-50">
             <SliceZone slices={slices} components={components} />
             <Link href={lessonLink} className="btn btn-primary">
-              Continue Orientation
+              {continue_orientation || "Continue Orientation"}
             </Link>
           </div>
 
@@ -77,7 +79,7 @@ export const Header = ({ slices, logo }: HeaderProps) => {
                   <div className="flex flex-col items-center gap-10 mt-10">
                     <SliceZone slices={slices} components={components} />
                     <Link href={lessonLink} className="btn btn-primary">
-                      Continue Orientation
+                      {continue_orientation || "Continue Orientation"}
                     </Link>
                   </div>
                 </PopoverPanel>
