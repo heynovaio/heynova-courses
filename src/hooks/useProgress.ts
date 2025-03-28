@@ -47,7 +47,7 @@ export const useProgress = () => {
           module_id: moduleId,
           completed: true,
         },
-        { onConflict: "user_id,lesson_id" }, // Checks for existing records, if there are existing records, it will update to true
+        { onConflict: "user_id,lesson_id" }, 
       );
 
       if (error) {

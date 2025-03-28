@@ -8,7 +8,7 @@ import React, {
   useState,
   useEffect,
 } from "react";
-import { LessonPageDocument } from "../../prismicio-types";
+import { LessonPageDocument, ModuleDocument } from "../../prismicio-types";
 import { useProgress } from "@/hooks/useProgress";
 import { FilledContentRelationshipField } from "@prismicio/client";
 import { useLessonProgress } from "@/hooks/useLessonProgress";
@@ -17,6 +17,7 @@ interface LessonProviderProps {
   children: ReactNode;
   lessons?: LessonPageDocument[];
   activeLesson?: LessonPageDocument;
+  nextModuleLesson?: LessonPageDocument ;
 }
 
 interface LessonWithCompletion extends LessonPageDocument {
@@ -27,6 +28,7 @@ interface LessonContextProps {
   lessons: LessonWithCompletion[];
   activeLesson: LessonWithCompletion | undefined;
   nextLesson: LessonWithCompletion | undefined;
+  nextModuleLesson: LessonPageDocument | undefined;
   completeLesson: () => void;
   incompleteLesson: () => void;
   completedLessonsCount: number;
@@ -40,6 +42,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   children,
   lessons,
   activeLesson,
+  nextModuleLesson,
 }) => {
   const {
     progressData,
@@ -58,7 +61,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
       .map((lesson) => ({
         ...lesson,
         completed: progressData.some(
-          (p) => p.lesson_id === lesson.uid && p.completed,
+          (p) => p.lesson_id === lesson.id && p.completed,
         ),
       }))
       .sort(
@@ -87,7 +90,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     return {
       ...activeLesson,
       completed: progressData.some(
-        (p) => p.lesson_id === activeLesson.uid && p.completed,
+        (p) => p.lesson_id === activeLesson.id && p.completed,
       ),
     };
   }, [activeLesson, progressData]);
@@ -100,21 +103,35 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     return sortedLessons[currentIndex + 1] || undefined;
   }, [sortedLessons, activeLesson]);
 
-  const handleCompleteLesson = () => {
+  const handleCompleteLesson = async() => {
     if (activeLesson) {
-      const lessonId = activeLesson.uid;
+      const lessonId = activeLesson.id;
       const moduleId =
-        (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
+        (activeLesson.data.module as FilledContentRelationshipField)?.id || "";
       const nextLessonId = nextLesson?.uid || null;
 
       markComplete({
         lessonId,
         moduleId,
       });
-
+      console.log("moduleId", moduleId);
+      console.log("nextLessonId", nextLessonId);
+      console.log("lessonId", lessonId);
       saveLessonUids(moduleId, nextLessonId);
     }
   };
+
+  const handleRemoveLesson = async() => {
+    if (activeLesson) {
+      const lessonId = activeLesson.id;
+      const moduleId =
+        (activeLesson.data.module as FilledContentRelationshipField)?.id || "";
+      markIncomplete({
+        lessonId,
+        moduleId,
+      });
+    }
+  }
 
   useEffect(() => {
     if (activeLesson) {
@@ -144,16 +161,9 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
         lessons: sortedLessons,
         activeLesson: activeLessonWithCompletion,
         nextLesson,
+        nextModuleLesson,
         completeLesson: handleCompleteLesson,
-        incompleteLesson: () =>
-          activeLesson
-            ? markIncomplete({
-                lessonId: activeLesson.uid,
-                moduleId:
-                  (activeLesson.data.module as FilledContentRelationshipField)
-                    ?.uid || "",
-              })
-            : undefined,
+        incompleteLesson: handleRemoveLesson,
         completedLessonsCount,
         completionPercentage,
         isLoading,

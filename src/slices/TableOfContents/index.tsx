@@ -59,7 +59,7 @@ export const TableOfContents = ({
       ) : (
         <a
           id={slice.id}
-          className="h-0 w-0 absolute transform translate-y-[-240px]"
+          className="block scroll-mt-[168px]"
         />
       )}
     </>
