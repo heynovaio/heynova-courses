@@ -161,21 +161,24 @@ export default async function Page({ params }: { params: Promise<Params> }) {
 
 export async function generateStaticParams() {
   const client = createClient();
+
   const pages = await client
     .getAllByType("lesson_page", {
       lang: "*",
       fetchLinks: ["module.uid"],
     })
-    .catch(() => notFound());
+    .catch(() => []);
 
-  return pages.map((page) => {
-    return {
-      uid: page.uid,
-      parent:
-        page.data.module && "uid" in page.data.module
-          ? page.data.module.uid
-          : "unknown",
-      lang: page.lang,
-    };
-  });
+  return pages
+    .filter((page) => {
+      return page.data.module && prismic.isFilled.contentRelationship(page.data.module);
+    })
+    .map((page) => {
+      return {
+        uid: page.uid,
+        parent: (page.data.module as prismic.FilledContentRelationshipField).uid ,
+        lang: page.lang,
+      };
+    });
 }
+
