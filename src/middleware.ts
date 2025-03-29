@@ -3,7 +3,7 @@ import Negotiator from "negotiator";
 import { NextRequest, NextResponse } from "next/server";
 
 const defaultLocale = "en-ca";
-const locales = ["en-ca", "fr-ca"];
+const locales = ["en-ca", "fr-ca", "ui"];
 
 function getLocale(request: NextRequest) {
   const acceptedLanguage = request.headers.get("accept-language") ?? undefined;
@@ -23,9 +23,19 @@ export function middleware(request: NextRequest) {
   if (pathnameIsMissingLocale) {
     const locale = getLocale(request);
 
+    // Strip any existing locale from the pathname
+    const strippedPathname = locales.reduce((path, locale) => {
+      if (path.startsWith(`/${locale}/`)) {
+        return path.slice(locale.length + 1);
+      } else if (path === `/${locale}`) {
+        return '/';
+      }
+      return path;
+    }, pathname);
+
     // Clone request.nextUrl so we keep search params, host, etc.
     const url = request.nextUrl.clone();
-    url.pathname = `/${locale}${pathname}`;
+    url.pathname = `/${locale}${strippedPathname}`;
 
     return NextResponse.redirect(url);
   }

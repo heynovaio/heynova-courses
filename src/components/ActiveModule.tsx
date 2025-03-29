@@ -17,9 +17,10 @@ import { findLessonStatus, findProgressStatus } from "@/utils";
 
 interface ActiveModuleProps {
   global: GlobalsDocumentData;
+  lang: string; // Add lang to the props
 }
 
-const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
+const ActiveModule: React.FC<ActiveModuleProps> = ({ global, lang }) => {
   const {
     activeModule,
     activeLessons,
@@ -71,7 +72,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
                       <SliceZone
                         slices={activeModule?.data.slices}
                         components={components}
-                        context={{ lang: "en-ca" }}
+                        context={{ lang }}
                       />
                       <Section>
                         <Container containerClassName="flex flex-col gap-7">
@@ -138,7 +139,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
                         <SliceZone
                           slices={activeModule?.data.slices}
                           components={components}
-                          context={{ lang: "en-ca" }}
+                          context={{ lang }}
                         />
                         <Section>
                           <Container containerClassName="flex flex-col gap-7">
@@ -186,7 +187,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
                         <SliceZone
                           slices={activeModule?.data.slices1}
                           components={components}
-                          context={{ lang: "en-ca" }}
+                          context={{ lang }}
                         />
                       </TabPanel>
                     )}
@@ -195,7 +196,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global }) => {
                         <SliceZone
                           slices={activeModule?.data.slices2}
                           components={components}
-                          context={{ lang: "en-ca" }}
+                          context={{ lang }}
                         />
                       </TabPanel>
                     )}
