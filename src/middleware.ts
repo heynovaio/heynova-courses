@@ -1,9 +1,10 @@
 import { match } from "@formatjs/intl-localematcher";
 import Negotiator from "negotiator";
 import { NextRequest, NextResponse } from "next/server";
+import { fullLangList } from "./constants/languages";
 
 const defaultLocale = "en-ca";
-const locales = ["en-ca", "fr-ca", "ui"];
+const locales = Object.keys(fullLangList);
 
 function getLocale(request: NextRequest) {
   const acceptedLanguage = request.headers.get("accept-language") ?? undefined;
