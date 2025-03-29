@@ -51,7 +51,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     isLoading: progressLoading,
   } = useProgress();
 
-  const { saveLessonDocs, removeLesson } = useLessonProgress();
+  const { saveLessonDoc, removeLesson } = useLessonProgress();
 
   const [isLoading, setIsLoading] = useState(true);
 
@@ -115,9 +115,9 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
       });
 
       if (nextLesson) {
-        saveLessonDocs(activeLesson, nextLesson);
+        saveLessonDoc(nextLesson);
       } else {
-        saveLessonDocs(activeLesson, null);
+        removeLesson();
       }
     }
   };
@@ -136,9 +136,9 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
 
   useEffect(() => {
     if (activeLesson) {
-      saveLessonDocs(activeLesson, null);
+      saveLessonDoc(activeLesson);
     }
-  }, [activeLesson, saveLessonDocs]);
+  }, [activeLesson, saveLessonDoc]);
 
   useEffect(() => {
     const allReady =
