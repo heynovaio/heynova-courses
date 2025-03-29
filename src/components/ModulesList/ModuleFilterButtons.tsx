@@ -1,16 +1,24 @@
 import {
   module_filters_list,
   ModuleFilter,
-  module_filters,
 } from "@/constants/module-filters";
+import { useLabels } from "@/providers/LabelProvider";
 import { useModuleFilter } from "@/providers/ModuleFilterProvider";
 import React from "react";
 
 export const ModuleFiltersButtons = () => {
   const { filter, setFilter, filterCounts } = useModuleFilter();
+  const { all, active, completed, not_started } = useLabels();
+  
+  const module_filters: Record<ModuleFilter, string> = {
+    all: all || "All",
+    active: active || "In Progress",
+    completed: completed || "Completed",
+    "not-started": not_started || "Not Started",
+  };
 
   return (
-    <div className="flex sm:flex-nowrap gap-2 p-2">
+    <div className="flex flex-nowrap gap-1 sm:gap-2 px-0 md:px-2 py-2">
       {module_filters_list.map((filterKey: ModuleFilter) => (
         <button
           key={filterKey}
@@ -18,7 +26,7 @@ export const ModuleFiltersButtons = () => {
           className={`
           ${filter === filterKey ? "bg-light-blue" : ""}
           btn hover:outline hover:outline-black hover:bg-white
-          md:whitespace-nowrap p-4
+          md:whitespace-nowrap p-2 text-wrap md:p-4 grow
         `}
         >
           <span className="!font-[700] text-large">

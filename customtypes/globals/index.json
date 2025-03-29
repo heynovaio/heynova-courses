@@ -280,6 +280,34 @@
           "label": "Time Estimate",
           "placeholder": ""
         }
+      },
+      "next_module": {
+        "type": "Text",
+        "config": {
+          "label": "Next Module",
+          "placeholder": ""
+        }
+      },
+      "lessons_complete": {
+        "type": "Text",
+        "config": {
+          "label": "Lessons Complete",
+          "placeholder": "Lessons Complete"
+        }
+      },
+      "skip_to_content": {
+        "type": "Text",
+        "config": {
+          "label": "Skip To Content",
+          "placeholder": ""
+        }
+      },
+      "unsupported_audio": {
+        "type": "Text",
+        "config": {
+          "label": "Unsupported Audio",
+          "placeholder": ""
+        }
       }
     }
   }

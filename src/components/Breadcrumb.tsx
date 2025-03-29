@@ -1,4 +1,6 @@
 "use client";
+import { useLang } from "@/utils/getLang";
+import { PrismicNextLink } from "@prismicio/next";
 import Link from "next/link";
 import { Fragment } from "react";
 
@@ -11,6 +13,8 @@ export interface BreadcrumbProps {
 }
 
 export const Breadcrumb = ({ links }: BreadcrumbProps) => {
+  const lang = useLang();
+  console.log('lang', lang);
   return (
     <nav aria-label="Breadcrumb" className="print:hidden">
       <a
@@ -20,17 +24,17 @@ export const Breadcrumb = ({ links }: BreadcrumbProps) => {
         CN Portal
       </a>
       <span> / </span>
-      <Link href="/" className="underlined-link-dark">
+      <PrismicNextLink href={`/${lang}`} className="underlined-link-dark">
         {" "}
         Teacher Orientation
-      </Link>
+      </PrismicNextLink>
       <span> / </span>
       {links?.map((link, index) => (
         <Fragment key={index}>
           {link.href ? (
-            <Link href={link.href} className="underlined-link-dark">
+            <PrismicNextLink href={`/${lang}${link.href}`} hrefLang={lang} className="underlined-link-dark">
               {link.label}
-            </Link>
+            </PrismicNextLink>
           ) : (
             <span className="font-bold">{link.label}</span>
           )}

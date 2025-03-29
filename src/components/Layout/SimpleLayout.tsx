@@ -8,6 +8,7 @@ import { TitleBox } from "../TitleBox/TitleBox";
 import { Breadcrumb, BreadcrumbProps } from "../Breadcrumb";
 import { SkipToContent } from "../SkipToContent/SkipToContent";
 import { LessonListPopover } from "../LessonList/LessonListPopover";
+import { LabelProvider } from "@/providers/LabelProvider";
 
 interface SimpleLayoutProps {
   children: React.ReactNode;
@@ -36,7 +37,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
   context,
 }) => {
   return (
-    <>
+    <LabelProvider labels={global}>
       <SkipToContent />
       <div className="flex-col top-0 z-50 sticky md:flex hidden">
         {locales && <LanguageSwitcher locales={locales} global={global} />}
@@ -65,7 +66,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({
           </div>
         </div>
       </Container>
-    </>
+    </LabelProvider>
   );
 };
 

@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import { HiMiniSpeakerWave, HiMiniSpeakerXMark } from "react-icons/hi2";
+import { useLabels } from '../../providers/LabelProvider';
 
 export const InlineAudioPlayer = ({
   src,
@@ -11,6 +12,7 @@ export const InlineAudioPlayer = ({
   mimeType: string;
   text?: string | undefined;
 }) => {
+  const { unsupported_audio } = useLabels();
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPaused, setIsPaused] = useState(false); // Track paused state
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -93,7 +95,7 @@ export const InlineAudioPlayer = ({
       </button>
       <audio ref={audioRef} className="hidden">
         <source src={src} type={mimeType} />
-        Your browser does not support the audio element.
+        {unsupported_audio || "Your browser does not support this audio format."}
       </audio>
     </span>
   );

@@ -421,6 +421,50 @@ interface GlobalsDocumentData {
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
   time_estimate: prismic.KeyTextField;
+
+  /**
+   * Next Module field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.next_module
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  next_module: prismic.KeyTextField;
+
+  /**
+   * Lessons Complete field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Lessons Complete
+   * - **API ID Path**: globals.lessons_complete
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  lessons_complete: prismic.KeyTextField;
+
+  /**
+   * Skip To Content field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.skip_to_content
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  skip_to_content: prismic.KeyTextField;
+
+  /**
+   * Unsupported Audio field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.unsupported_audio
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  unsupported_audio: prismic.KeyTextField;
 }
 
 /**
