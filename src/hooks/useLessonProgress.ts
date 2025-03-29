@@ -1,52 +1,60 @@
-"use client";
+'use client';
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback } from 'react';
+import { PrismicDocument } from '@prismicio/client';
 
 export function useLessonProgress() {
-  // Store the lesson link in state, default to "/modules" so SSR matches
-  const [lessonLink, setLessonLink] = useState("/modules");
+  const [lessonLink, setLessonLink] = useState('/modules');
+  const [moduleDoc, setModuleDoc] = useState<PrismicDocument | null>(null);
+  const [lessonDoc, setLessonDoc] = useState<PrismicDocument | null>(null);
 
-  // After mount, update from localStorage
   useEffect(() => {
-    const stored = localStorage.getItem("currentLesson");
+    const stored = localStorage.getItem('currentLesson');
     if (!stored) return;
 
     try {
-      const { moduleUid, lessonUid } = JSON.parse(stored) as {
-        moduleUid?: string;
-        lessonUid?: string;
+      const { module, lesson } = JSON.parse(stored) as {
+        module?: PrismicDocument;
+        lesson?: PrismicDocument;
       };
-      if (moduleUid && lessonUid) {
-        setLessonLink(`/modules/${moduleUid}/${lessonUid}`);
+
+      if (module && lesson && module.uid && lesson.uid) {
+        setModuleDoc(module);
+        setLessonDoc(lesson);
+        setLessonLink(`/modules/${module.uid}/${lesson.uid}`);
       }
     } catch {
-      // If invalid JSON or something else goes wrong, keep the default link
+      // fallback remains "/modules"
     }
   }, []);
 
-  // You can still provide a function to update storage
-  const saveLessonUids = useCallback(
-    (moduleUid: string, lessonUid: string | null) => {
-      if (!lessonUid) {
-        localStorage.removeItem("currentLesson");
-        setLessonLink("/modules"); // reset fallback
-      } else {
-        const data = { moduleUid, lessonUid };
-        localStorage.setItem("currentLesson", JSON.stringify(data));
-        setLessonLink(`/modules/${moduleUid}/${lessonUid}`);
-      }
-    },
-    [],
-  );
+  const saveLessonDocs = useCallback((module: PrismicDocument, lesson: PrismicDocument | null) => {
+    if (!lesson) {
+      localStorage.removeItem('currentLesson');
+      setLessonLink('/modules');
+      setModuleDoc(null);
+      setLessonDoc(null);
+    } else {
+      const data = { module, lesson };
+      localStorage.setItem('currentLesson', JSON.stringify(data));
+      setLessonLink(`/modules/${module.uid}/${lesson.uid}`);
+      setModuleDoc(module);
+      setLessonDoc(lesson);
+    }
+  }, []);
 
   const removeLesson = useCallback(() => {
-    localStorage.removeItem("currentLesson");
-    setLessonLink("/modules");
+    localStorage.removeItem('currentLesson');
+    setLessonLink('/modules');
+    setModuleDoc(null);
+    setLessonDoc(null);
   }, []);
 
   return {
     lessonLink,
-    saveLessonUids,
+    saveLessonDocs,
     removeLesson,
+    moduleDoc,
+    lessonDoc,
   };
 }

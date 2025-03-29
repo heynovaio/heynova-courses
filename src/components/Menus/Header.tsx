@@ -1,7 +1,7 @@
 'use client';
 import React, { Fragment } from "react";
 import { MenusDocumentDataSlicesSlice } from "../../../prismicio-types";
-import { ImageField } from "@prismicio/client";
+import { ImageField, asLink } from '@prismicio/client';
 import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
 import { SliceZone } from "@prismicio/react";
 import { components } from "@/slices";
@@ -19,11 +19,14 @@ import { useLabels } from "@/providers/LabelProvider";
 
 interface HeaderProps {
   slices: MenusDocumentDataSlicesSlice[] | undefined;
+  lang: string;
   logo: ImageField | undefined;
 }
 
-export const Header = ({ slices, logo }: HeaderProps) => {
-  const { lessonLink } = useLessonProgress();
+export const Header = ({ slices, logo, lang }: HeaderProps) => {
+  const { lessonDoc, moduleDoc } = useLessonProgress();
+
+  const lessonLink = asLink(lessonDoc) || asLink(moduleDoc) || `${lang}/modules`;
   const { continue_orientation } = useLabels();
   return (
     <header>
@@ -45,9 +48,9 @@ export const Header = ({ slices, logo }: HeaderProps) => {
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-2 z-50">
             <SliceZone slices={slices} components={components} />
-            <Link href={lessonLink} className="btn btn-primary">
+            <PrismicNextLink href={lessonLink}  className="btn btn-primary">
               {continue_orientation || "Continue Orientation"}
-            </Link>
+            </PrismicNextLink>
           </div>
 
           {/* Mobile Menu */}
@@ -78,9 +81,9 @@ export const Header = ({ slices, logo }: HeaderProps) => {
                 >
                   <div className="flex flex-col items-center gap-10 mt-10">
                     <SliceZone slices={slices} components={components} />
-                    <Link href={lessonLink} className="btn btn-primary">
+                    <PrismicNextLink href={lessonLink} className="btn btn-primary">
                       {continue_orientation || "Continue Orientation"}
-                    </Link>
+                    </PrismicNextLink>
                   </div>
                 </PopoverPanel>
               </Transition>
