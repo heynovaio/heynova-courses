@@ -11,9 +11,10 @@ import { useWindowSize } from "@/hooks/useWindowsSize";
 
 export interface ModulesListPopoverProps {
   global: GlobalsDocumentData;
+  lang: string; // Add lang to the props
 }
 
-export const ModulesListPopover = ({ global }: ModulesListPopoverProps) => {
+export const ModulesListPopover = ({ global, lang }: ModulesListPopoverProps) => {
   const { filteredModules, setActiveModule, activeModule } = useModuleFilter();
   const windowSize = useWindowSize();
   const isMobile = windowSize.width < 768;
@@ -64,7 +65,7 @@ export const ModulesListPopover = ({ global }: ModulesListPopoverProps) => {
               >
                 <FaXmark className="h-8 w-8" />
               </CloseButton>
-              <ActiveModule global={global} />
+              <ActiveModule global={global} lang={lang} /> {/* Pass lang to ActiveModule */}
             </DialogPanel>
           </div>
         </Dialog>

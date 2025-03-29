@@ -150,7 +150,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         context={{ anchorIds, lang }}
       >
         <ActiveLesson
-          context={{ lang: "en-ca", anchorIds, global: global.data }}
+          context={{ lang, anchorIds, global: global.data }}
         />
       </SimpleLayout>
     </LessonProvider>

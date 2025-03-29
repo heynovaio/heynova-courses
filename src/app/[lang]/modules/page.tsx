@@ -33,7 +33,7 @@ export async function generateMetadata({
 }
 
 export default async function Page({ params }: { params: Promise<Params> }) {
-  const { lang } = await params;
+  const { lang } = await params; // Use lang as currentLang
 
   const client = createClient();
   const page = await client
@@ -77,7 +77,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
           <div>
             <ModulesList global={global.data} />
             <div className="md:hidden">
-              <ModulesListPopover global={global.data} />
+              <ModulesListPopover lang={lang} global={global.data} />
             </div>
           </div>
         }
@@ -85,13 +85,15 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         links={[{ label: "Modules" }]}
       >
         <div className="md:block hidden">
-          <ActiveModule global={global.data} />
+          <ActiveModule lang={lang} global={global.data} /> {/* Pass lang directly */}
         </div>
       </SimpleLayout>
     </ModuleFilterProvider>
   );
 }
+
 export const dynamic = "force-dynamic";
+
 export async function generateStaticParams() {
   const client = createClient();
   const pages = await client

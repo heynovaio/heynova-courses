@@ -1,52 +1,45 @@
-"use client";
+'use client';
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback } from 'react';
+import { PrismicDocument } from '@prismicio/client';
 
 export function useLessonProgress() {
-  // Store the lesson link in state, default to "/modules" so SSR matches
-  const [lessonLink, setLessonLink] = useState("/modules");
+  const [lessonDoc, setLessonDoc] = useState<PrismicDocument | null>(null);
 
-  // After mount, update from localStorage
   useEffect(() => {
-    const stored = localStorage.getItem("currentLesson");
+    const stored = localStorage.getItem('currentLesson');
     if (!stored) return;
 
     try {
-      const { moduleUid, lessonUid } = JSON.parse(stored) as {
-        moduleUid?: string;
-        lessonUid?: string;
-      };
-      if (moduleUid && lessonUid) {
-        setLessonLink(`/modules/${moduleUid}/${lessonUid}`);
+      const lesson = JSON.parse(stored) as PrismicDocument;
+
+      if (lesson && lesson.uid) {
+        setLessonDoc(lesson);
       }
-    } catch {
-      // If invalid JSON or something else goes wrong, keep the default link
+    } catch (error) {
+      console.error('Error parsing lesson from localStorage:', error);
     }
   }, []);
 
-  // You can still provide a function to update storage
-  const saveLessonUids = useCallback(
-    (moduleUid: string, lessonUid: string | null) => {
-      if (!lessonUid) {
-        localStorage.removeItem("currentLesson");
-        setLessonLink("/modules"); // reset fallback
-      } else {
-        const data = { moduleUid, lessonUid };
-        localStorage.setItem("currentLesson", JSON.stringify(data));
-        setLessonLink(`/modules/${moduleUid}/${lessonUid}`);
-      }
-    },
-    [],
-  );
+  const saveLessonDoc = useCallback(( lesson: PrismicDocument | null) => {
+    console.log('in here', lesson);
+    if (!lesson) {
+      localStorage.removeItem('currentLesson');
+      setLessonDoc(null);
+    } else {
+      localStorage.setItem('currentLesson', JSON.stringify(lesson));
+      setLessonDoc(lesson);
+    }
+  }, []);
 
   const removeLesson = useCallback(() => {
-    localStorage.removeItem("currentLesson");
-    setLessonLink("/modules");
+    localStorage.removeItem('currentLesson');
+    setLessonDoc(null);
   }, []);
 
   return {
-    lessonLink,
-    saveLessonUids,
+    saveLessonDoc,
     removeLesson,
+    lessonDoc,
   };
 }

@@ -1,7 +1,7 @@
 'use client';
 import React, { Fragment } from "react";
 import { MenusDocumentDataSlicesSlice } from "../../../prismicio-types";
-import { ImageField } from "@prismicio/client";
+import { ImageField, asLink } from '@prismicio/client';
 import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
 import { SliceZone } from "@prismicio/react";
 import { components } from "@/slices";
@@ -14,8 +14,8 @@ import {
 import { HiBars2 } from "react-icons/hi2";
 import { Container } from "../Layout";
 import { useLessonProgress } from "@/hooks/useLessonProgress";
-import Link from "next/link";
 import { useLabels } from "@/providers/LabelProvider";
+import { useLang } from "@/utils/getLang";
 
 interface HeaderProps {
   slices: MenusDocumentDataSlicesSlice[] | undefined;
@@ -23,7 +23,11 @@ interface HeaderProps {
 }
 
 export const Header = ({ slices, logo }: HeaderProps) => {
-  const { lessonLink } = useLessonProgress();
+  const { lessonDoc } = useLessonProgress();
+
+  const lang = useLang();
+  const lessonLink = asLink(lessonDoc)  || `${lang}/modules`;
+  console.log('lessonDoc', lessonDoc);
   const { continue_orientation } = useLabels();
   return (
     <header>
@@ -45,9 +49,9 @@ export const Header = ({ slices, logo }: HeaderProps) => {
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-2 z-50">
             <SliceZone slices={slices} components={components} />
-            <Link href={lessonLink} className="btn btn-primary">
+            <PrismicNextLink href={lessonLink}  hrefLang={lang} className="btn btn-primary">
               {continue_orientation || "Continue Orientation"}
-            </Link>
+            </PrismicNextLink>
           </div>
 
           {/* Mobile Menu */}
@@ -78,9 +82,9 @@ export const Header = ({ slices, logo }: HeaderProps) => {
                 >
                   <div className="flex flex-col items-center gap-10 mt-10">
                     <SliceZone slices={slices} components={components} />
-                    <Link href={lessonLink} className="btn btn-primary">
+                    <PrismicNextLink href={lessonLink} hrefLang={lang} className="btn btn-primary">
                       {continue_orientation || "Continue Orientation"}
-                    </Link>
+                    </PrismicNextLink>
                   </div>
                 </PopoverPanel>
               </Transition>

@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import React, {
   createContext,
@@ -7,17 +7,17 @@ import React, {
   useMemo,
   useState,
   useEffect,
-} from "react";
-import { LessonPageDocument, ModuleDocument } from "../../prismicio-types";
-import { useProgress } from "@/hooks/useProgress";
-import { FilledContentRelationshipField } from "@prismicio/client";
-import { useLessonProgress } from "@/hooks/useLessonProgress";
+} from 'react';
+import { LessonPageDocument } from '../../prismicio-types';
+import { useProgress } from '@/hooks/useProgress';
+import { FilledContentRelationshipField } from '@prismicio/client';
+import { useLessonProgress } from '@/hooks/useLessonProgress';
 
 interface LessonProviderProps {
   children: ReactNode;
   lessons?: LessonPageDocument[];
   activeLesson?: LessonPageDocument;
-  nextModuleLesson?: LessonPageDocument ;
+  nextModuleLesson?: LessonPageDocument;
 }
 
 interface LessonWithCompletion extends LessonPageDocument {
@@ -51,7 +51,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     isLoading: progressLoading,
   } = useProgress();
 
-  const { saveLessonUids, removeLesson } = useLessonProgress();
+  const { saveLessonDoc, removeLesson } = useLessonProgress();
 
   const [isLoading, setIsLoading] = useState(true);
 
@@ -103,41 +103,42 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     return sortedLessons[currentIndex + 1] || undefined;
   }, [sortedLessons, activeLesson]);
 
-  const handleCompleteLesson = async() => {
+  const handleCompleteLesson = async () => {
     if (activeLesson) {
       const lessonId = activeLesson.uid;
       const moduleId =
-        (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
-      const nextLessonId = nextLesson?.uid || null;
+        (activeLesson.data.module as FilledContentRelationshipField)?.uid || '';
 
       markComplete({
         lessonId,
         moduleId,
       });
-      saveLessonUids(moduleId, nextLessonId);
+
+      if (nextLesson) {
+        saveLessonDoc(nextLesson);
+      } else {
+        removeLesson();
+      }
     }
   };
 
-  const handleRemoveLesson = async() => {
+  const handleRemoveLesson = async () => {
     if (activeLesson) {
       const lessonId = activeLesson.uid;
       const moduleId =
-        (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
+        (activeLesson.data.module as FilledContentRelationshipField)?.uid || '';
       markIncomplete({
         lessonId,
         moduleId,
       });
     }
-  }
+  };
 
   useEffect(() => {
     if (activeLesson) {
-      const lessonId = activeLesson?.uid;
-      const moduleId =
-        (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
-      saveLessonUids(moduleId, lessonId);
+      saveLessonDoc(activeLesson);
     }
-  }, [activeLesson]);
+  }, [activeLesson, saveLessonDoc]);
 
   useEffect(() => {
     const allReady =
@@ -145,11 +146,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
       sortedLessons.length > 0 &&
       !!activeLessonWithCompletion;
 
-    if (allReady) {
-      setIsLoading(false);
-    } else {
-      setIsLoading(true);
-    }
+    setIsLoading(!allReady);
   }, [progressLoading, sortedLessons, activeLessonWithCompletion]);
 
   return (
@@ -174,7 +171,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
 export const useLesson = (): LessonContextProps => {
   const context = useContext(LessonContext);
   if (!context) {
-    throw new Error("useLesson must be used within a LessonProvider");
+    throw new Error('useLesson must be used within a LessonProvider');
   }
   return context;
 };
