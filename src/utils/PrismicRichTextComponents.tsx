@@ -6,10 +6,6 @@ export const components: JSXMapSerializer = {
   hyperlink: ({ node, children }) => {
     const url = node.data.url;
     const text = (node as any).text || "";
-
-    console.log("Text: ", node);
-    console.log("Chidlren: ", children);
-    // Check if the URL ends with audio file extension
     const isAudioFile = url ? /\.(mp3|wav|ogg|m4a)$/i.test(url) : false;
 
     if (isAudioFile) {

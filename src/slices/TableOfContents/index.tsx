@@ -29,8 +29,6 @@ export const TableOfContents = ({
   const navAnchorRef = useRef<HTMLDivElement>(null);
   const isAnchor = slice.variation === "default";
 
-  console.log("Table of content slice: ", slice);
-  console.log("Table of content context: ", anchorIds);
   return (
     <>
       {slice.variation === "default" ? (

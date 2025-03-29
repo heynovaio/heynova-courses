@@ -83,33 +83,35 @@ export default async function Page({ params }: { params: Promise<Params> }) {
       prismic.filter.at("my.module.module_number", Number(moduleNumber) + 1),
     ],
     lang,
-  });
+  }).catch(() => null);
 
   const nextModuleLesson = nextModule
-    ? await client.getFirst({
-        filters: [
-          prismic.filter.at("my.lesson_page.module", nextModule.id),
-        ],
-        orderings: [
-          { field: "my.lesson_page.lesson_number", direction: "asc" },
-        ],
-        graphQuery: `
-          {
-            lesson_page {
-              uid
-              title
-              lesson_number
-              module {
-                ... on module {
-                  module_number
+    ? await client
+        .getFirst({
+          filters: [
+            prismic.filter.at("my.lesson_page.module", nextModule.id),
+          ],
+          orderings: [
+            { field: "my.lesson_page.lesson_number", direction: "asc" },
+          ],
+          graphQuery: `
+            {
+              lesson_page {
+                uid
+                title
+                lesson_number
+                module {
+                  ... on module {
+                    module_number
+                  }
                 }
               }
             }
-          }
-        `,
-        lang,
-      }).catch(() => null) || null
-    : null;
+          `,
+          lang,
+        })
+        .catch(() => undefined)
+    : undefined;
 
   const locales = await getLocales(page, client);
 

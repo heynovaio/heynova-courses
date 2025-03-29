@@ -1,7 +1,6 @@
 "use client";
 import { useLang } from "@/utils/getLang";
 import { PrismicNextLink } from "@prismicio/next";
-import Link from "next/link";
 import { Fragment } from "react";
 
 type BreadcrumbLink = {
@@ -14,7 +13,6 @@ export interface BreadcrumbProps {
 
 export const Breadcrumb = ({ links }: BreadcrumbProps) => {
   const lang = useLang();
-  console.log('lang', lang);
   return (
     <nav aria-label="Breadcrumb" className="print:hidden">
       <a

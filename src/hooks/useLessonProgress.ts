@@ -22,7 +22,6 @@ export function useLessonProgress() {
   }, []);
 
   const saveLessonDoc = useCallback(( lesson: PrismicDocument | null) => {
-    console.log('in here', lesson);
     if (!lesson) {
       localStorage.removeItem('currentLesson');
       setLessonDoc(null);
