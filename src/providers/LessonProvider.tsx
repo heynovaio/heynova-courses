@@ -12,12 +12,14 @@ import { LessonPageDocument } from '../../prismicio-types';
 import { useProgress } from '@/hooks/useProgress';
 import { FilledContentRelationshipField } from '@prismicio/client';
 import { useLessonProgress } from '@/hooks/useLessonProgress';
+import { useNextModuleLesson } from '@/hooks/useNextModule';
 
 interface LessonProviderProps {
   children: ReactNode;
   lessons?: LessonPageDocument[];
   activeLesson?: LessonPageDocument;
-  nextModuleLesson?: LessonPageDocument;
+  moduleNumber: number;
+  lang: string;
 }
 
 interface LessonWithCompletion extends LessonPageDocument {
@@ -42,7 +44,8 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   children,
   lessons,
   activeLesson,
-  nextModuleLesson,
+  moduleNumber,
+  lang,
 }) => {
   const {
     progressData,
@@ -52,6 +55,12 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   } = useProgress();
 
   const { saveLessonDoc, removeLesson } = useLessonProgress();
+
+  const { data: nextModuleLesson, isLoading: nextLessonLoading } =
+    useNextModuleLesson({
+      moduleNumber,
+      lang,
+    });
 
   const [isLoading, setIsLoading] = useState(true);
 
@@ -143,11 +152,12 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   useEffect(() => {
     const allReady =
       !progressLoading &&
+      !nextLessonLoading &&
       sortedLessons.length > 0 &&
       !!activeLessonWithCompletion;
 
     setIsLoading(!allReady);
-  }, [progressLoading, sortedLessons, activeLessonWithCompletion]);
+  }, [progressLoading, nextLessonLoading, sortedLessons, activeLessonWithCompletion]);
 
   return (
     <LessonContext.Provider
