@@ -18,7 +18,7 @@ export const ModuleFiltersButtons = () => {
   };
 
   return (
-    <div className="flex sm:flex-nowrap gap-2 p-2">
+    <div className="flex flex-nowrap gap-1 sm:gap-2 px-0 md:px-2 py-2">
       {module_filters_list.map((filterKey: ModuleFilter) => (
         <button
           key={filterKey}
@@ -26,7 +26,7 @@ export const ModuleFiltersButtons = () => {
           className={`
           ${filter === filterKey ? "bg-light-blue" : ""}
           btn hover:outline hover:outline-black hover:bg-white
-          md:whitespace-nowrap p-4
+          md:whitespace-nowrap p-2 text-wrap md:p-4 grow
         `}
         >
           <span className="!font-[700] text-large">
