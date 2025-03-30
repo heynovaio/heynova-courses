@@ -39,7 +39,7 @@ export const Header = ({ slices, logo }: HeaderProps) => {
   } else if (progressData.length === 0) {
     noProgressMade = true;
   } else {
-    noProgressMade = progressData.every((item) => item.completed !== true);
+    noProgressMade = progressData.every((item) => item.completed === false);
   }
 
   const CTAButtonText = noProgressMade
