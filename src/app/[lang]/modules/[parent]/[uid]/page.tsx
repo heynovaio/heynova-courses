@@ -65,12 +65,6 @@ export default async function Page({ params }: { params: Promise<Params> }) {
           uid
           meta_title
           lesson_number
-          module {
-            ... on module {
-              uid
-              title
-            }
-          }
         }
       }
     `,
