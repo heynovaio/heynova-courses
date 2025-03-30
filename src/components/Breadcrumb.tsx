@@ -19,7 +19,7 @@ export const Breadcrumb = ({ links }: BreadcrumbProps) => {
         href="https://sessions.connectednorth.org/cn/dashboard"
         className="underlined-link-dark"
       >
-        CN Portal
+        Connected North
       </a>
       <span> / </span>
       <PrismicNextLink href={`/${lang}`} className="underlined-link-dark">
