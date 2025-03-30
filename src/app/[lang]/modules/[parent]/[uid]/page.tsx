@@ -1,4 +1,3 @@
-export const dynamic = "force-dynamic";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/prismicio";
@@ -65,9 +64,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         lesson_page {
           uid
           meta_title
-          meta_description
           lesson_number
-          audio_button
           module {
             ... on module {
               uid
