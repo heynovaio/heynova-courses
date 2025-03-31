@@ -41,29 +41,33 @@ export function Layout({
 
   return (
     <LabelProvider labels={global}>
-    <div data-testid="header" id="general-layout">
-      <SkipToContent />
-      <div className="flex flex-col relative">
-        <div className="flex flex-col top-0 z-50 sticky">
-          {locales && <LanguageSwitcher locales={locales} global={global} />}
-          <Header logo={global?.site_logo} slices={menus?.slices} />
-        </div>
-        <main
-          id="main-content"
-          className="relative focus:outline-0 pb-24"
-          tabIndex={0}
-        >
-          <DefaultHero
-            page={page}
-            global={global}
-            isContactPage={isContactPage}
-          />
-          {children}
-        </main>
+      <div
+        data-testid="header"
+        id="general-layout"
+        className={locales[0].lang === "iu" ? "lang-iu" : ""}
+      >
+        <SkipToContent />
+        <div className="flex flex-col relative">
+          <div className="flex flex-col top-0 z-50 sticky">
+            {locales && <LanguageSwitcher locales={locales} global={global} />}
+            <Header logo={global?.site_logo} slices={menus?.slices} />
+          </div>
+          <main
+            id="main-content"
+            className="relative focus:outline-0 pb-24"
+            tabIndex={0}
+          >
+            <DefaultHero
+              page={page}
+              global={global}
+              isContactPage={isContactPage}
+            />
+            {children}
+          </main>
 
-        <Footer global={global} slices={menus?.slices1} />
+          <Footer global={global} slices={menus?.slices1} />
+        </div>
       </div>
-    </div>
     </LabelProvider>
   );
 }

@@ -6,7 +6,10 @@ import * as prismic from "@prismicio/client";
 import SimpleLayout from "@/components/Layout/SimpleLayout";
 import { LessonList } from "@/components/LessonList/LessonList";
 import { LessonProvider } from "@/providers/LessonProvider";
-import { LessonPageDocument, TableOfContentsSlice } from "../../../../../../prismicio-types";
+import {
+  LessonPageDocument,
+  TableOfContentsSlice,
+} from "../../../../../../prismicio-types";
 import ActiveLesson from "@/components/ActiveLesson";
 import { LessonNavButtons } from "@/components";
 
@@ -47,7 +50,9 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const global = await client.getSingle("globals", { lang });
 
   const lessonModule = page.data.module as
-    | (prismic.FilledContentRelationshipField & { data: { title: string, module_number: number } })
+    | (prismic.FilledContentRelationshipField & {
+        data: { title: string; module_number: number };
+      })
     | null;
   const moduleTitle = lessonModule?.data?.title || "Lesson Module";
 
@@ -70,6 +75,42 @@ export default async function Page({ params }: { params: Promise<Params> }) {
     `,
   });
 
+<<<<<<< HEAD
+=======
+  const nextModule = await client.getFirst({
+    filters: [
+      prismic.filter.at("my.module.module_number", Number(moduleNumber) + 1),
+    ],
+    lang,
+  });
+
+  const nextModuleLesson = nextModule
+    ? await client
+        .getFirst({
+          filters: [prismic.filter.at("my.lesson_page.module", nextModule.id)],
+          orderings: [
+            { field: "my.lesson_page.lesson_number", direction: "asc" },
+          ],
+          graphQuery: `
+        {
+          lesson_page {
+            uid
+            title
+            lesson_number
+            module {
+              ... on module {
+                module_number
+              }
+            }
+          }
+        }
+      `,
+          lang,
+        })
+        .catch(() => null)
+    : null;
+
+>>>>>>> 7cf97d0 (Added language styling)
   const locales = await getLocales(page, client);
 
   const anchorSlices = page.data.slices.filter(
@@ -83,22 +124,29 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   }));
 
   return (
+<<<<<<< HEAD
     <LessonProvider moduleNumber={moduleNumber} lang={lang} activeLesson={page} lessons={lessons}>
+=======
+    <LessonProvider
+      activeLesson={page}
+      lessons={lessons}
+      nextModuleLesson={
+        nextModuleLesson ? (nextModuleLesson as LessonPageDocument) : undefined
+      }
+    >
+>>>>>>> 7cf97d0 (Added language styling)
       <SimpleLayout
         global={global.data}
         locales={locales}
         sidebar={
           <nav className="flex gap-4 flex-col sticky top-4">
-            <LessonNavButtons 
-              moduleUid={moduleUid} 
-              global={global.data}
-            />
+            <LessonNavButtons moduleUid={moduleUid} global={global.data} />
             <div className="hidden w-full md:block">
               <LessonList context={{ anchorIds, lang }} />
             </div>
           </nav>
         }
-        className={"w-full md:w-[70%]"}
+        className={`w-full md:w-[70%] ${locales[0].lang === "iu" ? "lang-iu" : ""}`}
         title={"Lessons"}
         links={[
           { label: "Modules", href: "/modules" },
@@ -108,9 +156,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         isLessonPage
         context={{ anchorIds, lang }}
       >
-        <ActiveLesson
-          context={{ lang, anchorIds, global: global.data }}
-        />
+        <ActiveLesson context={{ lang, anchorIds, global: global.data }} />
       </SimpleLayout>
     </LessonProvider>
   );
