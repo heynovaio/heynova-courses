@@ -35,12 +35,29 @@
 
   /* Specifically only in this language */
   .lang-iu {
-    body, h1, h2, h3, h4, h5, h6, p, span, a, 
-    button, input, textarea, select, label {
+    body,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    span,
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    label {
       overflow-wrap: break-word !important;
       word-break: break-word !important;
       line-break: anywhere !important;
       hyphens: auto !important;
+    }
+
+    .module-filter-buttons {
+      @apply flex-wrap sm:flex-nowrap;
     }
   }
 

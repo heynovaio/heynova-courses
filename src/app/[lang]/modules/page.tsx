@@ -72,7 +72,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         locales={locales}
         className={`w-full md:w-5/6 ${locales[0].lang === "iu" ? "lang-iu" : ""}`}
         sidebar={
-          <div>
+          <div className={`${locales[0].lang === "iu" ? "lang-iu" : ""}`}>
             <ModulesList global={global.data} />
             <div className="md:hidden">
               <ModulesListPopover lang={lang} global={global.data} />

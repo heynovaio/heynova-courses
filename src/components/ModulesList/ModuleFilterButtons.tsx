@@ -18,7 +18,7 @@ export const ModuleFiltersButtons = () => {
   };
 
   return (
-    <div className="flex flex-nowrap gap-1 sm:gap-2 px-0 md:px-2 py-2">
+    <div className="flex flex-nowrap sm:gap-2 px-0 md:px-2 py-2 module-filter-buttons">
       {module_filters_list.map((filterKey: ModuleFilter) => (
         <button
           key={filterKey}
