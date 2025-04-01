@@ -33,7 +33,7 @@ function AuthCallbackContent() {
       );
       localStorage.setItem(
         "user_type",
-        process.env.NEXT_PUBLIC_DEV_USER_TABLE || "Teacher",
+        process.env.NEXT_PUBLIC_DEV_USER_TABLE || "teacher",
       );
       redirectToOriginalOrFallback();
       return;
@@ -50,7 +50,7 @@ function AuthCallbackContent() {
       .then((data) => {
         if (data.valid) {
           localStorage.setItem("user_id", data.user.user_id);
-          localStorage.setItem("user_type", data.user.user_type);
+          localStorage.setItem("user_type", data.user.table);
           redirectToOriginalOrFallback();
         } else {
           console.error("Invalid token:", data.error);

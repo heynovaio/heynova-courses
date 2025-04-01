@@ -13,9 +13,9 @@ import { useProgress } from "@/hooks/useProgress";
 import { FilledContentRelationshipField } from "@prismicio/client";
 import { useLessonProgress } from "@/hooks/useLessonProgress";
 import { useNextModuleLesson } from "@/hooks/useNextModule";
-
-// 1) Import your new TanStack Query hook
 import { useLessonsByModule } from "@/utils/getLessonsByModule";
+import { useAppendToMultiSelectField } from "@/utils/airtable";
+import { useAuth } from "./AuthProvider";
 
 interface LessonProviderProps {
   children: ReactNode;
@@ -55,7 +55,9 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     isLoading: progressLoading,
   } = useProgress();
 
+  const { userId, userType } = useAuth();
   const { saveLessonDoc, removeLesson } = useLessonProgress();
+  const { mutate: appendToAirtable } = useAppendToMultiSelectField();
 
   const { data: nextModuleLesson, isLoading: nextLessonLoading } = useNextModuleLesson({
     moduleNumber,
@@ -117,16 +119,38 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
       const lessonId = activeLesson.uid;
       const moduleRelUid =
         (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
-
+  
       markComplete({ lessonId, moduleId: moduleRelUid });
-
+  
       if (nextLesson) {
         saveLessonDoc(nextLesson);
       } else {
         removeLesson();
       }
+  
+      const allCompleted =
+        sortedLessons.filter((lesson) => lesson.uid !== lessonId && lesson.completed).length + 1 ===
+        sortedLessons.length;
+  
+      console.log('userType', userType);
+      console.log('allCompleted', allCompleted);
+      if (allCompleted && userType === "Teacher") {
+        const recordId = userId; 
+        const fieldId = "flduN6dwwN5s8ClIX";
+        const moduleLabel = `Module ${moduleNumber}`;
+  
+        if (recordId) {
+          appendToAirtable({
+            tableName: "teachers",
+            recordId,
+            fieldId,
+            newValue: moduleLabel,
+          });
+        }
+      }
     }
   };
+  
 
   const handleRemoveLesson = async () => {
     if (activeLesson) {
@@ -167,7 +191,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
         lessons: sortedLessons,
         activeLesson: activeLessonWithCompletion,
         nextLesson,
-        nextModuleLesson,
+        nextModuleLesson: nextModuleLesson ?? undefined,
         completeLesson: handleCompleteLesson,
         incompleteLesson: handleRemoveLesson,
         completedLessonsCount,

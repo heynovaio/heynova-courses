@@ -1,9 +1,7 @@
-// hooks/useNextModuleLesson.ts
 import { useQuery } from "@tanstack/react-query";
 import { createClient } from "@/prismicio";
 import * as prismic from "@prismicio/client";
 import { LessonPageDocument } from '../../prismicio-types';
-
 
 type Props = {
   moduleNumber: number;
@@ -13,7 +11,7 @@ type Props = {
 export const useNextModuleLesson = ({ moduleNumber, lang }: Props) => {
   return useQuery({
     queryKey: ["next-module-lesson", moduleNumber, lang],
-    queryFn: async (): Promise<LessonPageDocument | undefined> => {
+    queryFn: async (): Promise<LessonPageDocument | null> => {
       const client = createClient();
 
       const nextModule = await client
@@ -25,7 +23,7 @@ export const useNextModuleLesson = ({ moduleNumber, lang }: Props) => {
         })
         .catch(() => null);
 
-      if (!nextModule) return undefined;
+      if (!nextModule) return null;
 
       const nextLesson = await client
         .getFirst({
@@ -49,10 +47,14 @@ export const useNextModuleLesson = ({ moduleNumber, lang }: Props) => {
           `,
           lang,
         })
-        .catch(() => undefined);
+        .catch(() => null);
 
-      return nextLesson as LessonPageDocument | undefined;
+      if (nextLesson && nextLesson.uid) {
+        return nextLesson as LessonPageDocument;
+      }
+      return null;
     },
+    enabled: !!lang && typeof moduleNumber === "number",
     staleTime: 1000 * 60 * 60, // 1 hour
   });
 };
