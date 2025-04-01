@@ -52,10 +52,10 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
         <>
           {nextModule && (
             <Link
-              href={ `/${lang}/modules?module=${nextModule.uid}`}
+              href={`/${lang}/modules?module=${nextModule.uid}`}
               onClick={(e) => {
-                const href = asLink(nextModule);
-                if (href) handleInterceptedClick(e, href);
+                const href = `/${lang}/modules?module=${nextModule.uid}`;
+                handleInterceptedClick(e, href);
               }}
               className="btn btn-primary transition duration-500"
             >
