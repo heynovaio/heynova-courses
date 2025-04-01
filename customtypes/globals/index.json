@@ -322,6 +322,13 @@
           "label": "Download PDF",
           "placeholder": ""
         }
+      },
+      "lesson_content": {
+        "type": "Text",
+        "config": {
+          "label": "Lesson Content",
+          "placeholder": ""
+        }
       }
     }
   }
