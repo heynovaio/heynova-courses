@@ -136,9 +136,9 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
       if (allCompleted && (userType === "teacher" || userType === "Team")) {
 
         const recordId = userId;
-        const fieldId = "Nunavut Orientation Modules Completed";
+        const fieldId = "Nunavut Orientation Modules Completed" ;
         const moduleLabel = `Module ${moduleNumber}`;
-        const tableName = userType === 'teacher' ? "teachers" : "team";
+        const tableName = userType === 'teacher' ? "teachers" : "Team";
         if (recordId) {
           appendToAirtable({
             tableName,
