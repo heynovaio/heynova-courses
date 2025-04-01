@@ -132,17 +132,16 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
         sortedLessons.filter((lesson) => lesson.uid !== lessonId && lesson.completed).length + 1 ===
         sortedLessons.length;
 
-      console.log("userType", userType);
-      console.log("allCompleted", allCompleted);
 
-      if (allCompleted && userType === "Teacher") {
+      if (allCompleted && (userType === "teacher" || userType === "Team")) {
+
         const recordId = userId;
         const fieldId = "Nunavut Orientation Modules Completed";
         const moduleLabel = `Module ${moduleNumber}`;
-
+        const tableName = userType === 'teacher' ? "teachers" : "team";
         if (recordId) {
           appendToAirtable({
-            tableName: "teachers",
+            tableName,
             recordId,
             fieldId,
             newValue: moduleLabel,
