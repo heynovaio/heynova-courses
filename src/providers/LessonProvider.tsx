@@ -8,11 +8,11 @@ import React, {
   useState,
   useEffect,
 } from "react";
-import { LessonPageDocument } from "../../prismicio-types";
+import { LessonPageDocument, ModuleDocument } from "../../prismicio-types";
 import { useProgress } from "@/hooks/useProgress";
 import { FilledContentRelationshipField } from "@prismicio/client";
 import { useLessonProgress } from "@/hooks/useLessonProgress";
-import { useNextModuleLesson } from "@/hooks/useNextModule";
+import { useNextModule } from "@/hooks/useNextModule"; // ✅ updated
 import { useLessonsByModule } from "@/utils/getLessonsByModule";
 import { useAppendToMultiSelectField } from "@/utils/airtable";
 import { useAuth } from "./AuthProvider";
@@ -32,7 +32,7 @@ interface LessonContextProps {
   lessons: LessonWithCompletion[];
   activeLesson: LessonWithCompletion | undefined;
   nextLesson: LessonWithCompletion | undefined;
-  nextModuleLesson: LessonPageDocument | undefined;
+  nextModule: ModuleDocument | undefined; 
   completeLesson: () => void;
   incompleteLesson: () => void;
   completedLessonsCount: number;
@@ -59,7 +59,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   const { saveLessonDoc, removeLesson } = useLessonProgress();
   const { mutate: appendToAirtable } = useAppendToMultiSelectField();
 
-  const { data: nextModuleLesson, isLoading: nextLessonLoading } = useNextModuleLesson({
+  const { data: nextModule, isLoading: nextModuleLoading } = useNextModule({
     moduleNumber,
     lang,
   });
@@ -119,26 +119,27 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
       const lessonId = activeLesson.uid;
       const moduleRelUid =
         (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
-  
+
       markComplete({ lessonId, moduleId: moduleRelUid });
-  
+
       if (nextLesson) {
         saveLessonDoc(nextLesson);
       } else {
         removeLesson();
       }
-  
+
       const allCompleted =
         sortedLessons.filter((lesson) => lesson.uid !== lessonId && lesson.completed).length + 1 ===
         sortedLessons.length;
-  
-      console.log('userType', userType);
-      console.log('allCompleted', allCompleted);
+
+      console.log("userType", userType);
+      console.log("allCompleted", allCompleted);
+
       if (allCompleted && userType === "Teacher") {
-        const recordId = userId; 
+        const recordId = userId;
         const fieldId = "Nunavut Orientation Modules Completed";
         const moduleLabel = `Module ${moduleNumber}`;
-  
+
         if (recordId) {
           appendToAirtable({
             tableName: "teachers",
@@ -150,7 +151,6 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
       }
     }
   };
-  
 
   const handleRemoveLesson = async () => {
     if (activeLesson) {
@@ -170,15 +170,14 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   useEffect(() => {
     const allReady =
       !progressLoading &&
-      !nextLessonLoading &&
+      !nextModuleLoading &&
       !lessonsLoading &&
-      (activeLesson ? !!activeLessonWithCompletion : true) &&
-      true;
+      (activeLesson ? !!activeLessonWithCompletion : true);
 
     setIsLoading(!allReady);
   }, [
     progressLoading,
-    nextLessonLoading,
+    nextModuleLoading,
     lessonsLoading,
     sortedLessons,
     activeLesson,
@@ -191,7 +190,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
         lessons: sortedLessons,
         activeLesson: activeLessonWithCompletion,
         nextLesson,
-        nextModuleLesson: nextModuleLesson ?? undefined,
+        nextModule: nextModule ?? undefined,
         completeLesson: handleCompleteLesson,
         incompleteLesson: handleRemoveLesson,
         completedLessonsCount,

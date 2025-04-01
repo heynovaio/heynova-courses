@@ -28,7 +28,6 @@ export const Header = ({ slices, logo }: HeaderProps) => {
 
   const lang = useLang();
   const lessonLink = asLink(lessonDoc) || `${lang}/modules`;
-  console.log("lessonDoc", lessonDoc);
   const { continue_orientation, start_orientation } = useLabels();
   const { progressData } = useProgress();
 
