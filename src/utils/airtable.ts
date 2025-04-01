@@ -92,10 +92,17 @@ export function useAppendToMultiSelectField() {
       newValue: string;
     }) => {
       const record = await fetchAirtableRecord(tableName, recordId);
-      const currentValues = record?.fields?.[fieldId] ?? [];
-      const updatedArray = Array.isArray(currentValues)
-        ? [...new Set([...currentValues, newValue])]
-        : [newValue];
+      console.log('record fetched', record);
+      const rawValue = record?.fields?.[fieldId];
+      const currentValues: string[] = Array.isArray(rawValue)
+        ? rawValue
+        : typeof rawValue === "string"
+        ? [rawValue]
+        : [];
+
+      const updatedArray = currentValues.includes(newValue)
+        ? currentValues
+        : [...currentValues, newValue];
 
       return updateAirtableRecord(tableName, recordId, {
         [fieldId]: updatedArray,

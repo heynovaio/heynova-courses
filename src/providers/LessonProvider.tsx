@@ -136,7 +136,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
       console.log('allCompleted', allCompleted);
       if (allCompleted && userType === "Teacher") {
         const recordId = userId; 
-        const fieldId = "flduN6dwwN5s8ClIX";
+        const fieldId = "Nunavut Orientation Modules Completed";
         const moduleLabel = `Module ${moduleNumber}`;
   
         if (recordId) {
