@@ -315,6 +315,13 @@
           "label": "No Lessons",
           "placeholder": ""
         }
+      },
+      "download_pdf": {
+        "type": "Text",
+        "config": {
+          "label": "Download PDF",
+          "placeholder": ""
+        }
       }
     }
   }
