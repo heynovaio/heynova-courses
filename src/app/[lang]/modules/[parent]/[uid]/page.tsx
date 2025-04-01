@@ -59,58 +59,6 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const moduleUid = lessonModule?.uid;
   const moduleNumber = lessonModule?.data?.module_number || -1;
 
-  const lessons = await client.getAllByType("lesson_page", {
-    lang,
-    filters: [
-      prismic.filter.at("my.lesson_page.module", lessonModule?.id || ""),
-    ],
-    graphQuery: `
-      {
-        lesson_page {
-          uid
-          meta_title
-          lesson_number
-        }
-      }
-    `,
-  });
-
-<<<<<<< HEAD
-=======
-  const nextModule = await client.getFirst({
-    filters: [
-      prismic.filter.at("my.module.module_number", Number(moduleNumber) + 1),
-    ],
-    lang,
-  });
-
-  const nextModuleLesson = nextModule
-    ? await client
-        .getFirst({
-          filters: [prismic.filter.at("my.lesson_page.module", nextModule.id)],
-          orderings: [
-            { field: "my.lesson_page.lesson_number", direction: "asc" },
-          ],
-          graphQuery: `
-        {
-          lesson_page {
-            uid
-            title
-            lesson_number
-            module {
-              ... on module {
-                module_number
-              }
-            }
-          }
-        }
-      `,
-          lang,
-        })
-        .catch(() => null)
-    : null;
-
->>>>>>> 7cf97d0 (Added language styling)
   const locales = await getLocales(page, client);
 
   const anchorSlices = page.data.slices.filter(
@@ -124,17 +72,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   }));
 
   return (
-<<<<<<< HEAD
-    <LessonProvider moduleNumber={moduleNumber} lang={lang} activeLesson={page} lessons={lessons}>
-=======
-    <LessonProvider
-      activeLesson={page}
-      lessons={lessons}
-      nextModuleLesson={
-        nextModuleLesson ? (nextModuleLesson as LessonPageDocument) : undefined
-      }
-    >
->>>>>>> 7cf97d0 (Added language styling)
+    <LessonProvider moduleNumber={moduleNumber} lang={lang} activeLesson={page}>
       <SimpleLayout
         global={global.data}
         locales={locales}
