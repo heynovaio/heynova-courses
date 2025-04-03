@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, {
   createContext,
@@ -7,16 +7,18 @@ import React, {
   useMemo,
   useState,
   useEffect,
-} from 'react';
-import { LessonPageDocument } from '../../prismicio-types';
-import { useProgress } from '@/hooks/useProgress';
-import { FilledContentRelationshipField } from '@prismicio/client';
-import { useLessonProgress } from '@/hooks/useLessonProgress';
-import { useNextModuleLesson } from '@/hooks/useNextModule';
+} from "react";
+import { LessonPageDocument, ModuleDocument } from "../../prismicio-types";
+import { useProgress } from "@/hooks/useProgress";
+import { FilledContentRelationshipField } from "@prismicio/client";
+import { useLessonProgress } from "@/hooks/useLessonProgress";
+import { useNextModule } from "@/hooks/useNextModule"; // ✅ updated
+import { useLessonsByModule } from "@/utils/getLessonsByModule";
+import { useAppendToMultiSelectField } from "@/utils/airtable";
+import { useAuth } from "./AuthProvider";
 
 interface LessonProviderProps {
   children: ReactNode;
-  lessons?: LessonPageDocument[];
   activeLesson?: LessonPageDocument;
   moduleNumber: number;
   lang: string;
@@ -30,7 +32,7 @@ interface LessonContextProps {
   lessons: LessonWithCompletion[];
   activeLesson: LessonWithCompletion | undefined;
   nextLesson: LessonWithCompletion | undefined;
-  nextModuleLesson: LessonPageDocument | undefined;
+  nextModule: ModuleDocument | undefined; 
   completeLesson: () => void;
   incompleteLesson: () => void;
   completedLessonsCount: number;
@@ -42,7 +44,6 @@ const LessonContext = createContext<LessonContextProps | undefined>(undefined);
 
 export const LessonProvider: React.FC<LessonProviderProps> = ({
   children,
-  lessons,
   activeLesson,
   moduleNumber,
   lang,
@@ -54,34 +55,37 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     isLoading: progressLoading,
   } = useProgress();
 
+  const { userId, userType } = useAuth();
   const { saveLessonDoc, removeLesson } = useLessonProgress();
+  const { mutate: appendToAirtable } = useAppendToMultiSelectField();
 
-  const { data: nextModuleLesson, isLoading: nextLessonLoading } =
-    useNextModuleLesson({
-      moduleNumber,
-      lang,
-    });
+  const { data: nextModule, isLoading: nextModuleLoading } = useNextModule({
+    moduleNumber,
+    lang,
+  });
+
+  const moduleId = (activeLesson?.data.module as FilledContentRelationshipField)?.id || "";
+
+  const {
+    data: lessonsData = [],
+    isLoading: lessonsLoading,
+  } = useLessonsByModule(moduleId, lang);
 
   const [isLoading, setIsLoading] = useState(true);
 
   const sortedLessons = useMemo<LessonWithCompletion[]>(() => {
-    if (!lessons || !progressData) return [];
-    return lessons
+    if (!lessonsData || !progressData) return [];
+    return lessonsData
       .map((lesson) => ({
         ...lesson,
-        completed: progressData.some(
-          (p) => p.lesson_id === lesson.uid && p.completed,
-        ),
+        completed: progressData.some((p) => p.lesson_id === lesson.uid && p.completed),
       }))
-      .sort(
-        (a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0),
-      );
-  }, [lessons, progressData]);
+      .sort((a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0));
+  }, [lessonsData, progressData]);
 
-  const completedLessonsCount = useMemo(
-    () => sortedLessons.filter((lesson) => lesson.completed).length,
-    [sortedLessons],
-  );
+  const completedLessonsCount = useMemo(() => {
+    return sortedLessons.filter((lesson) => lesson.completed).length;
+  }, [sortedLessons]);
 
   const completionPercentage = useMemo(() => {
     if (!sortedLessons.length) return 0;
@@ -90,16 +94,14 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
       removeLesson();
     }
     return percentage;
-  }, [sortedLessons, completedLessonsCount]);
+  }, [sortedLessons, completedLessonsCount, removeLesson]);
 
-  const activeLessonWithCompletion = useMemo<
-    LessonWithCompletion | undefined
-  >(() => {
+  const activeLessonWithCompletion = useMemo<LessonWithCompletion | undefined>(() => {
     if (!activeLesson || !progressData) return undefined;
     return {
       ...activeLesson,
       completed: progressData.some(
-        (p) => p.lesson_id === activeLesson.uid && p.completed,
+        (p) => p.lesson_id === activeLesson.uid && p.completed
       ),
     };
   }, [activeLesson, progressData]);
@@ -107,7 +109,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   const nextLesson = useMemo<LessonWithCompletion | undefined>(() => {
     if (!activeLesson) return undefined;
     const currentIndex = sortedLessons.findIndex(
-      (l) => l.uid === activeLesson.uid,
+      (l) => l.uid === activeLesson.uid
     );
     return sortedLessons[currentIndex + 1] || undefined;
   }, [sortedLessons, activeLesson]);
@@ -115,18 +117,36 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   const handleCompleteLesson = async () => {
     if (activeLesson) {
       const lessonId = activeLesson.uid;
-      const moduleId =
-        (activeLesson.data.module as FilledContentRelationshipField)?.uid || '';
+      const moduleRelUid =
+        (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
 
-      markComplete({
-        lessonId,
-        moduleId,
-      });
+      markComplete({ lessonId, moduleId: moduleRelUid });
 
       if (nextLesson) {
         saveLessonDoc(nextLesson);
       } else {
         removeLesson();
+      }
+
+      const allCompleted =
+        sortedLessons.filter((lesson) => lesson.uid !== lessonId && lesson.completed).length + 1 ===
+        sortedLessons.length;
+
+
+      if (allCompleted && (userType === "teacher" || userType === "Team")) {
+
+        const recordId = userId;
+        const fieldId = "Nunavut Orientation Modules Completed" ;
+        const moduleLabel = `Module ${moduleNumber}`;
+        const tableName = userType === 'teacher' ? "teachers" : "Team";
+        if (recordId) {
+          appendToAirtable({
+            tableName,
+            recordId,
+            fieldId,
+            newValue: moduleLabel,
+          });
+        }
       }
     }
   };
@@ -134,12 +154,9 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   const handleRemoveLesson = async () => {
     if (activeLesson) {
       const lessonId = activeLesson.uid;
-      const moduleId =
-        (activeLesson.data.module as FilledContentRelationshipField)?.uid || '';
-      markIncomplete({
-        lessonId,
-        moduleId,
-      });
+      const moduleRelUid =
+        (activeLesson.data.module as FilledContentRelationshipField)?.uid || "";
+      markIncomplete({ lessonId, moduleId: moduleRelUid });
     }
   };
 
@@ -152,12 +169,19 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   useEffect(() => {
     const allReady =
       !progressLoading &&
-      !nextLessonLoading &&
-      sortedLessons.length > 0 &&
-      !!activeLessonWithCompletion;
+      !nextModuleLoading &&
+      !lessonsLoading &&
+      (activeLesson ? !!activeLessonWithCompletion : true);
 
     setIsLoading(!allReady);
-  }, [progressLoading, nextLessonLoading, sortedLessons, activeLessonWithCompletion]);
+  }, [
+    progressLoading,
+    nextModuleLoading,
+    lessonsLoading,
+    sortedLessons,
+    activeLesson,
+    activeLessonWithCompletion,
+  ]);
 
   return (
     <LessonContext.Provider
@@ -165,7 +189,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
         lessons: sortedLessons,
         activeLesson: activeLessonWithCompletion,
         nextLesson,
-        nextModuleLesson,
+        nextModule: nextModule ?? undefined,
         completeLesson: handleCompleteLesson,
         incompleteLesson: handleRemoveLesson,
         completedLessonsCount,
@@ -181,7 +205,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
 export const useLesson = (): LessonContextProps => {
   const context = useContext(LessonContext);
   if (!context) {
-    throw new Error('useLesson must be used within a LessonProvider');
+    throw new Error("useLesson must be used within a LessonProvider");
   }
   return context;
 };

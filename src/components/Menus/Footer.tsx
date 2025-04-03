@@ -3,7 +3,7 @@ import {
   GlobalsDocumentData,
   MenusDocumentDataSlices1Slice,
 } from "../../../prismicio-types";
-import { ContactSection, Grid, ResponsiveImage } from "..";
+import { ContactSection, Grid } from "..";
 import { SliceZone } from "@prismicio/react";
 import { components } from "@/slices";
 
@@ -32,11 +32,6 @@ export const Footer = ({ global, slices }: FooterProps) => {
             email={global?.email}
           />
         </Grid>
-        <ResponsiveImage
-          image={global?.footer_image}
-          imageHeightClassName="max-h-[40px] w-auto"
-          containerClassName="self-center"
-        />
       </nav>
     </footer>
   );

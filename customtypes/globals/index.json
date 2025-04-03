@@ -308,6 +308,27 @@
           "label": "Unsupported Audio",
           "placeholder": ""
         }
+      },
+      "no_lessons": {
+        "type": "Text",
+        "config": {
+          "label": "No Lessons",
+          "placeholder": ""
+        }
+      },
+      "download_pdf": {
+        "type": "Text",
+        "config": {
+          "label": "Download PDF",
+          "placeholder": ""
+        }
+      },
+      "lesson_content": {
+        "type": "Text",
+        "config": {
+          "label": "Lesson Content",
+          "placeholder": ""
+        }
       }
     }
   }

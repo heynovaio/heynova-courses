@@ -7,6 +7,7 @@ import { PrismicNextLink } from "@prismicio/next";
 import React from "react";
 import { GlobalsDocumentData } from "../../../prismicio-types";
 import { FaRedo } from "react-icons/fa";
+import { useLang } from "@/utils/getLang";
 
 interface LessonButtonsProps {
   global: GlobalsDocumentData;
@@ -17,13 +18,13 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
     activeLesson,
     lessons,
     nextLesson,
-    nextModuleLesson,
+    nextModule,
     completeLesson,
     incompleteLesson,
   } = useLesson();
 
   const router = useRouter();
-
+  const lang = useLang();
   const activeLessonIndex = lessons?.findIndex(
     (lesson) => lesson.uid === activeLesson?.uid
   );
@@ -49,17 +50,17 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
 
       {isLastLesson ? (
         <>
-          {nextModuleLesson && (
-            <PrismicNextLink
-              document={nextModuleLesson}
+          {nextModule && (
+            <Link
+              href={`/${lang}/modules?module=${nextModule.uid}`}
               onClick={(e) => {
-                const href = asLink(nextModuleLesson);
-                if (href) handleInterceptedClick(e, href);
+                const href = `/${lang}/modules?module=${nextModule.uid}`;
+                handleInterceptedClick(e, href);
               }}
               className="btn btn-primary transition duration-500"
             >
               {global.next_module || "Next Module"}
-            </PrismicNextLink>
+            </Link>
           )}
           <Link
             href={backToModulesHref}

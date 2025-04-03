@@ -70,9 +70,9 @@ export default async function Page({ params }: { params: Promise<Params> }) {
       <SimpleLayout
         global={global.data}
         locales={locales}
-        className="w-full md:w-5/6"
+        className={`w-full md:w-5/6 ${locales[0].lang === "iu" ? "lang-iu" : ""}`}
         sidebar={
-          <div>
+          <div className={`${locales[0].lang === "iu" ? "lang-iu" : ""}`}>
             <ModulesList global={global.data} />
             <div className="md:hidden">
               <ModulesListPopover lang={lang} global={global.data} />
@@ -83,7 +83,8 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         links={[{ label: "Modules" }]}
       >
         <div className="md:block hidden">
-          <ActiveModule lang={lang} global={global.data} /> {/* Pass lang directly */}
+          <ActiveModule lang={lang} global={global.data} />{" "}
+          {/* Pass lang directly */}
         </div>
       </SimpleLayout>
     </ModuleFilterProvider>

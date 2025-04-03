@@ -6,7 +6,10 @@ import * as prismic from "@prismicio/client";
 import SimpleLayout from "@/components/Layout/SimpleLayout";
 import { LessonList } from "@/components/LessonList/LessonList";
 import { LessonProvider } from "@/providers/LessonProvider";
-import { LessonPageDocument, TableOfContentsSlice } from "../../../../../../prismicio-types";
+import {
+  LessonPageDocument,
+  TableOfContentsSlice,
+} from "../../../../../../prismicio-types";
 import ActiveLesson from "@/components/ActiveLesson";
 import { LessonNavButtons } from "@/components";
 
@@ -47,28 +50,14 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const global = await client.getSingle("globals", { lang });
 
   const lessonModule = page.data.module as
-    | (prismic.FilledContentRelationshipField & { data: { title: string, module_number: number } })
+    | (prismic.FilledContentRelationshipField & {
+        data: { title: string; module_number: number };
+      })
     | null;
   const moduleTitle = lessonModule?.data?.title || "Lesson Module";
 
   const moduleUid = lessonModule?.uid;
   const moduleNumber = lessonModule?.data?.module_number || -1;
-
-  const lessons = await client.getAllByType("lesson_page", {
-    lang,
-    filters: [
-      prismic.filter.at("my.lesson_page.module", lessonModule?.id || ""),
-    ],
-    graphQuery: `
-      {
-        lesson_page {
-          uid
-          meta_title
-          lesson_number
-        }
-      }
-    `,
-  });
 
   const locales = await getLocales(page, client);
 
@@ -83,22 +72,19 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   }));
 
   return (
-    <LessonProvider moduleNumber={moduleNumber} lang={lang} activeLesson={page} lessons={lessons}>
+    <LessonProvider moduleNumber={moduleNumber} lang={lang} activeLesson={page}>
       <SimpleLayout
         global={global.data}
         locales={locales}
         sidebar={
           <nav className="flex gap-4 flex-col sticky top-4">
-            <LessonNavButtons 
-              moduleUid={moduleUid} 
-              global={global.data}
-            />
+            <LessonNavButtons moduleUid={moduleUid} global={global.data} />
             <div className="hidden w-full md:block">
               <LessonList context={{ anchorIds, lang }} />
             </div>
           </nav>
         }
-        className={"w-full md:w-[70%]"}
+        className={`w-full md:w-[70%] ${locales[0].lang === "iu" ? "lang-iu" : ""}`}
         title={"Lessons"}
         links={[
           { label: "Modules", href: "/modules" },
@@ -108,9 +94,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         isLessonPage
         context={{ anchorIds, lang }}
       >
-        <ActiveLesson
-          context={{ lang, anchorIds, global: global.data }}
-        />
+        <ActiveLesson context={{ lang, anchorIds, global: global.data }} />
       </SimpleLayout>
     </LessonProvider>
   );

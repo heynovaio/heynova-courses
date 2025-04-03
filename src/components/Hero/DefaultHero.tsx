@@ -9,6 +9,10 @@ import {
   GlobalsDocumentData,
   PageDocumentData,
 } from "../../../prismicio-types";
+import { useProgress } from "@/hooks/useProgress";
+import { useLang } from "@/utils/getLang";
+import { asLink } from "@prismicio/client";
+import { useLessonProgress } from "@/hooks/useLessonProgress";
 
 interface DefaultHeroProps {
   page: PageDocumentData | undefined;
@@ -23,6 +27,20 @@ export const DefaultHero = ({
 }: DefaultHeroProps) => {
   const imageLeft = page?.image_left ? "md:flex-row" : "md:flex-row-reverse";
   const imageExists = page?.image?.url;
+  const { progressData } = useProgress();
+  const lang = useLang();
+  const { lessonDoc } = useLessonProgress();
+  const lessonLink = asLink(lessonDoc) || `${lang}/modules`;
+
+  let noProgressMade;
+
+  if (!progressData) {
+    noProgressMade = true;
+  } else if (progressData.length === 0) {
+    noProgressMade = true;
+  } else {
+    noProgressMade = progressData.every((item) => item.completed === true);
+  }
 
   return (
     <Section backgroundColor={page?.background_color}>
@@ -56,6 +74,15 @@ export const DefaultHero = ({
                 className="flex flex-wrap gap-2 md:justify-start justify-center"
                 key="buttons"
               >
+                <PrismicNextLink
+                  href={lessonLink}
+                  hrefLang={lang}
+                  className="btn btn-primary"
+                >
+                  {noProgressMade
+                    ? global?.start_orientation
+                    : global?.continue_orientation}
+                </PrismicNextLink>
                 {page?.button &&
                   Array.isArray(page.button) &&
                   page.button.map(
@@ -68,7 +95,7 @@ export const DefaultHero = ({
                         >
                           {item.text}
                         </PrismicNextLink>
-                      ),
+                      )
                   )}
               </div>,
             ]}
