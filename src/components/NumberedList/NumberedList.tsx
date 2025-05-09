@@ -45,7 +45,7 @@ export const NumberedList: FC<NumberListProps> = ({
 
   return (
     <div
-      className={`rounded-2xl px-6 py-4 md:py-10 flex flex-col w-full ${isAnchor ? "bg-light-blue" : "bg-[#f2eef5] border-secondary border"}`}
+      className={`rounded-2xl px-6 py-4 md:py-10 flex flex-col w-full ${isAnchor ? "bg-complementary" : "bg-secondary-light border-secondary border"}`}
     >
       <ContentBox
         title={title}
@@ -61,18 +61,20 @@ export const NumberedList: FC<NumberListProps> = ({
                   style={{ scrollBehavior: "smooth" }}
                   className="p-2 md:p-4 font-body flex items-start gap-4 focus:focus-background "
                 >
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-red flex items-center justify-center">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-highlight flex items-center justify-center">
                     <span className="text-white font-semibold no-underline">
                       {index + 1}
                     </span>
                   </div>
-                  <div className="items-center underlined-link">{item?.label}</div>
+                  <div className="items-center underlined-link">
+                    {item?.label}
+                  </div>
                 </a>
               </li>
             ))
           : listItems?.map((item, index) => (
               <li key={index} className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-red flex items-center justify-center">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-highlight flex items-center justify-center">
                   <span className="text-white font-semibold">{index + 1}</span>
                 </div>
                 <div className="items-center">

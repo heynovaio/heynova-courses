@@ -53,7 +53,7 @@ export const LessonTile: React.FC<LessonTileProps> = ({
 
   return (
     <div
-      className={`p-5 hover:bg-light-purple rounded-xl flex flex-wrap md:flex-nowrap gap-8 justify-center items-center module-tile w-full ${status} ${isOpen}`}
+      className={`p-5 hover:bg-secondary-light rounded-xl flex flex-wrap md:flex-nowrap gap-8 justify-center items-center module-tile w-full ${status} ${isOpen}`}
     >
       {/* Image */}
       {image && (
@@ -67,7 +67,6 @@ export const LessonTile: React.FC<LessonTileProps> = ({
       <div className="grid grid-cols-2 gap-1 w-full">
         {/* Title and Time Estimate */}
         <div className="order-1 col-span-2 md:col-span-1 flex flex-col gap-2">
-
           {typeof title === "string" ? (
             <h3 className="text-xl text-bold">{title}</h3>
           ) : (

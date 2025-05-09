@@ -16,6 +16,7 @@ import { ModuleFilter } from "@/constants/module-filters";
 
 export type ExtendedModuleDocument = ModuleDocument & {
   progressPercentage?: number;
+  lessons: LessonPageDocument[];
 };
 
 interface ModuleFilterContextValue {
@@ -100,9 +101,8 @@ export const ModuleFilterProvider = ({
 
       const completedCount = completedLessons.length;
       const total = moduleLessons.length;
-      const progressPercentage = total > 0 
-        ? Math.round((completedCount / total) * 100) 
-        : 100;
+      const progressPercentage =
+        total > 0 ? Math.round((completedCount / total) * 100) : 100;
 
       return {
         ...module,
@@ -187,14 +187,17 @@ export const ModuleFilterProvider = ({
   const incompleteLesson = useMemo(() => {
     if (!activeModule) return null;
 
-    const activeModData = modulesWithLessons.find((m) => m.uid === activeModule);
+    const activeModData = modulesWithLessons.find(
+      (m) => m.uid === activeModule
+    );
     if (!activeModData || activeModData.progressPercentage === 100) {
       return null;
     }
 
     return (
-      activeModData.lessons.find((lesson) =>
-        !progressData.some((p) => p.lesson_id === lesson.uid && p.completed)
+      activeModData.lessons.find(
+        (lesson) =>
+          !progressData.some((p) => p.lesson_id === lesson.uid && p.completed)
       ) || null
     );
   }, [activeModule, modulesWithLessons, progressData]);

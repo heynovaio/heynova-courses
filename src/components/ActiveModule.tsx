@@ -45,6 +45,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global, lang }) => {
         <LessonTitleBox
           title={`${activeModule?.data.title}`}
           progress={activeModule?.progressPercentage || 0}
+          showProgressBar={!!(activeModule && activeModule.lessons.length > 0)}
         />
       </div>
       <div className="px-6 bg-white">
@@ -78,7 +79,9 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global, lang }) => {
                         <Container containerClassName="flex flex-col gap-7">
                           {activeLessons.length > 0 && (
                             <>
-                              <h3>{global.module_lessons || "Module Lessons"}</h3>
+                              <h3>
+                                {global.module_lessons || "Module Lessons"}
+                              </h3>
                               {activeLessons.map((lesson, index) => (
                                 <PrismicLink
                                   document={lesson}
@@ -98,7 +101,8 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global, lang }) => {
                                     }
                                     time={lesson.data.time_estimate || "None"}
                                     image={
-                                      lesson.data.meta_image || lesson.data.image
+                                      lesson.data.meta_image ||
+                                      lesson.data.image
                                     }
                                     global={global}
                                     status={findLessonStatus(
@@ -145,7 +149,9 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global, lang }) => {
                           <Container containerClassName="flex flex-col gap-7">
                             {activeLessons.length > 0 && (
                               <>
-                                <h3>{global.module_lessons || "Module Lessons"}</h3>
+                                <h3>
+                                  {global.module_lessons || "Module Lessons"}
+                                </h3>
                                 {activeLessons.map((lesson, index) => (
                                   <PrismicLink
                                     document={lesson}
@@ -165,7 +171,8 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global, lang }) => {
                                       }
                                       time={lesson.data.time_estimate || "None"}
                                       image={
-                                        lesson.data.meta_image || lesson.data.image
+                                        lesson.data.meta_image ||
+                                        lesson.data.image
                                       }
                                       global={global}
                                       status={findLessonStatus(

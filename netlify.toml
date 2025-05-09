@@ -1,4 +1,10 @@
+# Redirects
 [[redirects]]
   from = "/:lang/modules/:variable"
   to = "/:lang/modules?module=:variable"
   status = 301
+
+# Default build command and publish directory
+[build]
+  command = "node scripts/generate-slicemachine-config.cjs && yarn build"
+  publish = ".next"

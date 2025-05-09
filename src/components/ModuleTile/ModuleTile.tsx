@@ -19,6 +19,7 @@ export interface ModuleTileProps {
   image?: ImageField;
   onClick?: () => void;
   global: GlobalsDocumentData;
+  showProgressBar: boolean;
 }
 
 export const ModuleTile: React.FC<ModuleTileProps> = ({
@@ -29,6 +30,7 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
   image,
   onClick,
   global,
+  showProgressBar,
 }) => {
   let status;
 
@@ -45,7 +47,7 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
 
   return (
     <div
-      className={`px-5 py-3 pr-10 hover:bg-light-purple w-full rounded-2xl flex flex-wrap md:flex-nowrap gap-8 relative module-tile justify-center text-start ${status} ${isOpen}`}
+      className={`px-5 py-3 pr-10 hover:bg-secondary-light w-full rounded-2xl flex flex-wrap md:flex-nowrap gap-8 relative module-tile justify-center text-start ${status} ${isOpen}`}
       onClick={onClick}
     >
       {/* Icon */}
@@ -77,7 +79,7 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
           </p>
         )}
         {/* Progress Bar */}
-        <ProgressBar progress={progress} />
+        {showProgressBar && <ProgressBar progress={progress} />}
       </div>
     </div>
   );

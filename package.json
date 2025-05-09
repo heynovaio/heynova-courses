@@ -10,7 +10,9 @@
     "next:start": "next start",
     "lint": "next lint",
     "format": "prettier --write .",
-    "slicemachine": "start-slicemachine"
+    "slicemachine": "start-slicemachine",
+    "dev:ufli": "cp env/.env.UFLI .env && node scripts/generate-slicemachine-config.cjs && concurrently \"next dev\" \"start-slicemachine\" --names \"next,slicemachine\" --prefix-colors blue,magenta",
+    "dev:teacher-orientation": "cp env/.env.teacher_orientation .env && node scripts/generate-slicemachine-config.cjs && concurrently \"next dev\" \"start-slicemachine\" --names \"next,slicemachine\" --prefix-colors blue,magenta"
   },
   "dependencies": {
     "@formatjs/intl-localematcher": "^0.6.0",
@@ -23,6 +25,8 @@
     "@types/negotiator": "^0.6.3",
     "airtable": "^0.12.2",
     "clsx": "^2.1.1",
+    "colord": "^2.9.3",
+    "dotenv": "^16.5.0",
     "jsonwebtoken": "^9.0.2",
     "negotiator": "^1.0.0",
     "next": "15.1.4",

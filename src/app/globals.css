@@ -155,9 +155,9 @@
   .btn-secondary {
     @apply text-center
     text-white
-    bg-red;
+    bg-highlight;
     &:hover {
-      @apply bg-red-dark transition duration-500;
+      @apply bg-highlight-dark transition duration-500;
     }
   }
 
@@ -272,22 +272,22 @@
   }
 
   .module-tile.completed {
-    @apply bg-light-blue opacity-90;
+    @apply bg-complementary opacity-90;
   }
 
   .module-tile.in-progress {
     @apply bg-white border-secondary border;
 
     &.open {
-      @apply drop-shadow-purple border-2;
+      @apply drop-shadow-secondary border-2;
     }
   }
 
   .module-tile.not-started {
-    @apply bg-white border-red border;
+    @apply bg-white border-highlight border;
 
     &.open {
-      @apply drop-shadow-red border-2;
+      @apply drop-shadow-highlight border-2;
     }
   }
 
@@ -307,7 +307,7 @@
 
   /* Tab Styling */
   .module-tab {
-    @apply data-[selected]:bg-light-blue data-[selected]:border data-[selected]:border-b-0
+    @apply data-[selected]:bg-complementary data-[selected]:border data-[selected]:border-b-0
     py-3 rounded-t-3xl;
 
     &:hover {

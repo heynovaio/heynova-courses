@@ -24,13 +24,17 @@ export const Breadcrumb = ({ links }: BreadcrumbProps) => {
       <span> / </span>
       <PrismicNextLink href={`/${lang}`} className="underlined-link-dark">
         {" "}
-        Teacher Orientation
+        {process.env.NEXT_PUBLIC_CLIENT_NAME}{" "}
       </PrismicNextLink>
       <span> / </span>
       {links?.map((link, index) => (
         <Fragment key={index}>
           {link.href ? (
-            <PrismicNextLink href={`/${lang}${link.href}`} hrefLang={lang} className="underlined-link-dark">
+            <PrismicNextLink
+              href={`/${lang}${link.href}`}
+              hrefLang={lang}
+              className="underlined-link-dark"
+            >
               {link.label}
             </PrismicNextLink>
           ) : (

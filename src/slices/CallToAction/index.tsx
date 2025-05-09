@@ -18,7 +18,7 @@ const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
   const CTAColor =
     slice.primary.background_color === "Light"
       ? "bg-white border-2 border-primary"
-      : "bg-light-blue";
+      : "bg-complementary";
 
   // Check if there are any buttons to display
   const hasButtons = slice.primary.button && slice.primary.button.length > 0;
@@ -30,7 +30,9 @@ const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
       backgroundColor={slice.primary.background_color}
     >
       <Container>
-        <div className={`rounded-2xl w-full px-4 md:px-12 md:py-12 py-8 ${CTAColor} ${centerText}`}>
+        <div
+          className={`rounded-2xl w-full px-4 md:px-12 md:py-12 py-8 ${CTAColor} ${centerText}`}
+        >
           <ContentBox
             title={slice.primary.title}
             content={
@@ -58,7 +60,7 @@ const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
                                 index === 0 ? "btn-secondary" : "btn-outline"
                               }`}
                             />
-                          ),
+                          )
                       )}
                     </div>,
                   ]

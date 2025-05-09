@@ -18,7 +18,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
     <div className="print:hidden">
       {progressLabel && <span className="font-bold">{progress}% Complete</span>}
       <div
-        className="w-full bg-light-blue rounded-full h-3.5 overflow-hidden border-gray-400"
+        className="w-full bg-complementary rounded-full h-3.5 overflow-hidden border-gray-400"
         style={{
           border: `1px solid rgba(66, 66, 66, .5)`,
         }}

@@ -13,11 +13,7 @@ interface ModuleListProps {
 }
 
 const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
-  const {
-    filteredModules,
-    setActiveModule,
-    activeModule,
-  } = useModuleFilter();
+  const { filteredModules, setActiveModule, activeModule } = useModuleFilter();
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -161,7 +157,7 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
             className="
               sticky top-20
               left-0 w-full flex items-center justify-center 
-              p-2 bg-light-blue shadow-md hover:bg-blue transition-all 
+              p-2 bg-complementary shadow-md hover:bg-focus transition-all 
               duration-300 ease-in-out opacity-100 focus:opacity-100 
               z-10 rounded-2xl focus:rounded-2xl
             "
@@ -185,6 +181,7 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
                 global={global}
                 progress={module?.progressPercentage || 0}
                 open={module.uid === activeModule?.uid}
+                showProgressBar={module.lessons.length > 0}
               />
             </div>
           ))}
@@ -195,7 +192,7 @@ const ModulesList: React.FC<ModuleListProps> = ({ global }) => {
             onClick={() => handleClickScroll("down")}
             className="
               sticky bottom-0 left-0 w-full flex items-center justify-center 
-              p-2 bg-light-blue shadow-md hover:bg-blue 
+              p-2 bg-complementary shadow-md hover:bg-focus
               transition-all duration-300 ease-in-out opacity-100 
               focus:opacity-100 z-10 rounded-2xl focus:rounded-2xl
             "

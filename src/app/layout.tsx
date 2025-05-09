@@ -1,18 +1,71 @@
 import { PrismicPreview } from "@prismicio/next";
-import { repositoryName } from "@/prismicio";
+import { repositoryName, createClient } from "@/prismicio";
 import "./globals.css";
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
 import { GoogleAnalytics } from "@/components";
+import { colord } from "colord";
 
-export default function RootLayout({
+const DEFAULT_THEME = {
+  "--color-primary": "#94E0F8",
+  "--color-highlight": "#BB4A4C",
+  "--color-secondary": "#693F8A",
+  "--color-highlight-dark": "#833435", // or generate from highlight
+  "--color-complementary": "#DCF6FD",
+  "--color-secondary-light": "#E9E3EE",
+  "--color-focus": "#0091BF",
+};
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const client = createClient();
+  const settings = await client.getSingle("globals", { lang: "en-ca" });
+
+  const cssVars = {
+    "--color-primary":
+      settings.data.primary_color || DEFAULT_THEME["--color-primary"],
+    "--color-highlight":
+      settings.data.highlight_color || DEFAULT_THEME["--color-highlight"],
+    "--color-highlight-dark": colord(
+      settings.data.highlight_color || DEFAULT_THEME["--color-highlight"]
+    )
+      .darken(0.3)
+      .toHex(),
+    "--color-secondary":
+      settings.data.secondary_color || DEFAULT_THEME["--color-secondary"],
+    "--color-secondary-light": colord(
+      settings.data.secondary_color || DEFAULT_THEME["--color-secondary"]
+    )
+      .lighten(0.3)
+      .toHex(),
+    "--color-secondary-dark": colord(
+      settings.data.secondary_color || DEFAULT_THEME["--color-secondary"]
+    )
+      .darken(0.3)
+      .toHex(),
+    "--color-complementary":
+      settings.data.complementary_color ||
+      DEFAULT_THEME["--color-complementary"],
+    "--color-focus":
+      settings.data.focus_color || DEFAULT_THEME["--color-focus"],
+  };
+
+  const styleTag = `
+    :root {
+      ${Object.entries(cssVars)
+        .filter(([, value]) => !!value)
+        .map(([key, value]) => `${key}: ${value};`)
+        .join("\n")}
+    }
+  `;
+
   return (
     <html lang="en">
       <head>
         <link rel="stylesheet" href="https://use.typekit.net/pqe2wgj.css" />
+        <style>{styleTag}</style>
         <GoogleAnalytics />
       </head>
       <body>

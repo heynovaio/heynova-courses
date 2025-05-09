@@ -37,6 +37,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
         <LessonTitleBox
           title={`${moduleTitle}`}
           progress={Math.round(completionPercentage || 0)}
+          showProgressBar={true}
         />
       </div>
       <div className="md:px-6 bg-white pb-8">

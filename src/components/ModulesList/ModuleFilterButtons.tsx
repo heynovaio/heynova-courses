@@ -1,7 +1,4 @@
-import {
-  module_filters_list,
-  ModuleFilter,
-} from "@/constants/module-filters";
+import { module_filters_list, ModuleFilter } from "@/constants/module-filters";
 import { useLabels } from "@/providers/LabelProvider";
 import { useModuleFilter } from "@/providers/ModuleFilterProvider";
 import React from "react";
@@ -9,7 +6,7 @@ import React from "react";
 export const ModuleFiltersButtons = () => {
   const { filter, setFilter, filterCounts } = useModuleFilter();
   const { all, active, completed, not_started } = useLabels();
-  
+
   const module_filters: Record<ModuleFilter, string> = {
     all: all || "All",
     active: active || "In Progress",
@@ -24,7 +21,7 @@ export const ModuleFiltersButtons = () => {
           key={filterKey}
           onClick={() => setFilter(filterKey)}
           className={`
-          ${filter === filterKey ? "bg-light-blue" : ""}
+          ${filter === filterKey ? "bg-complementary" : ""}
           btn hover:outline hover:outline-black hover:bg-white
           md:whitespace-nowrap p-2 text-wrap md:p-4 grow
         `}

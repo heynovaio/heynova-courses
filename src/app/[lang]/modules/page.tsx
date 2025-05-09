@@ -65,8 +65,24 @@ export default async function Page({ params }: { params: Promise<Params> }) {
 
   const locales = await getLocales(page, client);
 
+  const extendedModules = modules.map((mod) => {
+    const relatedLessons = lessons.filter(
+      (lesson) =>
+        lesson.data.module &&
+        "uid" in lesson.data.module &&
+        lesson.data.module.uid === mod.uid
+    );
+
+    return {
+      ...mod,
+      lessons: relatedLessons,
+      completedLessons: [],
+      progressPercentage: undefined,
+    };
+  });
+
   return (
-    <ModuleFilterProvider modules={modules} lessons={lessons}>
+    <ModuleFilterProvider modules={extendedModules} lessons={lessons}>
       <SimpleLayout
         global={global.data}
         locales={locales}

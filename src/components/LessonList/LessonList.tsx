@@ -210,9 +210,8 @@ export const LessonList = ({ context }: LessonListProps) => {
         `}
         style={{ maxHeight: containerHeight }}
       >
-        <div className="sticky top-0 px-5 py-2 bg-light-blue rounded-t-2xl shadow-sm font-bold z-[5]">
+        <div className="sticky top-0 px-5 py-2 bg-complementary rounded-t-2xl shadow-sm font-bold z-[5]">
           {lessons_complete}: {completedLessons} / {lessons.length}
-          
         </div>
 
         {showScrollUp && (
@@ -220,7 +219,7 @@ export const LessonList = ({ context }: LessonListProps) => {
             onClick={() => handleClickScroll("up")}
             className="
                 sticky top-10 w-full flex items-center justify-center p-2 btn
-                bg-light-blue shadow-md hover:bg-blue transition-all duration-300
+                bg-complementary shadow-md hover:bg-focus transition-all duration-300
                 ease-in-out opacity-100 focus:opacity-100 z-10 rounded-none
               "
             aria-label="Scroll up"
@@ -258,8 +257,8 @@ export const LessonList = ({ context }: LessonListProps) => {
                         h-full focus:focus-background
                         ${
                           isActive
-                            ? "bg-[#e9e3ee] shadow-active-inset"
-                            : "bg-white hover:bg-light-blue"
+                            ? "bg-secondary-light shadow-active-inset"
+                            : "bg-white hover:bg-focus"
                         }
                       `}
                     tabIndex={-1}
@@ -342,7 +341,7 @@ export const LessonList = ({ context }: LessonListProps) => {
                                   focus:focus-background
                                   ${
                                     anchor.id === activeAnchor
-                                      ? "text-black bg-light-blue shadow-active-deep-inset"
+                                      ? "text-black bg-complementary shadow-active-deep-inset"
                                       : ""
                                   }
                                 `}
@@ -367,9 +366,9 @@ export const LessonList = ({ context }: LessonListProps) => {
             onClick={() => handleClickScroll("down")}
             className="
                 sticky bottom-0 w-full flex items-center justify-center p-2 btn
-                shadow-md hover:bg-blue z-10 transition-all
+                shadow-md hover:bg-focus z-10 transition-all
                 duration-300 ease-in-out opacity-100 focus:opacity-100
-                bg-light-blue rounded-none
+                bg-complementary rounded-none
               "
             aria-label="Scroll down"
             tabIndex={0}

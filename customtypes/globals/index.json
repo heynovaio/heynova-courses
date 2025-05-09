@@ -330,6 +330,43 @@
           "placeholder": ""
         }
       }
+    },
+    "Brand Settings": {
+      "primary_color": {
+        "type": "Color",
+        "config": {
+          "label": "Primary Color",
+          "placeholder": ""
+        }
+      },
+      "secondary_color": {
+        "type": "Color",
+        "config": {
+          "label": "Secondary Color",
+          "placeholder": ""
+        }
+      },
+      "highlight_color": {
+        "type": "Color",
+        "config": {
+          "label": "Highlight Color",
+          "placeholder": ""
+        }
+      },
+      "focus_color": {
+        "type": "Color",
+        "config": {
+          "label": "Focus Color",
+          "placeholder": ""
+        }
+      },
+      "complementary_color": {
+        "type": "Color",
+        "config": {
+          "label": "Complementary Color",
+          "placeholder": ""
+        }
+      }
     }
   }
 }

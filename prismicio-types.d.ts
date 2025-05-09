@@ -497,7 +497,60 @@ interface GlobalsDocumentData {
    * - **Tab**: Labels
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
-  lesson_content: prismic.KeyTextField;
+  lesson_content: prismic.KeyTextField /**
+   * Primary Color field in *Globals*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.primary_color
+   * - **Tab**: Brand Settings
+   * - **Documentation**: https://prismic.io/docs/field#color
+   */;
+  primary_color: prismic.ColorField;
+
+  /**
+   * Secondary Color field in *Globals*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.secondary_color
+   * - **Tab**: Brand Settings
+   * - **Documentation**: https://prismic.io/docs/field#color
+   */
+  secondary_color: prismic.ColorField;
+
+  /**
+   * Highlight Color field in *Globals*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.highlight_color
+   * - **Tab**: Brand Settings
+   * - **Documentation**: https://prismic.io/docs/field#color
+   */
+  highlight_color: prismic.ColorField;
+
+  /**
+   * Focus Color field in *Globals*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.focus_color
+   * - **Tab**: Brand Settings
+   * - **Documentation**: https://prismic.io/docs/field#color
+   */
+  focus_color: prismic.ColorField;
+
+  /**
+   * Complementary Color field in *Globals*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.complementary_color
+   * - **Tab**: Brand Settings
+   * - **Documentation**: https://prismic.io/docs/field#color
+   */
+  complementary_color: prismic.ColorField;
 }
 
 /**
@@ -1400,9 +1453,61 @@ export type DownloadsLinkSliceDefault = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *DownloadsLink → downloadButtons → Primary*
+ */
+export interface DownloadsLinkSliceDownloadButtonsPrimary {
+  /**
+   * Title field in *DownloadsLink → downloadButtons → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: downloads_link.downloadButtons.primary.title
+   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Body field in *DownloadsLink → downloadButtons → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: downloads_link.downloadButtons.primary.body
+   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   */
+  body: prismic.RichTextField;
+
+  /**
+   * PDF Upload field in *DownloadsLink → downloadButtons → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: downloads_link.downloadButtons.primary.pdf_upload
+   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   */
+  pdf_upload: prismic.Repeatable<
+    prismic.LinkField<string, string, unknown, prismic.FieldState, never>
+  >;
+}
+
+/**
+ * downloadButtons variation for DownloadsLink Slice
+ *
+ * - **API ID**: `downloadButtons`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type DownloadsLinkSliceDownloadButtons = prismic.SharedSliceVariation<
+  "downloadButtons",
+  Simplify<DownloadsLinkSliceDownloadButtonsPrimary>,
+  never
+>;
+
+/**
  * Slice variation for *DownloadsLink*
  */
-type DownloadsLinkSliceVariation = DownloadsLinkSliceDefault;
+type DownloadsLinkSliceVariation =
+  | DownloadsLinkSliceDefault
+  | DownloadsLinkSliceDownloadButtons;
 
 /**
  * DownloadsLink Shared Slice
@@ -3187,8 +3292,10 @@ declare module "@prismicio/client" {
       CallToActionSliceDefault,
       DownloadsLinkSlice,
       DownloadsLinkSliceDefaultPrimary,
+      DownloadsLinkSliceDownloadButtonsPrimary,
       DownloadsLinkSliceVariation,
       DownloadsLinkSliceDefault,
+      DownloadsLinkSliceDownloadButtons,
       ImageTextSlice,
       ImageTextSliceDefaultPrimary,
       ImageTextSliceVariation,

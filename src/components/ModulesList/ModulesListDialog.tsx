@@ -14,7 +14,10 @@ export interface ModulesListPopoverProps {
   lang: string; // Add lang to the props
 }
 
-export const ModulesListPopover = ({ global, lang }: ModulesListPopoverProps) => {
+export const ModulesListPopover = ({
+  global,
+  lang,
+}: ModulesListPopoverProps) => {
   const { filteredModules, setActiveModule, activeModule } = useModuleFilter();
   const windowSize = useWindowSize();
   const isMobile = windowSize.width < 768;
@@ -49,6 +52,7 @@ export const ModulesListPopover = ({ global, lang }: ModulesListPopoverProps) =>
               progress={module?.progressPercentage || 0}
               open={module.uid === activeModule?.uid}
               onClick={() => handleModuleClick(module.uid)}
+              showProgressBar={module.lessons.length > 0}
             />
           </div>
         ))}
@@ -65,7 +69,8 @@ export const ModulesListPopover = ({ global, lang }: ModulesListPopoverProps) =>
               >
                 <FaXmark className="h-8 w-8" />
               </CloseButton>
-              <ActiveModule global={global} lang={lang} /> {/* Pass lang to ActiveModule */}
+              <ActiveModule global={global} lang={lang} />{" "}
+              {/* Pass lang to ActiveModule */}
             </DialogPanel>
           </div>
         </Dialog>

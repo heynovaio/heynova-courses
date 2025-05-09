@@ -44,18 +44,20 @@ module.exports = {
     },
     extend: {
       colors: {
-        primary: "#94E0F8", // Blue
-        secondary: "#693F8A", // Purple
-        "secondary-dark": "#4a2d61",
-        red: "#BB4A4C",
-        "red-dark": "#833435",
+        primary: "var(--color-primary)",
+        secondary: "var(--color-secondary)",
+        "secondary-light": "var(--color-secondary-light)",
+        "secondary-dark": "var(--color-secondary-dark)",
+        highlight: "var(--color-highlight)",
+        "highlight-dark": "var(--color-highlight-dark)",
+        complementary: "var(--color-complementary)",
+        focus: "var(--color-focus)",
+
+        // leave these alone — system/utility colours
         black: "#0D1120",
         white: "#FFFFFF",
         transparent: "transparent",
         current: "currentColor",
-        "light-blue": "#dcf6fd",
-        focus: "#0091BF",
-        "light-purple" : "#e9e3ee",
       },
       maxWidth: {
         wide: "782px",
@@ -66,21 +68,21 @@ module.exports = {
         "primary-shadow":
           "0px 22px 20px 0px rgba(32, 6, 59, 0.01), 0px 12px 8px 0px rgba(32, 6, 59, 0.05), 0px 12px 8px 0px rgba(32, 6, 59, 0.09), 0px 4px 12px 0px rgba(32, 6, 49, 0.10), 0px 0px 0px 0px #20063B",
         focus: "0px 0px 6px 3px rgba(0, 145, 191, 0.73)",
-        "active-inset": "inset 8px 0px 0px 0px #693F8A",
-        "active-deep-inset": "inset 16px 0px 0px 0px #693F8A",
+        "active-inset": "inset 8px 0px 0px 0px var(--color-secondary)",
+        "active-deep-inset": "inset 16px 0px 0px 0px var(--color-secondary)",
       },
       dropShadow: {
-        purple: "5px 0 0 #693F8A",
-        red: "5px 0 0 #BB4A4C",
+        secondary: "5px 0 0 var(--color-secondary)",
+        highlight: "5px 0 0 var(--color-highlight)",
       },
       keyframes: {
         fadeIn: {
-          '0%': { opacity: 0 },
-          '100%': { opacity: 1 },
+          "0%": { opacity: 0 },
+          "100%": { opacity: 1 },
         },
       },
       animation: {
-        fadeIn: 'fadeIn 0.4s ease-in-out forwards',
+        fadeIn: "fadeIn 0.4s ease-in-out forwards",
       },
     },
   },

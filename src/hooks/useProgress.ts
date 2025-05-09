@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import supabase from "@/utils/supabaseClient";
 import { useAuth } from "@/providers/AuthProvider";
+import { table } from "@/utils/supabaseTables";
 
 export type Progress = {
   user_id: string;
@@ -18,7 +19,7 @@ export const useProgress = () => {
     queryFn: async () => {
       if (!userId) return [];
       const { data, error } = await supabase
-        .from("orientation_progress")
+        .from(table("progress"))
         .select("*")
         .eq("user_id", userId);
 
@@ -40,14 +41,14 @@ export const useProgress = () => {
       moduleId: string;
     }) => {
       if (!userId) return;
-      const { error } = await supabase.from("orientation_progress").upsert(
+      const { error } = await supabase.from(table("progress")).upsert(
         {
           user_id: userId,
           lesson_id: lessonId,
           module_id: moduleId,
           completed: true,
         },
-        { onConflict: "user_id,lesson_id" }, 
+        { onConflict: "user_id,lesson_id" }
       );
 
       if (error) {
@@ -68,14 +69,14 @@ export const useProgress = () => {
       moduleId: string;
     }) => {
       if (!userId) return;
-      const { error } = await supabase.from("orientation_progress").upsert(
+      const { error } = await supabase.from(table("progress")).upsert(
         {
           user_id: userId,
           lesson_id: lessonId,
           module_id: moduleId,
           completed: false,
         },
-        { onConflict: "user_id,lesson_id" },
+        { onConflict: "user_id,lesson_id" }
       );
 
       if (error) {

@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import { HiMiniSpeakerWave, HiMiniSpeakerXMark } from "react-icons/hi2";
-import { useLabels } from '../../providers/LabelProvider';
+import { useLabels } from "../../providers/LabelProvider";
 
 export const InlineAudioPlayer = ({
   src,
@@ -79,7 +79,7 @@ export const InlineAudioPlayer = ({
     <span className="inline-flex flex-wrap">
       <button
         onClick={togglePlay}
-        className="flex flex-wrap text-wrap px-1 gap-2 items-baseline rounded hover:bg-light-blue transition-colors"
+        className="flex flex-wrap text-wrap px-1 gap-2 items-baseline rounded hover:bg-focus transition-colors"
         aria-label={isPlaying ? "Pause pronunciation" : "Play pronunciation"}
       >
         {isPaused ? (
@@ -95,7 +95,8 @@ export const InlineAudioPlayer = ({
       </button>
       <audio ref={audioRef} className="hidden">
         <source src={src} type={mimeType} />
-        {unsupported_audio || "Your browser does not support this audio format."}
+        {unsupported_audio ||
+          "Your browser does not support this audio format."}
       </audio>
     </span>
   );

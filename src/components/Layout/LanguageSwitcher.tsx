@@ -17,10 +17,10 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
   const pathname = usePathname();
   const currentLang = pathname.split("/")[1];
   const handleLanguageChange = (
-    event: React.ChangeEvent<HTMLSelectElement>,
+    event: React.ChangeEvent<HTMLSelectElement>
   ) => {
     const selectedLocale = locales.find(
-      (locale) => locale.lang === event.target.value,
+      (locale) => locale.lang === event.target.value
     );
     if (selectedLocale && selectedLocale.url) {
       router.push(selectedLocale.url);
@@ -29,7 +29,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
 
   return (
     <div className="absolute top-0 right-0 z-[60] print:hidden">
-      <div className="inline-flex items-center border border-gray-300 bg-light-blue text-sm rounded-bl-lg overflow-hidden px-2 pt-1">
+      <div className="inline-flex items-center border border-gray-300 bg-complementary text-sm rounded-bl-lg overflow-hidden px-2 pt-1">
         <span className="px-1 py-1">
           <strong>{global?.language || "Language"}:</strong>
         </span>
