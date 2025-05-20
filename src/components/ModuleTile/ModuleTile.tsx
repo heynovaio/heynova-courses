@@ -47,7 +47,7 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
 
   return (
     <div
-      className={`px-5 py-3 pr-10 hover:bg-secondary-light w-full rounded-2xl flex flex-wrap md:flex-nowrap gap-8 relative module-tile justify-center text-start ${status} ${isOpen}`}
+      className={`px-5 py-3 pr-10 hover:bg-secondary-light w-full rounded-2xl flex flex-wrap md:flex-nowrap gap-8 relative module-tile justify-center text-start cursor-pointer ${status} ${isOpen}`}
       onClick={onClick}
     >
       {/* Icon */}
