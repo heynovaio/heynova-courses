@@ -10,13 +10,22 @@ import {
 } from "react";
 import { useSearchParams } from "next/navigation";
 import { useProgress } from "@/hooks/useProgress";
-import { LessonPageDocument, ModuleDocument } from "../../prismicio-types";
+import {
+  LessonPageDocument,
+  LessonQuizPageDocument,
+  LessonFeedbackPageDocument,
+  ModuleDocument,
+} from "../../prismicio-types";
 import { FilledContentRelationshipField } from "@prismicio/client";
 import { ModuleFilter } from "@/constants/module-filters";
 
 export type ExtendedModuleDocument = ModuleDocument & {
   progressPercentage?: number;
-  lessons: LessonPageDocument[];
+  lessons: (
+    | LessonPageDocument
+    | LessonQuizPageDocument
+    | LessonFeedbackPageDocument
+  )[];
 };
 
 interface ModuleFilterContextValue {
@@ -30,9 +39,21 @@ interface ModuleFilterContextValue {
   activeModule: ExtendedModuleDocument | null;
   setActiveModule: (moduleId: string | null) => void;
 
-  activeLessons: LessonPageDocument[];
-  incompleteLesson: LessonPageDocument | null;
-  completedLessons: LessonPageDocument[] | null;
+  activeLessons: (
+    | LessonPageDocument
+    | LessonQuizPageDocument
+    | LessonFeedbackPageDocument
+  )[];
+  incompleteLesson:
+    | (LessonPageDocument | LessonQuizPageDocument | LessonFeedbackPageDocument)
+    | null;
+  completedLessons:
+    | (
+        | LessonPageDocument
+        | LessonQuizPageDocument
+        | LessonFeedbackPageDocument
+      )[]
+    | null;
 
   /** Are we still initializing/fetching data? */
   isLoading: boolean;
@@ -66,7 +87,11 @@ export const ModuleFilterProvider = ({
 }: {
   children: ReactNode;
   modules: ExtendedModuleDocument[];
-  lessons: LessonPageDocument[];
+  lessons: (
+    | LessonPageDocument
+    | LessonQuizPageDocument
+    | LessonFeedbackPageDocument
+  )[];
 }) => {
   const [filter, setFilter] = useState<ModuleFilter>("all");
   const searchParams = useSearchParams();
@@ -178,6 +203,7 @@ export const ModuleFilterProvider = ({
   // The lessons for the currently active module
   const activeLessons = useMemo(() => {
     if (!activeModule) return [];
+
     return (
       modulesWithLessons.find((m) => m.uid === activeModule)?.lessons || []
     );

@@ -1,0 +1,69 @@
+{
+  "id": "quiz_results",
+  "type": "SharedSlice",
+  "name": "QuizResults",
+  "description": "QuizResults",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "image": {
+          "type": "Image",
+          "config": {
+            "label": "Image",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "success_message": {
+          "type": "Text",
+          "config": {
+            "label": "Success message",
+            "placeholder": ""
+          }
+        },
+        "success_subtext": {
+          "type": "Text",
+          "config": {
+            "label": "Success Subtext",
+            "placeholder": ""
+          }
+        },
+        "try_again_message": {
+          "type": "Text",
+          "config": {
+            "label": "Try Again Message",
+            "placeholder": ""
+          }
+        },
+        "try_again_subtext": {
+          "type": "Text",
+          "config": {
+            "label": "Try Again Subtext",
+            "placeholder": ""
+          }
+        },
+        "your_score_message": {
+          "type": "Text",
+          "config": {
+            "label": "Your Score Message",
+            "placeholder": ""
+          }
+        },
+        "score_needed_message": {
+          "type": "Text",
+          "config": {
+            "label": "Score Needed Message",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

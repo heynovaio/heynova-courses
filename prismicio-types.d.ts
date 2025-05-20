@@ -569,6 +569,183 @@ export type GlobalsDocument<Lang extends string = string> =
     Lang
   >;
 
+type LessonFeedbackPageDocumentDataSlicesSlice =
+  | OpenEndedQuestionSlice
+  | QuizQuestionsSlice
+  | DownloadsLinkSlice
+  | TableOfContentsSlice
+  | RichTextSlice
+  | CallToActionSlice
+  | AudioEmbedSlice
+  | NumberListSlice
+  | ImageTextSlice;
+
+/**
+ * Content for Lesson Feedback Page documents
+ */
+interface LessonFeedbackPageDocumentData {
+  /**
+   * Module field in *Lesson Feedback Page*
+   *
+   * - **Field Type**: Content Relationship
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_feedback_page.module
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   */
+  module: prismic.ContentRelationshipField<"module">;
+
+  /**
+   * Lesson Number field in *Lesson Feedback Page*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_feedback_page.lesson_number
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#number
+   */
+  lesson_number: prismic.NumberField;
+
+  /**
+   * Time Estimate field in *Lesson Feedback Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Time Estimate:
+   * - **API ID Path**: lesson_feedback_page.time_estimate
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  time_estimate: prismic.KeyTextField;
+
+  /**
+   * Title field in *Lesson Feedback Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_feedback_page.title
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Body field in *Lesson Feedback Page*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_feedback_page.body
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   */
+  body: prismic.RichTextField;
+
+  /**
+   * Image Side field in *Lesson Feedback Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: lesson_feedback_page.image_left
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#boolean
+   */
+  image_left: prismic.BooleanField;
+
+  /**
+   * Image field in *Lesson Feedback Page*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_feedback_page.image
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Button field in *Lesson Feedback Page*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_feedback_page.button
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   */
+  button: prismic.Repeatable<
+    prismic.LinkField<string, string, unknown, prismic.FieldState, never>
+  >;
+
+  /**
+   * Audio Button field in *Lesson Feedback Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: lesson_feedback_page.audio_button
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#boolean
+   */
+  audio_button: prismic.BooleanField;
+
+  /**
+   * Slice Zone field in *Lesson Feedback Page*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_feedback_page.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#slices
+   */
+  slices: prismic.SliceZone<LessonFeedbackPageDocumentDataSlicesSlice> /**
+   * Meta Title field in *Lesson Feedback Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A title of the page used for social media and search engines
+   * - **API ID Path**: lesson_feedback_page.meta_title
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */;
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *Lesson Feedback Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A brief summary of the page
+   * - **API ID Path**: lesson_feedback_page.meta_description
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  meta_description: prismic.KeyTextField;
+
+  /**
+   * Meta Image field in *Lesson Feedback Page*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_feedback_page.meta_image
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Lesson Feedback Page document from Prismic
+ *
+ * - **API ID**: `lesson_feedback_page`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/custom-types
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type LessonFeedbackPageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<LessonFeedbackPageDocumentData>,
+    "lesson_feedback_page",
+    Lang
+  >;
+
 type LessonPageDocumentDataSlicesSlice =
   | DownloadsLinkSlice
   | TableOfContentsSlice
@@ -741,6 +918,211 @@ export type LessonPageDocument<Lang extends string = string> =
   prismic.PrismicDocumentWithUID<
     Simplify<LessonPageDocumentData>,
     "lesson_page",
+    Lang
+  >;
+
+type LessonQuizPageDocumentDataSlicesSlice =
+  | QuizResultsSlice
+  | QuizQuestionsSlice;
+
+/**
+ * Content for Lesson Quiz Page documents
+ */
+interface LessonQuizPageDocumentData {
+  /**
+   * Module field in *Lesson Quiz Page*
+   *
+   * - **Field Type**: Content Relationship
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_quiz_page.module
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   */
+  module: prismic.ContentRelationshipField<"module">;
+
+  /**
+   * Lesson Number field in *Lesson Quiz Page*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_quiz_page.lesson_number
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#number
+   */
+  lesson_number: prismic.NumberField;
+
+  /**
+   * Time Estimate field in *Lesson Quiz Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Time Estimate:
+   * - **API ID Path**: lesson_quiz_page.time_estimate
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  time_estimate: prismic.KeyTextField;
+
+  /**
+   * Title field in *Lesson Quiz Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_quiz_page.title
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Body field in *Lesson Quiz Page*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_quiz_page.body
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   */
+  body: prismic.RichTextField;
+
+  /**
+   * Image Side field in *Lesson Quiz Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: lesson_quiz_page.image_left
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#boolean
+   */
+  image_left: prismic.BooleanField;
+
+  /**
+   * Image field in *Lesson Quiz Page*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_quiz_page.image
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Button field in *Lesson Quiz Page*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_quiz_page.button
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   */
+  button: prismic.Repeatable<
+    prismic.LinkField<string, string, unknown, prismic.FieldState, never>
+  >;
+
+  /**
+   * Audio Button field in *Lesson Quiz Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: lesson_quiz_page.audio_button
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#boolean
+   */
+  audio_button: prismic.BooleanField;
+
+  /**
+   * Allow Multiple Attempts field in *Lesson Quiz Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: lesson_quiz_page.allow_multiple_attempts
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#boolean
+   */
+  allow_multiple_attempts: prismic.BooleanField;
+
+  /**
+   * Minimum Score Required field in *Lesson Quiz Page*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_quiz_page.minimum_score_required
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#number
+   */
+  minimum_score_required: prismic.NumberField;
+
+  /**
+   * Score Type field in *Lesson Quiz Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: lesson_quiz_page.score_type
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#boolean
+   */
+  score_type: prismic.BooleanField;
+
+  /**
+   * Slice Zone field in *Lesson Quiz Page*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_quiz_page.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#slices
+   */
+  slices: prismic.SliceZone<LessonQuizPageDocumentDataSlicesSlice> /**
+   * Meta Title field in *Lesson Quiz Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A title of the page used for social media and search engines
+   * - **API ID Path**: lesson_quiz_page.meta_title
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */;
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *Lesson Quiz Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A brief summary of the page
+   * - **API ID Path**: lesson_quiz_page.meta_description
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  meta_description: prismic.KeyTextField;
+
+  /**
+   * Meta Image field in *Lesson Quiz Page*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lesson_quiz_page.meta_image
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Lesson Quiz Page document from Prismic
+ *
+ * - **API ID**: `lesson_quiz_page`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/custom-types
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type LessonQuizPageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<LessonQuizPageDocumentData>,
+    "lesson_quiz_page",
     Lang
   >;
 
@@ -1115,7 +1497,9 @@ export type PageDocument<Lang extends string = string> =
 
 export type AllDocumentTypes =
   | GlobalsDocument
+  | LessonFeedbackPageDocument
   | LessonPageDocument
+  | LessonQuizPageDocument
   | MenusDocument
   | ModuleDocument
   | ModuleHubPageDocument
@@ -2321,6 +2705,250 @@ export type NumberListSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Primary content in *OpenEndedQuestion → Default → Primary*
+ */
+export interface OpenEndedQuestionSliceDefaultPrimary {
+  /**
+   * Question field in *OpenEndedQuestion → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: open_ended_question.default.primary.question
+   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   */
+  question: prismic.RichTextField;
+}
+
+/**
+ * Default variation for OpenEndedQuestion Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type OpenEndedQuestionSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<OpenEndedQuestionSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *OpenEndedQuestion*
+ */
+type OpenEndedQuestionSliceVariation = OpenEndedQuestionSliceDefault;
+
+/**
+ * OpenEndedQuestion Shared Slice
+ *
+ * - **API ID**: `open_ended_question`
+ * - **Description**: OpenEndedQuestion
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type OpenEndedQuestionSlice = prismic.SharedSlice<
+  "open_ended_question",
+  OpenEndedQuestionSliceVariation
+>;
+
+/**
+ * Item in *MultipleChoiceQuestion → Default → Primary → Answers*
+ */
+export interface QuizQuestionsSliceDefaultPrimaryAnswersItem {
+  /**
+   * Answer field in *MultipleChoiceQuestion → Default → Primary → Answers*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz_questions.default.primary.answers[].answer
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  answer: prismic.KeyTextField;
+
+  /**
+   * Is Correct Answer field in *MultipleChoiceQuestion → Default → Primary → Answers*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: quiz_questions.default.primary.answers[].is_correct_answer
+   * - **Documentation**: https://prismic.io/docs/field#boolean
+   */
+  is_correct_answer: prismic.BooleanField;
+}
+
+/**
+ * Primary content in *MultipleChoiceQuestion → Default → Primary*
+ */
+export interface QuizQuestionsSliceDefaultPrimary {
+  /**
+   * Question field in *MultipleChoiceQuestion → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz_questions.default.primary.question
+   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   */
+  question: prismic.RichTextField;
+
+  /**
+   * Select Single Answer field in *MultipleChoiceQuestion → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: quiz_questions.default.primary.select_single_answer
+   * - **Documentation**: https://prismic.io/docs/field#boolean
+   */
+  select_single_answer: prismic.BooleanField;
+
+  /**
+   * Answers field in *MultipleChoiceQuestion → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz_questions.default.primary.answers[]
+   * - **Documentation**: https://prismic.io/docs/field#group
+   */
+  answers: prismic.GroupField<
+    Simplify<QuizQuestionsSliceDefaultPrimaryAnswersItem>
+  >;
+}
+
+/**
+ * Default variation for MultipleChoiceQuestion Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type QuizQuestionsSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<QuizQuestionsSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *MultipleChoiceQuestion*
+ */
+type QuizQuestionsSliceVariation = QuizQuestionsSliceDefault;
+
+/**
+ * MultipleChoiceQuestion Shared Slice
+ *
+ * - **API ID**: `quiz_questions`
+ * - **Description**: QuizQuestions
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type QuizQuestionsSlice = prismic.SharedSlice<
+  "quiz_questions",
+  QuizQuestionsSliceVariation
+>;
+
+/**
+ * Primary content in *QuizResults → Default → Primary*
+ */
+export interface QuizResultsSliceDefaultPrimary {
+  /**
+   * Image field in *QuizResults → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz_results.default.primary.image
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Success message field in *QuizResults → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz_results.default.primary.success_message
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  success_message: prismic.KeyTextField;
+
+  /**
+   * Success Subtext field in *QuizResults → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz_results.default.primary.success_subtext
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  success_subtext: prismic.KeyTextField;
+
+  /**
+   * Try Again Message field in *QuizResults → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz_results.default.primary.try_again_message
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  try_again_message: prismic.KeyTextField;
+
+  /**
+   * Try Again Subtext field in *QuizResults → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz_results.default.primary.try_again_subtext
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  try_again_subtext: prismic.KeyTextField;
+
+  /**
+   * Your Score Message field in *QuizResults → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz_results.default.primary.your_score_message
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  your_score_message: prismic.KeyTextField;
+
+  /**
+   * Score Needed Message field in *QuizResults → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz_results.default.primary.score_needed_message
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  score_needed_message: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for QuizResults Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type QuizResultsSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<QuizResultsSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *QuizResults*
+ */
+type QuizResultsSliceVariation = QuizResultsSliceDefault;
+
+/**
+ * QuizResults Shared Slice
+ *
+ * - **API ID**: `quiz_results`
+ * - **Description**: QuizResults
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type QuizResultsSlice = prismic.SharedSlice<
+  "quiz_results",
+  QuizResultsSliceVariation
+>;
+
+/**
  * Primary content in *RichText → Default → Primary*
  */
 export interface RichTextSliceDefaultPrimary {
@@ -3258,9 +3886,15 @@ declare module "@prismicio/client" {
     export type {
       GlobalsDocument,
       GlobalsDocumentData,
+      LessonFeedbackPageDocument,
+      LessonFeedbackPageDocumentData,
+      LessonFeedbackPageDocumentDataSlicesSlice,
       LessonPageDocument,
       LessonPageDocumentData,
       LessonPageDocumentDataSlicesSlice,
+      LessonQuizPageDocument,
+      LessonQuizPageDocumentData,
+      LessonQuizPageDocumentDataSlicesSlice,
       MenusDocument,
       MenusDocumentData,
       MenusDocumentDataSlicesSlice,
@@ -3329,6 +3963,19 @@ declare module "@prismicio/client" {
       NumberListSliceDefaultPrimary,
       NumberListSliceVariation,
       NumberListSliceDefault,
+      OpenEndedQuestionSlice,
+      OpenEndedQuestionSliceDefaultPrimary,
+      OpenEndedQuestionSliceVariation,
+      OpenEndedQuestionSliceDefault,
+      QuizQuestionsSlice,
+      QuizQuestionsSliceDefaultPrimaryAnswersItem,
+      QuizQuestionsSliceDefaultPrimary,
+      QuizQuestionsSliceVariation,
+      QuizQuestionsSliceDefault,
+      QuizResultsSlice,
+      QuizResultsSliceDefaultPrimary,
+      QuizResultsSliceVariation,
+      QuizResultsSliceDefault,
       RichTextSlice,
       RichTextSliceDefaultPrimary,
       RichTextSliceVariation,

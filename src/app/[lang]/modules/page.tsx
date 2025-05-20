@@ -39,34 +39,78 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const page = await client
     .getSingle("module_hub_page", { lang })
     .catch(() => notFound());
-
-  const lessons = await client.getAllByType("lesson_page", {
-    lang,
-    graphQuery: `
-      {
-        lesson_page {
-          uid
-          meta_title
-          meta_description
-          meta_image
-          time_estimate
-          lesson_number
-          module {
-            ... on module {
-              uid
-            }
-          }
-        }
-      }
-    `,
-  });
   const modules = await client.getAllByType("module", { lang });
   const global = await client.getSingle("globals", { lang });
 
   const locales = await getLocales(page, client);
 
+  const [lessonPages, quizPages, feedbackPages] = await Promise.all([
+    client.getAllByType("lesson_page", {
+      lang,
+      graphQuery: `
+        {
+          lesson_page {
+            uid
+            meta_title
+            meta_description
+            meta_image
+            time_estimate
+            lesson_number
+            module {
+              ... on module {
+                uid
+              }
+            }
+          }
+        }
+      `,
+    }),
+    client.getAllByType("lesson_quiz_page", {
+      lang,
+      graphQuery: `
+        {
+          lesson_quiz_page {
+            uid
+            meta_title
+            meta_description
+            meta_image
+            time_estimate
+            lesson_number
+            module {
+              ... on module {
+                uid
+              }
+            }
+          }
+        }
+      `,
+    }),
+    client.getAllByType("lesson_feedback_page", {
+      lang,
+      graphQuery: `
+        {
+          lesson_feedback_page {
+            uid
+            meta_title
+            meta_description
+            meta_image
+            time_estimate
+            lesson_number
+            module {
+              ... on module {
+                uid
+              }
+            }
+          }
+        }
+      `,
+    }),
+  ]);
+
+  const allLessons = [...lessonPages, ...quizPages, ...feedbackPages];
+
   const extendedModules = modules.map((mod) => {
-    const relatedLessons = lessons.filter(
+    const relatedLessons = allLessons.filter(
       (lesson) =>
         lesson.data.module &&
         "uid" in lesson.data.module &&
@@ -82,7 +126,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   });
 
   return (
-    <ModuleFilterProvider modules={extendedModules} lessons={lessons}>
+    <ModuleFilterProvider modules={extendedModules} lessons={allLessons}>
       <SimpleLayout
         global={global.data}
         locales={locales}

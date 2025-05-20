@@ -52,8 +52,15 @@ module.exports = {
         "highlight-dark": "var(--color-highlight-dark)",
         complementary: "var(--color-complementary)",
         focus: "var(--color-focus)",
+        "focus-light": "var(--color-focus-light)",
 
         // leave these alone — system/utility colours
+        red: "#BB4A4C",
+        "red-light": "#f1dbdb",
+        green: "#219653",
+        "green-light": "#d2eadc",
+        blue: "#0E6BA8",
+        "blue-light": "#F3F9FF",
         black: "#0D1120",
         white: "#FFFFFF",
         transparent: "transparent",

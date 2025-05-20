@@ -50,6 +50,11 @@ export default async function RootLayout({
       DEFAULT_THEME["--color-complementary"],
     "--color-focus":
       settings.data.focus_color || DEFAULT_THEME["--color-focus"],
+    "--color-focus-light": colord(
+      settings.data.focus_color || DEFAULT_THEME["--color-focus"]
+    )
+      .lighten(0.6)
+      .toHex(),
   };
 
   const styleTag = `

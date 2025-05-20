@@ -1,0 +1,20 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"question": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Cupidatat minim tempor laborum Lorem ad et sunt do sunt duis consectetur occaecat ut consectetur mollit."
+						}
+					}
+				]
+			}
+		},
+		"items": []
+	}
+]

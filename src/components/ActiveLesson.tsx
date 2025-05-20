@@ -1,12 +1,15 @@
 "use client";
 
 import { SliceZone } from "@prismicio/react";
-import React from "react";
+import React, { useState } from "react";
 import {
   LessonButtons,
   LessonHero,
   LessonTitleBox,
   Loading,
+  QuizPaginator,
+  QuizTitleBox,
+  FeedbackSubmitButton,
 } from "@/components";
 import { components } from "@/slices";
 import { GlobalsDocumentData } from "../../prismicio-types";
@@ -14,6 +17,7 @@ import { useLesson } from "@/providers/LessonProvider";
 import { PrintButton } from "./Buttons/PrintButton";
 import { AudioButton } from "./Buttons/AudioButton";
 import { isFilled } from "@prismicio/client";
+import { FeedbackProvider } from "@/providers/FeedbackProvider";
 
 interface ActiveLessonProps {
   context: {
@@ -26,39 +30,95 @@ interface ActiveLessonProps {
 const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
   const { global, anchorIds, lang } = context;
   const { activeLesson, completionPercentage, isLoading } = useLesson();
+  const [quizResults, setQuizResults] = useState<
+    ("correct" | "incorrect" | "unanswered")[]
+  >([]);
+  const [quizIndex, setQuizIndex] = useState(0);
 
   const moduleTitle = isFilled.contentRelationship(activeLesson?.data.module)
     ? (activeLesson?.data.module as any).data?.title || ""
     : "";
 
+  const isQuizPage = activeLesson?.type === "lesson_quiz_page";
+  const isLessonPage = activeLesson?.type === "lesson_page";
+  const isFeedbackPage = activeLesson?.type === "lesson_feedback_page";
+
   return (
     <div>
       <div>
-        <LessonTitleBox
-          title={`${moduleTitle}`}
-          progress={Math.round(completionPercentage || 0)}
-          showProgressBar={true}
-        />
+        {!isQuizPage && (
+          <LessonTitleBox
+            title={`${moduleTitle}`}
+            progress={Math.round(completionPercentage || 0)}
+            showProgressBar={true}
+          />
+        )}
+        {isQuizPage && (
+          <QuizTitleBox
+            title={
+              activeLesson.data.meta_title ||
+              activeLesson.data.title ||
+              moduleTitle
+            }
+            requiredScore={
+              activeLesson.data.minimum_score_required
+                ? activeLesson.data.minimum_score_required
+                : 0
+            }
+            scoreTypeAsPercentage={activeLesson.data.score_type}
+            quizResults={quizResults}
+            onNavigateToQuestion={(i) => setQuizIndex(i)}
+            currentIndex={quizIndex}
+          />
+        )}
       </div>
       <div className="md:px-6 bg-white pb-8">
-        <div className="bg-white flex flex-row md:justify-start justify-center gap-2 p-4">
-          {activeLesson?.data.audio_button && <AudioButton />}
-          <PrintButton />
-        </div>
-        <div className="bg-white flex items-center justify-center flex-col w-full">
-          {isLoading ? (
-            <Loading text={global.loading} fullHeight={true} />
-          ) : (
-            <>
-              <LessonHero page={activeLesson?.data} />
-              <SliceZone
-                slices={activeLesson?.data.slices}
-                components={components}
-                context={context}
+        {isLessonPage && (
+          <div className="bg-white flex flex-row md:justify-start justify-center gap-2 p-4">
+            {activeLesson?.data.audio_button && <AudioButton />}
+            <PrintButton />
+          </div>
+        )}
+
+        {isLoading ? (
+          <Loading text={global.loading} fullHeight={true} />
+        ) : (
+          <div className="bg-white flex items-center justify-center flex-col w-full">
+            {" "}
+            {isLessonPage && (
+              <>
+                <LessonHero page={activeLesson?.data} />
+                <SliceZone
+                  slices={activeLesson?.data.slices}
+                  components={components}
+                  context={context}
+                />
+              </>
+            )}
+            {isFeedbackPage && (
+              <div className="w-full max-w-xl mx-auto">
+                <FeedbackProvider>
+                  <SliceZone
+                    slices={activeLesson?.data.slices}
+                    components={components}
+                    context={context}
+                  />
+                  <div className="mt-6 text-center">
+                    <FeedbackSubmitButton />
+                  </div>
+                </FeedbackProvider>
+              </div>
+            )}
+            {isQuizPage && (
+              <QuizPaginator
+                slices={activeLesson?.data.slices || []}
+                onQuizUpdate={(data) => setQuizResults(data.quizResults)}
+                quizIndex={quizIndex}
+                setQuizIndex={setQuizIndex}
               />
-            </>
-          )}
-        </div>
+            )}
+          </div>
+        )}
       </div>
       <LessonButtons global={global} />
     </div>

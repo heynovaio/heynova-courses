@@ -22,9 +22,33 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { uid, lang } = await params;
   const client = createClient();
-  const page = await client
-    .getByUID("lesson_page", uid, { lang })
-    .catch(() => notFound());
+
+  const [lessonPage, quizPage, feedbackPage] = await Promise.all([
+    client
+      .getByUID("lesson_page", uid, {
+        lang,
+        fetchLinks: ["module.title", "module.uid", "module.module_number"],
+      })
+      .catch(() => null),
+
+    client
+      .getByUID("lesson_quiz_page", uid, {
+        lang,
+        fetchLinks: ["module.title", "module.uid", "module.module_number"],
+      })
+      .catch(() => null),
+
+    client
+      .getByUID("lesson_feedback_page", uid, {
+        lang,
+        fetchLinks: ["module.title", "module.uid", "module.module_number"],
+      })
+      .catch(() => null),
+  ]);
+
+  const page = lessonPage || quizPage || feedbackPage;
+
+  if (!page) return notFound();
 
   return {
     title: page.data.meta_title || "Lessons | Teacher Orientation",
@@ -40,12 +64,32 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const { uid, lang } = await params;
   const client = createClient();
 
-  const page = await client
-    .getByUID("lesson_page", uid, {
-      lang,
-      fetchLinks: ["module.title", "module.uid", "module.module_number"],
-    })
-    .catch(() => notFound());
+  const [lessonPage, quizPage, feedbackPage] = await Promise.all([
+    client
+      .getByUID("lesson_page", uid, {
+        lang,
+        fetchLinks: ["module.title", "module.uid", "module.module_number"],
+      })
+      .catch(() => null),
+
+    client
+      .getByUID("lesson_quiz_page", uid, {
+        lang,
+        fetchLinks: ["module.title", "module.uid", "module.module_number"],
+      })
+      .catch(() => null),
+
+    client
+      .getByUID("lesson_feedback_page", uid, {
+        lang,
+        fetchLinks: ["module.title", "module.uid", "module.module_number"],
+      })
+      .catch(() => null),
+  ]);
+
+  const page = lessonPage || quizPage || feedbackPage;
+
+  if (!page) return notFound();
 
   const global = await client.getSingle("globals", { lang });
 
@@ -103,23 +147,33 @@ export default async function Page({ params }: { params: Promise<Params> }) {
 export async function generateStaticParams() {
   const client = createClient();
 
-  const pages = await client
-    .getAllByType("lesson_page", {
+  const [lessonPages, quizPages, feedbackPages] = await Promise.all([
+    client.getAllByType("lesson_page", {
       lang: "*",
       fetchLinks: ["module.uid"],
-    })
-    .catch(() => []);
+    }),
+    client.getAllByType("lesson_quiz_page", {
+      lang: "*",
+      fetchLinks: ["module.uid"],
+    }),
+    client.getAllByType("lesson_feedback_page", {
+      lang: "*",
+      fetchLinks: ["module.uid"],
+    }),
+  ]);
 
-  return pages
+  const allPages = [...lessonPages, ...quizPages, ...feedbackPages];
+
+  return allPages
     .filter((page) => {
-      return page.data.module && prismic.isFilled.contentRelationship(page.data.module);
+      return (
+        page.data.module &&
+        prismic.isFilled.contentRelationship(page.data.module)
+      );
     })
-    .map((page) => {
-      return {
-        uid: page.uid,
-        parent: (page.data.module as prismic.FilledContentRelationshipField).uid ,
-        lang: page.lang,
-      };
-    });
+    .map((page) => ({
+      uid: page.uid,
+      parent: (page.data.module as prismic.FilledContentRelationshipField).uid,
+      lang: page.lang,
+    }));
 }
-

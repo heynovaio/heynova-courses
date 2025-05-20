@@ -1,0 +1,62 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"image": {
+				"origin": {
+					"id": "main",
+					"url": "https://images.unsplash.com/photo-1494173853739-c21f58b16055",
+					"width": 3277,
+					"height": 4092
+				},
+				"url": "https://images.unsplash.com/photo-1494173853739-c21f58b16055",
+				"width": 3277,
+				"height": 4092,
+				"edit": {
+					"zoom": 1,
+					"crop": {
+						"x": 0,
+						"y": 0
+					},
+					"background": "transparent"
+				},
+				"credits": null,
+				"alt": null,
+				"__TYPE__": "ImageContent",
+				"thumbnails": {}
+			},
+			"success_message": {
+				"__TYPE__": "FieldContent",
+				"value": "reason",
+				"type": "Text"
+			},
+			"try_again_message": {
+				"__TYPE__": "FieldContent",
+				"value": "men",
+				"type": "Text"
+			},
+			"success_subtext": {
+				"__TYPE__": "FieldContent",
+				"value": "brown",
+				"type": "Text"
+			},
+			"try_again_subtext": {
+				"__TYPE__": "FieldContent",
+				"value": "represent",
+				"type": "Text"
+			},
+			"your_score_message": {
+				"__TYPE__": "FieldContent",
+				"value": "mother",
+				"type": "Text"
+			},
+			"score_needed_message": {
+				"__TYPE__": "FieldContent",
+				"value": "eye",
+				"type": "Text"
+			}
+		},
+		"items": []
+	}
+]

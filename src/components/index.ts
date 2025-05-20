@@ -12,6 +12,7 @@ export { LessonList } from "./LessonList/LessonList";
 export * from "./TitleBox";
 export { Loading } from "./Loading/Loading";
 export { SkipToContent } from "./SkipToContent/SkipToContent";
+export { QuizPaginator } from "./QuizPaginator/QuizPaginator";
 export * from "./AudioPlayer";
 export * from "./ModulesList";
 export { default as GoogleAnalytics } from "./GoogleAnalytics";

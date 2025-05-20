@@ -5,16 +5,25 @@ import React from "react";
 import { ContentBox } from "../ContentBox/ContentBox";
 import { Section, Container } from "../Layout";
 import { ResponsiveImage } from "../ResponsiveImage/ResponsiveImage";
-import { LessonPageDocumentData } from "../../../prismicio-types";
+import {
+  LessonPageDocumentData,
+  LessonQuizPageDocumentData,
+  LessonFeedbackPageDocumentData,
+} from "../../../prismicio-types";
 
 interface LessonHero {
-  page: LessonPageDocumentData | undefined;
+  page:
+    | LessonPageDocumentData
+    | LessonQuizPageDocumentData
+    | LessonFeedbackPageDocumentData
+    | undefined;
 }
 
 export const LessonHero = ({ page }: LessonHero) => {
   const imageLeft = page?.image_left ? "md:flex-row" : "md:flex-row-reverse";
   const imageExists = page?.image?.url;
-  const buttonsExist = page?.button && Array.isArray(page.button) && page.button.length > 0;
+  const buttonsExist =
+    page?.button && Array.isArray(page.button) && page.button.length > 0;
 
   return (
     <Section data-testid="lesson-hero">
@@ -46,7 +55,7 @@ export const LessonHero = ({ page }: LessonHero) => {
                             >
                               {item.text}
                             </PrismicNextLink>
-                          ),
+                          )
                       )}
                     </div>,
                   ]
