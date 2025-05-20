@@ -8,31 +8,42 @@ import React, {
   useState,
   useEffect,
 } from "react";
-import { LessonPageDocument, ModuleDocument } from "../../prismicio-types";
+import {
+  LessonPageDocument,
+  LessonQuizPageDocument,
+  LessonFeedbackPageDocument,
+  ModuleDocument,
+} from "../../prismicio-types";
 import { useProgress } from "@/hooks/useProgress";
 import { FilledContentRelationshipField } from "@prismicio/client";
 import { useLessonProgress } from "@/hooks/useLessonProgress";
-import { useNextModule } from "@/hooks/useNextModule"; // ✅ updated
+import { useNextModule } from "@/hooks/useNextModule";
 import { useLessonsByModule } from "@/utils/getLessonsByModule";
 import { useAppendToMultiSelectField } from "@/utils/airtable";
 import { useAuth } from "./AuthProvider";
 
 interface LessonProviderProps {
   children: ReactNode;
-  activeLesson?: LessonPageDocument;
+  activeLesson?:
+    | LessonPageDocument
+    | LessonQuizPageDocument
+    | LessonFeedbackPageDocument;
   moduleNumber: number;
   lang: string;
 }
 
-interface LessonWithCompletion extends LessonPageDocument {
-  completed: boolean;
-}
+type AnyLessonDocument =
+  | LessonPageDocument
+  | LessonQuizPageDocument
+  | LessonFeedbackPageDocument;
+
+type LessonWithCompletion = AnyLessonDocument & { completed: boolean };
 
 interface LessonContextProps {
   lessons: LessonWithCompletion[];
   activeLesson: LessonWithCompletion | undefined;
   nextLesson: LessonWithCompletion | undefined;
-  nextModule: ModuleDocument | undefined; 
+  nextModule: ModuleDocument | undefined;
   completeLesson: () => void;
   incompleteLesson: () => void;
   completedLessonsCount: number;
@@ -64,12 +75,11 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     lang,
   });
 
-  const moduleId = (activeLesson?.data.module as FilledContentRelationshipField)?.id || "";
+  const moduleId =
+    (activeLesson?.data.module as FilledContentRelationshipField)?.id || "";
 
-  const {
-    data: lessonsData = [],
-    isLoading: lessonsLoading,
-  } = useLessonsByModule(moduleId, lang);
+  const { data: lessonsData = [], isLoading: lessonsLoading } =
+    useLessonsByModule(moduleId, lang);
 
   const [isLoading, setIsLoading] = useState(true);
 
@@ -78,9 +88,13 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     return lessonsData
       .map((lesson) => ({
         ...lesson,
-        completed: progressData.some((p) => p.lesson_id === lesson.uid && p.completed),
+        completed: progressData.some(
+          (p) => p.lesson_id === lesson.uid && p.completed
+        ),
       }))
-      .sort((a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0));
+      .sort(
+        (a, b) => (a.data.lesson_number || 0) - (b.data.lesson_number || 0)
+      );
   }, [lessonsData, progressData]);
 
   const completedLessonsCount = useMemo(() => {
@@ -96,7 +110,9 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
     return percentage;
   }, [sortedLessons, completedLessonsCount, removeLesson]);
 
-  const activeLessonWithCompletion = useMemo<LessonWithCompletion | undefined>(() => {
+  const activeLessonWithCompletion = useMemo<
+    LessonWithCompletion | undefined
+  >(() => {
     if (!activeLesson || !progressData) return undefined;
     return {
       ...activeLesson,
@@ -129,16 +145,17 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
       }
 
       const allCompleted =
-        sortedLessons.filter((lesson) => lesson.uid !== lessonId && lesson.completed).length + 1 ===
+        sortedLessons.filter(
+          (lesson) => lesson.uid !== lessonId && lesson.completed
+        ).length +
+          1 ===
         sortedLessons.length;
 
-
       if (allCompleted && (userType === "Teacher" || userType === "Team")) {
-
         const recordId = userId;
-        const fieldId = "Nunavut Orientation Modules Completed" ;
+        const fieldId = "Nunavut Orientation Modules Completed";
         const moduleLabel = `Module ${moduleNumber}`;
-        const tableName = userType === 'Teacher' ? "Teachers" : "Team";
+        const tableName = userType === "Teacher" ? "Teachers" : "Team";
         if (recordId) {
           appendToAirtable({
             tableName,

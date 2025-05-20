@@ -1,0 +1,49 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"select_single_answer": {
+				"__TYPE__": "BooleanContent",
+				"value": true
+			},
+			"answers": {
+				"__TYPE__": "GroupContentType",
+				"value": [
+					{
+						"__TYPE__": "GroupItemContent",
+						"value": [
+							[
+								"answer",
+								{
+									"__TYPE__": "FieldContent",
+									"value": "money",
+									"type": "Text"
+								}
+							],
+							[
+								"is_correct_answer",
+								{
+									"__TYPE__": "BooleanContent",
+									"value": false
+								}
+							]
+						]
+					}
+				]
+			},
+			"question": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Reprehenderit Lorem fugiat dolore pariatur nulla excepteur cupidatat dolor quis anim. Nostrud mollit cupidatat consequat aliquip cupidatat. Officia amet sint aliqua."
+						}
+					}
+				]
+			}
+		},
+		"items": []
+	}
+]

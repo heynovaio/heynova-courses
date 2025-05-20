@@ -1,9 +1,24 @@
-import { LessonPageDocument } from "../../prismicio-types";
+import {
+  LessonPageDocument,
+  LessonQuizPageDocument,
+  LessonFeedbackPageDocument,
+} from "../../prismicio-types";
 
 export const findLessonStatus = (
-  lesson: LessonPageDocument,
-  completedLessons: LessonPageDocument[] | null,
-  incompleteLesson: LessonPageDocument | null,
+  lesson:
+    | LessonPageDocument
+    | LessonQuizPageDocument
+    | LessonFeedbackPageDocument,
+  completedLessons:
+    | (
+        | LessonPageDocument
+        | LessonQuizPageDocument
+        | LessonFeedbackPageDocument
+      )[]
+    | null,
+  incompleteLesson:
+    | (LessonPageDocument | LessonQuizPageDocument | LessonFeedbackPageDocument)
+    | null
 ): "completed" | "in-progress" | "not-started" => {
   if (completedLessons?.some((completed) => completed.uid === lesson.uid)) {
     return "completed";

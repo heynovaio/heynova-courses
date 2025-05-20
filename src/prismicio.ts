@@ -25,6 +25,20 @@ const routes: prismic.ClientConfig["routes"] = [
     },
     path: "/:lang?/modules/:parent/:uid",
   },
+  {
+    type: "lesson_quiz_page",
+    resolvers: {
+      parent: "module",
+    },
+    path: "/:lang?/modules/:parent/:uid",
+  },
+  {
+    type: "lesson_feedback_page",
+    resolvers: {
+      parent: "module",
+    },
+    path: "/:lang?/modules/:parent/:uid",
+  },
 ];
 
 /**
