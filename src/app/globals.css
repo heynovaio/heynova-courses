@@ -273,6 +273,10 @@
 
   .module-tile.completed {
     @apply bg-complementary opacity-90;
+
+    &.open {
+      @apply drop-shadow-highlight border-2 border-highlight;
+    }
   }
 
   .module-tile.in-progress {
