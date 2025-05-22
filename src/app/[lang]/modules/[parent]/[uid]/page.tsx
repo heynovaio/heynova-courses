@@ -133,7 +133,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         links={[
           { label: "Modules", href: "/modules" },
           { label: moduleTitle, href: `/modules?module=${moduleUid}` },
-          { label: page.data.meta_title || "Lesson" },
+          { label: page.data.meta_title || page.data.title || "Lesson" },
         ]}
         isLessonPage
         context={{ anchorIds, lang }}
