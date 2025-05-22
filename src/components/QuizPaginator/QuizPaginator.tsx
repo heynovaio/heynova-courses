@@ -1,10 +1,11 @@
 "use client";
 
 import { SliceZone } from "@prismicio/react";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { components } from "@/slices";
 import { LessonQuizPageDocumentDataSlicesSlice } from "../../../prismicio-types";
 import { useLesson } from "@/providers/LessonProvider";
+import { useQuiz } from "@/hooks/useQuiz";
 
 interface QuizPaginatorContext {
   goToNext: () => void;
@@ -16,6 +17,7 @@ interface QuizPaginatorContext {
   requiredScore: number;
   scoreTypeAsPercentage: boolean;
   currentIndex: number;
+  quizId: string;
 }
 
 type QuizResult = "correct" | "incorrect" | "unanswered";
@@ -30,18 +32,58 @@ export const QuizPaginator: React.FC<{
   quizIndex: number;
   setQuizIndex: (i: number) => void;
 }> = ({ slices, onQuizUpdate, quizIndex, setQuizIndex }) => {
-  const [score, setScore] = useState(0);
-
   const questionSlices = slices.filter(
     (s) => s.slice_type === "quiz_questions"
   );
   const totalQuestions = questionSlices.length;
 
+  const { activeLesson } = useLesson();
+  const quizId = activeLesson?.uid ?? "";
+  const { submission, answers } = useQuiz(quizId, { enabled: true });
+
+  const [score, setScore] = useState(0);
   const [quizResults, setQuizResults] = useState<QuizResult[]>(
     Array(totalQuestions).fill("unanswered")
   );
 
-  const { activeLesson } = useLesson();
+  // Calculate correct/incorrect/unanswered from Supabase answers
+  useEffect(() => {
+    if (!answers || answers.length === 0) return;
+
+    const results = questionSlices.map((slice) => {
+      const answer = answers.find((a) => a.question_id === slice.id);
+      if (!answer?.multiple_choice_response) return "unanswered";
+
+      const selected = answer.multiple_choice_response;
+      const correct = slice.primary.answers
+        .map((a, i) => (a.is_correct_answer ? i : null))
+        .filter((i): i is number => i !== null);
+
+      const isCorrect = slice.primary.select_single_answer
+        ? selected[0] === correct[0]
+        : selected.length > 0 &&
+          correct.every((i) => selected.includes(i)) &&
+          selected.every((i) => correct.includes(i));
+
+      return isCorrect ? "correct" : "incorrect";
+    });
+
+    setQuizResults(results);
+    setScore(results.filter((r) => r === "correct").length);
+
+    const firstUnanswered = results.findIndex((r) => r === "unanswered");
+
+    if (firstUnanswered !== -1) {
+      setQuizIndex(firstUnanswered);
+    } else {
+      const resultIndex = slices.findIndex(
+        (s) => s.slice_type === "quiz_results"
+      );
+      if (resultIndex !== -1) {
+        setQuizIndex(totalQuestions); // sets index past last question
+      }
+    }
+  }, [answers]);
 
   const scoreTypeAsPercentage =
     activeLesson?.type === "lesson_quiz_page" &&
@@ -54,21 +96,17 @@ export const QuizPaginator: React.FC<{
 
   const goToNext = () => {
     const nextIndex = quizIndex + 1;
-
-    // If not on last question yet, go to next
     if (nextIndex < totalQuestions) {
       setQuizIndex(nextIndex);
     } else if (!allAnswered) {
-      // Jump to first unanswered question if there are any
       const firstUnansweredIndex = quizResults.findIndex(
-        (res) => res === "unanswered"
+        (r) => r === "unanswered"
       );
       if (firstUnansweredIndex !== -1) {
         setQuizIndex(firstUnansweredIndex);
       }
     } else {
-      // All answered: show results
-      setQuizIndex(totalQuestions); // will trigger quiz_results slice render
+      setQuizIndex(totalQuestions);
     }
   };
 
@@ -80,14 +118,9 @@ export const QuizPaginator: React.FC<{
 
   const handleScore = (isCorrect: boolean, questionIndex: number) => {
     setQuizResults((prev) => {
-      const updated = prev.map((result, i) =>
-        i === questionIndex ? (isCorrect ? "correct" : "incorrect") : result
-      );
-
-      // Count the correct answers in the updated array
-      const newScore = updated.filter((r) => r === "correct").length;
-      setScore(newScore);
-
+      const updated = [...prev];
+      updated[questionIndex] = isCorrect ? "correct" : "incorrect";
+      setScore(updated.filter((r) => r === "correct").length);
       return updated;
     });
   };
@@ -108,6 +141,7 @@ export const QuizPaginator: React.FC<{
     requiredScore,
     scoreTypeAsPercentage,
     currentIndex: quizIndex,
+    quizId,
   };
 
   useEffect(() => {
@@ -118,22 +152,12 @@ export const QuizPaginator: React.FC<{
     });
   }, [score, quizResults]);
 
-  useEffect(() => {
-    if (quizIndex === totalQuestions && quizResults.includes("unanswered")) {
-      const firstUnansweredIndex = quizResults.findIndex(
-        (res) => res === "unanswered"
-      );
-      setQuizIndex(firstUnansweredIndex);
-    }
-  }, [quizIndex, quizResults, totalQuestions]);
-
-  // Determine which slice to render
   const currentSlice =
     quizIndex < totalQuestions
       ? questionSlices[quizIndex]
       : allAnswered
         ? slices.find((s) => s.slice_type === "quiz_results")
-        : questionSlices[totalQuestions - 1]; // fallback to last question if not all answered
+        : questionSlices[totalQuestions - 1];
 
   return (
     <div className="w-full max-w-xl mx-auto">
