@@ -39,7 +39,9 @@ export const QuizPaginator: React.FC<{
 
   const { activeLesson } = useLesson();
   const quizId = activeLesson?.uid ?? "";
-  const { submission, answers } = useQuiz(quizId, { enabled: true });
+  const { submission, answers, completeSubmission } = useQuiz(quizId, {
+    enabled: true,
+  });
 
   const [score, setScore] = useState(0);
   const [quizResults, setQuizResults] = useState<QuizResult[]>(
@@ -93,6 +95,30 @@ export const QuizPaginator: React.FC<{
     activeLesson?.type === "lesson_quiz_page"
       ? ((activeLesson.data as any).minimum_score_required ?? 0)
       : 0;
+
+  useEffect(() => {
+    const allAnswered = !quizResults.includes("unanswered");
+
+    if (allAnswered && submission?.id && !submission.is_completed) {
+      const finalScore = scoreTypeAsPercentage
+        ? Math.round((score / totalQuestions) * 100)
+        : score;
+
+      completeSubmission({
+        score: finalScore,
+        requiredPassingScore: requiredScore,
+      });
+    }
+  }, [
+    quizResults,
+    score,
+    totalQuestions,
+    requiredScore,
+    scoreTypeAsPercentage,
+    completeSubmission,
+    submission?.id,
+    submission?.is_completed,
+  ]);
 
   const goToNext = () => {
     const nextIndex = quizIndex + 1;
