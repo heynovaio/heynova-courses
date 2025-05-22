@@ -146,7 +146,7 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
                             ? "border-[3px] border-red bg-red-light"
                             : "border border-blue"
                       : isSelected
-                        ? "border-[2px] border-blue bg-light-blue"
+                        ? "border-[2px] border-blue bg-blue-light"
                         : "border border-blue"
                   }`}
                 onClick={() => handleSelect(index)}
