@@ -2,14 +2,16 @@
 
 import { Container, Section } from "@/components";
 import { PrismicRichText } from "@prismicio/react";
-import { FC, useState } from "react";
+import { FC, useEffect, useState } from "react";
 import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
+import { useQuiz } from "@/hooks/useQuiz";
 
 interface QuizQuestionContext {
   goToNext?: () => void;
   handleScore?: (isCorrect: boolean, questionIndex: number) => void;
   currentIndex?: number;
+  quizId?: string;
 }
 
 export type QuizQuestionsProps = SliceComponentProps<
@@ -46,7 +48,12 @@ const XIcon = (
 );
 
 const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
+  const quizId = context?.quizId ?? "";
+  const questionId = slice.id;
   const isSingleAnswer = slice.primary.select_single_answer;
+
+  const { submitAnswer, answers } = useQuiz(quizId);
+
   const [selected, setSelected] = useState<number | null>(null);
   const [selectedMultiple, setSelectedMultiple] = useState<number[]>([]);
   const [submitted, setSubmitted] = useState(false);
@@ -57,9 +64,22 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
 
   const correctIndexes = correctAnswers.map((a) => a.i);
 
+  const existingAnswer = answers.find((a) => a.question_id === questionId);
+
+  useEffect(() => {
+    if (existingAnswer?.multiple_choice_response) {
+      const selectedIndexes = existingAnswer.multiple_choice_response;
+      if (isSingleAnswer) {
+        setSelected(selectedIndexes[0] ?? null);
+      } else {
+        setSelectedMultiple(selectedIndexes);
+      }
+      setSubmitted(true);
+    }
+  }, [existingAnswer, isSingleAnswer]);
+
   const handleSelect = (index: number) => {
     if (submitted) return;
-
     if (isSingleAnswer) {
       setSelected(index);
     } else {
@@ -71,26 +91,35 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
     }
   };
 
-  const allCorrect =
-    submitted &&
-    (isSingleAnswer
-      ? selected !== null &&
-        correctIndexes.length === 1 &&
-        selected === correctIndexes[0]
-      : selectedMultiple.length > 0 &&
-        correctIndexes.every((i) => selectedMultiple.includes(i)) &&
-        selectedMultiple.every((i) => correctIndexes.includes(i)));
-
   const handleSubmit = () => {
+    const selectedIndexes = isSingleAnswer
+      ? selected !== null
+        ? [selected]
+        : []
+      : selectedMultiple.map(Number);
+
     const isCorrect = isSingleAnswer
       ? selected !== null && selected === correctIndexes[0]
-      : selectedMultiple.length > 0 &&
-        correctIndexes.every((i) => selectedMultiple.includes(i)) &&
-        selectedMultiple.every((i) => correctIndexes.includes(i));
+      : selectedIndexes.length > 0 &&
+        correctIndexes.every((i) => selectedIndexes.includes(i)) &&
+        selectedIndexes.every((i) => correctIndexes.includes(i));
+
+    submitAnswer.mutate({
+      questionId: slice.id,
+      multipleChoiceResponse: selectedIndexes,
+    });
 
     setSubmitted(true);
     context?.handleScore?.(isCorrect, context?.currentIndex ?? 0);
   };
+
+  const allCorrect =
+    submitted &&
+    (isSingleAnswer
+      ? selected !== null && selected === correctIndexes[0]
+      : selectedMultiple.length > 0 &&
+        correctIndexes.every((i) => selectedMultiple.includes(i)) &&
+        selectedMultiple.every((i) => correctIndexes.includes(i)));
 
   return (
     <Section
@@ -120,17 +149,6 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
             const isMissedInSingle =
               isSingleAnswer && submitted && isCorrect && selected !== index;
 
-            let borderClass = "border border-blue";
-            if (submitted) {
-              if (isCorrect) {
-                borderClass = "border-[3px] border-green bg-green-light";
-              } else if (isIncorrect) {
-                borderClass = "border-[3px] border-red bg-red-light";
-              } else {
-                borderClass = "border border-blue";
-              }
-            }
-
             return (
               <li
                 key={`${index}-${answer.answer}`}
@@ -151,11 +169,8 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
                   }`}
                 onClick={() => handleSelect(index)}
               >
-                {/* Hidden native input for accessibility */}
                 <input
-                  type={
-                    slice.primary.select_single_answer ? "radio" : "checkbox"
-                  }
+                  type={isSingleAnswer ? "radio" : "checkbox"}
                   name={`question-${slice.id}`}
                   checked={isSelected}
                   onChange={() => handleSelect(index)}
@@ -163,11 +178,10 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
                   className="sr-only"
                 />
 
-                {/* Custom checkbox or radio visual */}
                 <span
                   className={`
                     w-4 h-4 border-2 flex items-center justify-center
-                    ${slice.primary.select_single_answer ? "rounded-full" : "rounded-none"}
+                    ${isSingleAnswer ? "rounded-full" : "rounded-none"}
                     ${
                       submitted
                         ? isCorrect && (isSelected || isMissedInSingle)
@@ -186,14 +200,11 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
                   {(isSelected || (submitted && (isCorrect || isIncorrect))) &&
                     (submitted ? (
                       isCorrect ? (
-                        // Checkmark if correct
                         CheckIcon
                       ) : isIncorrect ? (
-                        //X if incorrect
                         XIcon
                       ) : null
                     ) : isSingleAnswer ? (
-                      // Dot if radio selected before submit
                       <span className="w-2 h-2 bg-white rounded-full block" />
                     ) : (
                       CheckIcon
@@ -205,6 +216,7 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
             );
           })}
         </ul>
+
         {submitted && (
           <div className="mb-4">
             {allCorrect ? (
@@ -215,7 +227,8 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
               <p className="text-700 font-medium">
                 This answer is incorrect
                 {!isSingleAnswer && " or you missed an answer"}. The correct
-                answer{correctAnswers.length > 1 ? "s are" : " is"}{" "}
+                answer
+                {correctAnswers.length > 1 ? "s are" : " is"}{" "}
                 {correctAnswers.map((a, i) => (
                   <span key={a.i}>
                     <span className="font-bold">"{a.text}"</span>
@@ -233,13 +246,13 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
           <div className="mt-4 text-center">
             <button
               onClick={context.goToNext}
-              className="bg-blue text-white font-semibold px-6 py-2 rounded
-                hover:bg-blue"
+              className="bg-blue text-white font-semibold px-6 py-2 rounded hover:bg-blue"
             >
               Next
             </button>
           </div>
         )}
+
         {!submitted && (
           <div className="mt-6 text-center">
             <button
