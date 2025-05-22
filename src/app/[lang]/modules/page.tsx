@@ -51,6 +51,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         {
           lesson_page {
             uid
+            title
             meta_title
             meta_description
             meta_image
@@ -71,6 +72,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         {
           lesson_quiz_page {
             uid
+            title
             meta_title
             meta_description
             meta_image
@@ -91,6 +93,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         {
           lesson_feedback_page {
             uid
+            title
             meta_title
             meta_description
             meta_image

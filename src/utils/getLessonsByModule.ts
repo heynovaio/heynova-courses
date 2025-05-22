@@ -29,6 +29,7 @@ export async function fetchLessonsByModule(
         graphQuery: `{
             lesson_page {
               uid
+              title
               meta_title
               lesson_number
             }
@@ -41,6 +42,7 @@ export async function fetchLessonsByModule(
         graphQuery: `{
             lesson_quiz_page {
               uid
+              title
               meta_title
               lesson_number
             }
@@ -55,6 +57,7 @@ export async function fetchLessonsByModule(
         graphQuery: `{
             lesson_feedback_page {
               uid
+              title
               meta_title
               lesson_number
             }
