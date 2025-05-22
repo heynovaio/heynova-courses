@@ -26,11 +26,61 @@ export const useQuiz = (quizId: string, options?: { enabled?: boolean }) => {
   const queryClient = useQueryClient();
 
   const queryKey = ["quizSubmission", userId, quizId];
-
   const quizSubmissionTable = table("quiz_submission");
   const quizSubmissionAnswerTable = table("quiz_submission_answers");
 
-  // Fetch (or create) submission
+  // Create a new submission manually (e.g., for retry)
+  const createNewSubmission = async () => {
+    if (!userId || !quizId) return null;
+
+    const { data, error } = await supabase
+      .from(quizSubmissionTable)
+      .insert({
+        user_id: userId,
+        quiz_id: quizId,
+        is_completed: false,
+      })
+      .select()
+      .single();
+
+    if (error) {
+      console.error("Error creating new quiz submission:", error.message);
+      throw new Error(error.message);
+    }
+
+    // Refresh local state
+    await queryClient.invalidateQueries({ queryKey });
+    return data;
+  };
+
+  const completeSubmission = async ({
+    score,
+    requiredPassingScore,
+  }: {
+    score: number;
+    requiredPassingScore: number;
+  }) => {
+    if (!submission?.id) return;
+
+    const { error } = await supabase
+      .from(quizSubmissionTable)
+      .update({
+        score,
+        required_passing_score: requiredPassingScore,
+        is_completed: true,
+      })
+      .eq("id", submission.id);
+
+    if (error) {
+      console.error("Failed to mark submission as complete:", error.message);
+    } else {
+      queryClient.invalidateQueries({
+        queryKey: ["quizSubmission", userId, quizId],
+      });
+    }
+  };
+
+  // Fetch (or create) initial submission
   const {
     data: submission,
     isLoading: isLoadingSubmission,
@@ -71,7 +121,7 @@ export const useQuiz = (quizId: string, options?: { enabled?: boolean }) => {
     staleTime: Infinity,
   });
 
-  // Fetch answers for that submission
+  // Fetch all answers tied to the current submission
   const { data: answers = [], isLoading: isLoadingAnswers } = useQuery<
     QuizAnswer[]
   >({
@@ -92,7 +142,7 @@ export const useQuiz = (quizId: string, options?: { enabled?: boolean }) => {
     enabled: !!submission?.id,
   });
 
-  // Submit Answer
+  // Submit an answer for the current submission
   const submitAnswer = useMutation({
     mutationFn: async ({
       questionId,
@@ -135,5 +185,7 @@ export const useQuiz = (quizId: string, options?: { enabled?: boolean }) => {
     isError,
     error,
     submitAnswer,
+    createNewSubmission,
+    completeSubmission,
   };
 };
