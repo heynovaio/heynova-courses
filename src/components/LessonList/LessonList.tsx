@@ -292,7 +292,7 @@ export const LessonList = ({ context }: LessonListProps) => {
                           `}
                       >
                         {item.data.meta_title ||
-                          item.uid ||
+                          item.data.title ||
                           `Lesson ${index + 1}`}
                       </p>
                     </div>
