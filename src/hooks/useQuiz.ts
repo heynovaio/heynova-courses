@@ -33,7 +33,28 @@ export const useQuiz = (quizId: string, options?: { enabled?: boolean }) => {
   const createNewSubmission = async () => {
     if (!userId || !quizId) return null;
 
-    const { data, error } = await supabase
+    // Step 1: Fetch all existing submissions for the user + quiz
+    const { data: existingSubmissions, error: fetchError } = await supabase
+      .from(quizSubmissionTable)
+      .select("*")
+      .eq("user_id", userId)
+      .eq("quiz_id", quizId)
+      .order("created_at", { ascending: false });
+
+    if (fetchError) {
+      console.error("Error fetching existing submissions:", fetchError.message);
+      throw new Error(fetchError.message);
+    }
+
+    // Step 2: Return the latest incomplete one if it exists
+    const incomplete = existingSubmissions?.find((s) => !s.is_completed);
+    if (incomplete) {
+      console.info("Using existing incomplete submission.");
+      return incomplete;
+    }
+
+    // Step 3: Create a new submission
+    const { data: newSubmission, error: insertError } = await supabase
       .from(quizSubmissionTable)
       .insert({
         user_id: userId,
@@ -43,14 +64,14 @@ export const useQuiz = (quizId: string, options?: { enabled?: boolean }) => {
       .select()
       .single();
 
-    if (error) {
-      console.error("Error creating new quiz submission:", error.message);
-      throw new Error(error.message);
+    if (insertError) {
+      console.error("Error creating new quiz submission:", insertError.message);
+      throw new Error(insertError.message);
     }
 
-    // Refresh local state
+    // Step 4: Invalidate cache and return the new one
     await queryClient.invalidateQueries({ queryKey });
-    return data;
+    return newSubmission;
   };
 
   const completeSubmission = async ({
