@@ -1,12 +1,13 @@
 "use client";
 
 import { SliceZone } from "@prismicio/react";
-import React, { useState } from "react";
+import React, { useState, useRef, useCallback } from "react";
 import {
   LessonButtons,
   LessonHero,
   LessonTitleBox,
   Loading,
+  QuizLessonButtons,
   QuizPaginator,
   QuizTitleBox,
   FeedbackSubmitButton,
@@ -42,6 +43,14 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
   const isQuizPage = activeLesson?.type === "lesson_quiz_page";
   const isLessonPage = activeLesson?.type === "lesson_page";
   const isFeedbackPage = activeLesson?.type === "lesson_feedback_page";
+
+  const quizRetryHandlerRef = useRef<() => void>(() => {
+    console.warn("Retry handler not yet registered");
+  });
+
+  const onQuizRetry = useCallback(() => {
+    quizRetryHandlerRef.current?.();
+  }, []);
 
   return (
     <div>
@@ -115,12 +124,19 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
                 onQuizUpdate={(data) => setQuizResults(data.quizResults)}
                 quizIndex={quizIndex}
                 setQuizIndex={setQuizIndex}
+                onQuizRetryRequested={(handler) => {
+                  quizRetryHandlerRef.current = handler;
+                }}
               />
             )}
           </div>
         )}
       </div>
-      <LessonButtons global={global} />
+      {isQuizPage ? (
+        <QuizLessonButtons global={global} onQuizRetry={onQuizRetry} />
+      ) : (
+        <LessonButtons global={global} />
+      )}{" "}
     </div>
   );
 };
