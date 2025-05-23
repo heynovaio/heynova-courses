@@ -6,6 +6,7 @@ import { components } from "@/slices";
 import { LessonQuizPageDocumentDataSlicesSlice } from "../../../prismicio-types";
 import { useLesson } from "@/providers/LessonProvider";
 import { useQuiz } from "@/hooks/useQuiz";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface QuizPaginatorContext {
   goToNext: () => void;
@@ -31,7 +32,15 @@ export const QuizPaginator: React.FC<{
   }) => void;
   quizIndex: number;
   setQuizIndex: (i: number) => void;
-}> = ({ slices, onQuizUpdate, quizIndex, setQuizIndex }) => {
+  onQuizRetryRequested?: (callback: () => void) => void;
+}> = ({
+  slices,
+  onQuizUpdate,
+  quizIndex,
+  setQuizIndex,
+  onQuizRetryRequested,
+}) => {
+  const queryClient = useQueryClient();
   const questionSlices = slices.filter(
     (s) => s.slice_type === "quiz_questions"
   );
@@ -39,9 +48,10 @@ export const QuizPaginator: React.FC<{
 
   const { activeLesson } = useLesson();
   const quizId = activeLesson?.uid ?? "";
-  const { submission, answers, completeSubmission } = useQuiz(quizId, {
-    enabled: true,
-  });
+  const { submission, answers, completeSubmission, createNewSubmission } =
+    useQuiz(quizId, {
+      enabled: true,
+    });
 
   const [score, setScore] = useState(0);
   const [quizResults, setQuizResults] = useState<QuizResult[]>(
@@ -189,6 +199,24 @@ export const QuizPaginator: React.FC<{
       : allAnswered
         ? slices.find((s) => s.slice_type === "quiz_results")
         : questionSlices[totalQuestions - 1];
+
+  useEffect(() => {
+    if (typeof onQuizRetryRequested === "function") {
+      onQuizRetryRequested(async () => {
+        setScore(0);
+        setQuizIndex(0);
+        setQuizResults(Array(totalQuestions).fill("unanswered"));
+        hasInitialized.current = true;
+
+        const result = await createNewSubmission();
+        if (result?.submission?.id) {
+          await queryClient.invalidateQueries({
+            queryKey: ["quizAnswers", result.submission.id],
+          });
+        }
+      });
+    }
+  }, [onQuizRetryRequested, createNewSubmission, totalQuestions, queryClient]);
 
   return (
     <div className="w-full max-w-xl mx-auto">

@@ -1,0 +1,113 @@
+"use client";
+
+import { useLesson } from "@/providers/LessonProvider";
+import { FilledContentRelationshipField, asLink } from "@prismicio/client";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { PrismicNextLink } from "@prismicio/next";
+import React from "react";
+import { GlobalsDocumentData } from "../../../prismicio-types";
+import { FaRedo } from "react-icons/fa";
+import { useLang } from "@/utils/getLang";
+
+interface LessonButtonsProps {
+  global: GlobalsDocumentData;
+  onQuizRetry?: () => void;
+}
+
+export const QuizLessonButtons: React.FC<LessonButtonsProps> = ({
+  global,
+  onQuizRetry,
+}) => {
+  const {
+    activeLesson,
+    lessons,
+    nextLesson,
+    nextModule,
+    completeLesson,
+    incompleteLesson,
+  } = useLesson();
+
+  const router = useRouter();
+  const lang = useLang();
+
+  const activeLessonIndex = lessons?.findIndex(
+    (lesson) => lesson.uid === activeLesson?.uid
+  );
+
+  const isLastLesson = lessons && activeLessonIndex === lessons.length - 1;
+  const moduleUID = (
+    activeLesson?.data.module as FilledContentRelationshipField
+  )?.uid;
+  const backToModulesHref = `/modules?module=${moduleUID || ""}`;
+
+  const handleInterceptedClick = async (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    if (activeLesson && !activeLesson.completed) {
+      e.preventDefault();
+      completeLesson();
+      router.push(href);
+    }
+  };
+
+  return (
+    <div className="flex flex-wrap bg-black px-10 py-7 justify-center gap-4 print:hidden">
+      {isLastLesson ? (
+        <>
+          {nextModule && (
+            <Link
+              href={`/${lang}/modules?module=${nextModule.uid}`}
+              onClick={(e) => {
+                const href = `/${lang}/modules?module=${nextModule.uid}`;
+                handleInterceptedClick(e, href);
+              }}
+              className="btn btn-primary transition duration-500"
+            >
+              {global.next_module || "Next Module"}
+            </Link>
+          )}
+          <Link
+            href={backToModulesHref}
+            onClick={(e) => handleInterceptedClick(e, backToModulesHref)}
+            className="btn btn-secondary transition duration-500"
+          >
+            {global.back_to_modules || "Back to Modules"}
+          </Link>
+        </>
+      ) : (
+        <PrismicNextLink
+          document={nextLesson}
+          onClick={(e) => {
+            const href = asLink(nextLesson);
+            if (href) handleInterceptedClick(e, href);
+          }}
+          className="btn btn-primary transition duration-500"
+        >
+          {global.next_lesson || "Next Lesson"}
+        </PrismicNextLink>
+      )}
+
+      {/* Try Again if allowed */}
+      {activeLesson?.type === "lesson_quiz_page" &&
+        activeLesson?.data?.allow_multiple_attempts && (
+          <button
+            onClick={() => {
+              if (onQuizRetry) {
+                incompleteLesson();
+                onQuizRetry();
+              } else {
+                console.warn("Retry handler not provided");
+              }
+            }}
+            className="btn btn-secondary"
+          >
+            {"Try Again"}
+          </button>
+        )}
+    </div>
+  );
+};
+
+export default QuizLessonButtons;

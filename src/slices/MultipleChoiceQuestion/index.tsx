@@ -75,8 +75,13 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
         setSelectedMultiple(selectedIndexes);
       }
       setSubmitted(true);
+    } else {
+      // No answer exists — reset state to refresh
+      setSelected(null);
+      setSelectedMultiple([]);
+      setSubmitted(false);
     }
-  }, [existingAnswer, isSingleAnswer]);
+  }, [existingAnswer?.multiple_choice_response, isSingleAnswer]);
 
   const handleSelect = (index: number) => {
     if (submitted) return;
