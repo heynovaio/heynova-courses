@@ -1,7 +1,7 @@
 "use client";
 
 import { SliceZone } from "@prismicio/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { components } from "@/slices";
 import { LessonQuizPageDocumentDataSlicesSlice } from "../../../prismicio-types";
 import { useLesson } from "@/providers/LessonProvider";
@@ -48,6 +48,8 @@ export const QuizPaginator: React.FC<{
     Array(totalQuestions).fill("unanswered")
   );
 
+  const hasInitialized = useRef(false);
+
   // Calculate correct/incorrect/unanswered from Supabase answers
   useEffect(() => {
     if (!answers || answers.length === 0) return;
@@ -73,16 +75,19 @@ export const QuizPaginator: React.FC<{
     setQuizResults(results);
     setScore(results.filter((r) => r === "correct").length);
 
-    const firstUnanswered = results.findIndex((r) => r === "unanswered");
+    if (!hasInitialized.current) {
+      hasInitialized.current = true;
+      const firstUnanswered = results.findIndex((r) => r === "unanswered");
 
-    if (firstUnanswered !== -1) {
-      setQuizIndex(firstUnanswered);
-    } else {
-      const resultIndex = slices.findIndex(
-        (s) => s.slice_type === "quiz_results"
-      );
-      if (resultIndex !== -1) {
-        setQuizIndex(totalQuestions); // sets index past last question
+      if (firstUnanswered !== -1) {
+        setQuizIndex(firstUnanswered);
+      } else {
+        const resultIndex = slices.findIndex(
+          (s) => s.slice_type === "quiz_results"
+        );
+        if (resultIndex !== -1) {
+          setQuizIndex(totalQuestions); // go to results
+        }
       }
     }
   }, [answers]);
