@@ -78,8 +78,8 @@ export const useQuiz = (quizId: string, options?: { enabled?: boolean }) => {
     score,
     requiredPassingScore,
   }: {
-    score: number;
-    requiredPassingScore: number;
+    score: number | null;
+    requiredPassingScore: number | null;
   }) => {
     if (!submission?.id) return;
 
