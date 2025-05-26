@@ -52,6 +52,11 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
     quizRetryHandlerRef.current?.();
   }, []);
 
+  const requiredQuestionIds =
+    activeLesson?.data.slices
+      .filter((slice) => slice.slice_type === "open_ended_question")
+      .map((slice) => slice.id) ?? [];
+
   return (
     <div>
       <div>
@@ -106,7 +111,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
             )}
             {isFeedbackPage && (
               <div className="w-full max-w-xl mx-auto">
-                <FeedbackProvider>
+                <FeedbackProvider requiredQuestionIds={requiredQuestionIds}>
                   <SliceZone
                     slices={activeLesson?.data.slices}
                     components={components}
