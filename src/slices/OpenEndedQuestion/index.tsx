@@ -22,10 +22,6 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
   let isSubmitted = false;
   let error = false;
 
-  const lineCount = isSubmitted ? answer.split("\n").length : 1;
-  const rows = isSubmitted ? Math.max(10, lineCount) : 10;
-  console.log("rows", rows);
-
   let contextAvailable = true;
   try {
     const feedback = useFeedbackContext();
@@ -51,9 +47,7 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
         </div>
 
         <textarea
-          {...(isSubmitted && {
-            rows: Math.max(7, answer.split("\n").length),
-          })}
+          rows={Math.min(Math.max(answer.split("\n").length, 4), 8)}
           className={`w-full border rounded-md p-3 focus:outline-none
     focus:ring-2 ${error ? "ring-red border-red" : "ring-focus border-focus"}
     focus:border-focus
