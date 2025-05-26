@@ -53,7 +53,24 @@ export const QuizLessonButtons: React.FC<LessonButtonsProps> = ({
   };
 
   return (
-    <div className="flex flex-wrap bg-black px-10 py-7 justify-center gap-4 print:hidden">
+    <div className="flex flex-wrap bg-black px-10 py-7 justify-center gap-[2.5rem] print:hidden">
+      {/* Try Again if allowed */}
+      {activeLesson?.type === "lesson_quiz_page" &&
+        activeLesson?.data?.allow_multiple_attempts && (
+          <button
+            onClick={() => {
+              if (onQuizRetry) {
+                incompleteLesson();
+                onQuizRetry();
+              } else {
+                console.warn("Retry handler not provided");
+              }
+            }}
+            className="btn px-6 py-3 btn-outline-secondary border-complementary border-2 text-complementary hover:text-secondary hover:border-secondary"
+          >
+            {"Try Again"}
+          </button>
+        )}
       {isLastLesson ? (
         <>
           {nextModule && (
@@ -88,24 +105,6 @@ export const QuizLessonButtons: React.FC<LessonButtonsProps> = ({
           {global.next_lesson || "Next Lesson"}
         </PrismicNextLink>
       )}
-
-      {/* Try Again if allowed */}
-      {activeLesson?.type === "lesson_quiz_page" &&
-        activeLesson?.data?.allow_multiple_attempts && (
-          <button
-            onClick={() => {
-              if (onQuizRetry) {
-                incompleteLesson();
-                onQuizRetry();
-              } else {
-                console.warn("Retry handler not provided");
-              }
-            }}
-            className="btn btn-secondary"
-          >
-            {"Try Again"}
-          </button>
-        )}
     </div>
   );
 };
