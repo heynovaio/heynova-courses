@@ -7,7 +7,7 @@ import Link from "next/link";
 import { PrismicNextLink } from "@prismicio/next";
 import React from "react";
 import { GlobalsDocumentData } from "../../../prismicio-types";
-import { FaRedo } from "react-icons/fa";
+import { useQuiz } from "@/hooks/useQuiz";
 import { useLang } from "@/utils/getLang";
 
 interface LessonButtonsProps {
@@ -41,13 +41,31 @@ export const QuizLessonButtons: React.FC<LessonButtonsProps> = ({
   )?.uid;
   const backToModulesHref = `/modules?module=${moduleUID || ""}`;
 
+  const quizId = activeLesson?.uid;
+  const { submission } = useQuiz(quizId as string, {
+    enabled: !!quizId,
+  });
+
+  const isPassingGrade =
+    typeof submission?.score === "number" &&
+    typeof submission?.required_passing_score === "number" &&
+    submission.score >= submission.required_passing_score;
+
   const handleInterceptedClick = async (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string
   ) => {
     if (activeLesson && !activeLesson.completed) {
       e.preventDefault();
-      completeLesson();
+
+      if (
+        submission?.is_completed &&
+        activeLesson?.type === "lesson_quiz_page" &&
+        (!activeLesson.data.allow_multiple_attempts ||
+          (activeLesson.data.allow_multiple_attempts && isPassingGrade))
+      ) {
+        completeLesson();
+      }
       router.push(href);
     }
   };
@@ -55,7 +73,8 @@ export const QuizLessonButtons: React.FC<LessonButtonsProps> = ({
   return (
     <div className="flex flex-wrap bg-black px-10 py-7 justify-center gap-[2.5rem] print:hidden">
       {/* Try Again if allowed */}
-      {activeLesson?.type === "lesson_quiz_page" &&
+      {submission?.is_completed &&
+        activeLesson?.type === "lesson_quiz_page" &&
         activeLesson?.data?.allow_multiple_attempts && (
           <button
             onClick={() => {
