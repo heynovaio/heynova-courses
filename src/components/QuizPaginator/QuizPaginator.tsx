@@ -119,10 +119,12 @@ export const QuizPaginator: React.FC<{
         ? Math.round((score / totalQuestions) * 100)
         : score;
 
-      completeSubmission({
-        score: finalScore,
-        requiredPassingScore: requiredScore,
-      });
+      if (currentSlice?.slice_type === "quiz_results") {
+        completeSubmission({
+          score: finalScore,
+          requiredPassingScore: requiredScore,
+        });
+      }
     }
   }, [
     quizResults,
