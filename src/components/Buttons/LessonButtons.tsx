@@ -8,12 +8,17 @@ import React from "react";
 import { GlobalsDocumentData } from "../../../prismicio-types";
 import { FaRedo } from "react-icons/fa";
 import { useLang } from "@/utils/getLang";
+import { useQuiz } from "@/hooks/useQuiz";
 
 interface LessonButtonsProps {
   global: GlobalsDocumentData;
+  onRestartFeedback?: () => void;
 }
 
-export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
+export const LessonButtons: React.FC<LessonButtonsProps> = ({
+  global,
+  onRestartFeedback,
+}) => {
   const {
     activeLesson,
     lessons,
@@ -30,8 +35,14 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
   );
 
   const isLastLesson = lessons && activeLessonIndex === lessons.length - 1;
-  const moduleUID = (activeLesson?.data.module as FilledContentRelationshipField)?.uid;
+  const moduleUID = (
+    activeLesson?.data.module as FilledContentRelationshipField
+  )?.uid;
   const backToModulesHref = `/modules?module=${moduleUID || ""}`;
+
+  const { createNewSubmission } = useQuiz(activeLesson?.uid as string, {
+    enabled: !!activeLesson?.uid,
+  });
 
   const handleInterceptedClick = async (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -46,8 +57,6 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
 
   return (
     <div className="flex flex-wrap bg-black px-10 py-7 justify-between flex-row-reverse print:hidden">
-      
-
       {isLastLesson ? (
         <>
           {nextModule && (
@@ -87,6 +96,12 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({ global }) => {
         <button
           onClick={() => {
             incompleteLesson();
+            if (activeLesson.type === "lesson_feedback_page") {
+              createNewSubmission().then(() => {
+                onRestartFeedback?.();
+              });
+            }
+
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           className="px-16 mx-1 group"

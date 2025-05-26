@@ -35,6 +35,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
     ("correct" | "incorrect" | "unanswered")[]
   >([]);
   const [quizIndex, setQuizIndex] = useState(0);
+  const [feedbackSessionKey, setFeedbackSessionKey] = useState(0);
 
   const moduleTitle = isFilled.contentRelationship(activeLesson?.data.module)
     ? (activeLesson?.data.module as any).data?.title || ""
@@ -111,7 +112,10 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
             )}
             {isFeedbackPage && (
               <div className="w-full max-w-xl mx-auto">
-                <FeedbackProvider requiredQuestionIds={requiredQuestionIds}>
+                <FeedbackProvider
+                  key={feedbackSessionKey}
+                  requiredQuestionIds={requiredQuestionIds}
+                >
                   <SliceZone
                     slices={activeLesson?.data.slices}
                     components={components}
@@ -140,7 +144,10 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
       {isQuizPage ? (
         <QuizLessonButtons global={global} onQuizRetry={onQuizRetry} />
       ) : (
-        <LessonButtons global={global} />
+        <LessonButtons
+          global={global}
+          onRestartFeedback={() => setFeedbackSessionKey((prev) => prev + 1)}
+        />
       )}{" "}
     </div>
   );
