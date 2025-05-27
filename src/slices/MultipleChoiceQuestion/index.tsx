@@ -157,22 +157,31 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
             return (
               <li
                 key={`${index}-${answer.answer}`}
-                className={`h-12 w-full rounded-md px-4 flex items-center gap-3 cursor-pointer shadow-primary-shadow
-                  ${
-                    submitted
-                      ? isCorrect &&
-                        (isSelected || (isSingleAnswer && selected !== index))
-                        ? "border-[3px] border-green bg-green-light"
-                        : isIncorrect
-                          ? "border-[3px] border-red bg-red-light"
-                          : !isSingleAnswer && isCorrect && !isSelected
-                            ? "border-[3px] border-red bg-red-light"
-                            : "border border-blue"
-                      : isSelected
-                        ? "border-[2px] border-blue bg-blue-light"
-                        : "border border-blue"
-                  }`}
+                tabIndex={0}
+                role="button"
+                aria-pressed={isSelected}
                 onClick={() => handleSelect(index)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleSelect(index);
+                  }
+                }}
+                className={`h-12 w-full rounded-md px-4 flex items-center gap-3 cursor-pointer shadow-primary-shadow focus:outline focus:outline-2 focus:outline-blue
+                ${
+                  submitted
+                    ? isCorrect &&
+                      (isSelected || (isSingleAnswer && selected !== index))
+                      ? "border-[3px] border-green bg-green-light"
+                      : isIncorrect
+                        ? "border-[3px] border-red bg-red-light"
+                        : !isSingleAnswer && isCorrect && !isSelected
+                          ? "border-[3px] border-red bg-red-light"
+                          : "border border-blue"
+                    : isSelected
+                      ? "border-[2px] border-blue bg-blue-light"
+                      : "border border-blue"
+                }`}
               >
                 <input
                   type={isSingleAnswer ? "radio" : "checkbox"}
@@ -180,6 +189,7 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
                   checked={isSelected}
                   onChange={() => handleSelect(index)}
                   disabled={submitted}
+                  tabIndex={-1}
                   className="sr-only"
                 />
 
