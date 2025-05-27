@@ -25,7 +25,9 @@ const QuizResults: FC<QuizResultsProps> = ({ slice, context }) => {
   const requiredScore = context?.requiredScore;
   const scoreTypeAsPercentage = context?.scoreTypeAsPercentage;
 
-  const scoreColorClass = passed ? "text-green" : "text-red";
+  const scoreColorClass = passed
+    ? "text-correct-quiz-answer"
+    : "text-incorrect-quiz-answer";
 
   const imageToShow = passed
     ? slice.primary.image
@@ -65,7 +67,7 @@ const QuizResults: FC<QuizResultsProps> = ({ slice, context }) => {
                 <div className="hidden md:block w-px bg-gray-300 self-stretch" />
                 <div className="text-center">
                   <p className="text-lg font-medium mb-1">Score Needed:</p>
-                  <p className="text-4xl font-extrabold text-green">
+                  <p className="text-4xl font-extrabold text-correct-quiz-answer">
                     {scoreTypeAsPercentage
                       ? `${requiredScore}%`
                       : `${requiredScore} / ${total}`}

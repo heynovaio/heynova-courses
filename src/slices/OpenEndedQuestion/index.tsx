@@ -49,7 +49,7 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
         <textarea
           rows={Math.min(Math.max(answer.split("\n").length, 4), 8)}
           className={`w-full border rounded-md p-3 focus:outline-none
-    focus:ring-2 ${error ? "ring-red border-red" : "ring-focus border-focus"}
+    focus:ring-2 ${error ? "ring-incorrect-quiz-answer border-incorrect-quiz-answer" : "ring-focus border-focus"}
     focus:border-focus
     disabled:bg-gray-100 disabled:text-gray-700 transition-colors duration-150`}
           placeholder="Type your answer here..."
@@ -59,7 +59,7 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
         />
 
         {error && (
-          <p className="text-red font-semibold mt-2 text-base">
+          <p className="text-incorrect-quiz-answer font-semibold mt-2 text-base">
             {" "}
             Please answer this question before continuing.{" "}
           </p>
