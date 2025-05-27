@@ -69,7 +69,7 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
           <div className="mt-4 text-center">
             <button
               onClick={context.goToNext}
-              className="bg-blue text-white font-semibold px-6 py-2 rounded hover:bg-blue"
+              className="bg-primary text-white font-semibold px-6 py-2 rounded hover:bg-secondary"
             >
               Next
             </button>
