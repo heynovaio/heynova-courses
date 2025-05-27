@@ -8,10 +8,8 @@ import React, {
 } from "react";
 import throttle from "@/utils/throttle";
 import { useLesson } from "@/providers/LessonProvider";
-import Link from "next/link";
 import { FaCheck, FaChevronUp, FaChevronDown } from "react-icons/fa";
 import { useActiveAnchor } from "@/hooks/useActiveAnchor";
-import { FilledContentRelationshipField } from "@prismicio/client";
 import { Loading } from "../Loading/Loading";
 import { useWindowSize } from "@/hooks/useWindowsSize";
 import { PrismicNextLink } from "@prismicio/next";
@@ -97,16 +95,7 @@ export const LessonList = ({ context }: LessonListProps) => {
 
   const handleListKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLUListElement>) => {
-      if (e.key === "Enter") {
-        setIsListFocused(true);
-        const firstLink = listRef.current?.querySelector("a");
-        if (firstLink) {
-          (firstLink as HTMLElement).focus();
-        }
-      } else if (e.key === "Escape") {
-        setIsListFocused(false);
-        listRef.current?.focus();
-      } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
         const currentFocus = document.activeElement as HTMLElement;
         const links = Array.from(listRef.current?.querySelectorAll("a") || []);
@@ -158,13 +147,6 @@ export const LessonList = ({ context }: LessonListProps) => {
       window.removeEventListener("orientationchange", handleViewportChange);
     };
   }, [isMobile, updateContainerHeight, updateScrollButtons]);
-
-  useEffect(() => {
-    const links = listRef.current?.querySelectorAll("a");
-    links?.forEach((link) => {
-      link.tabIndex = isListFocused ? 0 : -1;
-    });
-  }, [isListFocused]);
 
   useEffect(() => {
     updateScrollButtons();
@@ -231,7 +213,6 @@ export const LessonList = ({ context }: LessonListProps) => {
 
         <ul
           ref={listRef}
-          tabIndex={0}
           onKeyDown={handleListKeyDown}
           className="flex flex-col list-none m-0 px-0"
         >
@@ -261,7 +242,6 @@ export const LessonList = ({ context }: LessonListProps) => {
                             : "bg-white hover:bg-focus"
                         }
                       `}
-                    tabIndex={-1}
                     onKeyDown={handleLinkKeyDown}
                   >
                     <div className="flex gap-4 items-center">
@@ -345,7 +325,6 @@ export const LessonList = ({ context }: LessonListProps) => {
                                       : ""
                                   }
                                 `}
-                              tabIndex={-1}
                               onKeyDown={handleLinkKeyDown}
                             >
                               {anchor.label}
