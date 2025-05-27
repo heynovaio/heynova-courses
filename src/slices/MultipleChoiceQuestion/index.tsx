@@ -195,10 +195,12 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
                         ? "border-2 border-green bg-green"
                         : isIncorrect
                           ? "border-2 border-red bg-red"
-                          : "border border-blue"
+                          : isMissed
+                            ? "border-2 border-red bg-red"
+                            : "border-2 border-blue bg-white"
                       : isSelected
                         ? "border-2 border-blue bg-blue"
-                        : "border border-blue"
+                        : "border-2 border-blue bg-white"
                   }
                 `}
                 >
