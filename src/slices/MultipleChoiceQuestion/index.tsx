@@ -167,7 +167,7 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
                     handleSelect(index);
                   }
                 }}
-                className={`h-12 w-full rounded-md px-4 flex items-center gap-3 cursor-pointer shadow-primary-shadow focus:outline focus:outline-2 focus:outline-blue
+                className={`w-full rounded-md px-4 py-3 flex items-start gap-4 cursor-pointer shadow-primary-shadow focus:focus focus:outline-1 
                 ${
                   submitted
                     ? isCorrect &&
@@ -183,34 +183,24 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
                       : "border border-blue"
                 }`}
               >
-                <input
-                  type={isSingleAnswer ? "radio" : "checkbox"}
-                  name={`question-${slice.id}`}
-                  checked={isSelected}
-                  onChange={() => handleSelect(index)}
-                  disabled={submitted}
-                  tabIndex={-1}
-                  className="sr-only"
-                />
-
+                {/* Icon wrapper: square, doesn’t stretch, centers vertically */}
                 <span
                   className={`
-                    w-4 h-4 border-2 flex items-center justify-center
-                    ${isSingleAnswer ? "rounded-full" : "rounded-none"}
-                    ${
-                      submitted
-                        ? isCorrect && (isSelected || isMissedInSingle)
-                          ? "border-green bg-green"
-                          : isIncorrect
-                            ? "border-red bg-red"
-                            : isMissed
-                              ? "border-red bg-red"
-                              : "border-blue"
-                        : isSelected
-                          ? "border-blue bg-blue"
-                          : "border-blue"
-                    }
-                  `}
+                  w-5 h-5 flex-shrink-0 flex items-center justify-center self-center
+                  ${isSingleAnswer ? "rounded-full" : "rounded"}
+                  ${
+                    submitted
+                      ? isCorrect &&
+                        (isSelected || (isSingleAnswer && selected !== index))
+                        ? "border-2 border-green bg-green"
+                        : isIncorrect
+                          ? "border-2 border-red bg-red"
+                          : "border border-blue"
+                      : isSelected
+                        ? "border-2 border-blue bg-blue"
+                        : "border border-blue"
+                  }
+                `}
                 >
                   {(isSelected || (submitted && (isCorrect || isIncorrect))) &&
                     (submitted ? (
@@ -226,7 +216,10 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
                     ))}
                 </span>
 
-                <span>{answer.answer}</span>
+                {/* Multiline answer */}
+                <span className="text-left whitespace-pre-line">
+                  {answer.answer}
+                </span>
               </li>
             );
           })}
