@@ -89,7 +89,7 @@ export const QuizTitleBox: React.FC<QuizTitleBoxProps> = ({
                       {
                         "bg-correct-quiz-answer": result === "correct",
                         "bg-incorrect-quiz-answer": result === "incorrect",
-                        "bg-focus":
+                        "bg-secondary":
                           result === "unanswered" && i === currentIndex,
                         "bg-gray-300":
                           result === "unanswered" && i !== currentIndex,
