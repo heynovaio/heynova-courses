@@ -551,6 +551,28 @@ interface GlobalsDocumentData {
    * - **Documentation**: https://prismic.io/docs/field#color
    */
   complementary_color: prismic.ColorField;
+
+  /**
+   * Correct Quiz Answer Color field in *Globals*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.correct_quiz_answer_color
+   * - **Tab**: Brand Settings
+   * - **Documentation**: https://prismic.io/docs/field#color
+   */
+  correct_quiz_answer_color: prismic.ColorField;
+
+  /**
+   * Incorrect Quiz Answer Color field in *Globals*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.incorrect_quiz_answer_color
+   * - **Tab**: Brand Settings
+   * - **Documentation**: https://prismic.io/docs/field#color
+   */
+  incorrect_quiz_answer_color: prismic.ColorField;
 }
 
 /**
