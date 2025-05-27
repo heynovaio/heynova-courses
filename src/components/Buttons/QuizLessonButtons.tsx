@@ -70,6 +70,12 @@ export const QuizLessonButtons: React.FC<LessonButtonsProps> = ({
     }
   };
 
+  if (!submission?.is_completed) {
+    return (
+      <div className="flex flex-wrap bg-black px-10 py-7 justify-center gap-[2.5rem] print:hidden h-32" />
+    );
+  }
+
   return (
     <div className="flex flex-wrap bg-black px-10 py-7 justify-center gap-[2.5rem] print:hidden">
       {/* Try Again if allowed */}
