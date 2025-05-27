@@ -56,7 +56,7 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({
   };
 
   return (
-    <div className="flex flex-wrap bg-black px-10 py-7 justify-between flex-row-reverse print:hidden">
+    <div className="flex flex-wrap bg-black px-10 py-7 gap-[2rem] justify-between flex-row-reverse print:hidden">
       {isLastLesson ? (
         <>
           {nextModule && (
