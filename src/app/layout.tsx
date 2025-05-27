@@ -64,7 +64,7 @@ export default async function RootLayout({
       settings.data.correct_quiz_answer_color ||
         DEFAULT_THEME["--color-quiz-correct-answer"]
     )
-      .lighten(0.4)
+      .lighten(0.6)
       .toHex(),
     "--color-quiz-incorrect-answer":
       settings.data.incorrect_quiz_answer_color ||
