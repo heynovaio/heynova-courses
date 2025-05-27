@@ -2848,7 +2848,7 @@ export type QuizQuestionsSlice = prismic.SharedSlice<
  */
 export interface QuizResultsSliceDefaultPrimary {
   /**
-   * Image field in *QuizResults → Default → Primary*
+   * Success Image field in *QuizResults → Default → Primary*
    *
    * - **Field Type**: Image
    * - **Placeholder**: *None*
@@ -2856,6 +2856,16 @@ export interface QuizResultsSliceDefaultPrimary {
    * - **Documentation**: https://prismic.io/docs/field#image
    */
   image: prismic.ImageField<never>;
+
+  /**
+   * Try Again Image field in *QuizResults → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quiz_results.default.primary.try_again_image
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  try_again_image: prismic.ImageField<never>;
 
   /**
    * Success message field in *QuizResults → Default → Primary*

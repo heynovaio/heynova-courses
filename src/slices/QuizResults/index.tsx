@@ -27,13 +27,17 @@ const QuizResults: FC<QuizResultsProps> = ({ slice, context }) => {
 
   const scoreColorClass = passed ? "text-green" : "text-red";
 
+  const imageToShow = passed
+    ? slice.primary.image
+    : slice.primary.try_again_image;
+
   return (
     <Section data-slice-type={slice.slice_type}>
       <Container>
-        <div className="min-h-[70vh] flex flex-col items-center justify-center text-center space-y-4">
-          {slice.primary.image?.url && (
+        <div className="min-h-[70vh] flex flex-col items-center justify-center text-center space-y-10">
+          {imageToShow?.url && (
             <ResponsiveImage
-              image={slice.primary.image}
+              image={imageToShow}
               containerClassName="max-h-[700px] w-full md:w-1/2 flex justify-center object-fill rounded-[10px] overflow-hidden drop-shadow-primary-shadow"
             />
           )}

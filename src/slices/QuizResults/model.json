@@ -15,7 +15,15 @@
         "image": {
           "type": "Image",
           "config": {
-            "label": "Image",
+            "label": "Success Image",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "try_again_image": {
+          "type": "Image",
+          "config": {
+            "label": "Try Again Image",
             "constraint": {},
             "thumbnails": []
           }
