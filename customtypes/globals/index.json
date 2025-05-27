@@ -366,6 +366,20 @@
           "label": "Complementary Color",
           "placeholder": ""
         }
+      },
+      "correct_quiz_answer_color": {
+        "type": "Color",
+        "config": {
+          "label": "Correct Quiz Answer Color",
+          "placeholder": ""
+        }
+      },
+      "incorrect_quiz_answer_color": {
+        "type": "Color",
+        "config": {
+          "label": "Incorrect Quiz Answer Color",
+          "placeholder": ""
+        }
       }
     }
   }
