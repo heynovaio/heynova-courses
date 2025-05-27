@@ -199,15 +199,15 @@ export const LessonList = ({ context }: LessonListProps) => {
   }, [updateContainerHeight, updateScrollButtons]);
 
   return (
-    <div className={`sticky top-10 ${isMobile ? "!relative !top-0" : ""}`}>
+    <div className="sticky top-10 md:relative md:top-0">
       <div
         ref={scrollContainerRef}
-        className={`
+        className="
           relative flex flex-col items-stretch
           rounded-2xl bg-white shadow-primary-shadow
           overflow-y-auto scrollbar-hide
-          ${isMobile ? "max-h-[calc(100vh-100px)]" : ""}
-        `}
+          max-h-[calc(100vh-100px)] md:max-h-[600px]
+        "
         style={{ maxHeight: containerHeight }}
       >
         <div className="sticky top-0 px-5 py-2 bg-complementary rounded-t-2xl shadow-sm font-bold z-[5]">
