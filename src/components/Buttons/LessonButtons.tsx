@@ -40,8 +40,12 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({
   )?.uid;
   const backToModulesHref = `/modules?module=${moduleUID || ""}`;
 
+  const isQuizPage =
+    activeLesson?.type === "lesson_quiz_page" ||
+    activeLesson?.type === "lesson_feedback_page";
+
   const { createNewSubmission } = useQuiz(activeLesson?.uid as string, {
-    enabled: !!activeLesson?.uid,
+    enabled: isQuizPage,
   });
 
   const handleInterceptedClick = async (
