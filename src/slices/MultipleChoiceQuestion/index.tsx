@@ -172,11 +172,11 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
                   submitted
                     ? isCorrect &&
                       (isSelected || (isSingleAnswer && selected !== index))
-                      ? "border-[3px] border-green bg-green-light"
+                      ? "border-[3px] border-correct-quiz-answer bg-correct-quiz-answer-light"
                       : isIncorrect
-                        ? "border-[3px] border-red bg-red-light"
+                        ? "border-[3px] border-incorrect-quiz-answer bg-incorrect-quiz-answer-light"
                         : !isSingleAnswer && isCorrect && !isSelected
-                          ? "border-[3px] border-red bg-red-light"
+                          ? "border-[3px] border-incorrect-quiz-answer bg-incorrect-quiz-answer-light"
                           : "border border-blue"
                     : isSelected
                       ? "border-[2px] border-blue bg-blue-light"
@@ -192,11 +192,11 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
                     submitted
                       ? isCorrect &&
                         (isSelected || (isSingleAnswer && selected !== index))
-                        ? "border-2 border-green bg-green"
+                        ? "border-2 border-correct-quiz-answer bg-correct-quiz-answer"
                         : isIncorrect
-                          ? "border-2 border-red bg-red"
+                          ? "border-2 border-incorrect-quiz-answer bg-incorrect-quiz-answer"
                           : isMissed
-                            ? "border-2 border-red bg-red"
+                            ? "border-2 border-incorrect-quiz-answer bg-incorrect-quiz-answer"
                             : "border-2 border-blue bg-white"
                       : isSelected
                         ? "border-2 border-blue bg-blue"

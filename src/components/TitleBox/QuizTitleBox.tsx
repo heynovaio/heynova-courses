@@ -71,8 +71,8 @@ export const QuizTitleBox: React.FC<QuizTitleBoxProps> = ({
                       className={clsx(
                         "w-5 h-5 rounded-full flex items-center justify-center transition-colors",
                         {
-                          "bg-green": result === "correct",
-                          "bg-red": result === "incorrect",
+                          "bg-correct-quiz-answer": result === "correct",
+                          "bg-incorrect-quiz-answer": result === "incorrect",
                         }
                       )}
                     >
@@ -87,8 +87,8 @@ export const QuizTitleBox: React.FC<QuizTitleBoxProps> = ({
                     className={clsx(
                       "h-2 w-full rounded-full transition-colors",
                       {
-                        "bg-green": result === "correct",
-                        "bg-red": result === "incorrect",
+                        "bg-correct-quiz-answer": result === "correct",
+                        "bg-incorrect-quiz-answer": result === "incorrect",
                         "bg-focus":
                           result === "unanswered" && i === currentIndex,
                         "bg-gray-300":
