@@ -13,8 +13,8 @@ const DEFAULT_THEME = {
   "--color-complementary": "#DCF6FD",
   "--color-secondary-light": "#E9E3EE",
   "--color-focus": "#0091BF",
-  "--color-quiz-correct-answer": "#BB4A4C",
-  "--color-quiz-incorrect-answer": "#219653",
+  "--color-quiz-incorrect-answer": "#BB4A4C",
+  "--color-quiz-correct-answer": "#219653",
 };
 
 export default async function RootLayout({
@@ -55,7 +55,7 @@ export default async function RootLayout({
     "--color-focus-light": colord(
       settings.data.focus_color || DEFAULT_THEME["--color-focus"]
     )
-      .lighten(0.6)
+      .lighten(0.4)
       .toHex(),
     "--color-quiz-correct-answer":
       settings.data.correct_quiz_answer_color ||
@@ -64,16 +64,16 @@ export default async function RootLayout({
       settings.data.correct_quiz_answer_color ||
         DEFAULT_THEME["--color-quiz-correct-answer"]
     )
-      .lighten(0.6)
+      .lighten(0.4)
       .toHex(),
     "--color-quiz-incorrect-answer":
       settings.data.incorrect_quiz_answer_color ||
       DEFAULT_THEME["--color-quiz-incorrect-answer"],
     "--color-quiz-incorrect-answer-light": colord(
       settings.data.incorrect_quiz_answer_color ||
-        DEFAULT_THEME["--color-quiz-incorrect-answer"]
+        DEFAULT_THEME["--color-quiz-correct-answer"]
     )
-      .lighten(0.6)
+      .lighten(0.4)
       .toHex(),
   };
 
