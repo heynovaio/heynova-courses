@@ -60,6 +60,17 @@ export const QuizPaginator: React.FC<{
 
   const hasInitialized = useRef(false);
 
+  useEffect(() => {
+    if (
+      submission?.is_completed &&
+      !quizResults.includes("unanswered") &&
+      quizIndex !== totalQuestions &&
+      !hasInitialized
+    ) {
+      setQuizIndex(totalQuestions); // force results screen
+    }
+  }, [submission?.is_completed, quizResults, totalQuestions, quizIndex]);
+
   // Calculate correct/incorrect/unanswered from Supabase answers
   useEffect(() => {
     if (!answers || answers.length === 0) {
