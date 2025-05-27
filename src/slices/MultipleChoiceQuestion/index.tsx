@@ -256,7 +256,7 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
           <div className="mt-4 text-center">
             <button
               onClick={context.goToNext}
-              className="bg-blue text-white font-semibold px-6 py-2 rounded hover:bg-blue"
+              className="bg-primary text-white font-semibold px-6 py-2 rounded hover:bg-secondary"
             >
               Next
             </button>
@@ -271,9 +271,9 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
                 (isSingleAnswer && selected === null) ||
                 (!isSingleAnswer && selectedMultiple.length === 0)
               }
-              className="bg-blue text-white font-semibold px-6 py-2 rounded
-                hover:enabled:bg-secondary-dark
-                disabled:bg-blue
+              className="bg-primary text-white font-semibold px-6 py-2 rounded
+                hover:enabled:bg-secondary
+                disabled:bg-primary
                 disabled:opacity-50"
             >
               Submit
