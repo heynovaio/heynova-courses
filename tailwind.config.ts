@@ -53,12 +53,13 @@ module.exports = {
         complementary: "var(--color-complementary)",
         focus: "var(--color-focus)",
         "focus-light": "var(--color-focus-light)",
+        "correct-quiz-answer": "var(--color-quiz-correct-answer)",
+        "correct-quiz-answer-light": "var(--color-quiz-correct-answer-light)",
+        "incorrect-quiz-answer": "var(--color-quiz-incorrect-answer)",
+        "incorrect-quiz-answer-light":
+          "var(--color-quiz-incorrect-answer-light)",
 
         // leave these alone — system/utility colours
-        red: "#BB4A4C",
-        "red-light": "#f1dbdb",
-        green: "#219653",
-        "green-light": "#d2eadc",
         blue: "#0E6BA8",
         "blue-light": "#F3F9FF",
         black: "#0D1120",
