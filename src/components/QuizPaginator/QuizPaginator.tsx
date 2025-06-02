@@ -7,6 +7,7 @@ import { LessonQuizPageDocumentDataSlicesSlice } from "../../../prismicio-types"
 import { useLesson } from "@/providers/LessonProvider";
 import { useQuiz } from "@/hooks/useQuiz";
 import { useQueryClient } from "@tanstack/react-query";
+import { GlobalsDocumentData } from "../../../prismicio-types";
 
 interface QuizPaginatorContext {
   goToNext: () => void;
@@ -19,6 +20,7 @@ interface QuizPaginatorContext {
   scoreTypeAsPercentage: boolean;
   currentIndex: number;
   quizId: string;
+  global: GlobalsDocumentData;
 }
 
 type QuizResult = "correct" | "incorrect" | "unanswered";
@@ -33,12 +35,14 @@ export const QuizPaginator: React.FC<{
   quizIndex: number;
   setQuizIndex: (i: number) => void;
   onQuizRetryRequested?: (callback: () => void) => void;
+  global: GlobalsDocumentData;
 }> = ({
   slices,
   onQuizUpdate,
   quizIndex,
   setQuizIndex,
   onQuizRetryRequested,
+  global,
 }) => {
   const queryClient = useQueryClient();
   const questionSlices = slices.filter(
@@ -184,6 +188,7 @@ export const QuizPaginator: React.FC<{
     scoreTypeAsPercentage,
     currentIndex: quizIndex,
     quizId,
+    global,
   };
 
   useEffect(() => {

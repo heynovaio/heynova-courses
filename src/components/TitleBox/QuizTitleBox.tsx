@@ -2,8 +2,10 @@
 
 import React from "react";
 import clsx from "clsx";
+import { GlobalsDocumentData } from "../../../prismicio-types";
 
 interface QuizTitleBoxProps {
+  global: GlobalsDocumentData;
   title: string;
   requiredScore: number;
   scoreTypeAsPercentage: boolean;
@@ -41,6 +43,7 @@ const XIcon = (
 );
 
 export const QuizTitleBox: React.FC<QuizTitleBoxProps> = ({
+  global,
   title,
   requiredScore,
   scoreTypeAsPercentage,
@@ -104,14 +107,15 @@ export const QuizTitleBox: React.FC<QuizTitleBoxProps> = ({
             <div className="flex flex-col md:flex-row items-start justify-between gap-6 md:gap-12 mt-5 w-full">
               <div className="text-left w-full">
                 <p className="text-lg font-bold mb-1">
-                  Your Score: {`${currentCorrect} / ${quizResults.length}`}
+                  {global?.your_quiz_score || "Your Score"}:{" "}
+                  {`${currentCorrect} / ${quizResults.length}`}
                 </p>
               </div>
 
               {requiredScore > 0 && (
                 <div className="text-right w-full">
                   <p className="text-lg font-bold mb-1">
-                    Score Needed:{" "}
+                    {global?.quiz_score_needed || "Score Needed"}:{" "}
                     {scoreTypeAsPercentage
                       ? `${requiredScore}%`
                       : `${requiredScore} / ${quizResults.length}`}

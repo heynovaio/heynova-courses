@@ -4,6 +4,7 @@ import { FC } from "react";
 import { SliceComponentProps } from "@prismicio/react";
 import { Content } from "@prismicio/client";
 import { Container, Section, ResponsiveImage } from "@/components";
+import { GlobalsDocumentData } from "../../../prismicio-types";
 
 interface QuizResultsContext {
   score: number;
@@ -11,6 +12,7 @@ interface QuizResultsContext {
   passed: boolean;
   requiredScore: number;
   scoreTypeAsPercentage: boolean;
+  global: GlobalsDocumentData;
 }
 
 export type QuizResultsProps = SliceComponentProps<
@@ -24,6 +26,7 @@ const QuizResults: FC<QuizResultsProps> = ({ slice, context }) => {
   const passed = context?.passed ?? false;
   const requiredScore = context?.requiredScore;
   const scoreTypeAsPercentage = context?.scoreTypeAsPercentage;
+  const globalLabels = context?.global;
 
   const scoreColorClass = passed
     ? "text-correct-quiz-answer"
@@ -54,7 +57,9 @@ const QuizResults: FC<QuizResultsProps> = ({ slice, context }) => {
           {/* Score */}
           <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
             <div className="text-center">
-              <p className="text-lg font-medium mb-1">Your Score:</p>
+              <p className="text-lg font-medium mb-1">
+                {globalLabels.your_quiz_score || "Your Score"}:
+              </p>
               <p className={`text-4xl font-extrabold ${scoreColorClass}`}>
                 {scoreTypeAsPercentage
                   ? `${Math.round((score / total) * 100)}%`
@@ -66,7 +71,9 @@ const QuizResults: FC<QuizResultsProps> = ({ slice, context }) => {
               <>
                 <div className="hidden md:block w-px bg-gray-300 self-stretch" />
                 <div className="text-center">
-                  <p className="text-lg font-medium mb-1">Score Needed:</p>
+                  <p className="text-lg font-medium mb-1">
+                    {globalLabels.quiz_score_needed || "Score Needed"}:
+                  </p>
                   <p className="text-4xl font-extrabold text-correct-quiz-answer">
                     {scoreTypeAsPercentage
                       ? `${requiredScore}%`
