@@ -372,6 +372,13 @@
           "placeholder": ""
         }
       },
+      "answer_submitted": {
+        "type": "Text",
+        "config": {
+          "label": "Answer Submitted",
+          "placeholder": ""
+        }
+      },
       "quiz_answer_required_warning": {
         "type": "Text",
         "config": {

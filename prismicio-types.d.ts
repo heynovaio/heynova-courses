@@ -566,6 +566,17 @@ interface GlobalsDocumentData {
   incorrect_quiz_answer_feedback: prismic.KeyTextField;
 
   /**
+   * Answer Submitted field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.answer_submitted
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  answer_submitted: prismic.KeyTextField;
+
+  /**
    * Quiz Answer Required Warning field in *Globals*
    *
    * - **Field Type**: Text
