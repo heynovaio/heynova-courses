@@ -23,12 +23,14 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
   let error = false;
 
   let contextAvailable = true;
+  let globalLabels;
   try {
     const feedback = useFeedbackContext();
     answer = feedback.answers[slice.id] || "";
     setAnswer = feedback.setAnswer;
     isSubmitted = feedback.submitted;
     error = feedback.errors[slice.id] || false;
+    globalLabels = feedback.global;
   } catch (err) {
     contextAvailable = false;
   }
@@ -49,9 +51,9 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
         <textarea
           rows={Math.min(Math.max(answer.split("\n").length, 4), 8)}
           className={`w-full border rounded-md p-3 focus:outline-none
-    focus:ring-2 ${error ? "ring-incorrect-quiz-answer border-incorrect-quiz-answer" : "ring-focus border-focus"}
-    focus:border-focus
-    disabled:bg-gray-100 disabled:text-gray-700 transition-colors duration-150`}
+            focus:ring-2 ${error ? "ring-incorrect-quiz-answer border-incorrect-quiz-answer" : "ring-focus border-focus"}
+            focus:border-focus
+            disabled:bg-gray-100 disabled:text-gray-700 transition-colors duration-150`}
           placeholder="Type your answer here..."
           value={answer}
           onChange={handleChange}
@@ -60,8 +62,8 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
 
         {error && (
           <p className="text-incorrect-quiz-answer font-semibold mt-2 text-base">
-            {" "}
-            Please answer this question before continuing.{" "}
+            {globalLabels?.quiz_answer_required_warning ||
+              "Please answer this question before continuing."}
           </p>
         )}
 
@@ -71,7 +73,7 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
               onClick={context.goToNext}
               className="bg-primary text-white font-semibold px-6 py-2 rounded hover:bg-secondary"
             >
-              Next
+              {globalLabels?.next_question || "Next"}
             </button>
           </div>
         )}

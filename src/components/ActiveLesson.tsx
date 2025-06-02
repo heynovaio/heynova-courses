@@ -70,6 +70,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
         )}
         {isQuizPage && (
           <QuizTitleBox
+            global={global}
             title={
               activeLesson.data.meta_title ||
               activeLesson.data.title ||
@@ -113,6 +114,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
             {isFeedbackPage && (
               <div className="w-full max-w-xl mx-auto">
                 <FeedbackProvider
+                  global={global}
                   key={feedbackSessionKey}
                   requiredQuestionIds={requiredQuestionIds}
                 >
@@ -136,6 +138,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
                 onQuizRetryRequested={(handler) => {
                   quizRetryHandlerRef.current = handler;
                 }}
+                global={global}
               />
             )}
           </div>

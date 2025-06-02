@@ -6,12 +6,14 @@ import { FC, useEffect, useState } from "react";
 import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
 import { useQuiz } from "@/hooks/useQuiz";
+import { GlobalsDocumentData } from "../../../prismicio-types";
 
 interface QuizQuestionContext {
   goToNext?: () => void;
   handleScore?: (isCorrect: boolean, questionIndex: number) => void;
   currentIndex?: number;
   quizId?: string;
+  global: GlobalsDocumentData;
 }
 
 export type QuizQuestionsProps = SliceComponentProps<
@@ -50,6 +52,8 @@ const XIcon = (
 const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
   const quizId = context?.quizId ?? "";
   const questionId = slice.id;
+  const globalLabels = context?.global;
+
   const isSingleAnswer = slice.primary.select_single_answer;
 
   const { submitAnswer, answers } = useQuiz(quizId);
@@ -138,8 +142,8 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
 
         <p className="mb-4">
           {isSingleAnswer
-            ? "Choose only ONE best answer."
-            : "Choose all that apply."}
+            ? globalLabels.choose_one_answer || "Choose only ONE best answer."
+            : globalLabels.choose_multiple_answers || "Choose all that apply."}
         </p>
 
         <ul className="space-y-5 w-full pl-0">
@@ -151,8 +155,6 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
             const isIncorrect = submitted && isSelected && !isCorrect;
             const isMissed =
               !isSingleAnswer && submitted && isCorrect && !isSelected;
-            const isMissedInSingle =
-              isSingleAnswer && submitted && isCorrect && selected !== index;
 
             return (
               <li
@@ -231,23 +233,23 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
           <div className="mb-4">
             {allCorrect ? (
               <p className="text-700 font-medium">
-                Great job! You selected all the correct answers.
+                {globalLabels?.correct_quiz_answer_feedback ||
+                  "Great job! You selected all the correct answers."}
               </p>
             ) : (
-              <p className="text-700 font-medium">
-                This answer is incorrect
-                {!isSingleAnswer && " or you missed an answer"}. The correct
-                answer
-                {correctAnswers.length > 1 ? "s are" : " is"}{" "}
-                {correctAnswers.map((a, i) => (
-                  <span key={a.i}>
-                    <span className="font-bold">"{a.text}"</span>
-                    {i < correctAnswers.length - 2 ? ", " : ""}
-                    {i === correctAnswers.length - 2 ? " and " : ""}
-                  </span>
-                ))}
-                .
-              </p>
+              <div className="text-700 font-medium">
+                <p className="mb-2">
+                  {globalLabels?.incorrect_quiz_answer_feedback ||
+                    "Your answer is incorrect. The correct answers are:"}
+                </p>
+                <ul className="list-disc list-inside">
+                  {correctAnswers.map((a, i) => (
+                    <li key={i}>
+                      <span className="font-bold">{a.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
         )}
@@ -258,7 +260,7 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
               onClick={context.goToNext}
               className="bg-primary text-white font-semibold px-6 py-2 rounded hover:bg-secondary"
             >
-              Next
+              {globalLabels.next_question || "Next"}
             </button>
           </div>
         )}
@@ -276,7 +278,7 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
                 disabled:bg-primary
                 disabled:opacity-50"
             >
-              Submit
+              {globalLabels.next_question || "Submit"}
             </button>
           </div>
         )}

@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useLesson } from "@/providers/LessonProvider";
 import { useQuiz } from "@/hooks/useQuiz";
+import { GlobalsDocumentData } from "../../prismicio-types";
 
 interface FeedbackContextType {
   answers: Record<string, string>;
@@ -17,6 +18,7 @@ interface FeedbackContextType {
   submitted: boolean;
   setSubmitted: (submitted: boolean) => void;
   handleSubmitFeedback: () => void;
+  global: GlobalsDocumentData;
 }
 
 const FeedbackContext = createContext<FeedbackContextType | undefined>(
@@ -24,11 +26,13 @@ const FeedbackContext = createContext<FeedbackContextType | undefined>(
 );
 
 interface FeedbackProviderProps {
+  global: GlobalsDocumentData;
   children: ReactNode;
   requiredQuestionIds: string[];
 }
 
 export const FeedbackProvider = ({
+  global,
   children,
   requiredQuestionIds,
 }: FeedbackProviderProps) => {
@@ -142,6 +146,7 @@ export const FeedbackProvider = ({
         submitted,
         setSubmitted,
         handleSubmitFeedback,
+        global,
       }}
     >
       {children}

@@ -329,6 +329,76 @@
           "label": "Lesson Content",
           "placeholder": ""
         }
+      },
+      "your_quiz_score": {
+        "type": "Text",
+        "config": {
+          "label": "Your Quiz Score",
+          "placeholder": ""
+        }
+      },
+      "quiz_score_needed": {
+        "type": "Text",
+        "config": {
+          "label": "Quiz Score Needed",
+          "placeholder": ""
+        }
+      },
+      "choose_one_answer": {
+        "type": "Text",
+        "config": {
+          "label": "Choose One Answer",
+          "placeholder": ""
+        }
+      },
+      "choose_multiple_answers": {
+        "type": "Text",
+        "config": {
+          "label": "Choose Multiple Answers",
+          "placeholder": ""
+        }
+      },
+      "correct_quiz_answer_feedback": {
+        "type": "Text",
+        "config": {
+          "label": "Correct Quiz Answer Feedback",
+          "placeholder": ""
+        }
+      },
+      "incorrect_quiz_answer_feedback": {
+        "type": "Text",
+        "config": {
+          "label": "Incorrect Quiz Answer Feedback",
+          "placeholder": ""
+        }
+      },
+      "answer_submitted": {
+        "type": "Text",
+        "config": {
+          "label": "Answer Submitted",
+          "placeholder": ""
+        }
+      },
+      "quiz_answer_required_warning": {
+        "type": "Text",
+        "config": {
+          "label": "Quiz Answer Required Warning",
+          "placeholder": ""
+        }
+      },
+      "next_question": {
+        "type": "Text",
+        "config": {
+          "label": "Next Question",
+          "placeholder": ""
+        }
+      },
+      "submit_answer": {
+        "type": "Text",
+        "config": {
+          "label": "Submit Answer",
+          "placeholder": ""
+        }
       }
     },
     "Brand Settings": {
