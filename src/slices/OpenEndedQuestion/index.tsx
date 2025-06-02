@@ -37,8 +37,6 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
 
   if (!contextAvailable) return null;
 
-  console.log("globals", globalLabels);
-
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setAnswer(slice.id, e.target.value);
   };
