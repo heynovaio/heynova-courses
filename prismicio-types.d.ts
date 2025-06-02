@@ -497,7 +497,106 @@ interface GlobalsDocumentData {
    * - **Tab**: Labels
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
-  lesson_content: prismic.KeyTextField /**
+  lesson_content: prismic.KeyTextField;
+
+  /**
+   * Your Quiz Score field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.your_quiz_score
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  your_quiz_score: prismic.KeyTextField;
+
+  /**
+   * Quiz Score Needed field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.quiz_score_needed
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  quiz_score_needed: prismic.KeyTextField;
+
+  /**
+   * Choose One Answer field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.choose_one_answer
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  choose_one_answer: prismic.KeyTextField;
+
+  /**
+   * Choose Multiple Answers field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.choose_multiple_answers
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  choose_multiple_answers: prismic.KeyTextField;
+
+  /**
+   * Correct Quiz Answer Feedback field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.correct_quiz_answer_feedback
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  correct_quiz_answer_feedback: prismic.KeyTextField;
+
+  /**
+   * Incorrect Quiz Answer Feedback field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.incorrect_quiz_answer_feedback
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  incorrect_quiz_answer_feedback: prismic.KeyTextField;
+
+  /**
+   * Quiz Answer Required Warning field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.quiz_answer_required_warning
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  quiz_answer_required_warning: prismic.KeyTextField;
+
+  /**
+   * Next Question field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.next_question
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  next_question: prismic.KeyTextField;
+
+  /**
+   * Submit Answer field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.submit_answer
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  submit_answer: prismic.KeyTextField /**
    * Primary Color field in *Globals*
    *
    * - **Field Type**: Color
