@@ -1,5 +1,6 @@
 import Link from "next/link";
 import React from "react";
+import { fixHref } from "@/utils/fixHref";
 
 interface ModuleToLessonButtonProps {
   buttonState: "completed" | "notStarted" | "incomplete" | "default";
@@ -37,8 +38,10 @@ export const ModuleToLessonButton = ({
 
   const { label, href, className } = buttonTypes[buttonState];
 
+  const finalHref = fixHref(href());
+
   return (
-    <Link href={href()} className={className}>
+    <Link href={finalHref} className={className}>
       {label}
     </Link>
   );

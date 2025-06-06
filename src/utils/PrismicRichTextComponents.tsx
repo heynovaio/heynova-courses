@@ -1,5 +1,5 @@
 import { InlineAudioPlayer, ResponsiveImage } from "@/components";
-import { PrismicNextLink } from "@prismicio/next";
+import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 import { JSXMapSerializer } from "@prismicio/react";
 
 export const components: JSXMapSerializer = {
@@ -33,9 +33,18 @@ export const components: JSXMapSerializer = {
 
     // Regular Link
     return (
-      <PrismicNextLink field={node.data} className="underlined-link">
+      <FixedPrismicLink
+        link={node.data}
+        className="underlined-link"
+        target={"target" in node.data ? node.data.target : undefined}
+        rel={
+          "target" in node.data && node.data.target === "_blank"
+            ? "noopener noreferrer"
+            : undefined
+        }
+      >
         {children}
-      </PrismicNextLink>
+      </FixedPrismicLink>
     );
   },
   // ... keep your other serializers the same ...
@@ -55,12 +64,18 @@ export const components: JSXMapSerializer = {
 
     if (node.linkTo) {
       return (
-        <PrismicNextLink
-          field={node.linkTo}
+        <FixedPrismicLink
+          link={node.linkTo}
           className="flex flex-col justify-center items-center hover:outline hover:outline-primary rounded-2xl"
+          target={"target" in node.linkTo ? node.linkTo.target : undefined}
+          rel={
+            "target" in node.linkTo && node.linkTo.target === "_blank"
+              ? "noopener noreferrer"
+              : undefined
+          }
         >
           {imageElement}
-        </PrismicNextLink>
+        </FixedPrismicLink>
       );
     }
 

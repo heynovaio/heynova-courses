@@ -1,6 +1,6 @@
 import { ResponsiveImage } from "@/components";
 import { Content } from "@prismicio/client";
-import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { JSX } from "react";
 
@@ -49,10 +49,16 @@ const MultiLinkColumn = ({ slice }: MultiLinkColumnProps): JSX.Element => {
       {slice.variation === "default" && (
         <div className="flex flex-col gap-5">
           {slice.primary.link.map((item, index) => (
-            <PrismicNextLink
-              field={item}
+            <FixedPrismicLink
+              link={item}
               key={index}
               className="pl-2 link-dark-bg focus"
+              target={"target" in item ? item.target : undefined}
+              rel={
+                "target" in item && item.target === "_blank"
+                  ? "noopener noreferrer"
+                  : undefined
+              }
             />
           ))}
         </div>
@@ -63,10 +69,16 @@ const MultiLinkColumn = ({ slice }: MultiLinkColumnProps): JSX.Element => {
         <div className="flex flex-col gap-5 justify-center items-center md:justify-start md:items-start">
           {slice.primary.logo.map((item, index) => {
             return (
-              <PrismicNextLink
-                field={item.link}
+              <FixedPrismicLink
+                link={item.link}
                 key={index}
                 className="link-dark-bg focus p-2"
+                target={"target" in item.link ? item.link.target : undefined}
+                rel={
+                  "target" in item.link && item.link.target === "_blank"
+                    ? "noopener noreferrer"
+                    : undefined
+                }
               >
                 {item.image && Object.keys(item.image).length !== 0 ? (
                   <ResponsiveImage
@@ -77,7 +89,7 @@ const MultiLinkColumn = ({ slice }: MultiLinkColumnProps): JSX.Element => {
                 ) : (
                   <span>{item.link.text}</span>
                 )}
-              </PrismicNextLink>
+              </FixedPrismicLink>
             );
           })}
         </div>

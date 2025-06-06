@@ -1,5 +1,5 @@
 import { components } from "@/utils";
-import { PrismicNextLink } from "@prismicio/next";
+import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 import { PrismicRichText } from "@prismicio/react";
 import React from "react";
 import { ContentBox } from "../ContentBox/ContentBox";
@@ -48,13 +48,24 @@ export const LessonHero = ({ page }: LessonHero) => {
                       {page.button.map(
                         (item, index) =>
                           item.text && (
-                            <PrismicNextLink
+                            <FixedPrismicLink
                               key={index}
-                              field={item}
+                              link={item}
                               className={`btn ${index === 0 ? "btn-primary" : "btn-outline"}`}
+                              target={
+                                item.link_type === "Web"
+                                  ? item.target
+                                  : undefined
+                              }
+                              rel={
+                                item.link_type === "Web" &&
+                                item.target === "_blank"
+                                  ? "noopener noreferrer"
+                                  : undefined
+                              }
                             >
                               {item.text}
-                            </PrismicNextLink>
+                            </FixedPrismicLink>
                           )
                       )}
                     </div>,

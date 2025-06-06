@@ -3,6 +3,7 @@ import { repositoryName, createClient } from "@/prismicio";
 import "./globals.css";
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
 import { GoogleAnalytics } from "@/components";
+import { SubpathTracker } from "@/components/SubpathTracker";
 import { colord } from "colord";
 
 const DEFAULT_THEME = {
@@ -94,6 +95,7 @@ export default async function RootLayout({
         <GoogleAnalytics />
       </head>
       <body>
+        <SubpathTracker />
         <ReactQueryProvider>{children}</ReactQueryProvider>
         <PrismicPreview repositoryName={repositoryName} />
       </body>

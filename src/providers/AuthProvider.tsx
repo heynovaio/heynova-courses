@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 
 const DEV_MODE = process.env.NEXT_PUBLIC_ENABLE_DEV_MODE === "true";
 const LOGIN_URL = process.env.NEXT_PUBLIC_LOGIN_URL || "/login";
+const IS_PROD = process.env.NODE_ENV === "production";
 
 const AuthContext = createContext<{
   userId: string | null;
@@ -31,15 +32,24 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
       if (DEV_MODE) {
         router.replace(
-          `${window.location.origin}/auth/callback?token=${process.env.NEXT_PUBLIC_DEV_TOKEN}`,
+          `${window.location.origin}/auth/callback?token=${process.env.NEXT_PUBLIC_DEV_TOKEN}`
+        );
+      } else if (!IS_PROD) {
+        router.replace(
+          `${LOGIN_URL}?redirect=${window.location.origin}/${process.env.NEXT_PUBLIC_SUBPATH_NAME}/auth/callback`
         );
       } else {
+        const callbackPath = getCallbackPath();
         router.replace(
-          `${LOGIN_URL}?redirect=${window.location.origin}/auth/callback`,
+          `${LOGIN_URL}?redirect=${window.location.origin}${callbackPath}`
         );
       }
     }
   }, [router]);
+
+  const getCallbackPath = (): string => {
+    return "/auth/callback";
+  };
 
   return (
     <AuthContext.Provider value={{ userId, userType }}>
