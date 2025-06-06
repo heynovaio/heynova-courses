@@ -17,7 +17,7 @@
 
 # Proxy page routes
 [[redirects]]
-  from = "/:lang/ufli/*"
+  from = "/:lang/ufli-course/*"
   to = "https://ufli-course--white-label-courses-platform.netlify.app/:lang/:splat"
   status = 200
   force = true
