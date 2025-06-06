@@ -10,6 +10,8 @@ import {
   ModuleToLessonButton,
   Section,
 } from "@/components";
+import { FixedPrismicLink } from "@/components/FixedPrismicLink";
+
 import { TabGroup, Tab, TabList, TabPanel, TabPanels } from "@headlessui/react";
 import { components } from "@/slices";
 import { GlobalsDocumentData } from "../../prismicio-types";
@@ -83,7 +85,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global, lang }) => {
                                 {global.module_lessons || "Module Lessons"}
                               </h3>
                               {activeLessons.map((lesson, index) => (
-                                <PrismicLink
+                                <FixedPrismicLink
                                   document={lesson}
                                   key={lesson.uid}
                                   className="w-full !p-0 rounded-2xl"
@@ -111,7 +113,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global, lang }) => {
                                       incompleteLesson
                                     )}
                                   />
-                                </PrismicLink>
+                                </FixedPrismicLink>
                               ))}
                             </>
                           )}
@@ -153,7 +155,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global, lang }) => {
                                   {global.module_lessons || "Module Lessons"}
                                 </h3>
                                 {activeLessons.map((lesson, index) => (
-                                  <PrismicLink
+                                  <FixedPrismicLink
                                     document={lesson}
                                     key={lesson.uid}
                                     className="w-full !p-0 rounded-2xl"
@@ -181,7 +183,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global, lang }) => {
                                         incompleteLesson
                                       )}
                                     />
-                                  </PrismicLink>
+                                  </FixedPrismicLink>
                                 ))}
                               </>
                             )}

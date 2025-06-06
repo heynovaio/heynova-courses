@@ -1,5 +1,5 @@
 import { components } from "@/utils";
-import { PrismicNextLink } from "@prismicio/next";
+import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 import { PrismicRichText } from "@prismicio/react";
 import React from "react";
 import { ContentBox } from "../ContentBox/ContentBox";
@@ -74,27 +74,32 @@ export const DefaultHero = ({
                 className="flex flex-wrap gap-2 md:justify-start justify-center"
                 key="buttons"
               >
-                <PrismicNextLink
-                  href={lessonLink}
-                  hrefLang={lang}
-                  className="btn btn-primary"
-                >
+                <FixedPrismicLink link={lessonLink} className="btn btn-primary">
                   {noProgressMade
                     ? global?.start_orientation
                     : global?.continue_orientation}
-                </PrismicNextLink>
+                </FixedPrismicLink>
+
                 {page?.button &&
                   Array.isArray(page.button) &&
                   page.button.map(
                     (item, index) =>
                       item.text && (
-                        <PrismicNextLink
+                        <FixedPrismicLink
                           key={index}
-                          field={item}
+                          link={item}
                           className={`btn ${index === 0 ? "btn-primary" : "btn-outline"}`}
+                          target={
+                            item.link_type === "Web" ? item.target : undefined
+                          }
+                          rel={
+                            item.link_type === "Web" && item.target === "_blank"
+                              ? "noopener noreferrer"
+                              : undefined
+                          }
                         >
                           {item.text}
-                        </PrismicNextLink>
+                        </FixedPrismicLink>
                       )
                   )}
               </div>,

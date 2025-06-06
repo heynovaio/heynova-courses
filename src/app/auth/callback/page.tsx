@@ -29,37 +29,64 @@ function AuthCallbackContent() {
       console.log("Development mode enabled: Using test values");
       localStorage.setItem(
         "user_id",
-        process.env.NEXT_PUBLIC_DEV_USER_ID || "recm6M3Q4p5nenI7Z",
+        process.env.NEXT_PUBLIC_DEV_USER_ID || "recm6M3Q4p5nenI7Z"
       );
       localStorage.setItem(
         "user_type",
-        process.env.NEXT_PUBLIC_DEV_USER_TABLE || "teacher",
+        process.env.NEXT_PUBLIC_DEV_USER_TABLE || "teacher"
       );
       redirectToOriginalOrFallback();
       return;
     }
 
-    fetch("/api/auth/verify", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.valid) {
-          localStorage.setItem("user_id", data.user.user_id);
-          localStorage.setItem("user_type", data.user.table);
-          redirectToOriginalOrFallback();
-        } else {
-          console.error("Invalid token:", data.error);
-        }
+    if (process.env.NODE_ENV === "development") {
+      const subpath = process.env.NEXT_PUBLIC_SUBPATH_NAME || "";
+      const apiPath = `${subpath ? `/${subpath}` : ""}/api/auth/verify`;
+
+      fetch(`${window.location.origin}${apiPath}`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
       })
-      .catch((error) => {
-        console.error("Error verifying token:", error);
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.valid) {
+            localStorage.setItem("user_id", data.user.user_id);
+            localStorage.setItem("user_type", data.user.table);
+            redirectToOriginalOrFallback();
+          } else {
+            console.error("Invalid token:", data.error);
+          }
+        })
+        .catch((error) => {
+          console.error("Error verifying token:", error);
+        })
+        .finally(() => setLoading(false));
+    } else {
+      fetch("/api/auth/verify", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
       })
-      .finally(() => setLoading(false));
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.valid) {
+            localStorage.setItem("user_id", data.user.user_id);
+            localStorage.setItem("user_type", data.user.table);
+            redirectToOriginalOrFallback();
+          } else {
+            console.error("Invalid token:", data.error);
+          }
+        })
+        .catch((error) => {
+          console.error("Error verifying token:", error);
+        })
+        .finally(() => setLoading(false));
+    }
   }, [router, searchParams]);
 
   const redirectToOriginalOrFallback = () => {

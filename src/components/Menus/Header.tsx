@@ -2,7 +2,8 @@
 import React, { Fragment } from "react";
 import { MenusDocumentDataSlicesSlice } from "../../../prismicio-types";
 import { ImageField, asLink } from "@prismicio/client";
-import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { PrismicNextImage } from "@prismicio/next";
+import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 import { SliceZone } from "@prismicio/react";
 import { components } from "@/slices";
 import {
@@ -49,29 +50,24 @@ export const Header = ({ slices, logo }: HeaderProps) => {
     <header>
       <nav aria-label="Main Nav" className="flex bg-white py-2 md:pt-6">
         <Container containerClassName="flex flex-start justify-between items-center">
-          <PrismicNextLink
+          <FixedPrismicLink
             className="max-w-20 focus"
             aria-label="homepage link"
-            prefetch={true}
-            href={`/`}
+            link="/"
           >
             <PrismicNextImage
               field={logo}
               className="rounded-2xl"
               fallbackAlt=""
             />
-          </PrismicNextLink>
+          </FixedPrismicLink>
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-2 z-50">
             <SliceZone slices={slices} components={components} />
-            <PrismicNextLink
-              href={lessonLink}
-              hrefLang={lang}
-              className="btn btn-primary"
-            >
+            <FixedPrismicLink link={lessonLink} className="btn btn-primary">
               {CTAButtonText || "Continue Orientation"}
-            </PrismicNextLink>
+            </FixedPrismicLink>
           </div>
 
           {/* Mobile Menu */}
@@ -102,13 +98,12 @@ export const Header = ({ slices, logo }: HeaderProps) => {
                 >
                   <div className="flex flex-col items-center gap-10 mt-10">
                     <SliceZone slices={slices} components={components} />
-                    <PrismicNextLink
-                      href={lessonLink}
-                      hrefLang={lang}
+                    <FixedPrismicLink
+                      link={lessonLink}
                       className="btn btn-primary"
                     >
                       {CTAButtonText || "Continue Orientation"}
-                    </PrismicNextLink>
+                    </FixedPrismicLink>
                   </div>
                 </PopoverPanel>
               </Transition>

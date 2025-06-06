@@ -3,12 +3,13 @@ import { useLesson } from "@/providers/LessonProvider";
 import { FilledContentRelationshipField, asLink } from "@prismicio/client";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { PrismicNextLink } from "@prismicio/next";
 import React from "react";
 import { GlobalsDocumentData } from "../../../prismicio-types";
 import { FaRedo } from "react-icons/fa";
 import { useLang } from "@/utils/getLang";
 import { useQuiz } from "@/hooks/useQuiz";
+import { fixHref } from "@/utils/fixHref";
+import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 
 interface LessonButtonsProps {
   global: GlobalsDocumentData;
@@ -38,7 +39,7 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({
   const moduleUID = (
     activeLesson?.data.module as FilledContentRelationshipField
   )?.uid;
-  const backToModulesHref = `/modules?module=${moduleUID || ""}`;
+  const backToModulesHref = fixHref(`/modules?module=${moduleUID || ""}`);
 
   const isQuizPage =
     activeLesson?.type === "lesson_quiz_page" ||
@@ -65,7 +66,7 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({
         <>
           {nextModule && (
             <Link
-              href={`/${lang}/modules?module=${nextModule.uid}`}
+              href={fixHref(`/${lang}/modules?module=${nextModule.uid}`)}
               onClick={(e) => {
                 const href = `/${lang}/modules?module=${nextModule.uid}`;
                 handleInterceptedClick(e, href);
@@ -84,16 +85,16 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({
           </Link>
         </>
       ) : (
-        <PrismicNextLink
+        <FixedPrismicLink
           document={nextLesson}
-          onClick={(e) => {
-            const href = asLink(nextLesson);
-            if (href) handleInterceptedClick(e, href);
-          }}
           className="btn btn-primary transition duration-500"
+          onClick={(e) => {
+            const href = fixHref(asLink(nextLesson) || "/");
+            handleInterceptedClick(e, href);
+          }}
         >
           {global.next_lesson || "Next Lesson"}
-        </PrismicNextLink>
+        </FixedPrismicLink>
       )}
 
       {activeLesson?.completed && (

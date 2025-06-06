@@ -1,10 +1,29 @@
-# Redirects
+# Redirect for legacy path params
 [[redirects]]
   from = "/:lang/modules/:variable"
   to = "/:lang/modules?module=:variable"
   status = 301
 
-# Default build command and publish directory
+# Default build config
 [build]
   command = "node scripts/generate-slicemachine-config.cjs && yarn build"
   publish = ".next"
+
+[[redirects]]
+  from = "/:subpath/_next/static/*"
+  to = "https://:subpath--white-label-courses-platform.netlify.app/_next/static/:splat"
+  status = 200
+  force = true
+
+# Proxy page routes
+[[redirects]]
+  from = "/:lang/ufli/*"
+  to = "https://ufli--white-label-courses-platform.netlify.app/:lang/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/:lang/quiz/*"
+  to = "https://quiz--white-label-courses-platform.netlify.app/:lang/:splat"
+  status = 200
+  force = true

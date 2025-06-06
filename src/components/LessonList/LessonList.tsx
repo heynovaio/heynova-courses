@@ -12,7 +12,7 @@ import { FaCheck, FaChevronUp, FaChevronDown } from "react-icons/fa";
 import { useActiveAnchor } from "@/hooks/useActiveAnchor";
 import { Loading } from "../Loading/Loading";
 import { useWindowSize } from "@/hooks/useWindowsSize";
-import { PrismicNextLink } from "@prismicio/next";
+import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 import { useLabels } from "@/providers/LabelProvider";
 
 export interface LessonListProps {
@@ -231,17 +231,13 @@ export const LessonList = ({ context }: LessonListProps) => {
                   className="p-0 list-none flex flex-col justify-start
                                border-none transition-all duration-300 ease-in-out"
                 >
-                  <PrismicNextLink
+                  <FixedPrismicLink
                     document={item}
                     className={`
-                        cursor-pointer flex gap-4 items-center justify-between
-                        h-full focus:focus-background
-                        ${
-                          isActive
-                            ? "bg-secondary-light shadow-active-inset"
-                            : "bg-white hover:bg-focus"
-                        }
-                      `}
+                      cursor-pointer flex gap-4 items-center justify-between
+                      h-full focus:focus-background
+                      ${isActive ? "bg-secondary-light shadow-active-inset" : "bg-white hover:bg-focus"}
+                    `}
                     onKeyDown={handleLinkKeyDown}
                   >
                     <div className="flex gap-4 items-center">
@@ -300,7 +296,7 @@ export const LessonList = ({ context }: LessonListProps) => {
                         />
                       </button>
                     )}
-                  </PrismicNextLink>
+                  </FixedPrismicLink>
 
                   {hasAnchors && (
                     <div

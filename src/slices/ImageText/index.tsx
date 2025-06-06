@@ -1,6 +1,6 @@
 import { JSX } from "react";
 import { Content } from "@prismicio/client";
-import { PrismicNextLink } from "@prismicio/next";
+import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { Container, ContentBox, ResponsiveImage, Section } from "@/components";
 import { components } from "@/utils";
@@ -49,14 +49,24 @@ const ImageText = ({ slice }: ImageTextProps): JSX.Element => {
                       {slice.primary.button.map(
                         (item, index) =>
                           item.text && (
-                            <PrismicNextLink
+                            <FixedPrismicLink
                               key={index}
-                              field={item}
-                              className={`btn ${index === 0 ? "btn-primary" : "btn-outline"}`}
+                              link={item}
+                              className={`btn ${
+                                index === 0 ? "btn-primary" : "btn-outline"
+                              }`}
+                              target={
+                                "target" in item ? item.target : undefined
+                              }
+                              rel={
+                                "target" in item && item.target === "_blank"
+                                  ? "noopener noreferrer"
+                                  : undefined
+                              }
                             >
                               {item.text}
-                            </PrismicNextLink>
-                          ),
+                            </FixedPrismicLink>
+                          )
                       )}
                     </div>,
                   ]

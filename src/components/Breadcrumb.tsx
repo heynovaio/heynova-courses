@@ -1,18 +1,23 @@
 "use client";
+
 import { useLang } from "@/utils/getLang";
-import { PrismicNextLink } from "@prismicio/next";
 import { Fragment } from "react";
+import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 
 type BreadcrumbLink = {
   href?: string;
   label: string;
 };
+
 export interface BreadcrumbProps {
   links?: BreadcrumbLink[];
 }
 
 export const Breadcrumb = ({ links }: BreadcrumbProps) => {
   const lang = useLang();
+
+  console.log("breadcrumb");
+
   return (
     <nav aria-label="Breadcrumb" className="print:hidden">
       <a
@@ -22,21 +27,22 @@ export const Breadcrumb = ({ links }: BreadcrumbProps) => {
         Connected North
       </a>
       <span> / </span>
-      <PrismicNextLink href={`/${lang}`} className="underlined-link-dark">
-        {" "}
-        {process.env.NEXT_PUBLIC_CLIENT_NAME}{" "}
-      </PrismicNextLink>
+
+      <FixedPrismicLink link={`/home`} className="underlined-link-dark">
+        {process.env.NEXT_PUBLIC_CLIENT_NAME}
+      </FixedPrismicLink>
+
       <span> / </span>
+
       {links?.map((link, index) => (
         <Fragment key={index}>
           {link.href ? (
-            <PrismicNextLink
-              href={`/${lang}${link.href}`}
-              hrefLang={lang}
+            <FixedPrismicLink
+              link={`/${lang}${link.href}`}
               className="underlined-link-dark"
             >
               {link.label}
-            </PrismicNextLink>
+            </FixedPrismicLink>
           ) : (
             <span className="font-bold">{link.label}</span>
           )}

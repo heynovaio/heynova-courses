@@ -2,7 +2,7 @@ import { FC } from "react";
 import { Content } from "@prismicio/client";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { Container, ContentBox, Section, DownloadButton } from "@/components";
-import { PrismicNextLink } from "@prismicio/next";
+import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 import { components } from "@/utils";
 import { FaExternalLinkAlt } from "react-icons/fa";
 
@@ -75,13 +75,13 @@ const DownloadsLink: FC<DownloadsLinkProps> = ({ slice }) => {
             (item, index) =>
               item.text && (
                 <li key={index}>
-                  <PrismicNextLink
-                    field={item}
+                  <FixedPrismicLink
+                    link={item}
                     className="underlined-link flex flex-row justify-between items-center w-full"
                   >
                     <span className="flex-1 text-wrap">{item.text}</span>
                     <FaExternalLinkAlt className="h-5 w-5 flex-shrink-0" />
-                  </PrismicNextLink>
+                  </FixedPrismicLink>
                 </li>
               )
           )}

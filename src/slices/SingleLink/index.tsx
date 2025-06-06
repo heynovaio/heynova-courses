@@ -1,6 +1,7 @@
 import { getButtonVariants } from "@/utils";
 import { Content } from "@prismicio/client";
-import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { PrismicNextImage } from "@prismicio/next";
+import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 import { SliceComponentProps } from "@prismicio/react";
 import { JSX } from "react";
 
@@ -25,9 +26,20 @@ const SingleLink = ({ slice }: SingleLinkProps): JSX.Element => {
     >
       {/* Is a Button Variation */}
       {slice.variation === "singleLinkButtonIcon" && (
-        <PrismicNextLink
-          field={slice.primary.link}
+        <FixedPrismicLink
+          link={slice.primary.link}
           className={`btn flex gap-2 justify-center items-center ${buttonClass}`}
+          target={
+            "target" in slice.primary.link
+              ? slice.primary.link.target
+              : undefined
+          }
+          rel={
+            "target" in slice.primary.link &&
+            slice.primary.link.target === "_blank"
+              ? "noopener noreferrer"
+              : undefined
+          }
         >
           {slice.primary.icon && (
             <PrismicNextImage
@@ -37,13 +49,27 @@ const SingleLink = ({ slice }: SingleLinkProps): JSX.Element => {
             />
           )}
           {!IconOnly && <span>{slice.primary.link.text}</span>}
-        </PrismicNextLink>
+        </FixedPrismicLink>
       )}
       {/* Default Button */}
       {slice.variation === "default" && (
-        <PrismicNextLink field={slice.primary.link} className="btn">
+        <FixedPrismicLink
+          link={slice.primary.link}
+          className="btn"
+          target={
+            "target" in slice.primary.link
+              ? slice.primary.link.target
+              : undefined
+          }
+          rel={
+            "target" in slice.primary.link &&
+            slice.primary.link.target === "_blank"
+              ? "noopener noreferrer"
+              : undefined
+          }
+        >
           {slice.primary.link.text}
-        </PrismicNextLink>
+        </FixedPrismicLink>
       )}
     </section>
   );

@@ -1,7 +1,7 @@
 import { Container, ContentBox, Section } from "@/components";
 import { components } from "@/utils";
 import { Content } from "@prismicio/client";
-import { PrismicNextLink } from "@prismicio/next";
+import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { JSX } from "react";
 
@@ -53,13 +53,26 @@ const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
                       {slice.primary.button.map(
                         (item, index) =>
                           item.text && (
-                            <PrismicNextLink
+                            <FixedPrismicLink
                               key={index}
-                              field={item}
+                              link={item}
                               className={`btn grow md:grow-0 ${
                                 index === 0 ? "btn-secondary" : "btn-outline"
                               }`}
-                            />
+                              target={
+                                item.link_type === "Web"
+                                  ? item.target
+                                  : undefined
+                              }
+                              rel={
+                                item.link_type === "Web" &&
+                                item.target === "_blank"
+                                  ? "noopener noreferrer"
+                                  : undefined
+                              }
+                            >
+                              {item.text}
+                            </FixedPrismicLink>
                           )
                       )}
                     </div>,
