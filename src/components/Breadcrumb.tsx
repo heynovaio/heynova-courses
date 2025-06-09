@@ -16,8 +16,6 @@ export interface BreadcrumbProps {
 export const Breadcrumb = ({ links }: BreadcrumbProps) => {
   const lang = useLang();
 
-  console.log("breadcrumb");
-
   return (
     <nav aria-label="Breadcrumb" className="print:hidden">
       <a
