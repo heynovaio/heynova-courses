@@ -22,6 +22,8 @@ export function useLessonProgress() {
   }, []);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
     const stored = localStorage.getItem("currentLesson");
     if (!stored) return;
 
@@ -45,8 +47,6 @@ export function useLessonProgress() {
       removeLesson();
     }
   }, [removeLesson]);
-
-  console.log("test", localStorage.getItem("currentLesson"));
 
   return {
     saveLessonDoc,
