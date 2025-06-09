@@ -13,7 +13,7 @@ export const FeedbackSubmitButton = ({}) => {
   return (
     <button
       onClick={handleSubmitFeedback}
-      className="bg-primary text-white font-semibold px-6 py-2 rounded hover:bg-secondary transition"
+      className="btn btn-primary text-white font-semibold px-6 py-2 rounded transition"
     >
       {global?.submit_answer || "Submit"}
     </button>

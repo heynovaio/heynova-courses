@@ -2,14 +2,12 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/prismicio";
 import { getLocales } from "@/utils/getLocales";
+import { getContactUrl } from "@/utils/getContactPage";
 import * as prismic from "@prismicio/client";
 import SimpleLayout from "@/components/Layout/SimpleLayout";
 import { LessonList } from "@/components/LessonList/LessonList";
 import { LessonProvider } from "@/providers/LessonProvider";
-import {
-  LessonPageDocument,
-  TableOfContentsSlice,
-} from "../../../../../../prismicio-types";
+import { TableOfContentsSlice } from "../../../../../../prismicio-types";
 import ActiveLesson from "@/components/ActiveLesson";
 import { LessonNavButtons } from "@/components";
 
@@ -92,6 +90,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   if (!page) return notFound();
 
   const global = await client.getSingle("globals", { lang });
+  const contactUrl = await getContactUrl();
 
   const lessonModule = page.data.module as
     | (prismic.FilledContentRelationshipField & {
@@ -122,7 +121,11 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         locales={locales}
         sidebar={
           <nav className="flex gap-4 flex-col sticky top-4">
-            <LessonNavButtons moduleUid={moduleUid} global={global.data} />
+            <LessonNavButtons
+              moduleUid={moduleUid}
+              global={global.data}
+              contactUrl={contactUrl}
+            />
             <div className="hidden w-full md:block">
               <LessonList context={{ anchorIds, lang }} />
             </div>

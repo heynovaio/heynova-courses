@@ -399,6 +399,13 @@
           "label": "Submit Answer",
           "placeholder": ""
         }
+      },
+      "complete_quiz": {
+        "type": "Text",
+        "config": {
+          "label": "Complete Quiz",
+          "placeholder": ""
+        }
       }
     },
     "Brand Settings": {

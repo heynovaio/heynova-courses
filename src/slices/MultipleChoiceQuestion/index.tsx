@@ -13,6 +13,7 @@ interface QuizQuestionContext {
   handleScore?: (isCorrect: boolean, questionIndex: number) => void;
   currentIndex?: number;
   quizId?: string;
+  total: number;
   global: GlobalsDocumentData;
 }
 
@@ -69,6 +70,10 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
   const correctIndexes = correctAnswers.map((a) => a.i);
 
   const existingAnswer = answers.find((a) => a.question_id === questionId);
+
+  const totalQuestions = context?.total;
+  const isLastQuestion = context?.currentIndex === totalQuestions - 1;
+  const allAnswered = answers.length === totalQuestions;
 
   useEffect(() => {
     if (existingAnswer?.multiple_choice_response) {
@@ -258,9 +263,11 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
           <div className="mt-4 text-center">
             <button
               onClick={context.goToNext}
-              className="bg-primary text-white font-semibold px-6 py-2 rounded hover:bg-secondary"
+              className="btn btn-primary text-white font-semibold px-6 py-2 rounded"
             >
-              {globalLabels.next_question || "Next"}
+              {isLastQuestion && allAnswered
+                ? globalLabels.complete_quiz || "Complete Quiz"
+                : globalLabels.next_question || "Next"}
             </button>
           </div>
         )}
@@ -273,12 +280,11 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
                 (isSingleAnswer && selected === null) ||
                 (!isSingleAnswer && selectedMultiple.length === 0)
               }
-              className="bg-primary text-white font-semibold px-6 py-2 rounded
-                hover:enabled:bg-secondary
+              className="btn btn-primary text-white font-semibold px-6 py-2 rounded
                 disabled:bg-primary
-                disabled:opacity-50"
+                grow"
             >
-              {globalLabels.next_question || "Submit"}
+              {globalLabels.submit_answer || "Submit"}
             </button>
           </div>
         )}

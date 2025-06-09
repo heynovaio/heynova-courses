@@ -71,7 +71,7 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
           <div className="mt-4 text-center">
             <button
               onClick={context.goToNext}
-              className="bg-primary text-white font-semibold px-6 py-2 rounded hover:bg-secondary"
+              className="btn btn-primiary text-white font-semibold px-6 py-2 rounded"
             >
               {globalLabels?.next_question || "Next"}
             </button>
