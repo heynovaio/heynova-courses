@@ -1,7 +1,7 @@
-import Link from "next/link";
 import React from "react";
 import { GlobalsDocumentData } from "../../../prismicio-types";
 import { fixHref } from "@/utils/fixHref";
+import { FixedPrismicLink } from "@/components/FixedPrismicLink"; // Adjust path as needed
 
 interface LessonNavButtonsProps {
   moduleUid: string | undefined;
@@ -21,17 +21,20 @@ export const LessonNavButtons = ({
 
   return (
     <div className="flex flex-wrap gap-4">
-      <Link href={fixedHref} className="btn p-0 py-3 btn-secondary grow">
+      <FixedPrismicLink
+        link={fixedHref}
+        className="btn p-0 py-3 btn-secondary grow"
+      >
         {global.back_to_modules || "Back to Modules"}
-      </Link>
+      </FixedPrismicLink>
 
       {contactUrl ? (
-        <Link
-          href={fixHref(contactUrl)}
+        <FixedPrismicLink
+          link={contactUrl}
           className="btn p-0 py-3 btn-outline-secondary grow"
         >
           {global.need_help || "Need Help?"}
-        </Link>
+        </FixedPrismicLink>
       ) : emailHref ? (
         <a href={emailHref} className="btn p-0 py-3 btn-outline-secondary grow">
           {global.need_help || "Need Help?"}
