@@ -67,6 +67,7 @@ export const QuizPaginator: React.FC<{
   // Calculate correct/incorrect/unanswered from Supabase answers
   useEffect(() => {
     if (!answers || answers.length === 0) {
+      hasInitialized.current = true;
       return;
     }
 

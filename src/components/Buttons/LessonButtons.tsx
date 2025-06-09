@@ -55,7 +55,11 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({
   ) => {
     if (activeLesson && !activeLesson.completed) {
       e.preventDefault();
-      completeLesson();
+
+      if (!isQuizPage) {
+        completeLesson();
+      }
+
       router.push(href);
     }
   };
@@ -68,7 +72,9 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({
             <Link
               href={fixHref(`/${lang}/modules?module=${nextModule.uid}`)}
               onClick={(e) => {
-                const href = `/${lang}/modules?module=${nextModule.uid}`;
+                const href = fixHref(
+                  `/${lang}/modules?module=${nextModule.uid}`
+                );
                 handleInterceptedClick(e, href);
               }}
               className="btn btn-primary transition duration-500"

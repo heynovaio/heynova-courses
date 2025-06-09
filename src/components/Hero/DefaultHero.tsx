@@ -30,7 +30,7 @@ export const DefaultHero = ({
   const { progressData } = useProgress();
   const lang = useLang();
   const { lessonDoc } = useLessonProgress();
-  const lessonLink = asLink(lessonDoc) || `${lang}/modules`;
+  const lessonLink = asLink(lessonDoc) || `modules`;
 
   let noProgressMade;
 
