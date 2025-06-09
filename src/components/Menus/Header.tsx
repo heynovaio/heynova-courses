@@ -16,7 +16,6 @@ import { HiBars2 } from "react-icons/hi2";
 import { Container } from "../Layout";
 import { useLessonProgress } from "@/hooks/useLessonProgress";
 import { useLabels } from "@/providers/LabelProvider";
-import { useLang } from "@/utils/getLang";
 import { useProgress } from "@/hooks/useProgress";
 
 interface HeaderProps {
@@ -27,8 +26,7 @@ interface HeaderProps {
 export const Header = ({ slices, logo }: HeaderProps) => {
   const { lessonDoc } = useLessonProgress();
 
-  const lang = useLang();
-  const lessonLink = asLink(lessonDoc) || `${lang}/modules`;
+  const lessonLink = asLink(lessonDoc) || `modules`;
   const { continue_orientation, start_orientation } = useLabels();
   const { progressData } = useProgress();
 
