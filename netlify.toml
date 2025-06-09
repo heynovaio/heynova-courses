@@ -8,8 +8,6 @@
 [build]
   command = "node scripts/generate-slicemachine-config.cjs && yarn build"
   publish = ".next"
-
-[build]
   trailing_slash = "add"
 
 [[redirects]]
