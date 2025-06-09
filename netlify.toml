@@ -9,6 +9,9 @@
   command = "node scripts/generate-slicemachine-config.cjs && yarn build"
   publish = ".next"
 
+[build]
+  trailing_slash = "add"
+
 [[redirects]]
   from = "/:subpath/_next/static/*"
   to = "https://:subpath--white-label-courses-platform.netlify.app/_next/static/:splat"
