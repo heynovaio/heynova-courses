@@ -55,20 +55,6 @@
             "label": "Try Again Subtext",
             "placeholder": ""
           }
-        },
-        "your_score_message": {
-          "type": "Text",
-          "config": {
-            "label": "Your Score Message",
-            "placeholder": ""
-          }
-        },
-        "score_needed_message": {
-          "type": "Text",
-          "config": {
-            "label": "Score Needed Message",
-            "placeholder": ""
-          }
         }
       },
       "items": {}
