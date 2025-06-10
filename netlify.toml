@@ -9,22 +9,8 @@
   command = "node scripts/generate-slicemachine-config.cjs && yarn build"
   publish = ".next"
 
-# Proxy page routes
 [[redirects]]
-from = "/:lang/:subpath/:page/"
-to   = "https://:subpath--white-label-courses-platform.netlify.app/:lang/:page/"
-status = 200
-force  = true
-
-[[redirects]]
-from = "/:lang/:subpath/:page"
-to   = "https://:subpath--white-label-courses-platform.netlify.app/:lang/:page/"
-status = 200
-force  = true
-
-[[redirects]]
-from = "/:lang/:subpath/*"
-to   = "https://:subpath--white-label-courses-platform.netlify.app/:lang/:splat"
-status = 200
-force  = true
-
+  from = "/:subpath/_next/static/*"
+  to = "https://:subpath--white-label-courses-platform.netlify.app/_next/static/:splat"
+  status = 200
+  force = true
