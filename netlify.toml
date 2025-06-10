@@ -9,19 +9,6 @@
   command = "node scripts/generate-slicemachine-config.cjs && yarn build"
   publish = ".next"
 
-# Static files redirect
-[[redirects]]
-from = "/ufli-course/_next/static/*"
-to = "https://ufli-course--white-label-courses-platform.netlify.app/ufli-course/_next/static/:splat"
-status = 200
-force = true
-
-[[redirects]]
-from = "/quiz/_next/static/*"
-to = "https://quiz--white-label-courses-platform.netlify.app/quiz/_next/static/:splat"
-status = 200
-force = true
-
 # Proxy page routes
 [[redirects]]
 from = "/:lang/:subpath/:page/"
