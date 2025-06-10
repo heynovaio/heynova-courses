@@ -15,22 +15,4 @@
   status = 200
   force = true
 
-# Proxy page routes
-[[redirects]]
-from = "/:lang/:subpath/:page/"
-to   = "https://:subpath--white-label-courses-platform.netlify.app/:lang/:page/"
-status = 200
-force  = true
-
-[[redirects]]
-from = "/:lang/:subpath/:page"
-to   = "https://:subpath--white-label-courses-platform.netlify.app/:lang/:page/"
-status = 200
-force  = true
-
-[[redirects]]
-from = "/:lang/:subpath/*"
-to   = "https://:subpath--white-label-courses-platform.netlify.app/:lang/:splat"
-status = 200
-force  = true
 
