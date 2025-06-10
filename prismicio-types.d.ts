@@ -3049,26 +3049,6 @@ export interface QuizResultsSliceDefaultPrimary {
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
   try_again_subtext: prismic.KeyTextField;
-
-  /**
-   * Your Score Message field in *QuizResults → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: quiz_results.default.primary.your_score_message
-   * - **Documentation**: https://prismic.io/docs/field#key-text
-   */
-  your_score_message: prismic.KeyTextField;
-
-  /**
-   * Score Needed Message field in *QuizResults → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: quiz_results.default.primary.score_needed_message
-   * - **Documentation**: https://prismic.io/docs/field#key-text
-   */
-  score_needed_message: prismic.KeyTextField;
 }
 
 /**

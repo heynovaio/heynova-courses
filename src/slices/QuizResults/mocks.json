@@ -46,18 +46,7 @@
 				"value": "represent",
 				"type": "Text"
 			},
-			"your_score_message": {
-				"__TYPE__": "FieldContent",
-				"value": "mother",
-				"type": "Text"
-			},
-			"score_needed_message": {
-				"__TYPE__": "FieldContent",
-				"value": "eye",
-				"type": "Text"
-			},
 			"try_again_image": {
-				"__TYPE__": "ImageContent",
 				"origin": {
 					"id": "main",
 					"url": "https://images.unsplash.com/photo-1589321599763-d66926c29613",
@@ -75,6 +64,9 @@
 					},
 					"background": "transparent"
 				},
+				"credits": null,
+				"alt": null,
+				"__TYPE__": "ImageContent",
 				"thumbnails": {}
 			}
 		},
