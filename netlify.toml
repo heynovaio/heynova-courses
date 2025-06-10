@@ -23,16 +23,17 @@
   force = true
 
 [[redirects]]
-  from = "/:lang/quiz/:page"
-  to = "https://quiz--white-label-courses-platform.netlify.app/:lang/:page"
-  status = 200
-  force = true
-
-[[redirects]]
 from = "/:lang/quiz/:page/"
 to = "https://quiz--white-label-courses-platform.netlify.app/:lang/:page"
 status = 200
 force = true
+
+
+[[redirects]]
+  from = "/:lang/quiz/:page"
+  to = "https://quiz--white-label-courses-platform.netlify.app/:lang/:page"
+  status = 200
+  force = true
 
 [[redirects]]
   from = "/:lang/quiz/*"
