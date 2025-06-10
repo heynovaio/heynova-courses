@@ -10,16 +10,16 @@
   publish = ".next"
 
 [[redirects]]
-from = "/auth/callback"
-to = "https://:subpath--white-label-courses-platform.netlify.app/auth/callback"
-status = 200
-force = true
-
-[[redirects]]
   from = "/:subpath/_next/static/*"
   to = "https://:subpath--white-label-courses-platform.netlify.app/_next/static/:splat"
   status = 200
   force = true
+
+[[redirects]]
+from = "/:lang/:subpath/auth/callback/"
+to   = "https://:subpath--white-label-courses-platform.netlify.app/auth/callback/"
+status = 200
+force  = true
 
 # Proxy page routes
 [[redirects]]
