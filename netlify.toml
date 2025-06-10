@@ -17,27 +17,20 @@
 
 # Proxy page routes
 [[redirects]]
-  from = "/:lang/ufli-course/*"
-  to = "https://ufli-course--white-label-courses-platform.netlify.app/:lang/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-from = "/:lang/quiz/:page/"
-to = "https://quiz--white-label-courses-platform.netlify.app/:lang/:page/"
+from = "/:lang/:subpath/:page/"
+to   = "https://:subpath--white-label-courses-platform.netlify.app/:lang/:page/"
 status = 200
-force = true
-
-
-[[redirects]]
-  from = "/:lang/quiz/:page"
-  to = "https://quiz--white-label-courses-platform.netlify.app/:lang/:page/"
-  status = 200
-  force = true
+force  = true
 
 [[redirects]]
-  from = "/:lang/quiz/*"
-  to = "https://quiz--white-label-courses-platform.netlify.app/:lang/:splat"
-  status = 200
-  force = true
+from = "/:lang/:subpath/:page"
+to   = "https://:subpath--white-label-courses-platform.netlify.app/:lang/:page/"
+status = 200
+force  = true
+
+[[redirects]]
+from = "/:lang/:subpath/*"
+to   = "https://:subpath--white-label-courses-platform.netlify.app/:lang/:splat"
+status = 200
+force  = true
 
