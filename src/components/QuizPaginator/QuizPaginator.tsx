@@ -20,6 +20,7 @@ interface QuizPaginatorContext {
   scoreTypeAsPercentage: boolean;
   currentIndex: number;
   quizId: string;
+  quizCompleted: boolean;
   global: GlobalsDocumentData;
 }
 
@@ -189,6 +190,7 @@ export const QuizPaginator: React.FC<{
     scoreTypeAsPercentage,
     currentIndex: quizIndex,
     quizId,
+    quizCompleted: submission?.is_completed || false,
     global,
   };
 

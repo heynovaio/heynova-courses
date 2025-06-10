@@ -39,7 +39,7 @@ const QuizResults: FC<QuizResultsProps> = ({ slice, context }) => {
   return (
     <Section data-slice-type={slice.slice_type}>
       <Container>
-        <div className="min-h-[70vh] flex flex-col items-center justify-center text-center space-y-10">
+        <div className="flex flex-col items-center justify-center text-center space-y-10">
           {imageToShow?.url && (
             <ResponsiveImage
               image={imageToShow}

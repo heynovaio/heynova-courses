@@ -14,6 +14,7 @@ interface QuizQuestionContext {
   currentIndex?: number;
   quizId?: string;
   total: number;
+  quizCompleted: boolean;
   global: GlobalsDocumentData;
 }
 
@@ -265,7 +266,7 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
               onClick={context.goToNext}
               className="btn btn-primary text-white font-semibold px-6 py-2 rounded"
             >
-              {isLastQuestion && allAnswered
+              {isLastQuestion && !context?.quizCompleted && allAnswered
                 ? globalLabels.complete_quiz || "Complete Quiz"
                 : globalLabels.next_question || "Next"}
             </button>
