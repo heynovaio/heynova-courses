@@ -1,5 +1,5 @@
 import { components } from "@/utils";
-import clsx from "clsx";
+import { RTEmbedNode } from "@prismicio/client";
 import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 import { PrismicRichText } from "@prismicio/react";
 import React from "react";
@@ -22,7 +22,7 @@ interface LessonHero {
 
 const lessonHeroComponents = {
   ...components,
-  embed: ({ node }) => {
+  embed: ({ node }: { node: RTEmbedNode }) => {
     let embedUrl = node.oembed.embed_url;
     const provider = node.oembed.provider_name;
 
