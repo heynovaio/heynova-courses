@@ -188,9 +188,8 @@ export const LessonList = ({ context }: LessonListProps) => {
           relative flex flex-col items-stretch
           rounded-2xl bg-white shadow-primary-shadow
           overflow-y-auto scrollbar-hide
-          max-h-[calc(100vh-100px)] md:max-h-[600px]
+          max-h-[575px]
         "
-        style={{ maxHeight: containerHeight }}
       >
         <div className="sticky top-0 px-5 py-2 bg-complementary rounded-t-2xl shadow-sm font-bold z-[5]">
           {lessons_complete}: {completedLessons} / {lessons.length}

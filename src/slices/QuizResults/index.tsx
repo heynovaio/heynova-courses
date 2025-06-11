@@ -37,13 +37,13 @@ const QuizResults: FC<QuizResultsProps> = ({ slice, context }) => {
     : slice.primary.try_again_image;
 
   return (
-    <Section data-slice-type={slice.slice_type}>
+    <Section data-slice-type={slice.slice_type} styling="py-1">
       <Container>
-        <div className="flex flex-col items-center justify-center text-center space-y-10">
+        <div className="flex flex-col items-center justify-center text-center space-y-4">
           {imageToShow?.url && (
             <ResponsiveImage
               image={imageToShow}
-              containerClassName="max-h-[700px] w-full md:w-1/2 flex justify-center object-fill rounded-[10px] overflow-hidden drop-shadow-primary-shadow"
+              containerClassName="w-[30%] h-auto flex justify-center object-fill rounded-[10px] overflow-hidden drop-shadow-primary-shadow"
             />
           )}
 
