@@ -136,8 +136,6 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
         correctIndexes.every((i) => selectedMultiple.includes(i)) &&
         selectedMultiple.every((i) => correctIndexes.includes(i)));
 
-  console.log("global Labels", globalLabels);
-
   return (
     <Section
       data-slice-type={slice.slice_type}
