@@ -618,7 +618,18 @@ interface GlobalsDocumentData {
    * - **Tab**: Labels
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
-  complete_quiz: prismic.KeyTextField /**
+  complete_quiz: prismic.KeyTextField;
+
+  /**
+   * Next field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.next
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  next: prismic.KeyTextField /**
    * Primary Color field in *Globals*
    *
    * - **Field Type**: Color
