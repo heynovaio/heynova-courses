@@ -406,6 +406,13 @@
           "label": "Complete Quiz",
           "placeholder": ""
         }
+      },
+      "next": {
+        "type": "Text",
+        "config": {
+          "label": "Next",
+          "placeholder": ""
+        }
       }
     },
     "Brand Settings": {
