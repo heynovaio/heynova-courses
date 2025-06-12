@@ -108,7 +108,7 @@ export const components: JSXMapSerializer = {
       if (videoId) embedUrl = `https://player.vimeo.com/video/${videoId}`;
     }
     return (
-      <div className="w-full max-w-6xl mx-auto pt-0 mb-[3rem]">
+      <div className="flex flex-col gap-7 items-center contentBox max-w-wide w-full w-full max-w-6xl mx-auto pt-0 mb-[3rem]">
         <div className="aspect-video relative w-full">
           <iframe
             src={embedUrl}
