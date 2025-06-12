@@ -136,6 +136,8 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
         correctIndexes.every((i) => selectedMultiple.includes(i)) &&
         selectedMultiple.every((i) => correctIndexes.includes(i)));
 
+  console.log("global Labels", globalLabels);
+
   return (
     <Section
       data-slice-type={slice.slice_type}
@@ -266,9 +268,11 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
               onClick={context.goToNext}
               className="btn btn-primary text-white font-semibold px-6 py-2 rounded"
             >
-              {isLastQuestion && !context?.quizCompleted && allAnswered
+              {isLastQuestion && allAnswered && !context?.quizCompleted
                 ? globalLabels.complete_quiz || "Complete Quiz"
-                : globalLabels.next_question || "Next"}
+                : isLastQuestion && allAnswered && context?.quizCompleted
+                  ? globalLabels.next || "Next"
+                  : globalLabels.next_question || "Next Question"}
             </button>
           </div>
         )}
