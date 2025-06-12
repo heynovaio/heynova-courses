@@ -1,5 +1,4 @@
 import { components } from "@/utils";
-import { RTEmbedNode } from "@prismicio/client";
 import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 import { PrismicRichText } from "@prismicio/react";
 import React from "react";
@@ -20,50 +19,6 @@ interface LessonHero {
     | undefined;
 }
 
-const lessonHeroComponents = {
-  ...components,
-  embed: ({ node }: { node: RTEmbedNode }) => {
-    let embedUrl = node.oembed.embed_url;
-    const provider = node.oembed.provider_name;
-
-    // Normalize YouTube
-    if (provider === "YouTube") {
-      const url = new URL(embedUrl);
-      if (url.hostname.includes("youtube.com") && url.pathname === "/watch") {
-        const videoId = url.searchParams.get("v");
-        if (videoId) embedUrl = `https://www.youtube.com/embed/${videoId}`;
-      }
-      if (url.hostname === "youtu.be") {
-        const videoId = url.pathname.slice(1);
-        embedUrl = `https://www.youtube.com/embed/${videoId}`;
-      }
-    }
-
-    // Normalize Vimeo
-    if (provider === "Vimeo") {
-      const url = new URL(embedUrl);
-      const videoId = url.pathname.includes("/video/")
-        ? url.pathname.split("/video/")[1]
-        : url.pathname.split("/")[1];
-      if (videoId) embedUrl = `https://player.vimeo.com/video/${videoId}`;
-    }
-
-    return (
-      <div className="flex flex-col gap-7 items-center contentBox max-w-wide w-full w-full max-w-6xl mx-auto pt-0 mb-[3rem]">
-        <div className="aspect-video relative w-full">
-          <iframe
-            src={embedUrl}
-            className="absolute top-0 left-0 w-full h-full"
-            allow="autoplay; fullscreen; picture-in-picture"
-            allowFullScreen
-            title={node.oembed.title || "Embedded video"}
-          />
-        </div>
-      </div>
-    );
-  },
-};
-
 export const LessonHero = ({ page }: LessonHero) => {
   const imageLeft = page?.image_left ? "md:flex-row" : "md:flex-row-reverse";
   const imageExists = page?.image?.url;
@@ -80,10 +35,7 @@ export const LessonHero = ({ page }: LessonHero) => {
             title={page?.title || ""}
             content={
               page?.body && (
-                <PrismicRichText
-                  field={page?.body}
-                  components={lessonHeroComponents}
-                />
+                <PrismicRichText field={page?.body} components={components} />
               )
             }
             buttons={
