@@ -103,7 +103,9 @@ export const QuizLessonButtons: React.FC<LessonButtonsProps> = ({
             <Link
               href={fixHref(`/${lang}/modules?module=${nextModule.uid}`)}
               onClick={(e) => {
-                const href = `/${lang}/modules?module=${nextModule.uid}`;
+                const href = fixHref(
+                  `/${lang}/modules?module=${nextModule.uid}`
+                );
                 handleInterceptedClick(e, href);
               }}
               className="btn btn-primary transition duration-500"
