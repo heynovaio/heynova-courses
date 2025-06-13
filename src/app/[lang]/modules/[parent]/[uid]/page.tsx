@@ -115,7 +115,14 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   }));
 
   return (
-    <LessonProvider moduleNumber={moduleNumber} lang={lang} activeLesson={page}>
+    <LessonProvider
+      moduleNumber={moduleNumber}
+      lang={lang}
+      activeLesson={page}
+      airtableModuleCompletedFieldId={
+        process.env.AIRTABLE_MODULES_COMPLETED_FIELD_ID
+      }
+    >
       <SimpleLayout
         global={global.data}
         locales={locales}

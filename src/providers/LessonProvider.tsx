@@ -30,6 +30,7 @@ interface LessonProviderProps {
     | LessonFeedbackPageDocument;
   moduleNumber: number;
   lang: string;
+  airtableModuleCompletedFieldId: string | undefined;
 }
 
 type AnyLessonDocument =
@@ -58,6 +59,7 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
   activeLesson,
   moduleNumber,
   lang,
+  airtableModuleCompletedFieldId,
 }) => {
   const {
     progressData,
@@ -153,9 +155,10 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
 
       if (allCompleted && (userType === "Teacher" || userType === "Team")) {
         const recordId = userId;
-        const fieldId = process.env.AIRTABLE_MODULES_COMPLETED_FIELD_ID || "";
+        const fieldId = airtableModuleCompletedFieldId;
         const moduleLabel = `Module ${moduleNumber}`;
         const tableName = userType === "Teacher" ? "Teachers" : "Team";
+
         if (recordId && fieldId) {
           appendToAirtable({
             tableName,
