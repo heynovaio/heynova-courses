@@ -156,7 +156,10 @@ export const LessonProvider: React.FC<LessonProviderProps> = ({
       if (allCompleted && (userType === "Teacher" || userType === "Team")) {
         const recordId = userId;
         const fieldId = airtableModuleCompletedFieldId;
-        const moduleLabel = `Module ${moduleNumber}`;
+        const moduleLabel =
+          activeLesson.type === "lesson_feedback_page"
+            ? "Feedback"
+            : `Module ${moduleNumber}`;
         const tableName = userType === "Teacher" ? "Teachers" : "Team";
 
         if (recordId && fieldId) {
