@@ -8,6 +8,7 @@ import ActiveModule from "@/components/ActiveModule";
 import SimpleLayout from "@/components/Layout/SimpleLayout";
 import ModulesList from "@/components/ModulesList";
 import { ModulesListPopover } from "@/components/ModulesList/ModulesListDialog";
+import { localeMap } from "@/constants/languages";
 
 type Params = { lang: string };
 
@@ -19,7 +20,9 @@ export async function generateMetadata({
   const { lang } = await params;
   const client = createClient();
   const page = await client
-    .getSingle("module_hub_page", { lang })
+    .getSingle("module_hub_page", {
+      lang: localeMap[lang],
+    })
     .catch(() => notFound());
 
   return {
@@ -37,16 +40,22 @@ export default async function Page({ params }: { params: Promise<Params> }) {
 
   const client = createClient();
   const page = await client
-    .getSingle("module_hub_page", { lang })
+    .getSingle("module_hub_page", {
+      lang: localeMap[lang],
+    })
     .catch(() => notFound());
-  const modules = await client.getAllByType("module", { lang });
-  const global = await client.getSingle("globals", { lang });
+  const modules = await client.getAllByType("module", {
+    lang: localeMap[lang],
+  });
+  const global = await client.getSingle("globals", {
+    lang: localeMap[lang],
+  });
 
   const locales = await getLocales(page, client);
 
   const [lessonPages, quizPages, feedbackPages] = await Promise.all([
     client.getAllByType("lesson_page", {
-      lang,
+      lang: localeMap[lang],
       graphQuery: `
         {
           lesson_page {
@@ -67,7 +76,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
       `,
     }),
     client.getAllByType("lesson_quiz_page", {
-      lang,
+      lang: localeMap[lang],
       graphQuery: `
         {
           lesson_quiz_page {
@@ -88,7 +97,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
       `,
     }),
     client.getAllByType("lesson_feedback_page", {
-      lang,
+      lang: localeMap[lang],
       graphQuery: `
         {
           lesson_feedback_page {
@@ -138,7 +147,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
           <div className={`${locales[0].lang === "iu" ? "lang-iu" : ""}`}>
             <ModulesList global={global.data} />
             <div className="md:hidden">
-              <ModulesListPopover lang={lang} global={global.data} />
+              <ModulesListPopover lang={localeMap[lang]} global={global.data} />
             </div>
           </div>
         }
@@ -146,7 +155,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         links={[{ label: "Modules" }]}
       >
         <div className="md:block hidden">
-          <ActiveModule lang={lang} global={global.data} />{" "}
+          <ActiveModule lang={localeMap[lang]} global={global.data} />{" "}
           {/* Pass lang directly */}
         </div>
       </SimpleLayout>

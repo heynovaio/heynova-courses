@@ -10,6 +10,7 @@ import { LessonProvider } from "@/providers/LessonProvider";
 import { TableOfContentsSlice } from "../../../../../../prismicio-types";
 import ActiveLesson from "@/components/ActiveLesson";
 import { LessonNavButtons } from "@/components";
+import { localeMap } from "@/constants/languages";
 
 type Params = { uid: string; lang: string };
 
@@ -24,21 +25,21 @@ export async function generateMetadata({
   const [lessonPage, quizPage, feedbackPage] = await Promise.all([
     client
       .getByUID("lesson_page", uid, {
-        lang,
+        lang: localeMap[lang],
         fetchLinks: ["module.title", "module.uid", "module.module_number"],
       })
       .catch(() => null),
 
     client
       .getByUID("lesson_quiz_page", uid, {
-        lang,
+        lang: localeMap[lang],
         fetchLinks: ["module.title", "module.uid", "module.module_number"],
       })
       .catch(() => null),
 
     client
       .getByUID("lesson_feedback_page", uid, {
-        lang,
+        lang: localeMap[lang],
         fetchLinks: ["module.title", "module.uid", "module.module_number"],
       })
       .catch(() => null),
@@ -65,21 +66,21 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const [lessonPage, quizPage, feedbackPage] = await Promise.all([
     client
       .getByUID("lesson_page", uid, {
-        lang,
+        lang: localeMap[lang],
         fetchLinks: ["module.title", "module.uid", "module.module_number"],
       })
       .catch(() => null),
 
     client
       .getByUID("lesson_quiz_page", uid, {
-        lang,
+        lang: localeMap[lang],
         fetchLinks: ["module.title", "module.uid", "module.module_number"],
       })
       .catch(() => null),
 
     client
       .getByUID("lesson_feedback_page", uid, {
-        lang,
+        lang: localeMap[lang],
         fetchLinks: ["module.title", "module.uid", "module.module_number"],
       })
       .catch(() => null),
@@ -89,7 +90,9 @@ export default async function Page({ params }: { params: Promise<Params> }) {
 
   if (!page) return notFound();
 
-  const global = await client.getSingle("globals", { lang });
+  const global = await client.getSingle("globals", {
+    lang: localeMap[lang],
+  });
   const contactUrl = await getContactUrl();
 
   const lessonModule = page.data.module as
@@ -117,7 +120,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   return (
     <LessonProvider
       moduleNumber={moduleNumber}
-      lang={lang}
+      lang={localeMap[lang]}
       activeLesson={page}
       airtableModuleCompletedFieldId={
         process.env.AIRTABLE_MODULES_COMPLETED_FIELD_ID
@@ -146,9 +149,11 @@ export default async function Page({ params }: { params: Promise<Params> }) {
           { label: page.data.meta_title || page.data.title || "Lesson" },
         ]}
         isLessonPage
-        context={{ anchorIds, lang }}
+        context={{ anchorIds, lang: localeMap[lang] }}
       >
-        <ActiveLesson context={{ lang, anchorIds, global: global.data }} />
+        <ActiveLesson
+          context={{ lang: localeMap[lang], anchorIds, global: global.data }}
+        />
       </SimpleLayout>
     </LessonProvider>
   );

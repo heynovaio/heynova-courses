@@ -6,6 +6,7 @@ import { createClient } from "@/prismicio";
 import { getLocales } from "@/utils/getLocales";
 import { components } from "@/slices";
 import { Layout } from "@/components/Layout/Layout";
+import { localeMap } from "@/constants/languages";
 
 type Params = { uid: string; lang: string };
 
@@ -18,7 +19,9 @@ export async function generateMetadata({
 
   const client = createClient();
   const page = await client
-    .getByUID("page", uid, { lang })
+    .getByUID("page", uid, {
+      lang: localeMap[lang],
+    })
     .catch(() => notFound());
 
   return {
@@ -35,11 +38,18 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const { uid, lang } = await params;
 
   const client = createClient();
+
   const page = await client
-    .getByUID("page", uid, { lang })
+    .getByUID("page", uid, {
+      lang: localeMap[lang],
+    })
     .catch(() => notFound());
-  const global = await client.getSingle("globals", { lang });
-  const menus = await client.getSingle("menus", { lang });
+  const global = await client.getSingle("globals", {
+    lang: localeMap[lang],
+  });
+  const menus = await client.getSingle("menus", {
+    lang: "en-ca",
+  });
 
   const locales = await getLocales(page, client);
 
@@ -56,7 +66,9 @@ export default async function Page({ params }: { params: Promise<Params> }) {
       <SliceZone
         slices={page.data.slices}
         components={components}
-        context={{ lang }}
+        context={{
+          lang: localeMap[lang],
+        }}
       />
     </Layout>
   );

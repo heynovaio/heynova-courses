@@ -3,7 +3,7 @@ import Negotiator from "negotiator";
 import { NextRequest, NextResponse } from "next/server";
 import { fullLangList } from "./constants/languages";
 
-const defaultLocale = "en-ca";
+const defaultLocale = "en";
 const locales = Object.keys(fullLangList);
 
 function getLocale(request: NextRequest) {
@@ -17,8 +17,7 @@ function getLocale(request: NextRequest) {
 export function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const pathnameIsMissingLocale = locales.every(
-    (locale) =>
-      !pathname.startsWith(`/${locale}/`) && pathname !== `/${locale}`,
+    (locale) => !pathname.startsWith(`/${locale}/`) && pathname !== `/${locale}`
   );
 
   if (pathnameIsMissingLocale) {
@@ -29,7 +28,7 @@ export function middleware(request: NextRequest) {
       if (path.startsWith(`/${locale}/`)) {
         return path.slice(locale.length + 1);
       } else if (path === `/${locale}`) {
-        return '/';
+        return "/";
       }
       return path;
     }, pathname);

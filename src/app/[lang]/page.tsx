@@ -7,6 +7,7 @@ import { components } from "@/slices";
 import { Metadata } from "next";
 import { Layout } from "@/components";
 import { getLocales } from "@/utils/getLocales";
+import { localeMap } from "@/constants/languages";
 
 type Params = { lang: string };
 
@@ -18,7 +19,9 @@ export async function generateMetadata({
   const { lang } = await params;
   const client = createClient();
   const page = await client
-    .getByUID("page", "home", { lang })
+    .getByUID("page", "home", {
+      lang: localeMap[lang],
+    })
     .catch(() => notFound());
 
   return {
@@ -42,10 +45,17 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const { lang } = await params;
   const client = createClient();
   const page = await client
-    .getByUID("page", "home", { lang })
+    .getByUID("page", "home", {
+      lang: localeMap[lang],
+    })
     .catch(() => notFound());
-  const global = await client.getSingle("globals", { lang });
-  const menus = await client.getSingle("menus", { lang });
+  const global = await client.getSingle("globals", {
+    lang: localeMap[lang],
+  });
+  const menus = await client.getSingle("menus", {
+    lang: localeMap[lang],
+  });
+
   const locales = await getLocales(page, client);
 
   return (
@@ -58,7 +68,9 @@ export default async function Page({ params }: { params: Promise<Params> }) {
       <SliceZone
         slices={page.data.slices}
         components={components}
-        context={{ lang }}
+        context={{
+          lang: localeMap[lang],
+        }}
       />
     </Layout>
   );

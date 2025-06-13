@@ -3,6 +3,7 @@ import { PrismicDocument } from "@prismicio/client";
 import { useRouter, usePathname } from "next/navigation";
 import { fullLangList } from "@/constants/languages";
 import { GlobalsDocumentData } from "../../../prismicio-types";
+import { reverseLocaleMap } from "@/constants/languages";
 
 interface LanguageSwitcherProps {
   locales: PrismicDocument[];
@@ -23,10 +24,21 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
       (locale) => locale.lang === event.target.value
     );
     if (selectedLocale && selectedLocale.url) {
-      router.push(selectedLocale.url);
+      const cleanLocale =
+        reverseLocaleMap[selectedLocale.lang] ?? selectedLocale.lang;
+      const correctedUrl = selectedLocale.url.replace(
+        /^\/[^/]+/,
+        `/${cleanLocale}`
+      );
+
+      if (correctedUrl === "/") {
+        // push to localized home
+        router.push(`/${cleanLocale}`);
+      } else {
+        router.push(correctedUrl);
+      }
     }
   };
-
   return (
     <div className="absolute top-0 right-0 z-[60] print:hidden">
       <div className="inline-flex items-center border border-gray-300 bg-complementary text-sm rounded-bl-lg overflow-hidden px-2 pt-1">
