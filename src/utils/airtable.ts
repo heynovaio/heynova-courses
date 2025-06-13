@@ -2,13 +2,40 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+function getAirtableBasePath(): string {
+  const subpath = process.env.NEXT_PUBLIC_SUBPATH_NAME;
+
+  // In local development, always include the subpath (e.g., "/ufli-course/api/airtable")
+  if (process.env.NODE_ENV === "development") {
+    return `/${subpath}/api/airtable`;
+  }
+
+  // In branch deploys (e.g., "ufli-course--white-label-project.netlify.app"),
+  // NEXT_PUBLIC_SUBPATH_NAME should be set via Netlify env vars,
+  // but the base URL does NOT need the subpath in the request path
+  if (subpath) {
+    return `/api/airtable`;
+  }
+
+  // In production on the main branch (e.g., "white-label-project.netlify.app"),
+  // NEXT_PUBLIC_SUBPATH_NAME will be unset.
+  // Attempt to read the active subpath from localStorage (set at runtime)
+  if (typeof window !== "undefined") {
+    const stored = localStorage.getItem("activeSubpath");
+    if (stored) return `/${stored}/api/airtable`;
+  }
+
+  // Final fallback
+  return `/api/airtable`;
+}
+
 async function fetchAirtableRecord(tableName: string, recordId: string) {
   if (!tableName || !recordId) {
     throw new Error("Missing tableName or recordId");
   }
 
   const params = new URLSearchParams({ tableName, recordId });
-  const res = await fetch(`/api/airtable?${params.toString()}`, {
+  const res = await fetch(`${getAirtableBasePath()}?${params.toString()}`, {
     method: "GET",
   });
 
@@ -26,14 +53,12 @@ async function fetchAirtableRecord(tableName: string, recordId: string) {
   return json;
 }
 
-
-
 async function updateAirtableRecord(
   tableName: string,
   recordId: string,
   fields: Record<string, any>
 ) {
-  const res = await fetch(`/api/airtable`, {
+  const res = await fetch(`${getAirtableBasePath()}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ tableName, recordId, fields }),
@@ -96,8 +121,8 @@ export function useAppendToMultiSelectField() {
       const currentValues: string[] = Array.isArray(rawValue)
         ? rawValue
         : typeof rawValue === "string"
-        ? [rawValue]
-        : [];
+          ? [rawValue]
+          : [];
 
       const updatedArray = currentValues.includes(newValue)
         ? currentValues
@@ -108,7 +133,9 @@ export function useAppendToMultiSelectField() {
       });
     },
     onSuccess: (_, { tableName, recordId }) => {
-      queryClient.invalidateQueries({ queryKey: ["airtable", tableName, recordId] });
+      queryClient.invalidateQueries({
+        queryKey: ["airtable", tableName, recordId],
+      });
     },
   });
 }
