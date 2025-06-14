@@ -48,7 +48,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
     lang: localeMap[lang],
   });
   const menus = await client.getSingle("menus", {
-    lang: "en-ca",
+    lang: localeMap[lang],
   });
 
   const locales = await getLocales(page, client);
