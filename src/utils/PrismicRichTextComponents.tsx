@@ -1,4 +1,4 @@
-import { InlineAudioPlayer, ResponsiveImage } from "@/components";
+import { InlineAudioPlayer, ResponsiveImage, VideoPlayer } from "@/components";
 import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 import { JSXMapSerializer } from "@prismicio/react";
 
@@ -86,17 +86,30 @@ export const components: JSXMapSerializer = {
     let embedUrl = node.oembed.embed_url;
     const provider = node.oembed.provider_name;
 
-    // Normalize YouTube
+    let videoId = null;
+    const url = new URL(embedUrl);
+
     if (provider === "YouTube") {
-      const url = new URL(embedUrl);
       if (url.hostname.includes("youtube.com") && url.pathname === "/watch") {
-        const videoId = url.searchParams.get("v");
-        if (videoId) embedUrl = `https://www.youtube.com/embed/${videoId}`;
+        videoId = url.searchParams.get("v");
       }
       if (url.hostname === "youtu.be") {
-        const videoId = url.pathname.slice(1);
-        embedUrl = `https://www.youtube.com/embed/${videoId}`;
+        videoId = url.pathname.slice(1);
       }
+    }
+
+    if (provider === "Vimeo") {
+      videoId = url.pathname.includes("/video/")
+        ? url.pathname.split("/video/")[1]
+        : url.pathname.split("/")[1];
+    }
+
+    // Provide raw normalized embed URL
+    if (provider === "YouTube" && videoId) {
+      embedUrl = `https://www.youtube.com/embed/${videoId}`;
+    }
+    if (provider === "Vimeo" && videoId) {
+      embedUrl = `https://player.vimeo.com/video/${videoId}`;
     }
 
     // Normalize Vimeo
@@ -107,18 +120,13 @@ export const components: JSXMapSerializer = {
         : url.pathname.split("/")[1];
       if (videoId) embedUrl = `https://player.vimeo.com/video/${videoId}`;
     }
+
     return (
-      <div className="flex flex-col gap-7 items-center contentBox max-w-wide w-full w-full max-w-6xl mx-auto pt-0 mb-[3rem]">
-        <div className="aspect-video relative w-full">
-          <iframe
-            src={embedUrl}
-            className="absolute top-0 left-0 w-full h-full"
-            allow="autoplay; fullscreen; picture-in-picture"
-            allowFullScreen
-            title={node.oembed.title || "Embedded video"}
-          />
-        </div>
-      </div>
+      <VideoPlayer
+        embedUrl={embedUrl}
+        provider={provider || ""}
+        videoId={videoId || ""}
+      />
     );
   },
 };

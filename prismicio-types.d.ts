@@ -629,7 +629,29 @@ interface GlobalsDocumentData {
    * - **Tab**: Labels
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
-  next: prismic.KeyTextField /**
+  next: prismic.KeyTextField;
+
+  /**
+   * Mini Player Opened Label field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.mini_player_opened_label
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  mini_player_opened_label: prismic.KeyTextField;
+
+  /**
+   * Open Mini Player Label field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.open_mini_player_label
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  open_mini_player_label: prismic.KeyTextField /**
    * Primary Color field in *Globals*
    *
    * - **Field Type**: Color

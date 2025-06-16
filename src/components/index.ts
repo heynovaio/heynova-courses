@@ -1,6 +1,8 @@
 export * from "./Layout";
 export { ContentBox } from "./ContentBox/ContentBox";
 export { ResponsiveImage } from "./ResponsiveImage/ResponsiveImage";
+export { VideoPlayer } from "./Videos/VideoPlayer";
+
 export { VerticalAccordion } from "./Accordion/VerticalAccordion";
 export * from "./ModuleTile";
 export * from "./Buttons";

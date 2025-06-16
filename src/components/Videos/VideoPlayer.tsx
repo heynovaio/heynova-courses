@@ -1,0 +1,283 @@
+"use client";
+
+import clsx from "clsx";
+
+import { useLabels } from "../../providers/LabelProvider";
+
+import { useRef, useState, useEffect } from "react";
+import ReactPlayer from "react-player";
+import Draggable from "react-draggable";
+
+const XIcon = (
+  <svg
+    className="w-2.5 h-2.5 text-white"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="3"
+    viewBox="0 0 24 24"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M6 18L18 6M6 6l12 12"
+    />
+  </svg>
+);
+
+const DragIcon = (
+  <svg
+    className="w-4 h-4 text-white opacity-70"
+    fill="currentColor"
+    viewBox="0 0 20 20"
+  >
+    <path d="M7 4a1 1 0 110-2 1 1 0 010 2zm0 6a1 1 0 110-2 1 1 0 010 2zm0 6a1 1 0 110-2 1 1 0 010 2zm6-12a1 1 0 110-2 1 1 0 010 2zm0 6a1 1 0 110-2 1 1 0 010 2zm0 6a1 1 0 110-2 1 1 0 010 2z" />
+  </svg>
+);
+
+interface VideoPlayerProps {
+  embedUrl: string;
+  provider: string;
+  videoId: string | number;
+}
+
+export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
+  const globalLabel = useLabels();
+
+  console.log("globalLabels", globalLabel);
+
+  const [isMobile, setIsMobile] = useState(false);
+  const mainPlayerRef = useRef<ReactPlayer | null>(null);
+  const miniPlayerRef = useRef<ReactPlayer | null>(null);
+  const divRef = useRef<HTMLDivElement | null>(null);
+  const dragRef = useRef<HTMLElement>(null!);
+  const [playedSeconds, setPlayedSeconds] = useState(0);
+  const [canSave, setCanSave] = useState(false);
+  const [hasSeeked, setHasSeeked] = useState(false);
+  const [miniHasSeeked, setMiniHasSeeked] = useState(false);
+
+  const [openMiniPlayer, setOpenMiniPlayer] = useState(false);
+
+  const STORAGE_KEY = `video-position-${videoId}`;
+  const isVimeo = provider.toLowerCase() === "vimeo";
+
+  useEffect(() => {
+    const check = () => {
+      setIsMobile(window.innerWidth < 768); // Tailwind's md breakpoint
+    };
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  // Load saved time on mount
+  useEffect(() => {
+    const saved = parseFloat(localStorage.getItem(STORAGE_KEY) || "0");
+    if (!isNaN(saved)) {
+      setPlayedSeconds(saved);
+    }
+    setHasSeeked(false); // Reset seek flag when video changes
+    setCanSave(false); // Disable save until ready
+  }, [videoId]);
+
+  // When player is ready, enable saving
+  const handleMainReady = () => {
+    setCanSave(true);
+  };
+
+  // Seek ONLY once, after user hits Play
+  const handleMainPlay = () => {
+    if (mainPlayerRef.current && playedSeconds > 0 && !hasSeeked) {
+      mainPlayerRef.current.seekTo(playedSeconds, "seconds");
+      setHasSeeked(true);
+    }
+
+    // If mini is open, pause and close it
+    if (openMiniPlayer && miniPlayerRef.current) {
+      const mini = miniPlayerRef.current.getInternalPlayer();
+      if (provider.toLowerCase() === "youtube" && mini?.pauseVideo) {
+        mini.pauseVideo();
+      } else if (provider.toLowerCase() === "vimeo" && mini?.pause) {
+        mini.pause();
+      }
+      setOpenMiniPlayer(false);
+    }
+  };
+
+  // Save time while playing
+  const handleProgress = (state: {
+    played: number;
+    playedSeconds: number;
+    loaded: number;
+    loadedSeconds: number;
+  }) => {
+    if (canSave && state.playedSeconds > 0) {
+      localStorage.setItem(STORAGE_KEY, state.playedSeconds.toString());
+    }
+  };
+
+  // Open mini player
+  const openMini = () => {
+    // Pause main player
+    if (mainPlayerRef.current) {
+      const player = mainPlayerRef.current.getInternalPlayer();
+      if (provider.toLowerCase() === "youtube" && player?.pauseVideo) {
+        player.pauseVideo();
+      } else if (provider.toLowerCase() === "vimeo" && player?.pause) {
+        player.pause();
+      }
+    }
+    setOpenMiniPlayer(true);
+  };
+
+  // When mini player loads, restore time too
+  const handleMiniReady = () => {
+    if (
+      isVimeo &&
+      miniPlayerRef.current &&
+      playedSeconds > 0 &&
+      !miniHasSeeked
+    ) {
+      // Slight delay to let Vimeo API settle
+      setTimeout(() => {
+        miniPlayerRef.current?.seekTo(playedSeconds, "seconds");
+        setMiniHasSeeked(true);
+      }, 200);
+    }
+  };
+
+  const handleMiniPlay = () => {
+    if (
+      !isVimeo &&
+      miniPlayerRef.current &&
+      playedSeconds > 0 &&
+      !miniHasSeeked
+    ) {
+      miniPlayerRef.current.seekTo(playedSeconds, "seconds");
+      setMiniHasSeeked(true);
+    }
+  };
+
+  return (
+    <div className="mb-10 mt-10">
+      <div
+        className={`
+        group relative bg-black overflow-hidden
+        ${isVimeo ? "aspect-[16/12] md:aspect-[16/10.5]" : ""}
+      `}
+      >
+        {openMiniPlayer ? (
+          <div
+            onClick={() => setOpenMiniPlayer(false)}
+            className="flex items-center justify-center w-full h-full text-white text-lg  hover:cursor-pointer aspect-[16/9]"
+          >
+            {globalLabel.mini_player_opened_label ||
+              "Playing video in mini player — click to watch here instead."}{" "}
+          </div>
+        ) : (
+          <ReactPlayer
+            ref={mainPlayerRef}
+            url={embedUrl}
+            controls
+            width="100%"
+            height="100%"
+            onReady={handleMainReady}
+            onProgress={handleProgress}
+            onPlay={handleMainPlay}
+            playsinline={true}
+            style={{
+              ...(isVimeo && {
+                position: "absolute",
+                top: 0,
+                left: 0,
+                transform: isMobile ? "translateY(-10%)" : "translateY(-5%)",
+              }),
+            }}
+          />
+        )}
+
+        {!openMiniPlayer && (
+          <button
+            onClick={openMini}
+            className="
+            absolute top-4 left-4 
+            btn btn-primary shadow 
+            opacity-0 group-hover:opacity-100 transition-opacity duration-300
+      "
+          >
+            {globalLabel.open_mini_player_label || "Open Mini Player"}{" "}
+          </button>
+        )}
+      </div>
+
+      {/*MINI player */}
+      {openMiniPlayer && (
+        <Draggable nodeRef={dragRef}>
+          <div
+            ref={(el) => {
+              divRef.current = el;
+              if (el) dragRef.current = el;
+            }}
+            className={`fixed     ${
+              isMobile ? "top-5 -translate-x-1/2" : "bottom-10 right-10"
+            } w-[350px] ${
+              isVimeo ? "aspect-[16/12]" : "aspect-video"
+            } z-[999] bg-black rounded shadow-xl drag-handle cursor-move`}
+          >
+            <ReactPlayer
+              ref={miniPlayerRef}
+              url={embedUrl}
+              controls
+              width="100%"
+              height="100%"
+              onReady={handleMiniReady}
+              onPlay={handleMiniPlay}
+              playsinline={true}
+              style={{
+                objectFit: "cover",
+                top: 0,
+                left: 0,
+                ...(isVimeo && { transform: "translateY(-5%)" }),
+                ...(!isVimeo && { transform: "translateY(0%)" }),
+              }}
+            />
+            <p
+              className={clsx(
+                "absolute left-5 text-white",
+                isVimeo ? "top-4" : "top-2"
+              )}
+            >
+              {DragIcon}
+            </p>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                if (miniPlayerRef.current) {
+                  const player = miniPlayerRef.current.getInternalPlayer();
+                  if (
+                    provider.toLowerCase() === "youtube" &&
+                    player?.pauseVideo
+                  ) {
+                    player.pauseVideo();
+                  } else if (
+                    provider.toLowerCase() === "vimeo" &&
+                    player?.pause
+                  ) {
+                    player.pause();
+                  }
+                }
+                setOpenMiniPlayer(false);
+              }}
+              className={clsx(
+                "absolute right-3 bg-secondary text-white px-1 py-1 text-xs rounded-full z-20",
+                isVimeo ? "top-4" : "top-2",
+                "z-[99999]"
+              )}
+            >
+              {XIcon}{" "}
+            </button>
+          </div>
+        </Draggable>
+      )}
+    </div>
+  );
+}

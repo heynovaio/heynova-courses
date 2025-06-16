@@ -413,6 +413,20 @@
           "label": "Next",
           "placeholder": ""
         }
+      },
+      "mini_player_opened_label": {
+        "type": "Text",
+        "config": {
+          "label": "Mini Player Opened Label",
+          "placeholder": ""
+        }
+      },
+      "open_mini_player_label": {
+        "type": "Text",
+        "config": {
+          "label": "Open Mini Player Label",
+          "placeholder": ""
+        }
       }
     },
     "Brand Settings": {
