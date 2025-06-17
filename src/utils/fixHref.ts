@@ -1,13 +1,14 @@
 export function fixHref(href: string): string {
+  if (/^https?:\/\//.test(href)) return ensureTrailingSlash(href);
+
   if (process.env.NODE_ENV === "development") {
-    return ensureTrailingSlash(href);
+    return ensureTrailingSlash(href.startsWith("/") ? href : `/${href}`);
   }
 
-  if (!href.startsWith("/")) return ensureTrailingSlash(href);
+  if (!href) return "/";
 
   const hostname =
     typeof window !== "undefined" ? window.location.hostname : null;
-
   const subpath =
     typeof window !== "undefined"
       ? localStorage.getItem("activeSubpath")
@@ -16,30 +17,39 @@ export function fixHref(href: string): string {
   const isCustomSubdomain = hostname && /^[a-z0-9-]+--/.test(hostname);
 
   if (!subpath || isCustomSubdomain) {
-    return ensureTrailingSlash(href);
+    return ensureTrailingSlash(href.startsWith("/") ? href : `/${href}`);
   }
 
-  const pathSegments = href.split("/").filter(Boolean);
-  if (pathSegments.length === 0) return ensureTrailingSlash(href);
+  const segments = href.split("/").filter(Boolean);
+  const first = segments[0];
+  const second = segments[1];
 
-  const [first, second] = pathSegments;
   const isLang = /^[a-z]{2}-[a-z]{2}$/i.test(first);
-  const hasSubpath = pathSegments.includes(subpath);
 
-  if (
-    (isLang && second === subpath) ||
-    (first === subpath && isLang) ||
-    hasSubpath
-  ) {
-    return ensureTrailingSlash(href);
+  // Already has [lang] + [subpath]
+  if (isLang && second === subpath) {
+    return ensureTrailingSlash(`/${segments.join("/")}`);
   }
 
+  // Already has subpath directly
+  if (segments[0] === subpath) {
+    return ensureTrailingSlash(`/${segments.join("/")}`);
+  }
+
+  // Already has subpath anywhere? (extra safety)
+  if (segments.includes(subpath)) {
+    return ensureTrailingSlash(`/${segments.join("/")}`);
+  }
+
+  // Insert subpath properly
   if (isLang) {
-    const rest = pathSegments.slice(1).join("/");
+    // Insert after lang
+    const rest = segments.slice(1).join("/");
     return ensureTrailingSlash(`/${first}/${subpath}/${rest}`);
   }
 
-  return ensureTrailingSlash(`/${subpath}/${href.replace(/^\//, "")}`);
+  // Insert at root
+  return ensureTrailingSlash(`/${subpath}/${segments.join("/")}`);
 }
 
 function ensureTrailingSlash(url: string): string {
