@@ -51,8 +51,8 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
   const dragRef = useRef<HTMLElement>(null!);
   const [playedSeconds, setPlayedSeconds] = useState(0);
   const [canSave, setCanSave] = useState(false);
-  const [hasSeeked, setHasSeeked] = useState(false);
-  const [miniHasSeeked, setMiniHasSeeked] = useState(false);
+  const [hasSeekedMain, setHasSeekedMain] = useState(false);
+  const [hasSeekedMini, setHasSeekedMini] = useState(false);
 
   const [openMiniPlayer, setOpenMiniPlayer] = useState(false);
 
@@ -74,8 +74,9 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
     if (!isNaN(saved)) {
       setPlayedSeconds(saved);
     }
-    setHasSeeked(false); // Reset seek flag when video changes
-    setCanSave(false); // Disable save until ready
+    setHasSeekedMain(false);
+    setHasSeekedMini(false);
+    setCanSave(false);
   }, [videoId]);
 
   // When player is ready, enable saving
@@ -84,15 +85,16 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
   };
 
   // Seek ONLY once, after user hits Play
+  // For main player:
   const handleMainPlay = () => {
-    if (mainPlayerRef.current && playedSeconds > 0 && !hasSeeked) {
-      mainPlayerRef.current.seekTo(playedSeconds, "seconds");
-      setHasSeeked(true);
+    const saved = parseFloat(localStorage.getItem(STORAGE_KEY) || "0");
+    if (mainPlayerRef.current && saved > 0 && !hasSeekedMain) {
+      mainPlayerRef.current.seekTo(saved, "seconds");
+      setHasSeekedMain(true);
     }
-
     setIsPlaying(true);
 
-    // If mini is open, pause and close it
+    // pause mini if open
     if (openMiniPlayer && miniPlayerRef.current) {
       const mini = miniPlayerRef.current.getInternalPlayer();
       if (provider.toLowerCase() === "youtube" && mini?.pauseVideo) {
@@ -118,7 +120,7 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
 
   // Open mini player
   const openMini = () => {
-    // Pause main player
+    setHasSeekedMain(false);
     if (mainPlayerRef.current) {
       const player = mainPlayerRef.current.getInternalPlayer();
       if (provider.toLowerCase() === "youtube" && player?.pauseVideo) {
@@ -130,31 +132,23 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
     setOpenMiniPlayer(true);
   };
 
-  // When mini player loads, restore time too
   const handleMiniReady = () => {
-    if (
-      isVimeo &&
-      miniPlayerRef.current &&
-      playedSeconds > 0 &&
-      !miniHasSeeked
-    ) {
-      // Slight delay to let Vimeo API settle
+    const saved = parseFloat(localStorage.getItem(STORAGE_KEY) || "0");
+
+    if (isVimeo && miniPlayerRef.current && saved > 0 && !hasSeekedMini) {
+      // Give Vimeo time to initialize
       setTimeout(() => {
-        miniPlayerRef.current?.seekTo(playedSeconds, "seconds");
-        setMiniHasSeeked(true);
+        miniPlayerRef.current?.seekTo(saved, "seconds");
+        setHasSeekedMini(true);
       }, 200);
     }
   };
 
   const handleMiniPlay = () => {
-    if (
-      !isVimeo &&
-      miniPlayerRef.current &&
-      playedSeconds > 0 &&
-      !miniHasSeeked
-    ) {
-      miniPlayerRef.current.seekTo(playedSeconds, "seconds");
-      setMiniHasSeeked(true);
+    const saved = parseFloat(localStorage.getItem(STORAGE_KEY) || "0");
+    if (!isVimeo && miniPlayerRef.current && saved > 0 && !hasSeekedMini) {
+      miniPlayerRef.current.seekTo(saved, "seconds");
+      setHasSeekedMini(true);
     }
     setIsPlaying(true);
   };
@@ -171,6 +165,7 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
           <div
             onClick={() => {
               setOpenMiniPlayer(false);
+              setHasSeekedMini(false);
               setIsPlaying(false);
             }}
             className="flex items-center justify-center w-full h-full text-white text-lg px-4 py-8  hover:cursor-pointer aspect-[16/9] text-center"
@@ -252,6 +247,7 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
                       player.pause();
                     }
                   }
+                  setHasSeekedMini(false);
                   setOpenMiniPlayer(false);
                 }}
                 className="bg-secondary text-white px-1 py-1 text-xs rounded-full"
