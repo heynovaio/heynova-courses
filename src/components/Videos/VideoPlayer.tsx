@@ -43,8 +43,7 @@ interface VideoPlayerProps {
 export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
   const globalLabel = useLabels();
 
-  console.log("globalLabels", globalLabel);
-
+  const [isPlaying, setIsPlaying] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const mainPlayerRef = useRef<ReactPlayer | null>(null);
   const miniPlayerRef = useRef<ReactPlayer | null>(null);
@@ -90,6 +89,8 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
       mainPlayerRef.current.seekTo(playedSeconds, "seconds");
       setHasSeeked(true);
     }
+
+    setIsPlaying(true);
 
     // If mini is open, pause and close it
     if (openMiniPlayer && miniPlayerRef.current) {
@@ -155,6 +156,7 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
       miniPlayerRef.current.seekTo(playedSeconds, "seconds");
       setMiniHasSeeked(true);
     }
+    setIsPlaying(true);
   };
 
   return (
@@ -167,7 +169,10 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
       >
         {openMiniPlayer ? (
           <div
-            onClick={() => setOpenMiniPlayer(false)}
+            onClick={() => {
+              setOpenMiniPlayer(false);
+              setIsPlaying(false);
+            }}
             className="flex items-center justify-center w-full h-full text-white text-lg px-4 py-8  hover:cursor-pointer aspect-[16/9] text-center"
           >
             {globalLabel.mini_player_opened_label ||
@@ -183,6 +188,7 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
             onReady={handleMainReady}
             onProgress={handleProgress}
             onPlay={handleMainPlay}
+            onPause={() => setIsPlaying(false)}
             playsinline={true}
             style={{
               ...(isVimeo && {
@@ -198,13 +204,14 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
         {!openMiniPlayer && (
           <button
             onClick={openMini}
-            className="
-            absolute top-4 left-4 
-            btn btn-primary shadow 
-            opacity-0 group-hover:opacity-100 transition-opacity duration-300
-      "
+            className={clsx(
+              "absolute top-4 left-4 btn btn-primary shadow transition-opacity duration-300",
+              isPlaying
+                ? "opacity-0 pointer-events-none"
+                : "opacity-100 md:opacity-0 md:group-hover:opacity-100"
+            )}
           >
-            {globalLabel.open_mini_player_label || "Open Mini Player"}{" "}
+            {globalLabel.open_mini_player_label || "Open Mini Player"}
           </button>
         )}
       </div>
@@ -222,7 +229,7 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
                 ? "top-5 left-[5%] -translate-x-1/2"
                 : "bottom-10 right-10"
             } w-[350px] ${isVimeo ? "aspect-[16/12]" : "aspect-video"}
-              z-[999] bg-black rounded shadow-xl overflow-hidden`}
+              z-[999] bg-black rounded shadow-xl`}
           >
             <div className="absolute top-0 left-0 right-0 flex justify-between items-center p-2 z-20 bg-black">
               <span className="drag-handle text-white cursor-move">
@@ -253,7 +260,11 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
               </button>
             </div>
 
-            <div className="w-full h-full pointer-events-none">
+            <div
+              className={`fixed w-[350px] ${
+                isVimeo ? "aspect-[16/12]" : "aspect-video"
+              } pointer-events-none `}
+            >
               <ReactPlayer
                 ref={miniPlayerRef}
                 url={embedUrl}
@@ -262,6 +273,8 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
                 height="100%"
                 onReady={handleMiniReady}
                 onPlay={handleMiniPlay}
+                onProgress={handleProgress}
+                onPause={() => setIsPlaying(false)}
                 playsinline={true}
                 style={{
                   pointerEvents: "auto",
