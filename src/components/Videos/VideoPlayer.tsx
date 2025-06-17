@@ -168,7 +168,7 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
         {openMiniPlayer ? (
           <div
             onClick={() => setOpenMiniPlayer(false)}
-            className="flex items-center justify-center w-full h-full text-white text-lg  hover:cursor-pointer aspect-[16/9]"
+            className="flex items-center justify-center w-full h-full text-white text-lg px-4 py-8  hover:cursor-pointer aspect-[16/9] text-center"
           >
             {globalLabel.mini_player_opened_label ||
               "Playing video in mini player — click to watch here instead."}{" "}
@@ -211,70 +211,67 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
 
       {/*MINI player */}
       {openMiniPlayer && (
-        <Draggable nodeRef={dragRef}>
+        <Draggable nodeRef={dragRef} handle=".drag-handle">
           <div
             ref={(el) => {
               divRef.current = el;
               if (el) dragRef.current = el;
             }}
-            className={`fixed     ${
-              isMobile ? "top-5 -translate-x-1/2" : "bottom-10 right-10"
-            } w-[350px] ${
-              isVimeo ? "aspect-[16/12]" : "aspect-video"
-            } z-[999] bg-black rounded shadow-xl drag-handle cursor-move`}
+            className={`fixed ${
+              isMobile
+                ? "top-5 left-[5%] -translate-x-1/2"
+                : "bottom-10 right-10"
+            } w-[350px] ${isVimeo ? "aspect-[16/12]" : "aspect-video"}
+              z-[999] bg-black rounded shadow-xl overflow-hidden`}
           >
-            <ReactPlayer
-              ref={miniPlayerRef}
-              url={embedUrl}
-              controls
-              width="100%"
-              height="100%"
-              onReady={handleMiniReady}
-              onPlay={handleMiniPlay}
-              playsinline={true}
-              style={{
-                objectFit: "cover",
-                top: 0,
-                left: 0,
-                ...(isVimeo && { transform: "translateY(-5%)" }),
-                ...(!isVimeo && { transform: "translateY(0%)" }),
-              }}
-            />
-            <p
-              className={clsx(
-                "absolute left-5 text-white",
-                isVimeo ? "top-4" : "top-2"
-              )}
-            >
-              {DragIcon}
-            </p>
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                if (miniPlayerRef.current) {
-                  const player = miniPlayerRef.current.getInternalPlayer();
-                  if (
-                    provider.toLowerCase() === "youtube" &&
-                    player?.pauseVideo
-                  ) {
-                    player.pauseVideo();
-                  } else if (
-                    provider.toLowerCase() === "vimeo" &&
-                    player?.pause
-                  ) {
-                    player.pause();
+            <div className="absolute top-0 left-0 right-0 flex justify-between items-center p-2 z-20 bg-black">
+              <span className="drag-handle text-white cursor-move">
+                {DragIcon}
+              </span>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (miniPlayerRef.current) {
+                    const player = miniPlayerRef.current.getInternalPlayer();
+                    if (
+                      provider.toLowerCase() === "youtube" &&
+                      player?.pauseVideo
+                    ) {
+                      player.pauseVideo();
+                    } else if (
+                      provider.toLowerCase() === "vimeo" &&
+                      player?.pause
+                    ) {
+                      player.pause();
+                    }
                   }
-                }
-                setOpenMiniPlayer(false);
-              }}
-              className={clsx(
-                "absolute right-3 bg-secondary text-white px-1 py-1 text-xs rounded-full z-20",
-                isVimeo ? "top-4" : "top-2",
-                "z-[99999]"
-              )}
-            >
-              {XIcon}{" "}
-            </button>
+                  setOpenMiniPlayer(false);
+                }}
+                className="bg-secondary text-white px-1 py-1 text-xs rounded-full"
+              >
+                {XIcon}
+              </button>
+            </div>
+
+            <div className="w-full h-full pointer-events-none">
+              <ReactPlayer
+                ref={miniPlayerRef}
+                url={embedUrl}
+                controls
+                width="100%"
+                height="100%"
+                onReady={handleMiniReady}
+                onPlay={handleMiniPlay}
+                playsinline={true}
+                style={{
+                  pointerEvents: "auto",
+                  objectFit: "cover",
+                  top: 0,
+                  left: 0,
+                  ...(isVimeo && { transform: "translateY(-5%)" }),
+                }}
+              />
+            </div>
           </div>
         </Draggable>
       )}
