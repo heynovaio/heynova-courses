@@ -37,6 +37,7 @@ from = "/:lang/:subpath/:page/"
 to   = "https://:subpath--white-label-courses-platform.netlify.app/:lang/:page/"
 status = 200
 force  = true
+headers = { "x-original-subpath" = ":subpath" }
 
 [[redirects]]
 from = "/:lang/:subpath/:page"
