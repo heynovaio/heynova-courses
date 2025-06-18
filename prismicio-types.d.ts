@@ -726,7 +726,17 @@ interface GlobalsDocumentData {
    * - **Tab**: Brand Settings
    * - **Documentation**: https://prismic.io/docs/field#color
    */
-  incorrect_quiz_answer_color: prismic.ColorField;
+  incorrect_quiz_answer_color: prismic.ColorField /**
+   * Redirect Home To Modules field in *Globals*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: globals.redirect_home_to_modules
+   * - **Tab**: Feature Flags
+   * - **Documentation**: https://prismic.io/docs/field#boolean
+   */;
+  redirect_home_to_modules: prismic.BooleanField;
 }
 
 /**
