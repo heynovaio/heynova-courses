@@ -1,4 +1,5 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { SliceZone } from "@prismicio/react";
 import * as prismic from "@prismicio/client";
 import { createClient } from "@/prismicio";
@@ -8,6 +9,7 @@ import { Metadata } from "next";
 import { Layout } from "@/components";
 import { getLocales } from "@/utils/getLocales";
 import { localeMap } from "@/constants/languages";
+import { fixHref } from "@/utils/fixHref";
 
 type Params = { lang: string };
 
@@ -28,7 +30,7 @@ export async function generateMetadata({
     title:
       page.data.meta_title ||
       prismic.asText(page.data.title) ||
-      "Home | Teacher Orientation",
+      `Home | ${process.env.NEXT_PUBLIC_CLIENT_NAME}`,
     description: page.data.meta_description,
     openGraph: {
       title: page.data.meta_title || undefined,
@@ -43,15 +45,29 @@ export async function generateMetadata({
 
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { lang } = await params;
+
   const client = createClient();
+
+  const global = await client.getSingle("globals", {
+    lang: localeMap[lang],
+  });
+
+  const redirectToModules = global.data.redirect_home_to_modules || false;
+
+  if (redirectToModules) {
+    if (process.env.NODE_ENV === "development") {
+      redirect(`/modules`);
+    }
+
+    redirect(`/${lang}/${process.env.NEXT_PUBLIC_SUBPATH_NAME}/modules`);
+  }
+
   const page = await client
     .getByUID("page", "home", {
       lang: localeMap[lang],
     })
     .catch(() => notFound());
-  const global = await client.getSingle("globals", {
-    lang: localeMap[lang],
-  });
+
   const menus = await client.getSingle("menus", {
     lang: localeMap[lang],
   });

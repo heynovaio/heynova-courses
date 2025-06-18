@@ -1,5 +1,6 @@
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { SliceZone } from "@prismicio/react";
 import * as prismic from "@prismicio/client";
 import { createClient } from "@/prismicio";
@@ -7,6 +8,7 @@ import { getLocales } from "@/utils/getLocales";
 import { components } from "@/slices";
 import { Layout } from "@/components/Layout/Layout";
 import { localeMap } from "@/constants/languages";
+import { fixHref } from "@/utils/fixHref";
 
 type Params = { uid: string; lang: string };
 
@@ -39,14 +41,26 @@ export default async function Page({ params }: { params: Promise<Params> }) {
 
   const client = createClient();
 
+  const global = await client.getSingle("globals", {
+    lang: localeMap[lang],
+  });
+
+  const redirectHomeToModules = global.data.redirect_home_to_modules || false;
+
+  if (redirectHomeToModules && uid === "home") {
+    if (process.env.NODE_ENV === "development") {
+      redirect(`/modules`);
+    }
+
+    redirect(`/${lang}/${process.env.NEXT_PUBLIC_SUBPATH_NAME}/modules`);
+  }
+
   const page = await client
     .getByUID("page", uid, {
       lang: localeMap[lang],
     })
     .catch(() => notFound());
-  const global = await client.getSingle("globals", {
-    lang: localeMap[lang],
-  });
+
   const menus = await client.getSingle("menus", {
     lang: localeMap[lang],
   });
