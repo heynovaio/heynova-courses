@@ -48,9 +48,10 @@ export const QuizLessonButtons: React.FC<LessonButtonsProps> = ({
   });
 
   const isPassingGrade =
-    typeof submission?.score === "number" &&
-    typeof submission?.required_passing_score === "number" &&
-    submission.score >= submission.required_passing_score;
+    (typeof submission?.score === "number" &&
+      typeof submission?.required_passing_score === "number" &&
+      submission.score >= submission.required_passing_score) ||
+    !submission?.required_passing_score;
 
   const handleInterceptedClick = async (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -77,6 +78,10 @@ export const QuizLessonButtons: React.FC<LessonButtonsProps> = ({
     );
   }
 
+  const showNextModuleButton = nextModule && isPassingGrade;
+
+  const showNextLessonButton = nextLesson && isPassingGrade;
+
   return (
     <div className="flex flex-wrap bg-black px-10 py-7 justify-center gap-[2.5rem] print:hidden">
       {/* Try Again if allowed */}
@@ -99,7 +104,7 @@ export const QuizLessonButtons: React.FC<LessonButtonsProps> = ({
         )}
       {isLastLesson ? (
         <>
-          {nextModule && (
+          {showNextModuleButton && (
             <Link
               href={fixHref(`/modules?module=${nextModule.uid}`)}
               onClick={(e) => {
@@ -120,16 +125,18 @@ export const QuizLessonButtons: React.FC<LessonButtonsProps> = ({
           </Link>
         </>
       ) : (
-        <FixedPrismicLink
-          document={nextLesson}
-          className="btn btn-primary transition duration-500"
-          onClick={(e) => {
-            const href = fixHref(asLink(nextLesson) || "/");
-            handleInterceptedClick(e, href);
-          }}
-        >
-          {global.next_lesson || "Next Lesson"}
-        </FixedPrismicLink>
+        showNextLessonButton && (
+          <FixedPrismicLink
+            document={nextLesson}
+            className="btn btn-primary transition duration-500"
+            onClick={(e) => {
+              const href = fixHref(asLink(nextLesson) || "/");
+              handleInterceptedClick(e, href);
+            }}
+          >
+            {global.next_lesson || "Next Lesson"}
+          </FixedPrismicLink>
+        )
       )}
     </div>
   );
