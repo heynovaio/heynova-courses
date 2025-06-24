@@ -34,6 +34,22 @@ const DragIcon = (
   </svg>
 );
 
+const PlayerInPlayerIcon = (
+  <svg
+    className="w-6 h-6 text-white"
+    fill="currentColor"
+    version="1.1"
+    viewBox="0 0 1200 1200"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="m1056 1068h-312c-46.781 0-84-37.219-84-84v-240c0-46.781 37.219-84 84-84h312c46.781 0 84 37.219 84 84v240c0 46.781-37.219 84-84 84zm-588 0h-324c-46.781 0-84-37.219-84-84v-768c0-46.781 37.219-84 84-84h912c46.781 0 84 37.219 84 84v216c0 20.391-15.609 36-36 36s-36-15.609-36-36v-216c0-7.2188-4.7812-12-12-12h-912c-7.2188 0-12 4.7812-12 12v768c0 7.2188 4.7812 12 12 12h324c20.391 0 36 15.609 36 36s-15.609 36-36 36zm72-492h-168c-20.391 0-36-15.609-36-36s15.609-36 36-36h81.609l-142.82-142.78c-14.391-14.391-14.391-37.219 0-50.391 14.391-14.391 37.219-14.391 50.391 0l142.82 142.78v-81.609c0-20.391 15.609-36 36-36s36 15.609 36 36v168c0 20.391-15.609 36-36 36z"
+      stroke="currentColor"
+      strokeWidth="10"
+    />
+  </svg>
+);
+
 interface VideoPlayerProps {
   embedUrl: string;
   provider: string;
@@ -266,7 +282,11 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
                 : ""
             )}
           >
-            {globalLabel.open_mini_player_label || "Open Mini Player"}
+            <span className="inline-flex items-center gap-3">
+              {" "}
+              {globalLabel.open_mini_player_label || "Open Mini Player"}
+              {PlayerInPlayerIcon}
+            </span>{" "}
           </button>
         }
       </div>
