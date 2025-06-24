@@ -72,6 +72,7 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
   const [hasSeekedMain, setHasSeekedMain] = useState(false);
   const [hasSeekedMini, setHasSeekedMini] = useState(false);
   const [showWhileScrolling, setShowWhileScrolling] = useState(false);
+  const [showWhileTabbing, setShowWhileTabbing] = useState(false);
   const [showForMobileTap, setShowForMobileTap] = useState(false);
   const [openMiniPlayer, setOpenMiniPlayer] = useState(false);
 
@@ -154,6 +155,29 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
   }, []);
 
   useEffect(() => {
+    let tabTimeout: number | undefined;
+
+    const handleTab = (event: KeyboardEvent) => {
+      if (event.key === "Tab") {
+        setShowWhileTabbing(true);
+
+        if (tabTimeout) clearTimeout(tabTimeout);
+
+        tabTimeout = window.setTimeout(() => {
+          setShowWhileTabbing(false);
+        }, timeoutRef.current);
+      }
+    };
+
+    window.addEventListener("keydown", handleTab);
+
+    return () => {
+      window.removeEventListener("keydown", handleTab);
+      if (tabTimeout) clearTimeout(tabTimeout);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!isMobile) return;
 
     let tapTimeout: number | undefined;
@@ -223,6 +247,17 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
     setIsPlaying(true);
   };
 
+  const moveMiniPlayer = (dx: number, dy: number) => {
+    if (dragRef.current) {
+      const el = dragRef.current as HTMLElement;
+      const style = window.getComputedStyle(el);
+      const left = parseInt(style.left || "0", 10) + dx;
+      const top = parseInt(style.top || "0", 10) + dy;
+      el.style.left = `${left}px`;
+      el.style.top = `${top}px`;
+    }
+  };
+
   return (
     <div className="mb-10 mt-10">
       <div
@@ -272,14 +307,10 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
             className={clsx(
               "absolute top-4 left-4 btn btn-primary shadow transition-opacity duration-300",
               openMiniPlayer
-                ? "opacity-0 pointer-events-none"
-                : showWhileScrolling || showForMobileTap
+                ? "opacity-0"
+                : showWhileScrolling || showForMobileTap || showWhileTabbing
                   ? "opacity-100"
-                  : "opacity-0 md:group-hover:opacity-100",
-              openMiniPlayer ||
-                (!showWhileScrolling && !showForMobileTap && isPlaying)
-                ? "pointer-events-none"
-                : ""
+                  : "opacity-0 md:group-hover:opacity-100"
             )}
           >
             <span className="inline-flex items-center gap-3">
@@ -307,9 +338,32 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
               z-[999] bg-black rounded shadow-xl`}
           >
             <div className="absolute top-0 left-0 right-0 flex justify-between items-center p-2 z-20 bg-black">
-              <span className="drag-handle text-white cursor-move">
+              <span
+                className={clsx(
+                  "drag-handle text-white cursor-move",
+                  "focus:outline focus:outline-offset-[-1px] focus:outline-2 focus:outline-focus",
+                  "focus:ring-2 focus:ring-focus",
+                  "focus:shadow-focus",
+                  "p-1"
+                )}
+                tabIndex={0}
+                role="button"
+                aria-label="Drag mini player"
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowLeft") {
+                    moveMiniPlayer(-10, 0); // move left
+                  } else if (e.key === "ArrowRight") {
+                    moveMiniPlayer(10, 0); // move right
+                  } else if (e.key === "ArrowUp") {
+                    moveMiniPlayer(0, -10); // move up
+                  } else if (e.key === "ArrowDown") {
+                    moveMiniPlayer(0, 10); // move down
+                  }
+                }}
+              >
                 {DragIcon}
               </span>
+
               <button
                 onClick={(e) => {
                   e.stopPropagation();
