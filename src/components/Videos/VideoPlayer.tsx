@@ -44,7 +44,9 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
   const globalLabel = useLabels();
 
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== "undefined" ? window.innerWidth < 768 : false
+  );
   const mainPlayerRef = useRef<ReactPlayer | null>(null);
   const miniPlayerRef = useRef<ReactPlayer | null>(null);
   const divRef = useRef<HTMLDivElement | null>(null);
@@ -53,7 +55,8 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
   const [canSave, setCanSave] = useState(false);
   const [hasSeekedMain, setHasSeekedMain] = useState(false);
   const [hasSeekedMini, setHasSeekedMini] = useState(false);
-
+  const [showWhileScrolling, setShowWhileScrolling] = useState(false);
+  const [showForMobileTap, setShowForMobileTap] = useState(false);
   const [openMiniPlayer, setOpenMiniPlayer] = useState(false);
 
   const STORAGE_KEY = `video-position-${videoId}`;
@@ -61,9 +64,8 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
 
   useEffect(() => {
     const check = () => {
-      setIsMobile(window.innerWidth < 768); // Tailwind's md breakpoint
+      setIsMobile(window.innerWidth < 768);
     };
-    check();
     window.addEventListener("resize", check);
     return () => window.removeEventListener("resize", check);
   }, []);
@@ -105,6 +107,58 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
       setOpenMiniPlayer(false);
     }
   };
+
+  const timeoutRef = useRef(5000);
+
+  useEffect(() => {
+    // Keep this ref up-to-date
+    timeoutRef.current = isMobile ? (isPlaying ? 5000 : 10000) : 5000;
+    console.log("Updated timeout:", timeoutRef.current);
+  }, [isMobile, isPlaying]);
+
+  useEffect(() => {
+    let scrollTimeout: number | undefined;
+
+    const handleScroll = () => {
+      setShowWhileScrolling(true);
+
+      if (scrollTimeout) clearTimeout(scrollTimeout);
+
+      scrollTimeout = window.setTimeout(() => {
+        setShowWhileScrolling(false);
+      }, timeoutRef.current);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (scrollTimeout) clearTimeout(scrollTimeout);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile) return;
+
+    let tapTimeout: number | undefined;
+
+    const handleTap = () => {
+      setShowForMobileTap(true);
+
+      if (tapTimeout) clearTimeout(tapTimeout);
+
+      tapTimeout = window.setTimeout(() => {
+        setShowForMobileTap(false);
+      }, timeoutRef.current);
+    };
+
+    window.addEventListener("click", handleTap);
+
+    return () => {
+      window.removeEventListener("click", handleTap);
+      if (tapTimeout) clearTimeout(tapTimeout);
+    };
+  }, [isMobile]);
 
   // Save time while playing
   const handleProgress = (state: {
@@ -196,19 +250,25 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
           />
         )}
 
-        {!openMiniPlayer && (
+        {
           <button
             onClick={openMini}
             className={clsx(
               "absolute top-4 left-4 btn btn-primary shadow transition-opacity duration-300",
-              isPlaying
+              openMiniPlayer
                 ? "opacity-0 pointer-events-none"
-                : "opacity-100 md:opacity-0 md:group-hover:opacity-100"
+                : showWhileScrolling || showForMobileTap
+                  ? "opacity-100"
+                  : "opacity-0 md:group-hover:opacity-100",
+              openMiniPlayer ||
+                (!showWhileScrolling && !showForMobileTap && isPlaying)
+                ? "pointer-events-none"
+                : ""
             )}
           >
             {globalLabel.open_mini_player_label || "Open Mini Player"}
           </button>
-        )}
+        }
       </div>
 
       {/*MINI player */}
