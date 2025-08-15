@@ -48,6 +48,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global, lang }) => {
           title={`${activeModule?.data.title}`}
           progress={activeModule?.progressPercentage || 0}
           showProgressBar={!!(activeModule && activeModule.lessons.length > 0)}
+          global={global}
         />
       </div>
       <div className="px-6 bg-white">
@@ -62,6 +63,7 @@ const ActiveModule: React.FC<ActiveModuleProps> = ({ global, lang }) => {
                     buttonState={findProgressStatus({
                       progressPercentage: activeModule?.progressPercentage || 0,
                     })}
+                    global={global}
                     incompleteLessonUrl={incompleteLesson?.url}
                     firstLessonUrl={activeLessons[0]?.url}
                   />

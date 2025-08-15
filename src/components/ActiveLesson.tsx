@@ -66,6 +66,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
             title={`${moduleTitle}`}
             progress={Math.round(completionPercentage || 0)}
             showProgressBar={true}
+            global={global}
           />
         )}
         {isQuizPage && (
