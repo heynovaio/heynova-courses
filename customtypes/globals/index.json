@@ -427,6 +427,27 @@
           "label": "Open Mini Player Label",
           "placeholder": ""
         }
+      },
+      "continue_lesson": {
+        "type": "Text",
+        "config": {
+          "label": "Continue Lesson",
+          "placeholder": ""
+        }
+      },
+      "continue_to_lesson": {
+        "type": "Text",
+        "config": {
+          "label": "Continue to Lesson",
+          "placeholder": ""
+        }
+      },
+      "start_lesson": {
+        "type": "Text",
+        "config": {
+          "label": "Start Lesson",
+          "placeholder": ""
+        }
       }
     },
     "Brand Settings": {

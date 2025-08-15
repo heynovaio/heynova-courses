@@ -651,7 +651,40 @@ interface GlobalsDocumentData {
    * - **Tab**: Labels
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
-  open_mini_player_label: prismic.KeyTextField /**
+  open_mini_player_label: prismic.KeyTextField;
+
+  /**
+   * Continue Lesson field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.continue_lesson
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  continue_lesson: prismic.KeyTextField;
+
+  /**
+   * Continue to Lesson field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.continue_to_lesson
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  continue_to_lesson: prismic.KeyTextField;
+
+  /**
+   * Start Lesson field in *Globals*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.start_lesson
+   * - **Tab**: Labels
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  start_lesson: prismic.KeyTextField /**
    * Primary Color field in *Globals*
    *
    * - **Field Type**: Color
