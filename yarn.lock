@@ -444,16 +444,23 @@
   resolved "https://registry.npmjs.org/@pkgjs/parseargs/-/parseargs-0.11.0.tgz"
   integrity sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==
 
-"@prismicio/api-renderer@6.1.0":
-  version "6.1.0"
-  resolved "https://registry.npmjs.org/@prismicio/api-renderer/-/api-renderer-6.1.0.tgz"
-  integrity sha512-0zKNzxV7oesRNyMvMfg2eGmWdV5418benKGGzWdR+6/kR+KBZzfv/8yuNkEYYt9l2JzxJ4v40em0jVeffnTHyw==
+"@prismicio/api-renderer@^6.4.0":
+  version "6.6.1"
+  resolved "https://registry.yarnpkg.com/@prismicio/api-renderer/-/api-renderer-6.6.1.tgz#fb1bec37f9a2477f243dfbb26fe7bbb72ee37042"
+  integrity sha512-V7etq3oHGv0gWR20uZ6NgnaxgBxnRzJjOTIDtAwYQ5QlPM0cXDUJxUrVVQ0b5a0jq/ZWMcZd79TfeNbpx0qTAA==
   dependencies:
-    "@prismicio/types-internal" "3.3.0"
+    "@prismicio/types-internal" "^3.11.1"
     tslib "^2.5.0"
     uuid "^9.0.0"
 
-"@prismicio/client@^7.1.0", "@prismicio/client@^7.11.0", "@prismicio/client@^7.16.0":
+"@prismicio/client@7.17.0":
+  version "7.17.0"
+  resolved "https://registry.yarnpkg.com/@prismicio/client/-/client-7.17.0.tgz#7b8f12fbc76e02a23fe817a1a0d8410d83fc40f6"
+  integrity sha512-7e1ICYk4IAxKX8zmtCOy9e8rXeeT9A45ZgJY9lNNWqUaL1LW/ilXnh/SsAZG/G5q14JyRJHwBIGIzcKY9hjJhw==
+  dependencies:
+    imgix-url-builder "^0.0.5"
+
+"@prismicio/client@^7.1.0", "@prismicio/client@^7.16.0":
   version "7.16.0"
   resolved "https://registry.npmjs.org/@prismicio/client/-/client-7.16.0.tgz"
   integrity sha512-oKBkkOuRYujdiUgn5fs8qAPZJzJ44FYMFwFCY1iw/ODQ1UhOFh6uUJzgcKe4TPlw1mhRvsNOlJlmW2NTZmrFFg==
@@ -479,13 +486,13 @@
     "@prismicio/types" "^0.2.7"
     imgix-url-builder "^0.0.3"
 
-"@prismicio/mocks@2.8.0":
-  version "2.8.0"
-  resolved "https://registry.npmjs.org/@prismicio/mocks/-/mocks-2.8.0.tgz"
-  integrity sha512-vvMaS41ZpBt1WQUnrtTqD8evX8Nevn26aOflejp5RqQDoZulMaN/MVq5LLWaIVu8nZuxxVD1Mw7EO7KfZVHUNA==
+"@prismicio/mocks@2.14.0":
+  version "2.14.0"
+  resolved "https://registry.yarnpkg.com/@prismicio/mocks/-/mocks-2.14.0.tgz#8a0545805aabf442028d7c84d742235caf2dbd18"
+  integrity sha512-0h0PjV6eLegCyydFXnUvh0+d6o8aybiMewGTSzF56FYlNxtFq27EsVRje9dvoY/9XirhmPuMpMMdoY4WwOogbA==
   dependencies:
-    "@prismicio/api-renderer" "6.1.0"
-    "@prismicio/types-internal" "3.3.0"
+    "@prismicio/api-renderer" "^6.4.0"
+    "@prismicio/types-internal" "^3.11.2"
     fp-ts "^2.11.8"
     io-ts "^2.2.16"
     io-ts-types "^0.5.16"
@@ -526,10 +533,20 @@
     "@types/statuses" "^2.0.1"
     statuses "^2.0.1"
 
-"@prismicio/types-internal@3.3.0":
-  version "3.3.0"
-  resolved "https://registry.npmjs.org/@prismicio/types-internal/-/types-internal-3.3.0.tgz"
-  integrity sha512-5Vg0oM6FlFa5lgF7RirGf55/SZ/TJ/26tNNUDRiwZSbs8VZUMbIO21IkjTuc6lFn+hKWKCXRxB6+lgmdvaZ2QQ==
+"@prismicio/types-internal@3.11.2":
+  version "3.11.2"
+  resolved "https://registry.yarnpkg.com/@prismicio/types-internal/-/types-internal-3.11.2.tgz#cf23093b85370ca958cad7b0a36a3ea74fbcd4f9"
+  integrity sha512-5LUDc4p7VatFikQJFM9oIL0G3+FoNUGvAHpuu3p5HfD1DUA47NATTDyD2Wg0qJi+1FSX5ociPBPryNsTTP/s8Q==
+  dependencies:
+    monocle-ts "^2.3.11"
+    newtype-ts "^0.3.5"
+    tslib "^2.3.1"
+    uuid "^9.0.0"
+
+"@prismicio/types-internal@^3.11.1", "@prismicio/types-internal@^3.11.2":
+  version "3.16.1"
+  resolved "https://registry.yarnpkg.com/@prismicio/types-internal/-/types-internal-3.16.1.tgz#a790560d51401cd7aa61d578352094d4fe073c9e"
+  integrity sha512-oS/PRtsF8V58j5MDOpWVKlIxUBmVExvn5ylOJsiPoGCEGMcY67MxkcI+LdNoB/wigckpPBwOisLhHlr6M70TZw==
   dependencies:
     monocle-ts "^2.3.11"
     newtype-ts "^0.3.5"
@@ -540,32 +557,6 @@
   version "0.2.9"
   resolved "https://registry.yarnpkg.com/@prismicio/types/-/types-0.2.9.tgz#9846b8830b52256b3090b2221a8240ba415b1b9f"
   integrity sha512-1uhHnZTiGeCi+rmO507B8jtnUTCNetdgrC5sfZEw9zsCplfgBELt0+BN1RFsXWLbZbyvR9xzHcrJ87Ykqa8JZA==
-
-"@radix-ui/react-compose-refs@1.1.1":
-  version "1.1.1"
-  resolved "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.1.tgz"
-  integrity sha512-Y9VzoRDSJtgFMUCoiZBDVo084VQ5hfpXxVE+NgkdNsjiDBByiImMZKKhxMwCbdHvhlENG6a833CbFkOQvTricw==
-
-"@radix-ui/react-primitive@2.0.1":
-  version "2.0.1"
-  resolved "https://registry.npmjs.org/@radix-ui/react-primitive/-/react-primitive-2.0.1.tgz"
-  integrity sha512-sHCWTtxwNn3L3fH8qAfnF3WbUZycW93SM1j3NFDzXBiz8D6F5UTTy8G1+WFEaiCdvCVRJWj6N2R4Xq6HdiHmDg==
-  dependencies:
-    "@radix-ui/react-slot" "1.1.1"
-
-"@radix-ui/react-slot@1.1.1":
-  version "1.1.1"
-  resolved "https://registry.npmjs.org/@radix-ui/react-slot/-/react-slot-1.1.1.tgz"
-  integrity sha512-RApLLOcINYJA+dMVbOju7MYv1Mb2EBp2nH4HdDzXTSyaR5optlm6Otrz1euW3HbdOR8UmmFK06TD+A9frYWv+g==
-  dependencies:
-    "@radix-ui/react-compose-refs" "1.1.1"
-
-"@radix-ui/react-visually-hidden@1.1.1":
-  version "1.1.1"
-  resolved "https://registry.npmjs.org/@radix-ui/react-visually-hidden/-/react-visually-hidden-1.1.1.tgz"
-  integrity sha512-vVfA2IZ9q/J+gEamvj761Oq1FpWgCDaNOOIfbPVp2MVPLEomUr5+Vf7kJGwQ24YxZSlQVar7Bes8kyTo5Dshpg==
-  dependencies:
-    "@radix-ui/react-primitive" "2.0.1"
 
 "@react-aria/focus@^3.17.1":
   version "3.19.1"
@@ -680,14 +671,14 @@
   resolved "https://registry.npmjs.org/@sideway/pinpoint/-/pinpoint-2.0.0.tgz"
   integrity sha512-RNiOoTPkptFtSVzQevY/yWtZwf/RxyVnPy/OcA9HBM3MlGDnBEYL5B41H0MTn0Uec8Hi+2qUtTfG2WWZBmMejQ==
 
-"@slicemachine/adapter-next@^0.3.66":
-  version "0.3.66"
-  resolved "https://registry.npmjs.org/@slicemachine/adapter-next/-/adapter-next-0.3.66.tgz"
-  integrity sha512-TIU32f9vfBmG97NuCt4Ug4wgL7jbhVhoWgF1TXUHmw90N7hQwgg+3B29LQzE4nmrQMrbU04EKdEH4BIadYV9BA==
+"@slicemachine/adapter-next@^0.3.83":
+  version "0.3.83"
+  resolved "https://registry.yarnpkg.com/@slicemachine/adapter-next/-/adapter-next-0.3.83.tgz#1124684a59b916029a9117655f69856f5e99129a"
+  integrity sha512-kGjNCS2aRktC7dHfMadXzNQ4zq9Rb0b+PUMw0MPPaQcGGyX+7gQSRCEaGKoFomRaVzZ7zicy4CUOz2MUj/gzKQ==
   dependencies:
     "@prismicio/simulator" "^0.1.4"
-    "@prismicio/types-internal" "3.3.0"
-    "@slicemachine/plugin-kit" "0.4.65"
+    "@prismicio/types-internal" "3.11.2"
+    "@slicemachine/plugin-kit" "0.4.81"
     common-tags "^1.8.2"
     fp-ts "^2.13.1"
     io-ts "^2.2.20"
@@ -697,18 +688,18 @@
     newtype-ts "^0.3.5"
     pascal-case "^3.1.2"
 
-"@slicemachine/manager@0.24.3":
-  version "0.24.3"
-  resolved "https://registry.npmjs.org/@slicemachine/manager/-/manager-0.24.3.tgz"
-  integrity sha512-fAiWR8iAbSBkV+ZsViV2iPXOB8SNKHTndrtEa3X+56QPg1yewT9iCFbI94TvOpO0PxEc432fGWcBkGBQmIpxUQ==
+"@slicemachine/manager@0.25.3":
+  version "0.25.3"
+  resolved "https://registry.yarnpkg.com/@slicemachine/manager/-/manager-0.25.3.tgz#feb3425eacec9418cfcab07c1aa87723c336c5d5"
+  integrity sha512-wYlaL/+yGQ+32H/GPuQWDf8baT05/iLgpnqxay8e/FtKiruW4hCXHEE8MzmUu8xHzcN9+jB4RGrq+8/9aaPyfg==
   dependencies:
     "@antfu/ni" "^0.20.0"
-    "@prismicio/client" "^7.11.0"
+    "@prismicio/client" "7.17.0"
     "@prismicio/custom-types-client" "2.1.0"
-    "@prismicio/mocks" "2.8.0"
-    "@prismicio/types-internal" "3.3.0"
+    "@prismicio/mocks" "2.14.0"
+    "@prismicio/types-internal" "3.11.2"
     "@segment/analytics-node" "^2.1.2"
-    "@slicemachine/plugin-kit" "0.4.65"
+    "@slicemachine/plugin-kit" "0.4.81"
     cookie "^1.0.1"
     cors "^2.8.5"
     execa "^7.1.1"
@@ -729,12 +720,12 @@
     readable-web-to-node-stream "^3.0.2"
     semver "^7.3.8"
 
-"@slicemachine/plugin-kit@0.4.65":
-  version "0.4.65"
-  resolved "https://registry.npmjs.org/@slicemachine/plugin-kit/-/plugin-kit-0.4.65.tgz"
-  integrity sha512-JzfkVDPEApv3oFPS2Y9H07dV0kJge3BxfjQ8G3s6EABQlf4hNTruI+4a9byvOffvg0YJwCe26Ce057K8xkm6Ng==
+"@slicemachine/plugin-kit@0.4.81":
+  version "0.4.81"
+  resolved "https://registry.yarnpkg.com/@slicemachine/plugin-kit/-/plugin-kit-0.4.81.tgz#b86256600ea66a8c1367c1485c765c0d51b4cf75"
+  integrity sha512-B4apt4lp/oH91wRp07PHLgJMygQwhDwJiX8NisYfuMA68BcVv3GnZ4ebRFj0LZK/i5zISwAnzIwqlYlngiPuCQ==
   dependencies:
-    "@prismicio/client" "^7.11.0"
+    "@prismicio/client" "7.17.0"
     common-tags "^1.8.2"
     defu "^6.1.2"
     dotenv "16.3.1"
@@ -744,7 +735,7 @@
     io-ts-reporters "^2.0.1"
     p-limit "^4.0.0"
     prettier "^3.0.3"
-    prismic-ts-codegen "^0.1.23"
+    prismic-ts-codegen "0.1.27"
 
 "@supabase/auth-js@2.67.3":
   version "2.67.3"
@@ -2605,10 +2596,10 @@ http-errors@2.0.0:
     statuses "2.0.1"
     toidentifier "1.0.1"
 
-http-proxy-middleware@^2.0.7:
-  version "2.0.7"
-  resolved "https://registry.npmjs.org/http-proxy-middleware/-/http-proxy-middleware-2.0.7.tgz"
-  integrity sha512-fgVY8AV7qU7z/MmXJ/rxwbrtQH4jBQ9m7kp3llF0liB7glmFeVZFBepQb32T3y8n8k2+AEYuMPCpinYW+/CuRA==
+http-proxy-middleware@^2.0.9:
+  version "2.0.9"
+  resolved "https://registry.yarnpkg.com/http-proxy-middleware/-/http-proxy-middleware-2.0.9.tgz#e9e63d68afaa4eee3d147f39149ab84c0c2815ef"
+  integrity sha512-c1IyJYLYppU574+YI7R4QyX2ystMtVXZwIdzazUIPIJsHuWNd+mho2j+bKoHftndicGj9yh+xjd+l0yj7VeT1Q==
   dependencies:
     "@types/http-proxy" "^1.17.8"
     http-proxy "^1.18.1"
@@ -3842,10 +3833,10 @@ prettier@^3.0.3, prettier@^3.5.2:
   resolved "https://registry.npmjs.org/prettier/-/prettier-3.5.2.tgz"
   integrity sha512-lc6npv5PH7hVqozBR7lkBNOGXV9vMwROAPlumdBkX0wTbbzPu/U1hk5yL8p2pt4Xoc+2mkT8t/sow2YrV/M5qg==
 
-prismic-ts-codegen@^0.1.23:
-  version "0.1.24"
-  resolved "https://registry.npmjs.org/prismic-ts-codegen/-/prismic-ts-codegen-0.1.24.tgz"
-  integrity sha512-F7fj2JMZsWUpdzHJ4Z/El1B13o545v5q5d1WrY+MVDcW14RB/cRgp85PzvprvpMaszZOopkA/h3TMnNDA+rGjg==
+prismic-ts-codegen@0.1.27:
+  version "0.1.27"
+  resolved "https://registry.yarnpkg.com/prismic-ts-codegen/-/prismic-ts-codegen-0.1.27.tgz#608fd8e0b8bf0c4419f46a811a14aa797d30fdbc"
+  integrity sha512-PAY1FRj+O16VCFQTqG3d5v7RD6aHOtpYCe6xfUPYEHIPJOACY76uQjx27oxg/gtU5npJmgGcYb65cvjvwF2s9Q==
   dependencies:
     "@prismicio/custom-types-client" "^1.3.1"
     common-tags "^1.8.2"
@@ -4338,14 +4329,13 @@ simple-swizzle@^0.2.2:
   dependencies:
     is-arrayish "^0.3.1"
 
-slice-machine-ui@^2.12.3:
-  version "2.12.3"
-  resolved "https://registry.npmjs.org/slice-machine-ui/-/slice-machine-ui-2.12.3.tgz"
-  integrity sha512-9AfB8lDCVaq9jTxcNGYZRgelgCj5oNrxC8I1zhoYOGcS+BsKo0GmZCB+dgP1F9rwPsKIA7ZyxBVzkjP2Y2eOSw==
+slice-machine-ui@^2.18.1:
+  version "2.18.1"
+  resolved "https://registry.yarnpkg.com/slice-machine-ui/-/slice-machine-ui-2.18.1.tgz#2317150bc6973f8cae666cb799528ff9f55c3e91"
+  integrity sha512-xWAzkoZ56wJ7oUVfOnKIzwOKVlC2B9MDJmjj+nqEq1HL2KwfkkPm+qRANgUZmgTjP6jikIEXGfiuEpDZME7v8g==
   dependencies:
-    "@radix-ui/react-visually-hidden" "1.1.1"
-    "@slicemachine/manager" "0.24.3"
-    start-slicemachine "0.12.45"
+    "@slicemachine/manager" "0.25.3"
+    start-slicemachine "0.12.61"
 
 source-map-js@^1.0.2, source-map-js@^1.2.1:
   version "1.2.1"
@@ -4383,20 +4373,20 @@ stable-hash@^0.0.4:
   resolved "https://registry.npmjs.org/stable-hash/-/stable-hash-0.0.4.tgz"
   integrity sha512-LjdcbuBeLcdETCrPn9i8AYAZ1eCtu4ECAWtP7UleOiZ9LzVxRzzUZEoZ8zB24nhkQnDWyET0I+3sWokSDS3E7g==
 
-start-slicemachine@0.12.45:
-  version "0.12.45"
-  resolved "https://registry.npmjs.org/start-slicemachine/-/start-slicemachine-0.12.45.tgz"
-  integrity sha512-6YeoZUy5TIEpPVrCa2FIlCfjDwNdqtaF/dXdASjRHXcqh67uOcE6G594rlMna/f0t2dA5h0YC3QegN/bX4A1WQ==
+start-slicemachine@0.12.61:
+  version "0.12.61"
+  resolved "https://registry.yarnpkg.com/start-slicemachine/-/start-slicemachine-0.12.61.tgz#e9edf7afac7e27a0957b0127bc80be89f529baf1"
+  integrity sha512-br6/Qwg1PnOjIg3RaLm16iNq21nUW8MzeZnt9ULAyd+eCh+HSn+/TWKPJka9TYhX3TsV69jOIXUh2UMxx+Keug==
   dependencies:
-    "@prismicio/mocks" "2.8.0"
-    "@prismicio/types-internal" "3.3.0"
-    "@slicemachine/manager" "0.24.3"
+    "@prismicio/mocks" "2.14.0"
+    "@prismicio/types-internal" "3.11.2"
+    "@slicemachine/manager" "0.25.3"
     body-parser "^1.20.3"
     chalk "^4.1.2"
     cors "^2.8.5"
     express "^4.20.0"
     fp-ts "^2.13.1"
-    http-proxy-middleware "^2.0.7"
+    http-proxy-middleware "^2.0.9"
     io-ts "^2.2.20"
     io-ts-types "^0.5.19"
     monocle-ts "^2.3.13"

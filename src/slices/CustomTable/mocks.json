@@ -1,0 +1,121 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"title": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "heading1",
+						"content": {
+							"text": "Dance"
+						}
+					}
+				]
+			},
+			"description": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Consequat aliqua mollit velit proident exercitation excepteur deserunt dolor dolore ea. Cupidatat laboris sint non reprehenderit magna laboris. Enim ex elit cillum proident."
+						}
+					}
+				]
+			},
+			"table_data": {
+				"__TYPE__": "TableContent",
+				"content": [
+					{
+						"key": "75f0ef3b-5dcc-4889-807d-1a0cfed3af5c",
+						"type": "tableRow",
+						"content": [
+							{
+								"key": "90c715af-db09-4f59-89fb-bcdb82916c94",
+								"type": "tableHeader",
+								"content": {
+									"__TYPE__": "StructuredTextContent",
+									"value": [
+										{
+											"type": "paragraph",
+											"content": {
+												"text": "Veniam dolor."
+											}
+										}
+									]
+								}
+							},
+							{
+								"key": "29079d66-b2c3-4aab-9728-3ba69302d1b2",
+								"type": "tableHeader",
+								"content": {
+									"__TYPE__": "StructuredTextContent",
+									"value": [
+										{
+											"type": "paragraph",
+											"content": {
+												"text": "Laborum."
+											}
+										}
+									]
+								}
+							}
+						]
+					},
+					{
+						"key": "7ac73cff-e35b-4c76-b825-a72c509003c9",
+						"type": "tableRow",
+						"content": [
+							{
+								"key": "19654111-6556-4e19-bc0c-22e9f6936d77",
+								"type": "tableCell",
+								"content": {
+									"__TYPE__": "StructuredTextContent",
+									"value": [
+										{
+											"type": "paragraph",
+											"content": {
+												"text": "Lorem dolor incididunt cillum in dolore laboris nisi."
+											}
+										}
+									]
+								}
+							},
+							{
+								"key": "5070f230-3fc0-49b2-9f8c-3c6b77242789",
+								"type": "tableCell",
+								"content": {
+									"__TYPE__": "StructuredTextContent",
+									"value": [
+										{
+											"type": "paragraph",
+											"content": {
+												"text": "Anim laboris qui sint Lorem cillum reprehenderit."
+											}
+										}
+									]
+								}
+							}
+						]
+					}
+				]
+			},
+			"disable_top_margin": {
+				"__TYPE__": "BooleanContent",
+				"value": true
+			},
+			"table_color": {
+				"__TYPE__": "FieldContent",
+				"value": "#a17ef4",
+				"type": "Color"
+			},
+			"disable_bottom_margin": {
+				"__TYPE__": "BooleanContent",
+				"value": true
+			}
+		},
+		"items": []
+	}
+]

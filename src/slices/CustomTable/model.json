@@ -1,0 +1,68 @@
+{
+  "id": "custom_table",
+  "type": "SharedSlice",
+  "name": "CustomTable",
+  "description": "CustomTable",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Title",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "heading1,heading2,heading3,heading6,heading5,heading4"
+          }
+        },
+        "table_color": {
+          "type": "Color",
+          "config": {
+            "label": "Table Color",
+            "placeholder": ""
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Description",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,hyperlink,strong,em"
+          }
+        },
+        "table_data": {
+          "type": "Table",
+          "config": {
+            "label": "Table Data"
+          }
+        },
+        "disable_top_margin": {
+          "type": "Boolean",
+          "config": {
+            "label": "Disable Top Margin",
+            "placeholder_false": "false",
+            "placeholder_true": "true",
+            "default_value": false
+          }
+        },
+        "disable_bottom_margin": {
+          "type": "Boolean",
+          "config": {
+            "label": "Disable Bottom Margin",
+            "placeholder_false": "false",
+            "placeholder_true": "true",
+            "default_value": false
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

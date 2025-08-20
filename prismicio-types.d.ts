@@ -4,6 +4,71 @@ import type * as prismic from "@prismicio/client";
 
 type Simplify<T> = { [KeyType in keyof T]: T[KeyType] };
 
+type PickContentRelationshipFieldData<
+  TRelationship extends
+    | prismic.CustomTypeModelFetchCustomTypeLevel1
+    | prismic.CustomTypeModelFetchCustomTypeLevel2
+    | prismic.CustomTypeModelFetchGroupLevel1
+    | prismic.CustomTypeModelFetchGroupLevel2,
+  TData extends Record<
+    string,
+    | prismic.AnyRegularField
+    | prismic.GroupField
+    | prismic.NestedGroupField
+    | prismic.SliceZone
+  >,
+  TLang extends string,
+> =
+  // Content relationship fields
+  {
+    [TSubRelationship in Extract<
+      TRelationship["fields"][number],
+      prismic.CustomTypeModelFetchContentRelationshipLevel1
+    > as TSubRelationship["id"]]: ContentRelationshipFieldWithData<
+      TSubRelationship["customtypes"],
+      TLang
+    >;
+  } & // Group
+  {
+    [TGroup in Extract<
+      TRelationship["fields"][number],
+      | prismic.CustomTypeModelFetchGroupLevel1
+      | prismic.CustomTypeModelFetchGroupLevel2
+    > as TGroup["id"]]: TData[TGroup["id"]] extends prismic.GroupField<
+      infer TGroupData
+    >
+      ? prismic.GroupField<
+          PickContentRelationshipFieldData<TGroup, TGroupData, TLang>
+        >
+      : never;
+  } & // Other fields
+  {
+    [TFieldKey in Extract<
+      TRelationship["fields"][number],
+      string
+    >]: TFieldKey extends keyof TData ? TData[TFieldKey] : never;
+  };
+
+type ContentRelationshipFieldWithData<
+  TCustomType extends
+    | readonly (prismic.CustomTypeModelFetchCustomTypeLevel1 | string)[]
+    | readonly (prismic.CustomTypeModelFetchCustomTypeLevel2 | string)[],
+  TLang extends string = string,
+> = {
+  [ID in Exclude<
+    TCustomType[number],
+    string
+  >["id"]]: prismic.ContentRelationshipField<
+    ID,
+    TLang,
+    PickContentRelationshipFieldData<
+      Extract<TCustomType[number], { id: ID }>,
+      Extract<prismic.Content.AllDocumentTypes, { type: ID }>["data"],
+      TLang
+    >
+  >;
+}[Exclude<TCustomType[number], string>["id"]];
+
 /**
  * Content for Globals documents
  */
@@ -15,7 +80,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.site_logo
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   site_logo: prismic.ImageField<never>;
 
@@ -26,7 +91,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.site_title
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   site_title: prismic.KeyTextField;
 
@@ -37,7 +102,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.footer_image
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   footer_image: prismic.ImageField<never> /**
    * Address Label field in *Globals*
@@ -46,7 +111,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.address_label
    * - **Tab**: Contact
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */;
   address_label: prismic.KeyTextField;
 
@@ -57,7 +122,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.address
    * - **Tab**: Contact
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   address: prismic.KeyTextField;
 
@@ -68,7 +133,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.email_label
    * - **Tab**: Contact
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   email_label: prismic.KeyTextField;
 
@@ -79,7 +144,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.email
    * - **Tab**: Contact
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   email: prismic.KeyTextField;
 
@@ -90,7 +155,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.phone_label
    * - **Tab**: Contact
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   phone_label: prismic.KeyTextField;
 
@@ -101,7 +166,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.phone
    * - **Tab**: Contact
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   phone: prismic.KeyTextField /**
    * Start Orientation field in *Globals*
@@ -110,7 +175,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.start_orientation
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */;
   start_orientation: prismic.KeyTextField;
 
@@ -121,7 +186,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.continue_orientation
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   continue_orientation: prismic.KeyTextField;
 
@@ -132,7 +197,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.start_now
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   start_now: prismic.KeyTextField;
 
@@ -143,7 +208,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.continue_lessons
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   continue_lessons: prismic.KeyTextField;
 
@@ -154,7 +219,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.return_to_start
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   return_to_start: prismic.KeyTextField;
 
@@ -165,7 +230,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.all
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   all: prismic.KeyTextField;
 
@@ -176,7 +241,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.active
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   active: prismic.KeyTextField;
 
@@ -187,7 +252,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.completed
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   completed: prismic.KeyTextField;
 
@@ -198,7 +263,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.not_started
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   not_started: prismic.KeyTextField;
 
@@ -209,7 +274,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.cn_portal
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   cn_portal: prismic.KeyTextField;
 
@@ -220,7 +285,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.teacher_orientation
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   teacher_orientation: prismic.KeyTextField;
 
@@ -231,7 +296,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.modules
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   modules: prismic.KeyTextField;
 
@@ -242,7 +307,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.lessons
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   lessons: prismic.KeyTextField;
 
@@ -253,7 +318,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.language
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   language: prismic.KeyTextField;
 
@@ -264,7 +329,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.overview
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   overview: prismic.KeyTextField;
 
@@ -275,7 +340,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.resources
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   resources: prismic.KeyTextField;
 
@@ -286,7 +351,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.faq
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   faq: prismic.KeyTextField;
 
@@ -297,7 +362,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.complete
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   complete: prismic.KeyTextField;
 
@@ -308,7 +373,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.continue
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   continue: prismic.KeyTextField;
 
@@ -319,7 +384,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.back_to_modules
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   back_to_modules: prismic.KeyTextField;
 
@@ -330,7 +395,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.need_help
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   need_help: prismic.KeyTextField;
 
@@ -341,7 +406,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.play_audio
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   play_audio: prismic.KeyTextField;
 
@@ -352,7 +417,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.print_lesson
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   print_lesson: prismic.KeyTextField;
 
@@ -363,7 +428,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.mark_as_completed
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   mark_as_completed: prismic.KeyTextField;
 
@@ -374,7 +439,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.next_lesson
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   next_lesson: prismic.KeyTextField;
 
@@ -385,7 +450,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.module_lessons
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   module_lessons: prismic.KeyTextField;
 
@@ -396,7 +461,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.loading
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   loading: prismic.KeyTextField;
 
@@ -407,7 +472,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.contact_us
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   contact_us: prismic.KeyTextField;
 
@@ -418,7 +483,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.time_estimate
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   time_estimate: prismic.KeyTextField;
 
@@ -429,7 +494,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.next_module
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   next_module: prismic.KeyTextField;
 
@@ -440,7 +505,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: Lessons Complete
    * - **API ID Path**: globals.lessons_complete
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   lessons_complete: prismic.KeyTextField;
 
@@ -451,7 +516,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.skip_to_content
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   skip_to_content: prismic.KeyTextField;
 
@@ -462,7 +527,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.unsupported_audio
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   unsupported_audio: prismic.KeyTextField;
 
@@ -473,7 +538,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.no_lessons
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   no_lessons: prismic.KeyTextField;
 
@@ -484,7 +549,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.download_pdf
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   download_pdf: prismic.KeyTextField;
 
@@ -495,7 +560,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.lesson_content
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   lesson_content: prismic.KeyTextField;
 
@@ -506,7 +571,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.your_quiz_score
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   your_quiz_score: prismic.KeyTextField;
 
@@ -517,7 +582,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.quiz_score_needed
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   quiz_score_needed: prismic.KeyTextField;
 
@@ -528,7 +593,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.choose_one_answer
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   choose_one_answer: prismic.KeyTextField;
 
@@ -539,7 +604,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.choose_multiple_answers
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   choose_multiple_answers: prismic.KeyTextField;
 
@@ -550,7 +615,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.correct_quiz_answer_feedback
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   correct_quiz_answer_feedback: prismic.KeyTextField;
 
@@ -561,7 +626,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.incorrect_quiz_answer_feedback
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   incorrect_quiz_answer_feedback: prismic.KeyTextField;
 
@@ -572,7 +637,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.answer_submitted
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   answer_submitted: prismic.KeyTextField;
 
@@ -583,7 +648,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.quiz_answer_required_warning
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   quiz_answer_required_warning: prismic.KeyTextField;
 
@@ -594,7 +659,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.next_question
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   next_question: prismic.KeyTextField;
 
@@ -605,7 +670,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.submit_answer
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   submit_answer: prismic.KeyTextField;
 
@@ -616,7 +681,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.complete_quiz
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   complete_quiz: prismic.KeyTextField;
 
@@ -627,7 +692,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.next
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   next: prismic.KeyTextField;
 
@@ -638,7 +703,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.mini_player_opened_label
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   mini_player_opened_label: prismic.KeyTextField;
 
@@ -649,7 +714,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.open_mini_player_label
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   open_mini_player_label: prismic.KeyTextField;
 
@@ -660,7 +725,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.continue_lesson
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   continue_lesson: prismic.KeyTextField;
 
@@ -671,7 +736,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.continue_to_lesson
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   continue_to_lesson: prismic.KeyTextField;
 
@@ -682,7 +747,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.start_lesson
    * - **Tab**: Labels
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   start_lesson: prismic.KeyTextField /**
    * Primary Color field in *Globals*
@@ -691,7 +756,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.primary_color
    * - **Tab**: Brand Settings
-   * - **Documentation**: https://prismic.io/docs/field#color
+   * - **Documentation**: https://prismic.io/docs/fields/color
    */;
   primary_color: prismic.ColorField;
 
@@ -702,7 +767,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.secondary_color
    * - **Tab**: Brand Settings
-   * - **Documentation**: https://prismic.io/docs/field#color
+   * - **Documentation**: https://prismic.io/docs/fields/color
    */
   secondary_color: prismic.ColorField;
 
@@ -713,7 +778,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.highlight_color
    * - **Tab**: Brand Settings
-   * - **Documentation**: https://prismic.io/docs/field#color
+   * - **Documentation**: https://prismic.io/docs/fields/color
    */
   highlight_color: prismic.ColorField;
 
@@ -724,7 +789,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.focus_color
    * - **Tab**: Brand Settings
-   * - **Documentation**: https://prismic.io/docs/field#color
+   * - **Documentation**: https://prismic.io/docs/fields/color
    */
   focus_color: prismic.ColorField;
 
@@ -735,7 +800,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.complementary_color
    * - **Tab**: Brand Settings
-   * - **Documentation**: https://prismic.io/docs/field#color
+   * - **Documentation**: https://prismic.io/docs/fields/color
    */
   complementary_color: prismic.ColorField;
 
@@ -746,7 +811,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.correct_quiz_answer_color
    * - **Tab**: Brand Settings
-   * - **Documentation**: https://prismic.io/docs/field#color
+   * - **Documentation**: https://prismic.io/docs/fields/color
    */
   correct_quiz_answer_color: prismic.ColorField;
 
@@ -757,7 +822,7 @@ interface GlobalsDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: globals.incorrect_quiz_answer_color
    * - **Tab**: Brand Settings
-   * - **Documentation**: https://prismic.io/docs/field#color
+   * - **Documentation**: https://prismic.io/docs/fields/color
    */
   incorrect_quiz_answer_color: prismic.ColorField /**
    * Redirect Home To Modules field in *Globals*
@@ -767,7 +832,7 @@ interface GlobalsDocumentData {
    * - **Default Value**: false
    * - **API ID Path**: globals.redirect_home_to_modules
    * - **Tab**: Feature Flags
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */;
   redirect_home_to_modules: prismic.BooleanField;
 }
@@ -777,7 +842,7 @@ interface GlobalsDocumentData {
  *
  * - **API ID**: `globals`
  * - **Repeatable**: `false`
- * - **Documentation**: https://prismic.io/docs/custom-types
+ * - **Documentation**: https://prismic.io/docs/content-modeling
  *
  * @typeParam Lang - Language API ID of the document.
  */
@@ -810,7 +875,7 @@ interface LessonFeedbackPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_feedback_page.module
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/content-relationship
    */
   module: prismic.ContentRelationshipField<"module">;
 
@@ -821,7 +886,7 @@ interface LessonFeedbackPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_feedback_page.lesson_number
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#number
+   * - **Documentation**: https://prismic.io/docs/fields/number
    */
   lesson_number: prismic.NumberField;
 
@@ -832,7 +897,7 @@ interface LessonFeedbackPageDocumentData {
    * - **Placeholder**: Time Estimate:
    * - **API ID Path**: lesson_feedback_page.time_estimate
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   time_estimate: prismic.KeyTextField;
 
@@ -843,7 +908,7 @@ interface LessonFeedbackPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_feedback_page.title
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   title: prismic.KeyTextField;
 
@@ -854,7 +919,7 @@ interface LessonFeedbackPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_feedback_page.body
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -866,7 +931,7 @@ interface LessonFeedbackPageDocumentData {
    * - **Default Value**: true
    * - **API ID Path**: lesson_feedback_page.image_left
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   image_left: prismic.BooleanField;
 
@@ -877,7 +942,7 @@ interface LessonFeedbackPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_feedback_page.image
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   image: prismic.ImageField<never>;
 
@@ -888,7 +953,7 @@ interface LessonFeedbackPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_feedback_page.button
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -902,7 +967,7 @@ interface LessonFeedbackPageDocumentData {
    * - **Default Value**: false
    * - **API ID Path**: lesson_feedback_page.audio_button
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   audio_button: prismic.BooleanField;
 
@@ -913,7 +978,7 @@ interface LessonFeedbackPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_feedback_page.slices[]
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#slices
+   * - **Documentation**: https://prismic.io/docs/slices
    */
   slices: prismic.SliceZone<LessonFeedbackPageDocumentDataSlicesSlice> /**
    * Meta Title field in *Lesson Feedback Page*
@@ -922,7 +987,7 @@ interface LessonFeedbackPageDocumentData {
    * - **Placeholder**: A title of the page used for social media and search engines
    * - **API ID Path**: lesson_feedback_page.meta_title
    * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */;
   meta_title: prismic.KeyTextField;
 
@@ -933,7 +998,7 @@ interface LessonFeedbackPageDocumentData {
    * - **Placeholder**: A brief summary of the page
    * - **API ID Path**: lesson_feedback_page.meta_description
    * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   meta_description: prismic.KeyTextField;
 
@@ -944,7 +1009,7 @@ interface LessonFeedbackPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_feedback_page.meta_image
    * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   meta_image: prismic.ImageField<never>;
 }
@@ -954,7 +1019,7 @@ interface LessonFeedbackPageDocumentData {
  *
  * - **API ID**: `lesson_feedback_page`
  * - **Repeatable**: `true`
- * - **Documentation**: https://prismic.io/docs/custom-types
+ * - **Documentation**: https://prismic.io/docs/content-modeling
  *
  * @typeParam Lang - Language API ID of the document.
  */
@@ -966,6 +1031,7 @@ export type LessonFeedbackPageDocument<Lang extends string = string> =
   >;
 
 type LessonPageDocumentDataSlicesSlice =
+  | CustomTableSlice
   | DownloadsLinkSlice
   | TableOfContentsSlice
   | RichTextSlice
@@ -985,7 +1051,7 @@ interface LessonPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_page.module
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/content-relationship
    */
   module: prismic.ContentRelationshipField<"module">;
 
@@ -996,7 +1062,7 @@ interface LessonPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_page.lesson_number
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#number
+   * - **Documentation**: https://prismic.io/docs/fields/number
    */
   lesson_number: prismic.NumberField;
 
@@ -1007,7 +1073,7 @@ interface LessonPageDocumentData {
    * - **Placeholder**: Time Estimate:
    * - **API ID Path**: lesson_page.time_estimate
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   time_estimate: prismic.KeyTextField;
 
@@ -1018,7 +1084,7 @@ interface LessonPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_page.title
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   title: prismic.KeyTextField;
 
@@ -1029,7 +1095,7 @@ interface LessonPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_page.body
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -1041,7 +1107,7 @@ interface LessonPageDocumentData {
    * - **Default Value**: true
    * - **API ID Path**: lesson_page.image_left
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   image_left: prismic.BooleanField;
 
@@ -1052,7 +1118,7 @@ interface LessonPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_page.image
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   image: prismic.ImageField<never>;
 
@@ -1063,7 +1129,7 @@ interface LessonPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_page.button
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -1077,7 +1143,7 @@ interface LessonPageDocumentData {
    * - **Default Value**: false
    * - **API ID Path**: lesson_page.audio_button
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   audio_button: prismic.BooleanField;
 
@@ -1088,7 +1154,7 @@ interface LessonPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_page.slices[]
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#slices
+   * - **Documentation**: https://prismic.io/docs/slices
    */
   slices: prismic.SliceZone<LessonPageDocumentDataSlicesSlice> /**
    * Meta Title field in *Lesson Page*
@@ -1097,7 +1163,7 @@ interface LessonPageDocumentData {
    * - **Placeholder**: A title of the page used for social media and search engines
    * - **API ID Path**: lesson_page.meta_title
    * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */;
   meta_title: prismic.KeyTextField;
 
@@ -1108,7 +1174,7 @@ interface LessonPageDocumentData {
    * - **Placeholder**: A brief summary of the page
    * - **API ID Path**: lesson_page.meta_description
    * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   meta_description: prismic.KeyTextField;
 
@@ -1119,7 +1185,7 @@ interface LessonPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_page.meta_image
    * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   meta_image: prismic.ImageField<never>;
 }
@@ -1129,7 +1195,7 @@ interface LessonPageDocumentData {
  *
  * - **API ID**: `lesson_page`
  * - **Repeatable**: `true`
- * - **Documentation**: https://prismic.io/docs/custom-types
+ * - **Documentation**: https://prismic.io/docs/content-modeling
  *
  * @typeParam Lang - Language API ID of the document.
  */
@@ -1155,7 +1221,7 @@ interface LessonQuizPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_quiz_page.module
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/content-relationship
    */
   module: prismic.ContentRelationshipField<"module">;
 
@@ -1166,7 +1232,7 @@ interface LessonQuizPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_quiz_page.lesson_number
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#number
+   * - **Documentation**: https://prismic.io/docs/fields/number
    */
   lesson_number: prismic.NumberField;
 
@@ -1177,7 +1243,7 @@ interface LessonQuizPageDocumentData {
    * - **Placeholder**: Time Estimate:
    * - **API ID Path**: lesson_quiz_page.time_estimate
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   time_estimate: prismic.KeyTextField;
 
@@ -1188,7 +1254,7 @@ interface LessonQuizPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_quiz_page.title
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   title: prismic.KeyTextField;
 
@@ -1199,7 +1265,7 @@ interface LessonQuizPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_quiz_page.body
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -1211,7 +1277,7 @@ interface LessonQuizPageDocumentData {
    * - **Default Value**: true
    * - **API ID Path**: lesson_quiz_page.image_left
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   image_left: prismic.BooleanField;
 
@@ -1222,7 +1288,7 @@ interface LessonQuizPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_quiz_page.image
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   image: prismic.ImageField<never>;
 
@@ -1233,7 +1299,7 @@ interface LessonQuizPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_quiz_page.button
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -1247,7 +1313,7 @@ interface LessonQuizPageDocumentData {
    * - **Default Value**: false
    * - **API ID Path**: lesson_quiz_page.audio_button
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   audio_button: prismic.BooleanField;
 
@@ -1259,7 +1325,7 @@ interface LessonQuizPageDocumentData {
    * - **Default Value**: false
    * - **API ID Path**: lesson_quiz_page.allow_multiple_attempts
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   allow_multiple_attempts: prismic.BooleanField;
 
@@ -1270,7 +1336,7 @@ interface LessonQuizPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_quiz_page.minimum_score_required
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#number
+   * - **Documentation**: https://prismic.io/docs/fields/number
    */
   minimum_score_required: prismic.NumberField;
 
@@ -1282,7 +1348,7 @@ interface LessonQuizPageDocumentData {
    * - **Default Value**: false
    * - **API ID Path**: lesson_quiz_page.score_type
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   score_type: prismic.BooleanField;
 
@@ -1293,7 +1359,7 @@ interface LessonQuizPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_quiz_page.slices[]
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#slices
+   * - **Documentation**: https://prismic.io/docs/slices
    */
   slices: prismic.SliceZone<LessonQuizPageDocumentDataSlicesSlice> /**
    * Meta Title field in *Lesson Quiz Page*
@@ -1302,7 +1368,7 @@ interface LessonQuizPageDocumentData {
    * - **Placeholder**: A title of the page used for social media and search engines
    * - **API ID Path**: lesson_quiz_page.meta_title
    * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */;
   meta_title: prismic.KeyTextField;
 
@@ -1313,7 +1379,7 @@ interface LessonQuizPageDocumentData {
    * - **Placeholder**: A brief summary of the page
    * - **API ID Path**: lesson_quiz_page.meta_description
    * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   meta_description: prismic.KeyTextField;
 
@@ -1324,7 +1390,7 @@ interface LessonQuizPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: lesson_quiz_page.meta_image
    * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   meta_image: prismic.ImageField<never>;
 }
@@ -1334,7 +1400,7 @@ interface LessonQuizPageDocumentData {
  *
  * - **API ID**: `lesson_quiz_page`
  * - **Repeatable**: `true`
- * - **Documentation**: https://prismic.io/docs/custom-types
+ * - **Documentation**: https://prismic.io/docs/content-modeling
  *
  * @typeParam Lang - Language API ID of the document.
  */
@@ -1360,7 +1426,7 @@ interface MenusDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: menus.slices[]
    * - **Tab**: Header
-   * - **Documentation**: https://prismic.io/docs/field#slices
+   * - **Documentation**: https://prismic.io/docs/slices
    */
   slices: prismic.SliceZone<MenusDocumentDataSlicesSlice> /**
    * Slice Zone field in *Menus*
@@ -1369,7 +1435,7 @@ interface MenusDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: menus.slices1[]
    * - **Tab**: Footer
-   * - **Documentation**: https://prismic.io/docs/field#slices
+   * - **Documentation**: https://prismic.io/docs/slices
    */;
   slices1: prismic.SliceZone<MenusDocumentDataSlices1Slice> /**
    * Banner Text field in *Menus*
@@ -1378,7 +1444,7 @@ interface MenusDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: menus.banner_text
    * - **Tab**: Announcement
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */;
   banner_text: prismic.RichTextField;
 }
@@ -1388,7 +1454,7 @@ interface MenusDocumentData {
  *
  * - **API ID**: `menus`
  * - **Repeatable**: `false`
- * - **Documentation**: https://prismic.io/docs/custom-types
+ * - **Documentation**: https://prismic.io/docs/content-modeling
  *
  * @typeParam Lang - Language API ID of the document.
  */
@@ -1429,7 +1495,7 @@ interface ModuleDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: module.module_number
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#number
+   * - **Documentation**: https://prismic.io/docs/fields/number
    */
   module_number: prismic.NumberField;
 
@@ -1440,7 +1506,7 @@ interface ModuleDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: module.title
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   title: prismic.KeyTextField;
 
@@ -1451,7 +1517,7 @@ interface ModuleDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: module.time_estimate
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#number
+   * - **Documentation**: https://prismic.io/docs/fields/number
    */
   time_estimate: prismic.NumberField;
 
@@ -1462,7 +1528,7 @@ interface ModuleDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: module.image
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   image: prismic.ImageField<never>;
 
@@ -1473,7 +1539,7 @@ interface ModuleDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: module.slices[]
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#slices
+   * - **Documentation**: https://prismic.io/docs/slices
    */
   slices: prismic.SliceZone<ModuleDocumentDataSlicesSlice> /**
    * Slice Zone field in *Module*
@@ -1482,7 +1548,7 @@ interface ModuleDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: module.slices1[]
    * - **Tab**: Resources
-   * - **Documentation**: https://prismic.io/docs/field#slices
+   * - **Documentation**: https://prismic.io/docs/slices
    */;
   slices1: prismic.SliceZone<ModuleDocumentDataSlices1Slice> /**
    * Slice Zone field in *Module*
@@ -1491,7 +1557,7 @@ interface ModuleDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: module.slices2[]
    * - **Tab**: FAQ
-   * - **Documentation**: https://prismic.io/docs/field#slices
+   * - **Documentation**: https://prismic.io/docs/slices
    */;
   slices2: prismic.SliceZone<ModuleDocumentDataSlices2Slice>;
 }
@@ -1501,7 +1567,7 @@ interface ModuleDocumentData {
  *
  * - **API ID**: `module`
  * - **Repeatable**: `true`
- * - **Documentation**: https://prismic.io/docs/custom-types
+ * - **Documentation**: https://prismic.io/docs/content-modeling
  *
  * @typeParam Lang - Language API ID of the document.
  */
@@ -1521,7 +1587,7 @@ interface ModuleHubPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: module_hub_page.slices[]
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#slices
+   * - **Documentation**: https://prismic.io/docs/slices
    */
   slices: prismic.SliceZone<ModuleHubPageDocumentDataSlicesSlice> /**
    * Meta Title field in *Module Hub Page*
@@ -1530,7 +1596,7 @@ interface ModuleHubPageDocumentData {
    * - **Placeholder**: A title of the page used for social media and search engines
    * - **API ID Path**: module_hub_page.meta_title
    * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */;
   meta_title: prismic.KeyTextField;
 
@@ -1541,7 +1607,7 @@ interface ModuleHubPageDocumentData {
    * - **Placeholder**: A brief summary of the page
    * - **API ID Path**: module_hub_page.meta_description
    * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   meta_description: prismic.KeyTextField;
 
@@ -1552,7 +1618,7 @@ interface ModuleHubPageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: module_hub_page.meta_image
    * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   meta_image: prismic.ImageField<never>;
 }
@@ -1562,7 +1628,7 @@ interface ModuleHubPageDocumentData {
  *
  * - **API ID**: `module_hub_page`
  * - **Repeatable**: `false`
- * - **Documentation**: https://prismic.io/docs/custom-types
+ * - **Documentation**: https://prismic.io/docs/content-modeling
  *
  * @typeParam Lang - Language API ID of the document.
  */
@@ -1597,7 +1663,7 @@ interface PageDocumentData {
    * - **Default Value**: White
    * - **API ID Path**: page.background_color
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#select
+   * - **Documentation**: https://prismic.io/docs/fields/select
    */
   background_color: prismic.SelectField<"White" | "Light" | "Dark", "filled">;
 
@@ -1608,7 +1674,7 @@ interface PageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: page.title
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -1619,7 +1685,7 @@ interface PageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: page.body
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -1631,7 +1697,7 @@ interface PageDocumentData {
    * - **Default Value**: true
    * - **API ID Path**: page.image_left
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   image_left: prismic.BooleanField;
 
@@ -1642,7 +1708,7 @@ interface PageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: page.image
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   image: prismic.ImageField<never>;
 
@@ -1653,7 +1719,7 @@ interface PageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: page.button
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -1666,7 +1732,7 @@ interface PageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: page.slices[]
    * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/field#slices
+   * - **Documentation**: https://prismic.io/docs/slices
    */
   slices: prismic.SliceZone<PageDocumentDataSlicesSlice> /**
    * Meta Title field in *Page*
@@ -1675,7 +1741,7 @@ interface PageDocumentData {
    * - **Placeholder**: A title of the page used for social media and search engines
    * - **API ID Path**: page.meta_title
    * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */;
   meta_title: prismic.KeyTextField;
 
@@ -1686,7 +1752,7 @@ interface PageDocumentData {
    * - **Placeholder**: A brief summary of the page
    * - **API ID Path**: page.meta_description
    * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   meta_description: prismic.KeyTextField;
 
@@ -1697,7 +1763,7 @@ interface PageDocumentData {
    * - **Placeholder**: *None*
    * - **API ID Path**: page.meta_image
    * - **Tab**: SEO & Metadata
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   meta_image: prismic.ImageField<never>;
 }
@@ -1707,7 +1773,7 @@ interface PageDocumentData {
  *
  * - **API ID**: `page`
  * - **Repeatable**: `true`
- * - **Documentation**: https://prismic.io/docs/custom-types
+ * - **Documentation**: https://prismic.io/docs/content-modeling
  *
  * @typeParam Lang - Language API ID of the document.
  */
@@ -1734,7 +1800,7 @@ export interface AccordionSliceDefaultPrimaryAccordionGroupItem {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: accordion.default.primary.accordion_group[].title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -1744,7 +1810,7 @@ export interface AccordionSliceDefaultPrimaryAccordionGroupItem {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: accordion.default.primary.accordion_group[].body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -1754,7 +1820,7 @@ export interface AccordionSliceDefaultPrimaryAccordionGroupItem {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: accordion.default.primary.accordion_group[].button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -1772,7 +1838,7 @@ export interface AccordionSliceDefaultPrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: White
    * - **API ID Path**: accordion.default.primary.background_color
-   * - **Documentation**: https://prismic.io/docs/field#select
+   * - **Documentation**: https://prismic.io/docs/fields/select
    */
   background_color: prismic.SelectField<"White" | "Light" | "Dark", "filled">;
 
@@ -1782,7 +1848,7 @@ export interface AccordionSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: accordion.default.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -1792,7 +1858,7 @@ export interface AccordionSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: accordion.default.primary.body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -1802,7 +1868,7 @@ export interface AccordionSliceDefaultPrimary {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: accordion.default.primary.button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -1814,7 +1880,7 @@ export interface AccordionSliceDefaultPrimary {
    * - **Field Type**: Group
    * - **Placeholder**: *None*
    * - **API ID Path**: accordion.default.primary.accordion_group[]
-   * - **Documentation**: https://prismic.io/docs/field#group
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
    */
   accordion_group: prismic.GroupField<
     Simplify<AccordionSliceDefaultPrimaryAccordionGroupItem>
@@ -1826,7 +1892,7 @@ export interface AccordionSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type AccordionSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -1844,7 +1910,7 @@ type AccordionSliceVariation = AccordionSliceDefault;
  *
  * - **API ID**: `accordion`
  * - **Description**: Accordion
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type AccordionSlice = prismic.SharedSlice<
   "accordion",
@@ -1861,7 +1927,7 @@ export interface AudioEmbedSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: audio_embed.default.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -1871,7 +1937,7 @@ export interface AudioEmbedSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: audio_embed.default.primary.body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -1881,7 +1947,7 @@ export interface AudioEmbedSliceDefaultPrimary {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: audio_embed.default.primary.audio
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   audio: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 }
@@ -1891,7 +1957,7 @@ export interface AudioEmbedSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type AudioEmbedSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -1909,7 +1975,7 @@ type AudioEmbedSliceVariation = AudioEmbedSliceDefault;
  *
  * - **API ID**: `audio_embed`
  * - **Description**: AudioEmbed
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type AudioEmbedSlice = prismic.SharedSlice<
   "audio_embed",
@@ -1927,7 +1993,7 @@ export interface CallToActionSliceDefaultPrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: White
    * - **API ID Path**: call_to_action.default.primary.background_color
-   * - **Documentation**: https://prismic.io/docs/field#select
+   * - **Documentation**: https://prismic.io/docs/fields/select
    */
   background_color: prismic.SelectField<"White" | "Light" | "Dark", "filled">;
 
@@ -1938,7 +2004,7 @@ export interface CallToActionSliceDefaultPrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: true
    * - **API ID Path**: call_to_action.default.primary.text_alignment
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   text_alignment: prismic.BooleanField;
 
@@ -1948,7 +2014,7 @@ export interface CallToActionSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: call_to_action.default.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -1958,7 +2024,7 @@ export interface CallToActionSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: call_to_action.default.primary.body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -1968,7 +2034,7 @@ export interface CallToActionSliceDefaultPrimary {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: call_to_action.default.primary.button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -1980,7 +2046,7 @@ export interface CallToActionSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type CallToActionSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -1998,11 +2064,108 @@ type CallToActionSliceVariation = CallToActionSliceDefault;
  *
  * - **API ID**: `call_to_action`
  * - **Description**: CallToAction
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type CallToActionSlice = prismic.SharedSlice<
   "call_to_action",
   CallToActionSliceVariation
+>;
+
+/**
+ * Primary content in *CustomTable → Default → Primary*
+ */
+export interface CustomTableSliceDefaultPrimary {
+  /**
+   * Title field in *CustomTable → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: custom_table.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Table Color field in *CustomTable → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: custom_table.default.primary.table_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  table_color: prismic.ColorField;
+
+  /**
+   * Description field in *CustomTable → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: custom_table.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Table Data field in *CustomTable → Default → Primary*
+   *
+   * - **Field Type**: Table
+   * - **Placeholder**: *None*
+   * - **API ID Path**: custom_table.default.primary.table_data
+   * - **Documentation**: https://prismic.io/docs/fields/table
+   */
+  table_data: prismic.TableField;
+
+  /**
+   * Disable Top Margin field in *CustomTable → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: custom_table.default.primary.disable_top_margin
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  disable_top_margin: prismic.BooleanField;
+
+  /**
+   * Disable Bottom Margin field in *CustomTable → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: custom_table.default.primary.disable_bottom_margin
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  disable_bottom_margin: prismic.BooleanField;
+}
+
+/**
+ * Default variation for CustomTable Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CustomTableSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<CustomTableSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *CustomTable*
+ */
+type CustomTableSliceVariation = CustomTableSliceDefault;
+
+/**
+ * CustomTable Shared Slice
+ *
+ * - **API ID**: `custom_table`
+ * - **Description**: CustomTable
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CustomTableSlice = prismic.SharedSlice<
+  "custom_table",
+  CustomTableSliceVariation
 >;
 
 /**
@@ -2015,7 +2178,7 @@ export interface DownloadsLinkSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: downloads_link.default.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -2025,7 +2188,7 @@ export interface DownloadsLinkSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: downloads_link.default.primary.body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -2035,7 +2198,7 @@ export interface DownloadsLinkSliceDefaultPrimary {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: downloads_link.default.primary.pdf_upload
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   pdf_upload: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -2047,7 +2210,7 @@ export interface DownloadsLinkSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type DownloadsLinkSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -2065,7 +2228,7 @@ export interface DownloadsLinkSliceDownloadButtonsPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: downloads_link.downloadButtons.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -2075,7 +2238,7 @@ export interface DownloadsLinkSliceDownloadButtonsPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: downloads_link.downloadButtons.primary.body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -2085,7 +2248,7 @@ export interface DownloadsLinkSliceDownloadButtonsPrimary {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: downloads_link.downloadButtons.primary.pdf_upload
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   pdf_upload: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -2097,7 +2260,7 @@ export interface DownloadsLinkSliceDownloadButtonsPrimary {
  *
  * - **API ID**: `downloadButtons`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type DownloadsLinkSliceDownloadButtons = prismic.SharedSliceVariation<
   "downloadButtons",
@@ -2117,7 +2280,7 @@ type DownloadsLinkSliceVariation =
  *
  * - **API ID**: `downloads_link`
  * - **Description**: DownloadsLink
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type DownloadsLinkSlice = prismic.SharedSlice<
   "downloads_link",
@@ -2135,7 +2298,7 @@ export interface ImageTextSliceDefaultPrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: White
    * - **API ID Path**: image_text.default.primary.background_color
-   * - **Documentation**: https://prismic.io/docs/field#select
+   * - **Documentation**: https://prismic.io/docs/fields/select
    */
   background_color: prismic.SelectField<"White" | "Light" | "Dark", "filled">;
 
@@ -2145,7 +2308,7 @@ export interface ImageTextSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: image_text.default.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -2155,7 +2318,7 @@ export interface ImageTextSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: image_text.default.primary.body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -2165,7 +2328,7 @@ export interface ImageTextSliceDefaultPrimary {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: image_text.default.primary.button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -2178,7 +2341,7 @@ export interface ImageTextSliceDefaultPrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: true
    * - **API ID Path**: image_text.default.primary.image_left
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   image_left: prismic.BooleanField;
 
@@ -2188,7 +2351,7 @@ export interface ImageTextSliceDefaultPrimary {
    * - **Field Type**: Image
    * - **Placeholder**: *None*
    * - **API ID Path**: image_text.default.primary.image
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   image: prismic.ImageField<never>;
 }
@@ -2198,7 +2361,7 @@ export interface ImageTextSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type ImageTextSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -2216,7 +2379,7 @@ type ImageTextSliceVariation = ImageTextSliceDefault;
  *
  * - **API ID**: `image_text`
  * - **Description**: ImageText
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type ImageTextSlice = prismic.SharedSlice<
   "image_text",
@@ -2233,7 +2396,7 @@ export interface LogoListSliceDefaultPrimaryLogosItem {
    * - **Field Type**: Image
    * - **Placeholder**: *None*
    * - **API ID Path**: logo_list.default.primary.logos[].logo_image
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   logo_image: prismic.ImageField<never>;
 
@@ -2243,7 +2406,7 @@ export interface LogoListSliceDefaultPrimaryLogosItem {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: logo_list.default.primary.logos[].logo_link
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   logo_link: prismic.LinkField<
     string,
@@ -2264,7 +2427,7 @@ export interface LogoListSliceLogoListWithCallToActionPrimaryLogosItem {
    * - **Field Type**: Image
    * - **Placeholder**: *None*
    * - **API ID Path**: logo_list.logoListWithCallToAction.primary.logos[].logo_image
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   logo_image: prismic.ImageField<never>;
 
@@ -2274,7 +2437,7 @@ export interface LogoListSliceLogoListWithCallToActionPrimaryLogosItem {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: logo_list.logoListWithCallToAction.primary.logos[].logo_link
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   logo_link: prismic.LinkField<
     string,
@@ -2296,7 +2459,7 @@ export interface LogoListSliceDefaultPrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: White
    * - **API ID Path**: logo_list.default.primary.background_color
-   * - **Documentation**: https://prismic.io/docs/field#select
+   * - **Documentation**: https://prismic.io/docs/fields/select
    */
   background_color: prismic.SelectField<"White" | "Light" | "Dark", "filled">;
 
@@ -2306,7 +2469,7 @@ export interface LogoListSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: logo_list.default.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -2316,7 +2479,7 @@ export interface LogoListSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: logo_list.default.primary.body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -2326,7 +2489,7 @@ export interface LogoListSliceDefaultPrimary {
    * - **Field Type**: Group
    * - **Placeholder**: *None*
    * - **API ID Path**: logo_list.default.primary.logos[]
-   * - **Documentation**: https://prismic.io/docs/field#group
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
    */
   logos: prismic.GroupField<Simplify<LogoListSliceDefaultPrimaryLogosItem>>;
 
@@ -2336,7 +2499,7 @@ export interface LogoListSliceDefaultPrimary {
    * - **Field Type**: Link
    * - **Placeholder**: Learn More
    * - **API ID Path**: logo_list.default.primary.button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -2348,7 +2511,7 @@ export interface LogoListSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type LogoListSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -2367,7 +2530,7 @@ export interface LogoListSliceLogoListWithCallToActionPrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: White
    * - **API ID Path**: logo_list.logoListWithCallToAction.primary.background_color
-   * - **Documentation**: https://prismic.io/docs/field#select
+   * - **Documentation**: https://prismic.io/docs/fields/select
    */
   background_color: prismic.SelectField<"White" | "Light" | "Dark", "filled">;
 
@@ -2377,7 +2540,7 @@ export interface LogoListSliceLogoListWithCallToActionPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: logo_list.logoListWithCallToAction.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -2387,7 +2550,7 @@ export interface LogoListSliceLogoListWithCallToActionPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: logo_list.logoListWithCallToAction.primary.body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -2397,7 +2560,7 @@ export interface LogoListSliceLogoListWithCallToActionPrimary {
    * - **Field Type**: Group
    * - **Placeholder**: *None*
    * - **API ID Path**: logo_list.logoListWithCallToAction.primary.logos[]
-   * - **Documentation**: https://prismic.io/docs/field#group
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
    */
   logos: prismic.GroupField<
     Simplify<LogoListSliceLogoListWithCallToActionPrimaryLogosItem>
@@ -2409,7 +2572,7 @@ export interface LogoListSliceLogoListWithCallToActionPrimary {
    * - **Field Type**: Link
    * - **Placeholder**: Learn More
    * - **API ID Path**: logo_list.logoListWithCallToAction.primary.button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -2421,7 +2584,7 @@ export interface LogoListSliceLogoListWithCallToActionPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: logo_list.logoListWithCallToAction.primary.cta_title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   cta_title: prismic.RichTextField;
 
@@ -2431,7 +2594,7 @@ export interface LogoListSliceLogoListWithCallToActionPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: logo_list.logoListWithCallToAction.primary.cta_body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   cta_body: prismic.RichTextField;
 
@@ -2441,7 +2604,7 @@ export interface LogoListSliceLogoListWithCallToActionPrimary {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: logo_list.logoListWithCallToAction.primary.cta_button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   cta_button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -2453,7 +2616,7 @@ export interface LogoListSliceLogoListWithCallToActionPrimary {
  *
  * - **API ID**: `logoListWithCallToAction`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type LogoListSliceLogoListWithCallToAction =
   prismic.SharedSliceVariation<
@@ -2474,7 +2637,7 @@ type LogoListSliceVariation =
  *
  * - **API ID**: `logo_list`
  * - **Description**: LogoList
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type LogoListSlice = prismic.SharedSlice<
   "logo_list",
@@ -2491,7 +2654,7 @@ export interface MenuPanelSliceDefaultPrimaryLinkGroupItem {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: menu_panel.default.primary.link_group[].title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -2501,7 +2664,7 @@ export interface MenuPanelSliceDefaultPrimaryLinkGroupItem {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: menu_panel.default.primary.link_group[].link
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   link: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -2518,7 +2681,7 @@ export interface MenuPanelSliceDefaultPrimaryLinkWithParagraphItem {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: menu_panel.default.primary.link_with_paragraph[].link
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 
@@ -2528,7 +2691,7 @@ export interface MenuPanelSliceDefaultPrimaryLinkWithParagraphItem {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: menu_panel.default.primary.link_with_paragraph[].body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 }
@@ -2543,7 +2706,7 @@ export interface MenuPanelSliceMenuPanelAccordionPrimaryAccordionItem {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: menu_panel.menuPanelAccordion.primary.Accordion[].title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -2553,7 +2716,7 @@ export interface MenuPanelSliceMenuPanelAccordionPrimaryAccordionItem {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: menu_panel.menuPanelAccordion.primary.Accordion[].body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -2563,7 +2726,7 @@ export interface MenuPanelSliceMenuPanelAccordionPrimaryAccordionItem {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: menu_panel.menuPanelAccordion.primary.Accordion[].button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -2575,7 +2738,7 @@ export interface MenuPanelSliceMenuPanelAccordionPrimaryAccordionItem {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: menu_panel.menuPanelAccordion.primary.Accordion[].link
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   link: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -2592,7 +2755,7 @@ export interface MenuPanelSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: menu_panel.default.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -2602,7 +2765,7 @@ export interface MenuPanelSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: menu_panel.default.primary.body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -2612,7 +2775,7 @@ export interface MenuPanelSliceDefaultPrimary {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: menu_panel.default.primary.button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -2625,7 +2788,7 @@ export interface MenuPanelSliceDefaultPrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: false
    * - **API ID Path**: menu_panel.default.primary.columns
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   columns: prismic.BooleanField;
 
@@ -2635,7 +2798,7 @@ export interface MenuPanelSliceDefaultPrimary {
    * - **Field Type**: Group
    * - **Placeholder**: *None*
    * - **API ID Path**: menu_panel.default.primary.link_group[]
-   * - **Documentation**: https://prismic.io/docs/field#group
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
    */
   link_group: prismic.GroupField<
     Simplify<MenuPanelSliceDefaultPrimaryLinkGroupItem>
@@ -2647,7 +2810,7 @@ export interface MenuPanelSliceDefaultPrimary {
    * - **Field Type**: Group
    * - **Placeholder**: *None*
    * - **API ID Path**: menu_panel.default.primary.link_with_paragraph[]
-   * - **Documentation**: https://prismic.io/docs/field#group
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
    */
   link_with_paragraph: prismic.GroupField<
     Simplify<MenuPanelSliceDefaultPrimaryLinkWithParagraphItem>
@@ -2659,7 +2822,7 @@ export interface MenuPanelSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type MenuPanelSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -2677,7 +2840,7 @@ export interface MenuPanelSliceMenuPanelAccordionPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: menu_panel.menuPanelAccordion.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -2687,7 +2850,7 @@ export interface MenuPanelSliceMenuPanelAccordionPrimary {
    * - **Field Type**: Group
    * - **Placeholder**: *None*
    * - **API ID Path**: menu_panel.menuPanelAccordion.primary.Accordion[]
-   * - **Documentation**: https://prismic.io/docs/field#group
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
    */
   Accordion: prismic.GroupField<
     Simplify<MenuPanelSliceMenuPanelAccordionPrimaryAccordionItem>
@@ -2699,7 +2862,7 @@ export interface MenuPanelSliceMenuPanelAccordionPrimary {
  *
  * - **API ID**: `menuPanelAccordion`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type MenuPanelSliceMenuPanelAccordion = prismic.SharedSliceVariation<
   "menuPanelAccordion",
@@ -2719,7 +2882,7 @@ type MenuPanelSliceVariation =
  *
  * - **API ID**: `menu_panel`
  * - **Description**: MenuPanel
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type MenuPanelSlice = prismic.SharedSlice<
   "menu_panel",
@@ -2736,7 +2899,7 @@ export interface MultiLinkColumnSliceMultiLinkColumnWithIconPrimaryLogoItem {
    * - **Field Type**: Image
    * - **Placeholder**: *None*
    * - **API ID Path**: multi_link_column.multiLinkColumnWithIcon.primary.logo[].image
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   image: prismic.ImageField<never>;
 
@@ -2746,7 +2909,7 @@ export interface MultiLinkColumnSliceMultiLinkColumnWithIconPrimaryLogoItem {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: multi_link_column.multiLinkColumnWithIcon.primary.logo[].link
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 }
@@ -2761,7 +2924,7 @@ export interface MultiLinkColumnSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: multi_link_column.default.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -2771,7 +2934,7 @@ export interface MultiLinkColumnSliceDefaultPrimary {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: multi_link_column.default.primary.link
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   link: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -2783,7 +2946,7 @@ export interface MultiLinkColumnSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type MultiLinkColumnSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -2801,7 +2964,7 @@ export interface MultiLinkColumnSliceMultiLinkColumnWithIconPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: multi_link_column.multiLinkColumnWithIcon.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -2811,7 +2974,7 @@ export interface MultiLinkColumnSliceMultiLinkColumnWithIconPrimary {
    * - **Field Type**: Group
    * - **Placeholder**: *None*
    * - **API ID Path**: multi_link_column.multiLinkColumnWithIcon.primary.logo[]
-   * - **Documentation**: https://prismic.io/docs/field#group
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
    */
   logo: prismic.GroupField<
     Simplify<MultiLinkColumnSliceMultiLinkColumnWithIconPrimaryLogoItem>
@@ -2823,7 +2986,7 @@ export interface MultiLinkColumnSliceMultiLinkColumnWithIconPrimary {
  *
  * - **API ID**: `multiLinkColumnWithIcon`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type MultiLinkColumnSliceMultiLinkColumnWithIcon =
   prismic.SharedSliceVariation<
@@ -2844,7 +3007,7 @@ type MultiLinkColumnSliceVariation =
  *
  * - **API ID**: `multi_link_column`
  * - **Description**: MultiLinkColumn
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type MultiLinkColumnSlice = prismic.SharedSlice<
   "multi_link_column",
@@ -2861,7 +3024,7 @@ export interface NumberListSliceDefaultPrimaryListItemsItem {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: number_list.default.primary.list_items[].list_item
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   list_item: prismic.RichTextField;
 }
@@ -2876,7 +3039,7 @@ export interface NumberListSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: Lesson Content
    * - **API ID Path**: number_list.default.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -2886,7 +3049,7 @@ export interface NumberListSliceDefaultPrimary {
    * - **Field Type**: Group
    * - **Placeholder**: *None*
    * - **API ID Path**: number_list.default.primary.list_items[]
-   * - **Documentation**: https://prismic.io/docs/field#group
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
    */
   list_items: prismic.GroupField<
     Simplify<NumberListSliceDefaultPrimaryListItemsItem>
@@ -2898,7 +3061,7 @@ export interface NumberListSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type NumberListSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -2916,7 +3079,7 @@ type NumberListSliceVariation = NumberListSliceDefault;
  *
  * - **API ID**: `number_list`
  * - **Description**: NumberList
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type NumberListSlice = prismic.SharedSlice<
   "number_list",
@@ -2933,7 +3096,7 @@ export interface OpenEndedQuestionSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: open_ended_question.default.primary.question
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   question: prismic.RichTextField;
 }
@@ -2943,7 +3106,7 @@ export interface OpenEndedQuestionSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type OpenEndedQuestionSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -2961,7 +3124,7 @@ type OpenEndedQuestionSliceVariation = OpenEndedQuestionSliceDefault;
  *
  * - **API ID**: `open_ended_question`
  * - **Description**: OpenEndedQuestion
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type OpenEndedQuestionSlice = prismic.SharedSlice<
   "open_ended_question",
@@ -2978,7 +3141,7 @@ export interface QuizQuestionsSliceDefaultPrimaryAnswersItem {
    * - **Field Type**: Text
    * - **Placeholder**: *None*
    * - **API ID Path**: quiz_questions.default.primary.answers[].answer
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   answer: prismic.KeyTextField;
 
@@ -2989,7 +3152,7 @@ export interface QuizQuestionsSliceDefaultPrimaryAnswersItem {
    * - **Placeholder**: *None*
    * - **Default Value**: false
    * - **API ID Path**: quiz_questions.default.primary.answers[].is_correct_answer
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   is_correct_answer: prismic.BooleanField;
 }
@@ -3004,7 +3167,7 @@ export interface QuizQuestionsSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: quiz_questions.default.primary.question
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   question: prismic.RichTextField;
 
@@ -3015,7 +3178,7 @@ export interface QuizQuestionsSliceDefaultPrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: true
    * - **API ID Path**: quiz_questions.default.primary.select_single_answer
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   select_single_answer: prismic.BooleanField;
 
@@ -3025,7 +3188,7 @@ export interface QuizQuestionsSliceDefaultPrimary {
    * - **Field Type**: Group
    * - **Placeholder**: *None*
    * - **API ID Path**: quiz_questions.default.primary.answers[]
-   * - **Documentation**: https://prismic.io/docs/field#group
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
    */
   answers: prismic.GroupField<
     Simplify<QuizQuestionsSliceDefaultPrimaryAnswersItem>
@@ -3037,7 +3200,7 @@ export interface QuizQuestionsSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type QuizQuestionsSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -3055,7 +3218,7 @@ type QuizQuestionsSliceVariation = QuizQuestionsSliceDefault;
  *
  * - **API ID**: `quiz_questions`
  * - **Description**: QuizQuestions
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type QuizQuestionsSlice = prismic.SharedSlice<
   "quiz_questions",
@@ -3072,7 +3235,7 @@ export interface QuizResultsSliceDefaultPrimary {
    * - **Field Type**: Image
    * - **Placeholder**: *None*
    * - **API ID Path**: quiz_results.default.primary.image
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   image: prismic.ImageField<never>;
 
@@ -3082,7 +3245,7 @@ export interface QuizResultsSliceDefaultPrimary {
    * - **Field Type**: Image
    * - **Placeholder**: *None*
    * - **API ID Path**: quiz_results.default.primary.try_again_image
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   try_again_image: prismic.ImageField<never>;
 
@@ -3092,7 +3255,7 @@ export interface QuizResultsSliceDefaultPrimary {
    * - **Field Type**: Text
    * - **Placeholder**: *None*
    * - **API ID Path**: quiz_results.default.primary.success_message
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   success_message: prismic.KeyTextField;
 
@@ -3102,7 +3265,7 @@ export interface QuizResultsSliceDefaultPrimary {
    * - **Field Type**: Text
    * - **Placeholder**: *None*
    * - **API ID Path**: quiz_results.default.primary.success_subtext
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   success_subtext: prismic.KeyTextField;
 
@@ -3112,7 +3275,7 @@ export interface QuizResultsSliceDefaultPrimary {
    * - **Field Type**: Text
    * - **Placeholder**: *None*
    * - **API ID Path**: quiz_results.default.primary.try_again_message
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   try_again_message: prismic.KeyTextField;
 
@@ -3122,7 +3285,7 @@ export interface QuizResultsSliceDefaultPrimary {
    * - **Field Type**: Text
    * - **Placeholder**: *None*
    * - **API ID Path**: quiz_results.default.primary.try_again_subtext
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   try_again_subtext: prismic.KeyTextField;
 }
@@ -3132,7 +3295,7 @@ export interface QuizResultsSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type QuizResultsSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -3150,7 +3313,7 @@ type QuizResultsSliceVariation = QuizResultsSliceDefault;
  *
  * - **API ID**: `quiz_results`
  * - **Description**: QuizResults
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type QuizResultsSlice = prismic.SharedSlice<
   "quiz_results",
@@ -3168,7 +3331,7 @@ export interface RichTextSliceDefaultPrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: false
    * - **API ID Path**: rich_text.default.primary.text_alignment
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   text_alignment: prismic.BooleanField;
 
@@ -3178,7 +3341,7 @@ export interface RichTextSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: rich_text.default.primary.content
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   content: prismic.RichTextField;
 }
@@ -3188,7 +3351,7 @@ export interface RichTextSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type RichTextSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -3206,7 +3369,7 @@ type RichTextSliceVariation = RichTextSliceDefault;
  *
  * - **API ID**: `rich_text`
  * - **Description**: RichText
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type RichTextSlice = prismic.SharedSlice<
   "rich_text",
@@ -3224,7 +3387,7 @@ export interface SimpleTextSliceDefaultPrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: White
    * - **API ID Path**: simple_text.default.primary.background_color
-   * - **Documentation**: https://prismic.io/docs/field#select
+   * - **Documentation**: https://prismic.io/docs/fields/select
    */
   background_color: prismic.SelectField<"White" | "Light" | "Dark", "filled">;
 
@@ -3235,7 +3398,7 @@ export interface SimpleTextSliceDefaultPrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: false
    * - **API ID Path**: simple_text.default.primary.text_alignment
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   text_alignment: prismic.BooleanField;
 
@@ -3245,7 +3408,7 @@ export interface SimpleTextSliceDefaultPrimary {
    * - **Field Type**: Text
    * - **Placeholder**: *None*
    * - **API ID Path**: simple_text.default.primary.tagline
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   tagline: prismic.KeyTextField;
 
@@ -3255,7 +3418,7 @@ export interface SimpleTextSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: simple_text.default.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -3265,7 +3428,7 @@ export interface SimpleTextSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: simple_text.default.primary.body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -3275,7 +3438,7 @@ export interface SimpleTextSliceDefaultPrimary {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: simple_text.default.primary.button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -3287,7 +3450,7 @@ export interface SimpleTextSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type SimpleTextSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -3305,7 +3468,7 @@ type SimpleTextSliceVariation = SimpleTextSliceDefault;
  *
  * - **API ID**: `simple_text`
  * - **Description**: SimpleText
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type SimpleTextSlice = prismic.SharedSlice<
   "simple_text",
@@ -3322,7 +3485,7 @@ export interface SingleLinkSliceDefaultPrimary {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: single_link.default.primary.link
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 }
@@ -3332,7 +3495,7 @@ export interface SingleLinkSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type SingleLinkSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -3350,7 +3513,7 @@ export interface SingleLinkSliceSingleLinkButtonIconPrimary {
    * - **Field Type**: Image
    * - **Placeholder**: *None*
    * - **API ID Path**: single_link.singleLinkButtonIcon.primary.icon
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   icon: prismic.ImageField<never>;
 
@@ -3360,7 +3523,7 @@ export interface SingleLinkSliceSingleLinkButtonIconPrimary {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: single_link.singleLinkButtonIcon.primary.link
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   link: prismic.LinkField<
     string,
@@ -3376,7 +3539,7 @@ export interface SingleLinkSliceSingleLinkButtonIconPrimary {
  *
  * - **API ID**: `singleLinkButtonIcon`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type SingleLinkSliceSingleLinkButtonIcon = prismic.SharedSliceVariation<
   "singleLinkButtonIcon",
@@ -3396,7 +3559,7 @@ type SingleLinkSliceVariation =
  *
  * - **API ID**: `single_link`
  * - **Description**: SingleLink
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type SingleLinkSlice = prismic.SharedSlice<
   "single_link",
@@ -3408,7 +3571,7 @@ export type SingleLinkSlice = prismic.SharedSlice<
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type TableOfContentsSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -3426,7 +3589,7 @@ export interface TableOfContentsSliceTableOfContentsAnchorPrimary {
    * - **Field Type**: Text
    * - **Placeholder**: *None*
    * - **API ID Path**: table_of_contents.tableOfContentsAnchor.primary.anchor_id
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   anchor_id: prismic.KeyTextField;
 }
@@ -3436,7 +3599,7 @@ export interface TableOfContentsSliceTableOfContentsAnchorPrimary {
  *
  * - **API ID**: `tableOfContentsAnchor`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type TableOfContentsSliceTableOfContentsAnchor =
   prismic.SharedSliceVariation<
@@ -3457,7 +3620,7 @@ type TableOfContentsSliceVariation =
  *
  * - **API ID**: `table_of_contents`
  * - **Description**: TableOfContents
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type TableOfContentsSlice = prismic.SharedSlice<
   "table_of_contents",
@@ -3474,7 +3637,7 @@ export interface TeamListSliceDefaultPrimaryTeamMemberItem {
    * - **Field Type**: Image
    * - **Placeholder**: *None*
    * - **API ID Path**: team_list.default.primary.team_member[].image
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   image: prismic.ImageField<never>;
 
@@ -3484,7 +3647,7 @@ export interface TeamListSliceDefaultPrimaryTeamMemberItem {
    * - **Field Type**: Text
    * - **Placeholder**: *None*
    * - **API ID Path**: team_list.default.primary.team_member[].name
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   name: prismic.KeyTextField;
 
@@ -3494,7 +3657,7 @@ export interface TeamListSliceDefaultPrimaryTeamMemberItem {
    * - **Field Type**: Text
    * - **Placeholder**: *None*
    * - **API ID Path**: team_list.default.primary.team_member[].position
-   * - **Documentation**: https://prismic.io/docs/field#key-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   position: prismic.KeyTextField;
 }
@@ -3509,7 +3672,7 @@ export interface TeamListSliceDefaultPrimary {
    * - **Field Type**: Select
    * - **Placeholder**: *None*
    * - **API ID Path**: team_list.default.primary.background_color
-   * - **Documentation**: https://prismic.io/docs/field#select
+   * - **Documentation**: https://prismic.io/docs/fields/select
    */
   background_color: prismic.SelectField<"White" | "Light" | "Dark">;
 
@@ -3519,7 +3682,7 @@ export interface TeamListSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: team_list.default.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -3529,7 +3692,7 @@ export interface TeamListSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: team_list.default.primary.body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -3539,7 +3702,7 @@ export interface TeamListSliceDefaultPrimary {
    * - **Field Type**: Group
    * - **Placeholder**: *None*
    * - **API ID Path**: team_list.default.primary.team_member[]
-   * - **Documentation**: https://prismic.io/docs/field#group
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
    */
   team_member: prismic.GroupField<
     Simplify<TeamListSliceDefaultPrimaryTeamMemberItem>
@@ -3551,7 +3714,7 @@ export interface TeamListSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type TeamListSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -3569,7 +3732,7 @@ type TeamListSliceVariation = TeamListSliceDefault;
  *
  * - **API ID**: `team_list`
  * - **Description**: TeamList
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type TeamListSlice = prismic.SharedSlice<
   "team_list",
@@ -3587,7 +3750,7 @@ export interface TestimonialsSliceDefaultPrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: White
    * - **API ID Path**: testimonials.default.primary.background_color
-   * - **Documentation**: https://prismic.io/docs/field#select
+   * - **Documentation**: https://prismic.io/docs/fields/select
    */
   background_color: prismic.SelectField<"White" | "Light" | "Dark", "filled">;
 
@@ -3598,7 +3761,7 @@ export interface TestimonialsSliceDefaultPrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: false
    * - **API ID Path**: testimonials.default.primary.image_side
-   * - **Documentation**: https://prismic.io/docs/field#boolean
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   image_side: prismic.BooleanField;
 
@@ -3608,7 +3771,7 @@ export interface TestimonialsSliceDefaultPrimary {
    * - **Field Type**: Image
    * - **Placeholder**: *None*
    * - **API ID Path**: testimonials.default.primary.image
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   image: prismic.ImageField<never>;
 
@@ -3618,7 +3781,7 @@ export interface TestimonialsSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: testimonials.default.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -3628,7 +3791,7 @@ export interface TestimonialsSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: testimonials.default.primary.body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -3638,7 +3801,7 @@ export interface TestimonialsSliceDefaultPrimary {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: testimonials.default.primary.button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -3650,7 +3813,7 @@ export interface TestimonialsSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type TestimonialsSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -3668,7 +3831,7 @@ type TestimonialsSliceVariation = TestimonialsSliceDefault;
  *
  * - **API ID**: `testimonials`
  * - **Description**: Testimonials
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type TestimonialsSlice = prismic.SharedSlice<
   "testimonials",
@@ -3685,7 +3848,7 @@ export interface TileGridSliceDefaultPrimaryTilesItem {
    * - **Field Type**: Image
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.default.primary.tiles[].tile_image
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   tile_image: prismic.ImageField<never>;
 
@@ -3695,7 +3858,7 @@ export interface TileGridSliceDefaultPrimaryTilesItem {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.default.primary.tiles[].tile_title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   tile_title: prismic.RichTextField;
 
@@ -3705,7 +3868,7 @@ export interface TileGridSliceDefaultPrimaryTilesItem {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.default.primary.tiles[].tile_body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   tile_body: prismic.RichTextField;
 
@@ -3715,7 +3878,7 @@ export interface TileGridSliceDefaultPrimaryTilesItem {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.default.primary.tiles[].tile_button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   tile_button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -3732,7 +3895,7 @@ export interface TileGridSliceIconTilePrimaryTilesItem {
    * - **Field Type**: Image
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.iconTile.primary.tiles[].tile_image
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   tile_image: prismic.ImageField<never>;
 
@@ -3742,7 +3905,7 @@ export interface TileGridSliceIconTilePrimaryTilesItem {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.iconTile.primary.tiles[].tile_title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   tile_title: prismic.RichTextField;
 
@@ -3752,7 +3915,7 @@ export interface TileGridSliceIconTilePrimaryTilesItem {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.iconTile.primary.tiles[].tile_button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   tile_button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -3769,7 +3932,7 @@ export interface TileGridSliceImageTilePrimaryTilesItem {
    * - **Field Type**: Image
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.imageTile.primary.tiles[].tile_image
-   * - **Documentation**: https://prismic.io/docs/field#image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   tile_image: prismic.ImageField<never>;
 
@@ -3779,7 +3942,7 @@ export interface TileGridSliceImageTilePrimaryTilesItem {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.imageTile.primary.tiles[].tile_title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   tile_title: prismic.RichTextField;
 
@@ -3789,7 +3952,7 @@ export interface TileGridSliceImageTilePrimaryTilesItem {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.imageTile.primary.tiles[].tile_body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   tile_body: prismic.RichTextField;
 
@@ -3799,7 +3962,7 @@ export interface TileGridSliceImageTilePrimaryTilesItem {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.imageTile.primary.tiles[].tile_button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   tile_button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -3817,7 +3980,7 @@ export interface TileGridSliceDefaultPrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: White
    * - **API ID Path**: tile_grid.default.primary.background_color
-   * - **Documentation**: https://prismic.io/docs/field#select
+   * - **Documentation**: https://prismic.io/docs/fields/select
    */
   background_color: prismic.SelectField<"White" | "Light" | "Dark", "filled">;
 
@@ -3828,7 +3991,7 @@ export interface TileGridSliceDefaultPrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: 2
    * - **API ID Path**: tile_grid.default.primary.columns
-   * - **Documentation**: https://prismic.io/docs/field#select
+   * - **Documentation**: https://prismic.io/docs/fields/select
    */
   columns: prismic.SelectField<"2" | "3" | "4", "filled">;
 
@@ -3838,7 +4001,7 @@ export interface TileGridSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.default.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -3848,7 +4011,7 @@ export interface TileGridSliceDefaultPrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.default.primary.body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -3858,7 +4021,7 @@ export interface TileGridSliceDefaultPrimary {
    * - **Field Type**: Group
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.default.primary.tiles[]
-   * - **Documentation**: https://prismic.io/docs/field#group
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
    */
   tiles: prismic.GroupField<Simplify<TileGridSliceDefaultPrimaryTilesItem>>;
 
@@ -3868,7 +4031,7 @@ export interface TileGridSliceDefaultPrimary {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.default.primary.button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -3880,7 +4043,7 @@ export interface TileGridSliceDefaultPrimary {
  *
  * - **API ID**: `default`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type TileGridSliceDefault = prismic.SharedSliceVariation<
   "default",
@@ -3899,7 +4062,7 @@ export interface TileGridSliceIconTilePrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: White
    * - **API ID Path**: tile_grid.iconTile.primary.background_color
-   * - **Documentation**: https://prismic.io/docs/field#select
+   * - **Documentation**: https://prismic.io/docs/fields/select
    */
   background_color: prismic.SelectField<"White" | "Light" | "Dark", "filled">;
 
@@ -3910,7 +4073,7 @@ export interface TileGridSliceIconTilePrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: 2
    * - **API ID Path**: tile_grid.iconTile.primary.columns
-   * - **Documentation**: https://prismic.io/docs/field#select
+   * - **Documentation**: https://prismic.io/docs/fields/select
    */
   columns: prismic.SelectField<"2" | "3" | "4", "filled">;
 
@@ -3920,7 +4083,7 @@ export interface TileGridSliceIconTilePrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.iconTile.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -3930,7 +4093,7 @@ export interface TileGridSliceIconTilePrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.iconTile.primary.body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -3940,7 +4103,7 @@ export interface TileGridSliceIconTilePrimary {
    * - **Field Type**: Group
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.iconTile.primary.tiles[]
-   * - **Documentation**: https://prismic.io/docs/field#group
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
    */
   tiles: prismic.GroupField<Simplify<TileGridSliceIconTilePrimaryTilesItem>>;
 
@@ -3950,7 +4113,7 @@ export interface TileGridSliceIconTilePrimary {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.iconTile.primary.button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -3962,7 +4125,7 @@ export interface TileGridSliceIconTilePrimary {
  *
  * - **API ID**: `iconTile`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type TileGridSliceIconTile = prismic.SharedSliceVariation<
   "iconTile",
@@ -3981,7 +4144,7 @@ export interface TileGridSliceImageTilePrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: White
    * - **API ID Path**: tile_grid.imageTile.primary.background_color
-   * - **Documentation**: https://prismic.io/docs/field#select
+   * - **Documentation**: https://prismic.io/docs/fields/select
    */
   background_color: prismic.SelectField<"White" | "Light" | "Dark", "filled">;
 
@@ -3992,7 +4155,7 @@ export interface TileGridSliceImageTilePrimary {
    * - **Placeholder**: *None*
    * - **Default Value**: 2
    * - **API ID Path**: tile_grid.imageTile.primary.columns
-   * - **Documentation**: https://prismic.io/docs/field#select
+   * - **Documentation**: https://prismic.io/docs/fields/select
    */
   columns: prismic.SelectField<"2" | "3" | "4", "filled">;
 
@@ -4002,7 +4165,7 @@ export interface TileGridSliceImageTilePrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.imageTile.primary.title
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   title: prismic.RichTextField;
 
@@ -4012,7 +4175,7 @@ export interface TileGridSliceImageTilePrimary {
    * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.imageTile.primary.body
-   * - **Documentation**: https://prismic.io/docs/field#rich-text-title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   body: prismic.RichTextField;
 
@@ -4022,7 +4185,7 @@ export interface TileGridSliceImageTilePrimary {
    * - **Field Type**: Group
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.imageTile.primary.tiles[]
-   * - **Documentation**: https://prismic.io/docs/field#group
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
    */
   tiles: prismic.GroupField<Simplify<TileGridSliceImageTilePrimaryTilesItem>>;
 
@@ -4032,7 +4195,7 @@ export interface TileGridSliceImageTilePrimary {
    * - **Field Type**: Link
    * - **Placeholder**: *None*
    * - **API ID Path**: tile_grid.imageTile.primary.button
-   * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+   * - **Documentation**: https://prismic.io/docs/fields/link
    */
   button: prismic.Repeatable<
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
@@ -4044,7 +4207,7 @@ export interface TileGridSliceImageTilePrimary {
  *
  * - **API ID**: `imageTile`
  * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type TileGridSliceImageTile = prismic.SharedSliceVariation<
   "imageTile",
@@ -4065,7 +4228,7 @@ type TileGridSliceVariation =
  *
  * - **API ID**: `tile_grid`
  * - **Description**: TileGrid
- * - **Documentation**: https://prismic.io/docs/slice
+ * - **Documentation**: https://prismic.io/docs/slices
  */
 export type TileGridSlice = prismic.SharedSlice<
   "tile_grid",
@@ -4133,6 +4296,10 @@ declare module "@prismicio/client" {
       CallToActionSliceDefaultPrimary,
       CallToActionSliceVariation,
       CallToActionSliceDefault,
+      CustomTableSlice,
+      CustomTableSliceDefaultPrimary,
+      CustomTableSliceVariation,
+      CustomTableSliceDefault,
       DownloadsLinkSlice,
       DownloadsLinkSliceDefaultPrimary,
       DownloadsLinkSliceDownloadButtonsPrimary,
