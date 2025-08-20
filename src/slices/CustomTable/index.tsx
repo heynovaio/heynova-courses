@@ -89,10 +89,7 @@ const CustomTable: FC<CustomTableProps> = ({ slice }) => {
 
   // Minimum characters per column
   const MIN_CHARS = 20;
-  const MIN_COL_CH = `${MIN_CHARS}ch`;
   const colCount = Math.max(headerCells.length, 1);
-
-  console.log("MIN_COL_CH", MIN_COL_CH);
 
   return (
     <Section
