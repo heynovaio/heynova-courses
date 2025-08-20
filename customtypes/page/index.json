@@ -53,8 +53,8 @@
         "config": {
           "label": "Image",
           "constraint": {
-            "width": "",
-            "height": ""
+            "width": null,
+            "height": null
           },
           "thumbnails": []
         }

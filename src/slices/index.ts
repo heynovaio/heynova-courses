@@ -6,6 +6,7 @@ export const components = {
   accordion: dynamic(() => import("./Accordion")),
   audio_embed: dynamic(() => import("./AudioEmbed")),
   call_to_action: dynamic(() => import("./CallToAction")),
+  custom_table: dynamic(() => import("./CustomTable")),
   downloads_link: dynamic(() => import("./DownloadsLink")),
   image_text: dynamic(() => import("./ImageText")),
   logo_list: dynamic(() => import("./LogoList")),
