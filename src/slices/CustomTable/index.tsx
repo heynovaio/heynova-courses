@@ -282,8 +282,6 @@ const CustomTable: FC<CustomTableProps> = ({ slice }) => {
         gamma: 1,
       });
 
-  console.log("slice", slice.primary);
-
   return (
     <Section
       data-slice-type={slice.slice_type}
