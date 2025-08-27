@@ -1,100 +1,96 @@
 [
-  {
-    "__TYPE__": "SharedSliceContent",
-    "variation": "default",
-    "primary": {
-      "title": {
-        "__TYPE__": "StructuredTextContent",
-        "value": [
-          {
-            "type": "heading2",
-            "content": {
-              "text": "An Introduction to Nunavut and our Cultural Diversity",
-              "spans": []
-            },
-            "direction": "ltr"
-          }
-        ]
-      },
-      "background_color": {
-        "__TYPE__": "FieldContent",
-        "value": "White",
-        "type": "Select"
-      },
-      "button": {
-        "__TYPE__": "RepeatableContent",
-        "type": "Link",
-        "value": [
-          {
-            "key": "564b0f83-57f5-444a-a3f8-2993f0f52bbe",
-            "__TYPE__": "LinkContent",
-            "value": {
-              "__TYPE__": "AnyLink",
-              "kind": "any",
-              "text": "wonderful"
-            }
-          },
-          {
-            "key": "ded9ea38-cb74-4a20-a15d-8168ef661a52",
-            "__TYPE__": "LinkContent",
-            "value": {
-              "__TYPE__": "AnyLink",
-              "kind": "any",
-              "text": "Whuh"
-            }
-          },
-          {
-            "key": "d2f664c6-5cb3-42e2-979a-d8a8696e3409",
-            "__TYPE__": "LinkContent",
-            "value": {
-              "__TYPE__": "AnyLink",
-              "kind": "any",
-              "text": "What"
-            }
-          }
-        ]
-      },
-      "image": {
-        "origin": {
-          "id": "main",
-          "url": "https://images.unsplash.com/photo-1560457079-9a6532ccb118",
-          "width": 4160,
-          "height": 3120
-        },
-        "url": "https://images.unsplash.com/photo-1560457079-9a6532ccb118",
-        "width": 4160,
-        "height": 3120,
-        "edit": {
-          "zoom": 1,
-          "crop": {
-            "x": 0,
-            "y": 0
-          },
-          "background": "transparent"
-        },
-        "credits": null,
-        "alt": null,
-        "__TYPE__": "ImageContent",
-        "thumbnails": {}
-      },
-      "image_left": {
-        "__TYPE__": "BooleanContent",
-        "value": false
-      },
-      "body": {
-        "__TYPE__": "StructuredTextContent",
-        "value": [
-          {
-            "type": "paragraph",
-            "content": {
-              "text": "Lorem ipsum dolor sit amet consectetur. Ut turpis amet iaculis eu nunc quis. Sed sit donec turpis sodales eu. Scelerisque sit turpis sed lobortis ac. Dolor semper etiam sed sit tristique. Morbi venenatis fringilla ut penatibus mauris nullam ipsum massa venenatis. Nunc eros neque neque eget pellentesque ligula. Ut senectus at ultricies tincidunt. Diam egestas etiam in mattis ipsum. Risus donec tempus pellentesque ut aliquam arcu eu sed.",
-              "spans": []
-            },
-            "direction": "ltr"
-          }
-        ]
-      }
-    },
-    "items": []
-  }
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"title": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "heading3",
+						"content": {
+							"text": "Sound"
+						}
+					}
+				]
+			},
+			"background_color": {
+				"__TYPE__": "FieldContent",
+				"value": "White",
+				"type": "Select"
+			},
+			"button": {
+				"__TYPE__": "RepeatableContent",
+				"type": "Link",
+				"value": [
+					{
+						"key": "564b0f83-57f5-444a-a3f8-2993f0f52bbe",
+						"__TYPE__": "LinkContent",
+						"value": {
+							"__TYPE__": "AnyLink",
+							"kind": "any",
+							"text": "wonderful"
+						}
+					},
+					{
+						"key": "ded9ea38-cb74-4a20-a15d-8168ef661a52",
+						"__TYPE__": "LinkContent",
+						"value": {
+							"__TYPE__": "AnyLink",
+							"kind": "any",
+							"text": "Whuh"
+						}
+					},
+					{
+						"key": "d2f664c6-5cb3-42e2-979a-d8a8696e3409",
+						"__TYPE__": "LinkContent",
+						"value": {
+							"__TYPE__": "AnyLink",
+							"kind": "any",
+							"text": "What"
+						}
+					}
+				]
+			},
+			"image": {
+				"origin": {
+					"id": "main",
+					"url": "https://images.unsplash.com/photo-1560457079-9a6532ccb118",
+					"width": 4160,
+					"height": 3120
+				},
+				"url": "https://images.unsplash.com/photo-1560457079-9a6532ccb118",
+				"width": 4160,
+				"height": 3120,
+				"edit": {
+					"zoom": 1,
+					"crop": {
+						"x": 0,
+						"y": 0
+					},
+					"background": "transparent"
+				},
+				"credits": null,
+				"alt": null,
+				"__TYPE__": "ImageContent",
+				"thumbnails": {}
+			},
+			"image_left": {
+				"__TYPE__": "BooleanContent",
+				"value": false
+			},
+			"body": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Voluptate minim laborum sint sit quis excepteur aute. Lorem et et pariatur eu ut anim reprehenderit aute sit consequat irure sunt magna. Ad pariatur laborum aliqua laboris irure fugiat do ipsum id ea."
+						}
+					}
+				]
+			}
+		},
+		"items": []
+	}
 ]
