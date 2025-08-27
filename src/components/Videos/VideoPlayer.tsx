@@ -130,7 +130,6 @@ export function VideoPlayer({ embedUrl, provider, videoId }: VideoPlayerProps) {
   useEffect(() => {
     // Keep this ref up-to-date
     timeoutRef.current = isMobile ? (isPlaying ? 5000 : 10000) : 5000;
-    console.log("Updated timeout:", timeoutRef.current);
   }, [isMobile, isPlaying]);
 
   useEffect(() => {
