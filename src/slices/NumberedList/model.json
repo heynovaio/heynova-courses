@@ -18,7 +18,7 @@
             "label": "Title",
             "placeholder": "Lesson Content",
             "allowTargetBlank": true,
-            "multi": "heading2,heading3,heading4,heading5,heading6"
+            "multi": "heading3,heading4,heading5,heading6"
           }
         },
         "list_items": {

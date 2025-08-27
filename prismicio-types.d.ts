@@ -2136,6 +2136,17 @@ export interface CustomTableSliceDefaultPrimary {
    * - **Documentation**: https://prismic.io/docs/fields/boolean
    */
   disable_bottom_margin: prismic.BooleanField;
+
+  /**
+   * Equal Column Widths field in *CustomTable → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: custom_table.default.primary.equal_column_widths
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  equal_column_widths: prismic.BooleanField;
 }
 
 /**

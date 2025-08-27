@@ -17,7 +17,11 @@
           "config": {
             "label": "Background Color",
             "placeholder": "",
-            "options": ["White", "Light", "Dark"],
+            "options": [
+              "White",
+              "Light",
+              "Dark"
+            ],
             "default_value": "White"
           }
         },
@@ -47,7 +51,7 @@
             "label": "Title",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "heading1,heading2,heading3,heading4,heading5,heading6"
+            "multi": "heading3,heading4,heading5,heading6"
           }
         },
         "body": {
@@ -56,7 +60,7 @@
             "label": "Body",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "strong,em,paragraph,hyperlink,list-item,o-list-item,image"
+            "multi": "paragraph,strong,em,hyperlink,image,list-item,o-list-item"
           }
         },
         "button": {

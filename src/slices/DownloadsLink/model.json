@@ -18,7 +18,7 @@
             "label": "Title",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "heading2,heading3,heading4,heading5,heading6"
+            "multi": "heading3,heading4,heading5,heading6"
           }
         },
         "body": {
@@ -27,7 +27,7 @@
             "label": "Body",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "paragraph,strong,em,rtl,o-list-item,list-item,embed,image,hyperlink"
+            "multi": "paragraph,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
           }
         },
         "pdf_upload": {
@@ -58,7 +58,7 @@
             "label": "Title",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "heading2,heading3,heading4,heading5,heading6"
+            "multi": "heading3,heading4,heading5,heading6"
           }
         },
         "body": {
@@ -67,7 +67,7 @@
             "label": "Body",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "paragraph,strong,em,rtl,o-list-item,list-item,embed,image,hyperlink"
+            "multi": "paragraph,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
           }
         },
         "pdf_upload": {

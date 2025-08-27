@@ -7,9 +7,9 @@
 				"__TYPE__": "StructuredTextContent",
 				"value": [
 					{
-						"type": "heading1",
+						"type": "heading3",
 						"content": {
-							"text": "Dance"
+							"text": "Distant"
 						}
 					}
 				]
@@ -20,7 +20,7 @@
 					{
 						"type": "paragraph",
 						"content": {
-							"text": "Consequat aliqua mollit velit proident exercitation excepteur deserunt dolor dolore ea. Cupidatat laboris sint non reprehenderit magna laboris. Enim ex elit cillum proident."
+							"text": "Dolore velit ad dolor id velit adipisicing laborum amet Lorem et. Cupidatat magna ad officia dolor esse ex minim sit aliquip. Eu ut deserunt voluptate qui sit nulla anim sit duis commodo."
 						}
 					}
 				]
@@ -112,6 +112,10 @@
 				"type": "Color"
 			},
 			"disable_bottom_margin": {
+				"__TYPE__": "BooleanContent",
+				"value": true
+			},
+			"equal_column_widths": {
 				"__TYPE__": "BooleanContent",
 				"value": true
 			}

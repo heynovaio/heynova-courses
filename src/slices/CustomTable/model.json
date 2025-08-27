@@ -18,7 +18,7 @@
             "label": "Title",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "heading1,heading2,heading3,heading6,heading5,heading4"
+            "multi": "heading3,heading4,heading5,heading6"
           }
         },
         "table_color": {
@@ -34,7 +34,7 @@
             "label": "Description",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "paragraph,hyperlink,strong,em"
+            "multi": "paragraph,strong,em,hyperlink"
           }
         },
         "table_data": {
@@ -59,6 +59,15 @@
             "placeholder_false": "false",
             "placeholder_true": "true",
             "default_value": false
+          }
+        },
+        "equal_column_widths": {
+          "type": "Boolean",
+          "config": {
+            "label": "Equal Column Widths",
+            "placeholder_false": "false",
+            "placeholder_true": "true",
+            "default_value": true
           }
         }
       },
