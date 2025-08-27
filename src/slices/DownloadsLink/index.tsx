@@ -5,6 +5,7 @@ import { Container, ContentBox, Section, DownloadButton } from "@/components";
 import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 import { components } from "@/utils";
 import { FaExternalLinkAlt } from "react-icons/fa";
+import { isFilled } from "@prismicio/helpers";
 
 /**
  * Props for `DownloadsLink`.
@@ -71,10 +72,15 @@ const DownloadsLink: FC<DownloadsLinkProps> = ({ slice }) => {
           containerClassName="w-full items-center justify-center"
         />
         <ul>
-          {slice.primary.pdf_upload.map(
-            (item, index) =>
-              item.text && (
-                <li key={index}>
+          {slice.primary.pdf_upload?.map((item, index) => {
+            if (!item?.text) return null;
+
+            // Treat as a link only if the link field is filled AND not "Any"
+            const showAsLink = isFilled.link(item);
+
+            return (
+              <li key={index}>
+                {showAsLink ? (
                   <FixedPrismicLink
                     link={item}
                     className="underlined-link flex flex-row justify-between items-center w-full"
@@ -82,9 +88,14 @@ const DownloadsLink: FC<DownloadsLinkProps> = ({ slice }) => {
                     <span className="flex-1 text-wrap">{item.text}</span>
                     <FaExternalLinkAlt className="h-5 w-5 flex-shrink-0" />
                   </FixedPrismicLink>
-                </li>
-              )
-          )}
+                ) : (
+                  <span className="flex flex-row justify-between items-center w-full">
+                    <span className="flex-1 text-wrap">{item.text}</span>
+                  </span>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </Container>
     </Section>

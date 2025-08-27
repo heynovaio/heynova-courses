@@ -17,7 +17,11 @@
           "config": {
             "label": "Background Color",
             "placeholder": "",
-            "options": ["White", "Light", "Dark"],
+            "options": [
+              "White",
+              "Light",
+              "Dark"
+            ],
             "default_value": "White"
           }
         },
@@ -27,7 +31,7 @@
             "label": "Title",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "heading2,heading3,heading4"
+            "multi": "heading3,heading4"
           }
         },
         "body": {

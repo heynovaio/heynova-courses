@@ -18,7 +18,7 @@
             "label": "Title",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "heading2,heading3,heading4,heading5,heading6"
+            "multi": "heading3,heading4,heading5,heading6"
           }
         },
         "body": {
@@ -62,7 +62,7 @@
                   "label": "Title",
                   "placeholder": "",
                   "allowTargetBlank": true,
-                  "multi": "heading2,heading3,heading4,heading6,heading5"
+                  "multi": "heading3,heading4,heading5,heading6"
                 }
               },
               "link": {
@@ -102,7 +102,7 @@
                   "label": "Body",
                   "placeholder": "",
                   "allowTargetBlank": true,
-                  "multi": "paragraph,strong,em,o-list-item,rtl,list-item,embed,image,hyperlink,preformatted"
+                  "multi": "paragraph,preformatted,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
                 }
               }
             }

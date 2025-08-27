@@ -9,54 +9,161 @@ import { SliceComponentProps, PrismicRichText } from "@prismicio/react";
  */
 export type CustomTableProps = SliceComponentProps<Content.CustomTableSlice>;
 
+type Span = { start: number; end: number; type: string; data?: any };
+
+function clamp(n: number, min: number, max: number) {
+  return Math.max(min, Math.min(max, n));
+}
+
+// Keep spans that intersect [start, end); clamp to that range and shift to 0-based
+function sliceSpans(spans: Span[] = [], start: number, end: number): Span[] {
+  return (spans || [])
+    .map((s) => {
+      const st = clamp(s.start, start, end);
+      const en = clamp(s.end, start, end);
+      if (en <= st) return null;
+      return { ...s, start: st - start, end: en - start };
+    })
+    .filter(Boolean) as Span[];
+}
+
+// Render a string with Prismic spans applied (strong/em/hyperlink/label)
+function renderTextWithSpans(text: string, spans: Span[] = []) {
+  const len = text.length;
+  if (!len) return null;
+
+  const points = new Set<number>([0, len]);
+  for (const s of spans) {
+    points.add(clamp(s.start, 0, len));
+    points.add(clamp(s.end, 0, len));
+  }
+  const cuts = Array.from(points).sort((a, b) => a - b);
+
+  // Ensure consistent nesting order (outer inner)
+  const order = (t: string) =>
+    (({ hyperlink: 0, strong: 1, em: 2, label: 3 }) as Record<string, number>)[
+      t
+    ] ?? 99;
+
+  const out: React.ReactNode[] = [];
+  for (let i = 0; i < cuts.length - 1; i++) {
+    const a = cuts[i],
+      b = cuts[i + 1];
+    if (b <= a) continue;
+    const slice = text.slice(a, b);
+    if (!slice) continue;
+
+    const active = spans
+      .filter((s) => s.start <= a && s.end >= b)
+      .sort((x, y) => order(x.type) - order(y.type));
+
+    let node: React.ReactNode = slice;
+    for (const s of active) {
+      if (s.type === "hyperlink" && s.data?.url) {
+        node = (
+          <a href={s.data.url} target="_blank" rel="noopener noreferrer">
+            {node}
+          </a>
+        );
+      } else if (s.type === "strong") {
+        node = <strong>{node}</strong>;
+      } else if (s.type === "em") {
+        node = <em>{node}</em>;
+      } else if (s.type === "label" && s.data?.label) {
+        node = <span className={s.data.label}>{node}</span>;
+      }
+    }
+    out.push(<React.Fragment key={`${a}-${b}`}>{node}</React.Fragment>);
+  }
+  return out;
+}
+
 function CellContent({ blocks }: { blocks: any[] | undefined }) {
   if (!blocks || blocks.length === 0) return null;
 
-  const paragraphs: string[] = [];
-  const listItems: string[] = [];
-  const trailingNotes: string[] = [];
+  type RichNode = React.ReactNode;
+  const paragraphs: RichNode[] = [];
+  const listItems: RichNode[] = [];
+  const trailingNotes: RichNode[] = [];
 
-  const pushLine = (raw: string) => {
-    const line = raw.trim();
-    if (!line) return;
-    if (line === "Secondary Text") {
-      trailingNotes.push(line);
+  const pushLine = (
+    fullText: string,
+    spans: Span[] | undefined,
+    absStart: number,
+    absEnd: number
+  ) => {
+    // Preserve your existing "Secondary Text" behavior
+    const trimmed = fullText.slice(absStart, absEnd).trim();
+    if (!trimmed) return;
+
+    if (trimmed === "Secondary Text") {
+      trailingNotes.push(trimmed);
       return;
     }
-    if (line.startsWith("- ")) {
-      listItems.push(line.replace(/^\-\s+/, "").trim());
+
+    const isBullet = trimmed.startsWith("- ");
+
+    // Render the exact substring with correctly sliced spans
+    const lineNodes = renderTextWithSpans(
+      fullText.slice(absStart, absEnd),
+      sliceSpans(spans || [], absStart, absEnd)
+    );
+
+    if (isBullet) {
+      // remove the "- " visually (but keep spans for the rest)
+      const bulletPrefixLen = 2; // "- "
+      const raw = fullText.slice(absStart, absEnd);
+      const bulletAbsStart = absStart + bulletPrefixLen;
+      listItems.push(
+        <span key={`${absStart}-${absEnd}`}>
+          {renderTextWithSpans(
+            raw.slice(bulletPrefixLen),
+            sliceSpans(spans || [], bulletAbsStart, absEnd)
+          )}
+        </span>
+      );
     } else {
-      paragraphs.push(line);
+      paragraphs.push(<span key={`${absStart}-${absEnd}`}>{lineNodes}</span>);
     }
   };
 
-  blocks.forEach((b) => {
-    if (b?.type === "paragraph") {
-      String(b.text || "")
-        .split(/\r?\n/)
-        .forEach(pushLine);
-    } else if (b?.text) {
-      pushLine(String(b.text));
+  // Walk each paragraph block and split on newlines, tracking absolute offsets
+  for (const b of blocks) {
+    const text = String(b?.text || "");
+    const spans: Span[] = (b?.spans as any[]) || [];
+    if (b?.type !== "paragraph" && !text) continue;
+
+    let offset = 0;
+    const parts = text.split(/\r?\n/);
+    for (let i = 0; i < parts.length; i++) {
+      const line = parts[i];
+      const start = offset;
+      const end = start + line.length;
+      pushLine(text, spans, start, end);
+      // advance offset past this line + newline (if any)
+      offset = end + 1;
     }
-  });
+  }
 
   return (
     <div
       className="space-y-2 break-words"
       style={{ overflowWrap: "anywhere", wordBreak: "break-word" as any }}
     >
-      {paragraphs.map((p, i) => (
+      {paragraphs.map((node, i) => (
         <p key={`p-${i}`} className="leading-relaxed">
-          {p}
+          {node}
         </p>
       ))}
+
       {listItems.length > 0 && (
         <ul className="list-disc pl-6 space-y-1">
-          {listItems.map((li, i) => (
-            <li key={`li-${i}`}>{li}</li>
+          {listItems.map((node, i) => (
+            <li key={`li-${i}`}>{node}</li>
           ))}
         </ul>
       )}
+
       {trailingNotes.map((n, i) => (
         <p key={`n-${i}`} className="italic text-sm text-gray-600">
           {n}
@@ -66,6 +173,20 @@ function CellContent({ blocks }: { blocks: any[] | undefined }) {
   );
 }
 
+function cellHasBullets(blocks?: any[]): boolean {
+  if (!blocks) return false;
+  for (const b of blocks) {
+    const txt = typeof b?.text === "string" ? b.text : "";
+    if (!txt) continue;
+    if (
+      txt.split(/\r?\n/).some((line: string) => line.trim().startsWith("- "))
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function headerTextFromCell(cell: any): string {
   const blocks = cell?.content ?? [];
   for (const b of blocks) {
@@ -73,6 +194,69 @@ function headerTextFromCell(cell: any): string {
     if (b?.text) return String(b.text);
   }
   return "";
+}
+
+function computeColumnProportions(
+  headRows: any[] = [],
+  bodyRows: any[] = [],
+  { minPct = 10, gamma = 1 }: { minPct?: number; gamma?: number } = {}
+): number[] {
+  // column count
+  const colCount =
+    headRows?.[0]?.cells?.length ??
+    Math.max(0, ...(bodyRows || []).map((r: any) => r?.cells?.length ?? 0));
+  if (!colCount) return [];
+
+  // if 10% * cols >= 100, fall back to equal widths
+  if (minPct * colCount >= 100) {
+    return Array(colCount).fill(100 / colCount);
+  }
+
+  // collect weights from max line length
+  const maxLineLenFromCell = (cell: any) => {
+    const blocks = cell?.content ?? [];
+    let maxLen = 0;
+    for (const b of blocks) {
+      const txt = (b?.text ?? "").toString();
+      if (!txt) continue;
+      for (const line of txt.split(/\r?\n/)) {
+        const n = line.trim().length;
+        if (n > maxLen) maxLen = n;
+      }
+    }
+    return maxLen;
+  };
+
+  const weights = Array(colCount).fill(0);
+  const considerRow = (row: any) =>
+    (row?.cells ?? []).forEach((cell: any, i: number) => {
+      const w = Math.pow(maxLineLenFromCell(cell), gamma); // gamma=1 => linear
+      weights[i] = Math.max(weights[i], w); // use max line per column
+    });
+
+  (headRows || []).forEach(considerRow);
+  (bodyRows || []).forEach(considerRow);
+
+  // if everything is empty, equal widths
+  const sumW = weights.reduce((a, b) => a + b, 0);
+  if (sumW === 0) return Array(colCount).fill(100 / colCount);
+
+  // give everyone the floor, then distribute the remainder by weight
+  const remaining = 100 - minPct * colCount;
+  const base = Array(colCount).fill(minPct);
+  const proportions = base.map((b, i) => b + (weights[i] / sumW) * remaining);
+
+  // tidy rounding so the sum is exactly 100
+  const rounded = proportions.map((p) =>
+    Math.max(minPct, Math.round(p * 100) / 100)
+  );
+  const diff = 100 - rounded.reduce((a, b) => a + b, 0);
+  if (Math.abs(diff) >= 0.01) {
+    // nudge the last column to make the sum exactly 100
+    rounded[rounded.length - 1] =
+      Math.round((rounded[rounded.length - 1] + diff) * 100) / 100;
+  }
+  return rounded;
 }
 
 const CustomTable: FC<CustomTableProps> = ({ slice }) => {
@@ -89,14 +273,23 @@ const CustomTable: FC<CustomTableProps> = ({ slice }) => {
 
   // Minimum characters per column
   const MIN_CHARS = 20;
+
   const colCount = Math.max(headerCells.length, 1);
+  const proportions = slice.primary?.equal_column_widths
+    ? Array(colCount).fill(100 / colCount)
+    : computeColumnProportions(headRows, bodyRows, {
+        minPct: 12.5,
+        gamma: 1,
+      });
+
+  console.log("slice", slice.primary);
 
   return (
     <Section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className={`${slice.primary?.disable_top_margin ? "mt-0" : "mt-8"} ${
-        slice.primary?.disable_bottom_margin ? "mb-0" : "mb-8"
+      className={`${disableTopMargin ? "mt-0" : "mt-8"} ${
+        disableBottomMargin ? "mb-0" : "mb-8"
       }`}
     >
       <Container>
@@ -125,10 +318,15 @@ const CustomTable: FC<CustomTableProps> = ({ slice }) => {
           >
             <table
               className="border-collapse table-fixed"
-              style={{
-                width: `max(100%, calc(${colCount} * ${MIN_CHARS}ch))`,
-              }}
+              style={{ width: `max(100%, calc(${colCount} * ${MIN_CHARS}ch))` }}
             >
+              {/* NEW: drive column widths here */}
+              <colgroup>
+                {proportions.map((pct, i) => (
+                  <col key={i} style={{ width: `${pct}%` }} />
+                ))}
+              </colgroup>
+
               <thead style={{ backgroundColor: tableColor }}>
                 <tr>
                   {headerCells.map((cell: any, idx: number) => (
@@ -136,8 +334,7 @@ const CustomTable: FC<CustomTableProps> = ({ slice }) => {
                       key={cell.key}
                       className="text-left px-4 py-3 font-medium text-gray-900 align-top break-words"
                       style={{
-                        minWidth: `${MIN_CHARS}ch`,
-                        width: `${100 / colCount}%`,
+                        minWidth: `${MIN_CHARS}ch`, // keep your floor
                         borderRight:
                           idx !== headerCells.length - 1
                             ? `1px solid ${tableColor}`
@@ -154,23 +351,31 @@ const CustomTable: FC<CustomTableProps> = ({ slice }) => {
               <tbody>
                 {bodyRows.map((row: any) => (
                   <tr key={row.key}>
-                    {(row.cells ?? []).map((cell: any, ci: number) => (
-                      <td
-                        key={cell.key || ci}
-                        className="px-4 py-4 align-top break-words"
-                        style={{
-                          minWidth: `${MIN_CHARS}ch`,
-                          width: `${100 / colCount}%`,
-                          borderRight:
-                            ci !== (row.cells?.length ?? 0) - 1
-                              ? `1px solid ${tableColor}`
-                              : undefined,
-                          borderTop: `1px solid ${tableColor}`,
-                        }}
-                      >
-                        <CellContent blocks={cell?.content} />
-                      </td>
-                    ))}
+                    {(row.cells ?? []).map((cell: any, ci: number) => {
+                      const isFirstCol = ci === 0;
+                      const hasBullets = cellHasBullets(cell?.content);
+
+                      return (
+                        <td
+                          key={cell.key || ci}
+                          className={`px-4 py-4 break-words ${
+                            isFirstCol && !hasBullets
+                              ? "align-middle"
+                              : "align-top"
+                          }`}
+                          style={{
+                            minWidth: `${MIN_CHARS}ch`,
+                            borderRight:
+                              ci !== (row.cells?.length ?? 0) - 1
+                                ? `1px solid ${tableColor}`
+                                : undefined,
+                            borderTop: `1px solid ${tableColor}`,
+                          }}
+                        >
+                          <CellContent blocks={cell?.content} />
+                        </td>
+                      );
+                    })}
                   </tr>
                 ))}
               </tbody>

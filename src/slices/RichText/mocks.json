@@ -1,58 +1,24 @@
 [
-  {
-    "__TYPE__": "SharedSliceContent",
-    "variation": "default",
-    "primary": {
-      "content": {
-        "__TYPE__": "StructuredTextContent",
-        "value": [
-          {
-            "type": "paragraph",
-            "content": {
-              "text": "Donec augue quisque odio nunc egestas massa placerat. ",
-              "spans": []
-            },
-            "direction": "ltr"
-          },
-          {
-            "type": "list-item",
-            "content": {
-              "text": "Mattis ut egestas ligula interdum magna tempor quam nibh urna. ",
-              "spans": []
-            },
-            "direction": "ltr"
-          },
-          {
-            "type": "list-item",
-            "content": {
-              "text": "A faucibus euismod morbi et urna aliquam velit eget vel. Tempor elementum interdum nunc morbi tortor ut eget neque urna. Diam velit mi nibh mi non.",
-              "spans": []
-            },
-            "direction": "ltr"
-          },
-          {
-            "type": "list-item",
-            "content": {
-              "text": "Bibendum purus aliquet rhoncus id molestie amet adipiscing. Platea ac odio consequat etiam molestie amet et feugiat. ",
-              "spans": []
-            },
-            "direction": "ltr"
-          },
-          {
-            "type": "paragraph",
-            "content": {
-              "text": "\nDonec augue quisque odio nunc egestas massa placerat. \n\nMassa turpis mauris pellentesque sed. Nisi aliquam egestas purus cursus. Arcu duis et vestibulum risus fringilla.",
-              "spans": []
-            },
-            "direction": "ltr"
-          }
-        ]
-      },
-      "text_alignment": {
-        "__TYPE__": "BooleanContent",
-        "value": true
-      }
-    },
-    "items": []
-  }
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"content": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Anim id duis et cillum duis non nostrud nisi aliqua ea cupidatat. Laborum eu anim laboris eu occaecat. Velit aliquip fugiat Lorem labore sit."
+						}
+					}
+				]
+			},
+			"text_alignment": {
+				"__TYPE__": "BooleanContent",
+				"value": true
+			}
+		},
+		"items": []
+	}
 ]

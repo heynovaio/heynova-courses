@@ -17,7 +17,11 @@
           "config": {
             "label": "Background Color",
             "placeholder": "",
-            "options": ["White", "Light", "Dark"],
+            "options": [
+              "White",
+              "Light",
+              "Dark"
+            ],
             "default_value": "White"
           }
         },
@@ -26,7 +30,11 @@
           "config": {
             "label": "Columns",
             "placeholder": "",
-            "options": ["2", "3", "4"],
+            "options": [
+              "2",
+              "3",
+              "4"
+            ],
             "default_value": "2"
           }
         },
@@ -36,7 +44,7 @@
             "label": "Title",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "heading2,heading3,heading4"
+            "multi": "heading3,heading4"
           }
         },
         "body": {
@@ -45,7 +53,7 @@
             "label": "Body",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "paragraph,strong,em,hyperlink,list-item,o-list-item,image"
+            "multi": "paragraph,strong,em,hyperlink,image,list-item,o-list-item"
           }
         },
         "tiles": {
@@ -71,7 +79,7 @@
                   "label": "Tile Title",
                   "placeholder": "",
                   "allowTargetBlank": true,
-                  "multi": "heading2,heading3,heading4"
+                  "multi": "heading3,heading4"
                 }
               },
               "tile_body": {
@@ -80,7 +88,7 @@
                   "label": "Tile Body",
                   "placeholder": "",
                   "allowTargetBlank": true,
-                  "multi": "strong,em,paragraph,image,list-item,o-list-item,hyperlink"
+                  "multi": "paragraph,strong,em,hyperlink,image,list-item,o-list-item"
                 }
               },
               "tile_button": {
@@ -124,7 +132,11 @@
           "config": {
             "label": "Background Color",
             "placeholder": "",
-            "options": ["White", "Light", "Dark"],
+            "options": [
+              "White",
+              "Light",
+              "Dark"
+            ],
             "default_value": "White"
           }
         },
@@ -133,7 +145,11 @@
           "config": {
             "label": "Columns",
             "placeholder": "",
-            "options": ["2", "3", "4"],
+            "options": [
+              "2",
+              "3",
+              "4"
+            ],
             "default_value": "2"
           }
         },
@@ -143,7 +159,7 @@
             "label": "Title",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "heading2,heading3,heading4"
+            "multi": "heading3,heading4"
           }
         },
         "body": {
@@ -178,7 +194,7 @@
                   "label": "Tile Title",
                   "placeholder": "",
                   "allowTargetBlank": true,
-                  "multi": "heading2,heading3,heading4"
+                  "multi": "heading3,heading4"
                 }
               },
               "tile_button": {
@@ -222,7 +238,11 @@
           "config": {
             "label": "Background Color",
             "placeholder": "",
-            "options": ["White", "Light", "Dark"],
+            "options": [
+              "White",
+              "Light",
+              "Dark"
+            ],
             "default_value": "White"
           }
         },
@@ -231,7 +251,11 @@
           "config": {
             "label": "Columns",
             "placeholder": "",
-            "options": ["2", "3", "4"],
+            "options": [
+              "2",
+              "3",
+              "4"
+            ],
             "default_value": "2"
           }
         },
@@ -241,7 +265,7 @@
             "label": "Title",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "heading2,heading3,heading4"
+            "multi": "heading3,heading4"
           }
         },
         "body": {
@@ -276,7 +300,7 @@
                   "label": "Tile Title",
                   "placeholder": "",
                   "allowTargetBlank": true,
-                  "multi": "heading2,heading3,heading4"
+                  "multi": "heading3,heading4"
                 }
               },
               "tile_body": {
@@ -285,7 +309,7 @@
                   "label": "Tile Body",
                   "placeholder": "",
                   "allowTargetBlank": true,
-                  "multi": "strong,em,paragraph,image,list-item,o-list-item,hyperlink"
+                  "multi": "paragraph,strong,em,hyperlink,image,list-item,o-list-item"
                 }
               },
               "tile_button": {
