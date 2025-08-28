@@ -11,6 +11,7 @@ export const localeMap: Record<string, string> = {
   "en-ca": "en-ca",
   fr: "fr-ca",
   "fr-ca": "fr-ca",
+  iu: "iu",
 };
 
 export const reverseLocaleMap: Record<string, string> = {
@@ -18,4 +19,5 @@ export const reverseLocaleMap: Record<string, string> = {
   "en-ca": "en",
   fr: "fr",
   "fr-ca": "fr",
+  iu: "iu",
 };
