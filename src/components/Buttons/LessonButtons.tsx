@@ -39,7 +39,9 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({
   const moduleUID = (
     activeLesson?.data.module as FilledContentRelationshipField
   )?.uid;
-  const backToModulesHref = fixHref(`/modules?module=${moduleUID || ""}`);
+  const backToModulesHref = fixHref(
+    `/${lang}/modules?module=${moduleUID || ""}`
+  );
 
   const isQuizPage =
     activeLesson?.type === "lesson_quiz_page" ||

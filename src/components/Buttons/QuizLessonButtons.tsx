@@ -40,7 +40,9 @@ export const QuizLessonButtons: React.FC<LessonButtonsProps> = ({
   const moduleUID = (
     activeLesson?.data.module as FilledContentRelationshipField
   )?.uid;
-  const backToModulesHref = fixHref(`/modules?module=${moduleUID || ""}`);
+  const backToModulesHref = fixHref(
+    `/${lang}/modules?module=${moduleUID || ""}`
+  );
 
   const quizId = activeLesson?.uid;
   const { submission } = useQuiz(quizId as string, {
@@ -106,9 +108,11 @@ export const QuizLessonButtons: React.FC<LessonButtonsProps> = ({
         <>
           {showNextModuleButton && (
             <Link
-              href={fixHref(`/modules?module=${nextModule.uid}`)}
+              href={fixHref(`/${lang}/modules?module=${nextModule.uid}`)}
               onClick={(e) => {
-                const href = fixHref(`/modules?module=${nextModule.uid}`);
+                const href = fixHref(
+                  `/${lang}/modules?module=${nextModule.uid}`
+                );
                 handleInterceptedClick(e, href);
               }}
               className="btn btn-primary transition duration-500"
