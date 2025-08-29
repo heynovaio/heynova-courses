@@ -1,3 +1,7 @@
+import { fullLangList } from "../constants/languages";
+
+const LANGUAGE_CODES = Object.keys(fullLangList);
+
 export function fixHref(href: string): string {
   if (/^https?:\/\//.test(href)) return ensureTrailingSlash(href);
 
@@ -24,7 +28,7 @@ export function fixHref(href: string): string {
   const first = segments[0];
   const second = segments[1];
 
-  const isLang = /^[a-z]{2}-[a-z]{2}$/i.test(first);
+  const isLang = LANGUAGE_CODES.includes(first);
 
   // Already has [lang] + [subpath]
   if (isLang && second === subpath) {
@@ -41,11 +45,13 @@ export function fixHref(href: string): string {
     return ensureTrailingSlash(`/${segments.join("/")}`);
   }
 
-  // Insert subpath properly
-  if (isLang) {
-    // Insert after lang
-    const rest = segments.slice(1).join("/");
-    return ensureTrailingSlash(`/${first}/${subpath}/${rest}`);
+  // Already has [lang], but NO SUBPATH. Add subpath in return
+  if (isLang && second !== subpath) {
+    const path = [segments[0], subpath, ...segments.slice(1)]
+      .filter(Boolean) // removes null/undefined if subpath isn't set
+      .join("/");
+
+    return ensureTrailingSlash(`/${path}`);
   }
 
   // Insert at root

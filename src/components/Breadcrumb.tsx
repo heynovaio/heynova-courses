@@ -26,7 +26,7 @@ export const Breadcrumb = ({ links }: BreadcrumbProps) => {
       </a>
       <span> / </span>
 
-      <FixedPrismicLink link={`/`} className="underlined-link-dark">
+      <FixedPrismicLink link={`/${lang}`} className="underlined-link-dark">
         {process.env.NEXT_PUBLIC_CLIENT_NAME}
       </FixedPrismicLink>
 
@@ -36,7 +36,7 @@ export const Breadcrumb = ({ links }: BreadcrumbProps) => {
         <Fragment key={index}>
           {link.href ? (
             <FixedPrismicLink
-              link={`/${link.href}`}
+              link={`/${lang}/${link.href}`}
               className="underlined-link-dark"
             >
               {link.label}
