@@ -69,16 +69,18 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({
       {isLastLesson ? (
         <>
           {nextModule && (
-            <FixedPrismicLink
-              document={nextModule}
+            <Link
+              href={fixHref(`/${lang}/modules?module=${nextModule.uid}`)}
               onClick={(e) => {
-                const href = fixHref(asLink(nextModule) || "/");
+                const href = fixHref(
+                  `/${lang}/modules?module=${nextModule.uid}`
+                );
                 handleInterceptedClick(e, href);
               }}
               className="btn btn-primary transition duration-500"
             >
               {global.next_module || "Next Module"}
-            </FixedPrismicLink>
+            </Link>
           )}
           <Link
             href={backToModulesHref}
