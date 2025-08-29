@@ -35,15 +35,6 @@ export function fixHref(href: string): string {
     return ensureTrailingSlash(`/${segments.join("/")}`);
   }
 
-  // Already has [lang], NEED TO ADD SUBPATH
-  if (isLang && second !== subpath) {
-    const path = [segments[0], subpath, ...segments.slice(1)]
-      .filter(Boolean) // removes null/undefined if subpath isn't set
-      .join("/");
-
-    return ensureTrailingSlash(`/${path}`);
-  }
-
   // Already has subpath directly
   if (segments[0] === subpath) {
     return ensureTrailingSlash(`/${segments.join("/")}`);
@@ -54,11 +45,13 @@ export function fixHref(href: string): string {
     return ensureTrailingSlash(`/${segments.join("/")}`);
   }
 
-  // Insert subpath properly
-  if (isLang) {
-    // Insert after lang
-    const rest = segments.slice(1).join("/");
-    return ensureTrailingSlash(`/${first}/${subpath}/${rest}`);
+  // Already has [lang], but NO SUBPATH. Add subpath in return
+  if (isLang && second !== subpath) {
+    const path = [segments[0], subpath, ...segments.slice(1)]
+      .filter(Boolean) // removes null/undefined if subpath isn't set
+      .join("/");
+
+    return ensureTrailingSlash(`/${path}`);
   }
 
   // Insert at root
