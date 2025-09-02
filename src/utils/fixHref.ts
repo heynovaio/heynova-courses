@@ -60,5 +60,14 @@ export function fixHref(href: string): string {
 
 function ensureTrailingSlash(url: string): string {
   if (url.includes("?") || url.includes("#")) return url;
-  return url.endsWith("/") ? url : `${url}/`;
+
+  // If it already ends with "/", leave it
+  if (url.endsWith("/")) return url;
+
+  // If it looks like a file (has an extension), leave it
+  const lastSegment = url.split("/").pop() || "";
+  if (lastSegment.includes(".")) return url;
+
+  // Otherwise, add a slash
+  return `${url}/`;
 }
