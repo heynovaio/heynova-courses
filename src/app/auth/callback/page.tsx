@@ -11,6 +11,16 @@ export default function AuthCallback() {
   );
 }
 
+function isSafeRelativePath(path: string | null | undefined) {
+  if (!path) return false;
+  try {
+    new URL(path);
+    return false;
+  } catch {
+    return path.startsWith("/") || path.startsWith("#") || path.startsWith("?");
+  }
+}
+
 function AuthCallbackContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -18,85 +28,66 @@ function AuthCallbackContent() {
 
   useEffect(() => {
     const token = searchParams.get("token");
+    const next = searchParams.get("next");
 
     if (!token) {
-      console.log("No token found: redirecting to login");
-      return router.replace("/login");
-    }
-
-    const isDevMode = process.env.NEXT_PUBLIC_ENABLE_DEV_MODE === "true";
-    if (isDevMode && token === process.env.NEXT_PUBLIC_DEV_TOKEN) {
-      console.log("Development mode enabled: Using test values");
-      localStorage.setItem(
-        "user_id",
-        process.env.NEXT_PUBLIC_DEV_USER_ID || "recm6M3Q4p5nenI7Z"
-      );
-      localStorage.setItem(
-        "user_type",
-        process.env.NEXT_PUBLIC_DEV_USER_TABLE || "teacher"
-      );
-      redirectToOriginalOrFallback();
+      router.replace("/login");
       return;
     }
 
-    if (process.env.NODE_ENV === "development") {
-      const subpath = process.env.NEXT_PUBLIC_SUBPATH_NAME || "";
-      const apiPath = `${subpath ? `/${subpath}` : ""}/api/auth/verify`;
+    const complete = (userId: string, userType: string) => {
+      localStorage.setItem("user_id", userId);
+      localStorage.setItem("user_type", userType);
 
-      fetch(`${window.location.origin}${apiPath}`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-      })
-        .then((response) => response.json())
-        .then((data) => {
-          if (data.valid) {
-            localStorage.setItem("user_id", data.user.user_id);
-            localStorage.setItem("user_type", data.user.table);
-            redirectToOriginalOrFallback();
-          } else {
-            console.error("Invalid token:", data.error);
-          }
-        })
-        .catch((error) => {
-          console.error("Error verifying token:", error);
-        })
-        .finally(() => setLoading(false));
-    } else {
-      fetch("/api/auth/verify", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-      })
-        .then((response) => response.json())
-        .then((data) => {
-          if (data.valid) {
-            localStorage.setItem("user_id", data.user.user_id);
-            localStorage.setItem("user_type", data.user.table);
-            redirectToOriginalOrFallback();
-          } else {
-            console.error("Invalid token:", data.error);
-          }
-        })
-        .catch((error) => {
-          console.error("Error verifying token:", error);
-        })
-        .finally(() => setLoading(false));
+      const cleaned = new URL(window.location.href);
+      cleaned.searchParams.delete("token");
+      cleaned.searchParams.delete("next");
+      window.history.replaceState({}, "", cleaned.pathname + cleaned.search + cleaned.hash);
+
+      const fallback = localStorage.getItem("originalUrl") || "/";
+      const dest =
+        (isSafeRelativePath(next) && next) ||
+        (isSafeRelativePath(fallback) && fallback) ||
+        "/";
+
+      router.replace(dest);
+    };
+
+    const isDevMode = process.env.NEXT_PUBLIC_ENABLE_DEV_MODE === "true";
+    if (isDevMode && token === process.env.NEXT_PUBLIC_DEV_TOKEN) {
+      complete(
+        process.env.NEXT_PUBLIC_DEV_USER_ID || "recm6M3Q4p5nenI7Z",
+        process.env.NEXT_PUBLIC_DEV_USER_TABLE || "teacher"
+      );
+      return;
     }
+
+    const subpath = process.env.NEXT_PUBLIC_SUBPATH_NAME || "";
+    const apiPath = `${subpath ? `/${subpath}` : ""}/api/auth/verify`;
+    const url = `${window.location.origin}${apiPath}`;
+
+    fetch(url, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+    })
+      .then(async (res) => {
+        const data = await res.json();
+        if (data.valid) {
+          complete(data.user.user_id, data.user.table);
+        } else {
+          console.error("Invalid token:", data.error);
+          router.replace("/login");
+        }
+      })
+      .catch((err) => {
+        console.error("Error verifying token:", err);
+        router.replace("/login");
+      })
+      .finally(() => setLoading(false));
   }, [router, searchParams]);
-
-  const redirectToOriginalOrFallback = () => {
-    const originalUrl = localStorage.getItem("originalUrl");
-    if (originalUrl) {
-      router.replace(originalUrl);
-    } else {
-      router.replace("/");
-    }
-  };
 
   return loading ? <p>Authenticating...</p> : null;
 }
