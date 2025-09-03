@@ -3,14 +3,6 @@
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
-export default function AuthCallback() {
-  return (
-    <Suspense fallback={<p>Loading...</p>}>
-      <AuthCallbackContent />
-    </Suspense>
-  );
-}
-
 function isSafeRelativePath(path: string | null | undefined) {
   if (!path) return false;
   try {
@@ -21,17 +13,51 @@ function isSafeRelativePath(path: string | null | undefined) {
   }
 }
 
+function peelTokenFromNext(nextRaw: string | null) {
+  if (!nextRaw) return { next: null as string | null, token: null as string | null };
+  try {
+    const u = new URL(nextRaw, window.location.origin);
+    const t = u.searchParams.get("token");
+    if (!t) return { next: nextRaw, token: null };
+    u.searchParams.delete("token");
+    const cleanedNext = u.pathname + (u.search || "") + (u.hash || "");
+    return { next: cleanedNext, token: t };
+  } catch {
+    return { next: nextRaw, token: null };
+  }
+}
+
+export default function AuthCallback() {
+  return (
+    <Suspense fallback={<p>Loading...</p>}>
+      <AuthCallbackContent />
+    </Suspense>
+  );
+}
+
 function AuthCallbackContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const token = searchParams.get("token");
-    const next = searchParams.get("next");
+    let token = searchParams.get("token");
+    let next =
+      searchParams.get("next") ||
+      localStorage.getItem("originalUrl") ||
+      "/";
 
     if (!token) {
-      router.replace("/login");
+      const peeled = peelTokenFromNext(next);
+      if (peeled.token) {
+        token = peeled.token;
+        next = peeled.next || "/";
+      }
+    }
+
+    if (!token) {
+      const external = buildExternalLoginRedirect(next);
+      window.location.href = external;
       return;
     }
 
@@ -42,14 +68,17 @@ function AuthCallbackContent() {
       const cleaned = new URL(window.location.href);
       cleaned.searchParams.delete("token");
       cleaned.searchParams.delete("next");
-      window.history.replaceState({}, "", cleaned.pathname + cleaned.search + cleaned.hash);
+      window.history.replaceState(
+        {},
+        "",
+        cleaned.pathname + (cleaned.search || "") + (cleaned.hash || "")
+      );
 
       const fallback = localStorage.getItem("originalUrl") || "/";
       const dest =
         (isSafeRelativePath(next) && next) ||
         (isSafeRelativePath(fallback) && fallback) ||
         "/";
-
       router.replace(dest);
     };
 
@@ -59,6 +88,7 @@ function AuthCallbackContent() {
         process.env.NEXT_PUBLIC_DEV_USER_ID || "recm6M3Q4p5nenI7Z",
         process.env.NEXT_PUBLIC_DEV_USER_TABLE || "teacher"
       );
+      setLoading(false);
       return;
     }
 
@@ -75,19 +105,32 @@ function AuthCallbackContent() {
     })
       .then(async (res) => {
         const data = await res.json();
-        if (data.valid) {
+        if (data?.valid && data?.user?.user_id && data?.user?.table) {
           complete(data.user.user_id, data.user.table);
         } else {
-          console.error("Invalid token:", data.error);
-          router.replace("/login");
+          window.location.href = buildExternalLoginRedirect(next);
         }
       })
-      .catch((err) => {
-        console.error("Error verifying token:", err);
-        router.replace("/login");
+      .catch(() => {
+        window.location.href = buildExternalLoginRedirect(next);
       })
       .finally(() => setLoading(false));
   }, [router, searchParams]);
 
   return loading ? <p>Authenticating...</p> : null;
+}
+
+function buildExternalLoginRedirect(next: string) {
+  const loginAbs = process.env.NEXT_PUBLIC_LOGIN_URL;
+  const callbackAbs = `${window.location.origin}/auth/callback`;
+
+  if (!loginAbs) {
+    console.error("Missing NEXT_PUBLIC_LOGIN_URL for external auth.");
+    return "/";
+  }
+
+  const u = new URL(loginAbs);
+  u.searchParams.set("redirect", callbackAbs);
+  u.searchParams.set("next", next);
+  return u.toString();
 }
