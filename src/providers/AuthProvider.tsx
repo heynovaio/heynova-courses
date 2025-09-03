@@ -17,7 +17,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();
 
   const getCallbackPath = () =>
-    `/${SUBPATH ? `${SUBPATH}/` : ""}auth/callback`;
+    `/auth/callback`;
 
   useEffect(() => {
     const url = new URL(window.location.href);
