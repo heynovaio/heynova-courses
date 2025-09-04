@@ -854,8 +854,8 @@ export type GlobalsDocument<Lang extends string = string> =
   >;
 
 type LessonFeedbackPageDocumentDataSlicesSlice =
+  | CourseRatingSlice
   | OpenEndedQuestionSlice
-  | QuizQuestionsSlice
   | DownloadsLinkSlice
   | TableOfContentsSlice
   | RichTextSlice
@@ -2069,6 +2069,108 @@ type CallToActionSliceVariation = CallToActionSliceDefault;
 export type CallToActionSlice = prismic.SharedSlice<
   "call_to_action",
   CallToActionSliceVariation
+>;
+
+/**
+ * Item in *CourseRating → Default → Primary → Ratings*
+ */
+export interface CourseRatingSliceDefaultPrimaryRatingsItem {
+  /**
+   * Unique ID field in *CourseRating → Default → Primary → Ratings*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: ID should be unique and shouldn't be changed
+   * - **API ID Path**: course_rating.default.primary.ratings[].unique_id
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  unique_id: prismic.KeyTextField;
+
+  /**
+   * Label field in *CourseRating → Default → Primary → Ratings*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: course_rating.default.primary.ratings[].label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  label: prismic.KeyTextField;
+
+  /**
+   * Value field in *CourseRating → Default → Primary → Ratings*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: course_rating.default.primary.ratings[].value
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  value: prismic.NumberField;
+}
+
+/**
+ * Primary content in *CourseRating → Default → Primary*
+ */
+export interface CourseRatingSliceDefaultPrimary {
+  /**
+   * Question field in *CourseRating → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: course_rating.default.primary.question
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  question: prismic.RichTextField;
+
+  /**
+   * Rating System field in *CourseRating → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: Determines how scoring is calculated (leave empty if unsure)
+   * - **API ID Path**: course_rating.default.primary.rating_system
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  rating_system: prismic.SelectField<"placeholder_1" | "placeholder_2">;
+
+  /**
+   * Ratings field in *CourseRating → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: course_rating.default.primary.ratings[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  ratings: prismic.GroupField<
+    Simplify<CourseRatingSliceDefaultPrimaryRatingsItem>
+  >;
+}
+
+/**
+ * Default variation for CourseRating Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CourseRatingSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<CourseRatingSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *CourseRating*
+ */
+type CourseRatingSliceVariation = CourseRatingSliceDefault;
+
+/**
+ * CourseRating Shared Slice
+ *
+ * - **API ID**: `course_rating`
+ * - **Description**: CourseRating
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CourseRatingSlice = prismic.SharedSlice<
+  "course_rating",
+  CourseRatingSliceVariation
 >;
 
 /**
@@ -4307,6 +4409,11 @@ declare module "@prismicio/client" {
       CallToActionSliceDefaultPrimary,
       CallToActionSliceVariation,
       CallToActionSliceDefault,
+      CourseRatingSlice,
+      CourseRatingSliceDefaultPrimaryRatingsItem,
+      CourseRatingSliceDefaultPrimary,
+      CourseRatingSliceVariation,
+      CourseRatingSliceDefault,
       CustomTableSlice,
       CustomTableSliceDefaultPrimary,
       CustomTableSliceVariation,
