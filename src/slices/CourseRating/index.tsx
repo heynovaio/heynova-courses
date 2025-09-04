@@ -125,6 +125,12 @@ const CourseRating: FC<CourseRatingProps> = ({ slice }) => {
             );
           })}
         </ul>
+        {error && (
+          <p className="text-incorrect-quiz-answer font-semibold mt-2 text-base">
+            {globalLabels?.quiz_answer_required_warning ||
+              "Please answer this question before continuing."}
+          </p>
+        )}
       </Container>
     </Section>
   );
