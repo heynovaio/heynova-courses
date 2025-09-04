@@ -18,15 +18,9 @@ export function normalizePath(path: string): string {
   return `${withSlash}${tail}`.replace(/\/{2,}/g, "/");
 }
 
-export function getCallbackPath(): string {
-  if (AUTH_AT_ROOT) return "/auth/callback/";
-  const base = SUBPATH ? `/${SUBPATH}/` : "/";
-  return `${base}auth/callback/`.replace(/\/{2,}/g, "/");
-}
-
-export function getCallbackAbs(): string {
-  return `${window.location.origin}${getCallbackPath()}`;
-}
+export function getCallbackPath() { return "/auth/callback/"; }
+export function getVerifyApiUrl() { return `${window.location.origin}/api/auth/verify/`; }
+export function getCallbackAbs() { return `${window.location.origin}${getCallbackPath()}`; }
 
 export function isSafeRelativePath(path: string | null | undefined): boolean {
   if (!path) return false;
@@ -34,12 +28,6 @@ export function isSafeRelativePath(path: string | null | undefined): boolean {
   return path.startsWith("/") || path.startsWith("#") || path.startsWith("?");
 }
 
-export function getVerifyApiUrl(): string {
-  if (AUTH_AT_ROOT) return `${window.location.origin}/api/auth/verify/`;
-  const base = SUBPATH ? `/${SUBPATH}/` : "/";
-  const path = `${base}api/auth/verify/`.replace(/\/{2,}/g, "/");
-  return `${window.location.origin}${path}`;
-}
 
 export function computeNormalizedNextFromHere(): string {
   const u = new URL(window.location.href);
