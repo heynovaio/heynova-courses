@@ -1,0 +1,69 @@
+{
+  "id": "course_rating",
+  "type": "SharedSlice",
+  "name": "CourseRating",
+  "description": "CourseRating",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "question": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Question",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,preformatted,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
+          }
+        },
+        "rating_system": {
+          "type": "Select",
+          "config": {
+            "label": "Rating System",
+            "placeholder": "Determines how scoring is calculated (leave empty if unsure)",
+            "options": [
+              "placeholder_1",
+              "placeholder_2"
+            ]
+          }
+        },
+        "ratings": {
+          "type": "Group",
+          "config": {
+            "label": "Ratings",
+            "repeat": true,
+            "fields": {
+              "unique_id": {
+                "type": "Text",
+                "config": {
+                  "label": "Unique ID",
+                  "placeholder": "ID should be unique and shouldn't be changed"
+                }
+              },
+              "label": {
+                "type": "Text",
+                "config": {
+                  "label": "Label",
+                  "placeholder": ""
+                }
+              },
+              "value": {
+                "type": "Number",
+                "config": {
+                  "label": "Value",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

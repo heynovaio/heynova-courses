@@ -7,7 +7,7 @@ import React from "react";
 import { GlobalsDocumentData } from "../../../prismicio-types";
 import { FaRedo } from "react-icons/fa";
 import { useLang } from "@/utils/getLang";
-import { useQuiz } from "@/hooks/useQuiz";
+import { useFeedback } from "@/hooks/useFeedback";
 import { fixHref } from "@/utils/fixHref";
 import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 
@@ -47,7 +47,7 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({
     activeLesson?.type === "lesson_quiz_page" ||
     activeLesson?.type === "lesson_feedback_page";
 
-  const { createNewSubmission } = useQuiz(activeLesson?.uid as string, {
+  const { createNewSubmission } = useFeedback(activeLesson?.uid as string, {
     enabled: isQuizPage,
   });
 

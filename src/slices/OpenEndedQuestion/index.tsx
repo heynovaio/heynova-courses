@@ -26,7 +26,10 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
   let globalLabels;
   try {
     const feedback = useFeedbackContext();
-    answer = feedback.answers[slice.id] || "";
+    answer =
+      typeof feedback.answers[slice.id] === "string"
+        ? (feedback.answers[slice.id] as string)
+        : "";
     setAnswer = feedback.setAnswer;
     isSubmitted = feedback.submitted;
     error = feedback.errors[slice.id] || false;
