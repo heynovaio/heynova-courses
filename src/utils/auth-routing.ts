@@ -6,14 +6,7 @@ export const DEV_TOKEN = process.env.NEXT_PUBLIC_DEV_TOKEN || "";
 export const DEV_USER_ID   = process.env.NEXT_PUBLIC_DEV_USER_ID || "";
 export const DEV_USER_TYPE = process.env.NEXT_PUBLIC_DEV_USER_TYPE || "";
 
-export function getCallbackPath(): string {
-  const base = SUBPATH ? `/${SUBPATH}/` : "/";
-  return `${base}auth/callback/`.replace(/\/{2,}/g, "/");
-}
-
-export function getCallbackAbs(): string {
-  return `${window.location.origin}${getCallbackPath()}`;
-}
+export const AUTH_AT_ROOT = true;
 
 export function normalizePath(path: string): string {
   if (!path) return "/";
@@ -25,6 +18,16 @@ export function normalizePath(path: string): string {
   return `${withSlash}${tail}`.replace(/\/{2,}/g, "/");
 }
 
+export function getCallbackPath(): string {
+  if (AUTH_AT_ROOT) return "/auth/callback/";
+  const base = SUBPATH ? `/${SUBPATH}/` : "/";
+  return `${base}auth/callback/`.replace(/\/{2,}/g, "/");
+}
+
+export function getCallbackAbs(): string {
+  return `${window.location.origin}${getCallbackPath()}`;
+}
+
 export function isSafeRelativePath(path: string | null | undefined): boolean {
   if (!path) return false;
   try { new URL(path); return false; } catch { }
@@ -32,6 +35,7 @@ export function isSafeRelativePath(path: string | null | undefined): boolean {
 }
 
 export function getVerifyApiUrl(): string {
+  if (AUTH_AT_ROOT) return `${window.location.origin}/api/auth/verify/`;
   const base = SUBPATH ? `/${SUBPATH}/` : "/";
   const path = `${base}api/auth/verify/`.replace(/\/{2,}/g, "/");
   return `${window.location.origin}${path}`;
@@ -41,11 +45,6 @@ export function computeNormalizedNextFromHere(): string {
   const u = new URL(window.location.href);
   u.searchParams.delete("token");
   return normalizePath(u.pathname + (u.search || "") + (u.hash || ""));
-}
-
-export function isOnCallbackPage(): boolean {
-  const here = new URL(window.location.href);
-  return normalizePath(here.pathname) === normalizePath(getCallbackPath());
 }
 
 export function buildExternalLoginRedirect(next: string): string {
@@ -59,13 +58,10 @@ export function buildExternalLoginRedirect(next: string): string {
   return target.toString();
 }
 
-function safeDecode(s: string): string {
-  try { return decodeURIComponent(s); } catch { return s; }
-}
+function safeDecode(s: string): string { try { return decodeURIComponent(s); } catch { return s; } }
 
 export function extractTokenFromCurrentUrl(): { token: string | null; repairedParams?: URLSearchParams } {
   const here = new URL(window.location.href);
-
   const direct = here.searchParams.get("token");
   if (direct) return { token: direct };
 
@@ -94,7 +90,6 @@ export function extractTokenFromCurrentUrl(): { token: string | null; repairedPa
     const m = enc1 || enc2;
     if (m) rescuedToken = decodeURIComponent(m[1]);
   }
-
   return { token: rescuedToken, repairedParams: repaired };
 }
 
@@ -113,8 +108,6 @@ export function peelTokenFromNext(nextRaw: string | null) {
 }
 
 export function cleanTokenArtifactsFromUrl(): void {
-  if (isOnCallbackPage()) return;
-
   const here = new URL(window.location.href);
   const params = new URLSearchParams(here.search);
   let mutated = false;
