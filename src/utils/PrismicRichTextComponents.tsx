@@ -67,11 +67,11 @@ export const components: JSXMapSerializer = {
         <FixedPrismicLink
           link={node.linkTo}
           className="flex flex-col justify-center items-center hover:outline hover:outline-primary rounded-2xl"
-          target={"target" in node.linkTo ? node.linkTo.target : undefined}
+          target={"target" in node.linkTo ? node.linkTo.target : "_blank"}
           rel={
             "target" in node.linkTo && node.linkTo.target === "_blank"
               ? "noopener noreferrer"
-              : undefined
+              : "noopener noreferrer"
           }
         >
           {imageElement}
