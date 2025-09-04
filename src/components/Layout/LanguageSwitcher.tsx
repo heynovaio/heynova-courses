@@ -20,6 +20,8 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
   const handleLanguageChange = (
     event: React.ChangeEvent<HTMLSelectElement>
   ) => {
+    const LANGUAGE_CODES = Object.keys(fullLangList);
+
     const selectedLocale = locales.find(
       (locale) => locale.lang === event.target.value
     );
@@ -28,17 +30,20 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
       const cleanLocale =
         reverseLocaleMap[selectedLocale.lang] ?? selectedLocale.lang;
 
+      let selectedLocaleURL = selectedLocale.url;
+
+      if (!LANGUAGE_CODES.includes(selectedLocaleURL.split("/")[1])) {
+        selectedLocaleURL = `/${event.target.value}${selectedLocaleURL}`;
+      }
+
       let correctedUrl = "";
 
       if (process.env.NODE_ENV === "development") {
-        correctedUrl = selectedLocale.url.replace(
-          /^\/[^/]+/,
-          `/${cleanLocale}`
-        );
+        correctedUrl = selectedLocaleURL.replace(/^\/[^/]+/, `/${cleanLocale}`);
       } else {
         const subpath = localStorage.getItem("activeSubpath");
 
-        correctedUrl = selectedLocale.url.replace(
+        correctedUrl = selectedLocaleURL.replace(
           /^\/[^/]+/,
           `/${cleanLocale}/${subpath}`
         );
