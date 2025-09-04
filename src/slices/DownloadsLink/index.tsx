@@ -84,6 +84,10 @@ const DownloadsLink: FC<DownloadsLinkProps> = ({ slice }) => {
                   <FixedPrismicLink
                     link={item}
                     className="underlined-link flex flex-row justify-between items-center w-full"
+                    target={
+                      hasTarget(item) && item.target ? item.target : "_blank"
+                    }
+                    rel={"noopener noreferrer"}
                   >
                     <span className="flex-1 text-wrap">{item.text}</span>
                     <FaExternalLinkAlt className="h-5 w-5 flex-shrink-0" />
@@ -101,5 +105,9 @@ const DownloadsLink: FC<DownloadsLinkProps> = ({ slice }) => {
     </Section>
   );
 };
+
+function hasTarget(x: unknown): x is { target?: string } {
+  return !!x && typeof x === "object" && "target" in (x as any);
+}
 
 export default DownloadsLink;
