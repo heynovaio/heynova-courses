@@ -1,0 +1,59 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"question": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Nisi enim et consequat irure aliquip culpa commodo officia Lorem."
+						}
+					}
+				]
+			},
+			"ratings": {
+				"__TYPE__": "GroupContentType",
+				"value": [
+					{
+						"__TYPE__": "GroupItemContent",
+						"value": [
+							[
+								"label",
+								{
+									"__TYPE__": "FieldContent",
+									"value": "box",
+									"type": "Text"
+								}
+							],
+							[
+								"value",
+								{
+									"__TYPE__": "FieldContent",
+									"value": "86",
+									"type": "Number"
+								}
+							],
+							[
+								"unique_id",
+								{
+									"__TYPE__": "FieldContent",
+									"value": "sky",
+									"type": "Text"
+								}
+							]
+						]
+					}
+				]
+			},
+			"rating_system": {
+				"__TYPE__": "FieldContent",
+				"value": "placeholder_2",
+				"type": "Select"
+			}
+		},
+		"items": []
+	}
+]

@@ -8,12 +8,12 @@ import {
   ReactNode,
 } from "react";
 import { useLesson } from "@/providers/LessonProvider";
-import { useQuiz } from "@/hooks/useQuiz";
+import { useFeedback, RatingResponse } from "@/hooks/useFeedback";
 import { GlobalsDocumentData } from "../../prismicio-types";
 
 interface FeedbackContextType {
-  answers: Record<string, string>;
-  setAnswer: (id: string, value: string) => void;
+  answers: Record<string, string | RatingResponse>;
+  setAnswer: (id: string, value: string | RatingResponse) => void;
   errors: Record<string, boolean>;
   submitted: boolean;
   setSubmitted: (submitted: boolean) => void;
@@ -37,18 +37,20 @@ export const FeedbackProvider = ({
   requiredQuestionIds,
 }: FeedbackProviderProps) => {
   const { activeLesson, completeLesson } = useLesson();
-  const quizId = activeLesson?.uid ?? "";
+  const feedbackId = activeLesson?.uid ?? "";
 
   const {
     submission,
     submitAnswer,
     answers: savedAnswers,
     completeSubmission,
-  } = useQuiz(quizId, {
-    enabled: !!quizId,
+  } = useFeedback(feedbackId, {
+    enabled: !!feedbackId,
   });
 
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useState<
+    Record<string, string | RatingResponse>
+  >({});
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -62,7 +64,7 @@ export const FeedbackProvider = ({
   // Hydrate from saved answers
   useEffect(() => {
     if (savedAnswers?.length) {
-      const hydrated: Record<string, string> = {};
+      const hydrated: Record<string, string | RatingResponse> = {};
 
       savedAnswers.forEach((ans) => {
         if (
@@ -71,6 +73,12 @@ export const FeedbackProvider = ({
           !answers[ans.question_id] // don't overwrite manually typed input
         ) {
           hydrated[ans.question_id] = ans.written_response;
+        } else if (
+          ans.question_id &&
+          ans.rating_response &&
+          !answers[ans.question_id] // don't overwrite manually typed input
+        ) {
+          hydrated[ans.question_id] = ans.rating_response;
         }
       });
 
@@ -80,7 +88,7 @@ export const FeedbackProvider = ({
     }
   }, [savedAnswers]);
 
-  const setAnswer = (id: string, value: string) => {
+  const setAnswer = (id: string, value: string | RatingResponse) => {
     setAnswers((prev) => ({ ...prev, [id]: value }));
     setErrors((prev) => ({ ...prev, [id]: false }));
   };
@@ -96,7 +104,7 @@ export const FeedbackProvider = ({
 
     requiredQuestionIds.forEach((questionId) => {
       const answer = answers[questionId];
-      if (!answer || answer.trim() === "") {
+      if (!answer || (typeof answer == "string" && answer.trim() === "")) {
         newErrors[questionId] = true;
         hasError = true;
       }
@@ -116,7 +124,15 @@ export const FeedbackProvider = ({
         requiredQuestionIds.map((questionId) =>
           submitAnswer.mutateAsync({
             questionId,
-            writtenResponse: answers[questionId],
+            writtenResponse:
+              typeof answers[questionId] === "string"
+                ? (answers[questionId] as string)
+                : undefined,
+
+            ratingResponse:
+              typeof answers[questionId] !== "string"
+                ? (answers[questionId] as RatingResponse)
+                : undefined,
           })
         )
       );

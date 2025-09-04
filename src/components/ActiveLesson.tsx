@@ -55,7 +55,9 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
 
   const requiredQuestionIds =
     activeLesson?.data.slices
-      .filter((slice) => slice.slice_type === "open_ended_question")
+      .filter((slice) =>
+        ["course_rating", "open_ended_question"].includes(slice.slice_type)
+      )
       .map((slice) => slice.id) ?? [];
 
   return (

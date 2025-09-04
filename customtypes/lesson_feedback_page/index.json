@@ -93,10 +93,10 @@
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
-            "open_ended_question": {
+            "course_rating": {
               "type": "SharedSlice"
             },
-            "quiz_questions": {
+            "open_ended_question": {
               "type": "SharedSlice"
             },
             "downloads_link": {
