@@ -1,7 +1,10 @@
+"use client";
+
 import React from "react";
 import { GlobalsDocumentData } from "../../../prismicio-types";
 import { fixHref } from "@/utils/fixHref";
-import { FixedPrismicLink } from "@/components/FixedPrismicLink"; // Adjust path as needed
+import { FixedPrismicLink } from "@/components/FixedPrismicLink";
+import { useLang } from "@/utils/getLang";
 
 interface LessonNavButtonsProps {
   moduleUid: string | undefined;
@@ -14,7 +17,9 @@ export const LessonNavButtons = ({
   global,
   contactUrl,
 }: LessonNavButtonsProps) => {
-  const rawHref = `/modules?module=${moduleUid || ""}`;
+  const lang = useLang();
+
+  const rawHref = `/${lang}/modules?module=${moduleUid || ""}`;
   const fixedHref = fixHref(rawHref);
 
   const emailHref = global?.email ? `mailto:${global.email}` : null;
