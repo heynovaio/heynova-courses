@@ -1,80 +1,169 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import {
+  DEV_MODE,
+  DEV_TOKEN,
+  DEV_USER_ID,
+  DEV_USER_TYPE,
+  getCallbackPath,
+  getVerifyApiUrl,
+  normalizePath,
+  isSafeRelativePath,
+  computeNormalizedNextFromHere,
+  extractTokenFromCurrentUrl,
+  peelTokenFromNext,
+  cleanTokenArtifactsFromUrl,
+} from "@/utils/auth-routing";
 
-const DEV_MODE = process.env.NEXT_PUBLIC_ENABLE_DEV_MODE === "true";
-const SUBPATH = process.env.NEXT_PUBLIC_SUBPATH_NAME || "";
-const LOGIN_URL = process.env.NEXT_PUBLIC_LOGIN_URL || "";
+type AuthCtx = { userId: string | null; userType: string | null; loading: boolean };
+const AuthContext = createContext<AuthCtx>({ userId: null, userType: null, loading: true });
 
-type AuthCtx = { userId: string | null; userType: string | null };
-const AuthContext = createContext<AuthCtx>({ userId: null, userType: null });
+export const useAuth = () => useContext(AuthContext);
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [userId, setUserId] = useState<string | null>(null);
   const [userType, setUserType] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
   const router = useRouter();
-
-  const getCallbackPath = () => "/auth/callback";
-
-  const computeNext = (u: URL) => {
-    const cleaned = new URL(u.href);
-    cleaned.searchParams.delete("token");
-    return cleaned.pathname + (cleaned.search || "") + (cleaned.hash || "");
-  };
+  const bootstrapped = useRef(false);
 
   useEffect(() => {
-    const url = new URL(window.location.href);
-    const token = url.searchParams.get("token");
-    const next = computeNext(url);
+    if (bootstrapped.current) return;
+    bootstrapped.current = true;
 
-    if (token) {
-      localStorage.setItem("originalUrl", next);
-      router.replace(
-        `${getCallbackPath()}?token=${encodeURIComponent(token)}&next=${encodeURIComponent(next)}`
-      );
-      return;
-    }
+    let next =
+      new URL(window.location.href).searchParams.get("next") ||
+      localStorage.getItem("originalUrl") ||
+      computeNormalizedNextFromHere() ||
+      "/";
+    next = normalizePath(next);
+    localStorage.setItem("originalUrl", next);
 
-    const storedUserId = localStorage.getItem("user_id");
-    const storedUserType = localStorage.getItem("user_type");
-
+    let storedUserId = localStorage.getItem("user_id");
+    let storedUserType = localStorage.getItem("user_type");
     if ((storedUserId && !storedUserType) || (!storedUserId && storedUserType)) {
       localStorage.removeItem("user_id");
       localStorage.removeItem("user_type");
+      storedUserId = null;
+      storedUserType = null;
+    }
+
+    const { token: rescuedToken, repairedParams } = extractTokenFromCurrentUrl();
+    let token = rescuedToken;
+
+    if (repairedParams) {
+      const here = new URL(window.location.href);
+      const newPath = normalizePath(
+        here.pathname + (repairedParams.toString() ? `?${repairedParams.toString()}` : "") + (here.hash || "")
+      );
+      window.history.replaceState({}, "", newPath);
+    }
+
+    if (!token) {
+      const fromNext = peelTokenFromNext(new URL(window.location.href).searchParams.get("next"));
+      if (fromNext.token) {
+        token = fromNext.token;
+        next = fromNext.next || next;
+      }
+    }
+
+    const stripTokenFromUrl = () => cleanTokenArtifactsFromUrl();
+
+    const gotoNext = () => {
+      const fallback = normalizePath(localStorage.getItem("originalUrl") || "/");
+      const dest = (isSafeRelativePath(next) && next) || (isSafeRelativePath(fallback) && fallback) || "/";
+      router.replace(dest);
+    };
+
+    const setSessionAndProceed = (uid: string, utype: string) => {
+      localStorage.setItem("user_id", uid);
+      localStorage.setItem("user_type", utype);
+      setUserId(uid);
+      setUserType(utype);
+      stripTokenFromUrl();
+      gotoNext();
+    };
+
+    if (token && DEV_MODE && DEV_TOKEN && token === DEV_TOKEN) {
+      const uid = DEV_USER_ID || "recmockUser123";
+      const utype = DEV_USER_TYPE || "teacher";
+      if (!storedUserId || !storedUserType || storedUserId !== uid || storedUserType !== utype) {
+        setSessionAndProceed(uid, utype);
+      } else {
+        stripTokenFromUrl();
+        gotoNext();
+      }
+      setLoading(false);
+      return;
+    }
+
+    if (token) {
+      const verifyUrl = getVerifyApiUrl();
+      fetch(verifyUrl, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      })
+        .then(async (res) => {
+          const data = await res.json().catch(() => ({}));
+          const tokUserId: string | undefined = data?.user?.user_id;
+          const tokUserType: string | undefined = data?.user?.table || data?.user?.user_type;
+          const valid = Boolean(data?.valid && tokUserId && tokUserType);
+
+          if (!valid) {
+            if (storedUserId && storedUserType) {
+              setUserId(storedUserId);
+              setUserType(storedUserType);
+              stripTokenFromUrl();
+              gotoNext();
+              return;
+            }
+            router.replace(`${getCallbackPath()}?next=${encodeURIComponent(next)}`);
+            return;
+          }
+
+          if (!storedUserId || !storedUserType) {
+            setSessionAndProceed(tokUserId!, tokUserType!);
+            return;
+          }
+
+          if (storedUserId !== tokUserId || storedUserType !== tokUserType) {
+            setSessionAndProceed(tokUserId!, tokUserType!);
+            return;
+          }
+
+          setUserId(storedUserId);
+          setUserType(storedUserType);
+          stripTokenFromUrl();
+          gotoNext();
+        })
+        .catch(() => {
+          if (storedUserId && storedUserType) {
+            setUserId(storedUserId);
+            setUserType(storedUserType);
+            stripTokenFromUrl();
+            gotoNext();
+            return;
+          }
+          router.replace(`${getCallbackPath()}?next=${encodeURIComponent(next)}`);
+        })
+        .finally(() => setLoading(false));
+
+      return;
     }
 
     if (storedUserId && storedUserType) {
       setUserId(storedUserId);
       setUserType(storedUserType);
+      setLoading(false);
       return;
     }
 
-    localStorage.setItem("originalUrl", next);
-
-    if (DEV_MODE) {
-      const devToken = process.env.NEXT_PUBLIC_DEV_TOKEN ?? "";
-      router.replace(
-        `${getCallbackPath()}?token=${encodeURIComponent(devToken)}&next=${encodeURIComponent(next)}`
-      );
-      return;
-    }
-
-    if (!LOGIN_URL) {
-      console.error("Missing NEXT_PUBLIC_LOGIN_URL (absolute URL to external auth).");
-      return;
-    }
-
-    const callbackAbs = `${window.location.origin}${getCallbackPath()}`;
-    const login = new URL(LOGIN_URL);
-    login.searchParams.set("redirect", callbackAbs);
-    login.searchParams.set("next", next);
-    window.location.href = login.toString();
+    router.replace(`${getCallbackPath()}?next=${encodeURIComponent(next)}`);
+    setLoading(false);
   }, [router]);
 
-  const value = useMemo(() => ({ userId, userType }), [userId, userType]);
-
+  const value = useMemo(() => ({ userId, userType, loading }), [userId, userType, loading]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
-
-export const useAuth = () => useContext(AuthContext);
