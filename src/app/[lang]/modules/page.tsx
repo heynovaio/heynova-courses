@@ -25,8 +25,10 @@ export async function generateMetadata({
     })
     .catch(() => notFound());
 
+  const pageTitle = `${page.data.meta_title || "Modules"}  | ${process.env.NEXT_PUBLIC_CLIENT_NAME || "Courses"} | Connected North`;
+
   return {
-    title: page.data.meta_title || "Modules | Teacher Orientation",
+    title: pageTitle,
     description: page.data.meta_description,
     openGraph: {
       title: page.data.meta_title ?? undefined,

@@ -10,6 +10,7 @@ import { LessonProvider } from "@/providers/LessonProvider";
 import { TableOfContentsSlice } from "../../../../../../prismicio-types";
 import ActiveLesson from "@/components/ActiveLesson";
 import { LessonNavButtons } from "@/components";
+import { isFilled } from "@prismicio/helpers";
 import { localeMap } from "@/constants/languages";
 
 type Params = { uid: string; lang: string };
@@ -49,8 +50,42 @@ export async function generateMetadata({
 
   if (!page) return notFound();
 
+  const moduleRel = (page.data as any).module as
+    | prismic.ContentRelationshipField<"module">
+    | undefined;
+
+  let moduleNumber: number | string | undefined;
+  let moduleTitle: string | undefined;
+
+  if (moduleRel && isFilled.contentRelationship(moduleRel)) {
+    const moduleDoc = await client.getByID(moduleRel.id, {
+      lang: localeMap[lang],
+    });
+    moduleNumber = (moduleDoc.data as any)?.module_number;
+    moduleTitle = (moduleDoc.data as any)?.title;
+  }
+
+  const fallbackLabel = lessonPage ? "Lesson" : quizPage ? "Quiz" : "Feedback";
+
+  const primaryTitle =
+    (page.data as any)?.meta_title ||
+    (page.data as any)?.title ||
+    (page.data as any)?.heading ||
+    fallbackLabel;
+
+  const moduleDisplay =
+    moduleNumber != null && moduleNumber !== ""
+      ? `Module ${moduleNumber}`
+      : moduleTitle || "Module";
+
+  const courseTitle = process.env.NEXT_PUBLIC_CLIENT_NAME;
+
+  const finalTitle = `${primaryTitle} | ${moduleDisplay}${
+    courseTitle ? ` | ${courseTitle}` : ""
+  } | Connected North`;
+
   return {
-    title: page.data.meta_title || "Lessons | Teacher Orientation",
+    title: finalTitle,
     description: page.data.meta_description,
     openGraph: {
       title: page.data.meta_title ?? undefined,
