@@ -1462,6 +1462,7 @@ export type MenusDocument<Lang extends string = string> =
   prismic.PrismicDocumentWithoutUID<Simplify<MenusDocumentData>, "menus", Lang>;
 
 type ModuleDocumentDataSlicesSlice =
+  | CustomTableSlice
   | DownloadsLinkSlice
   | NumberListSlice
   | ImageTextSlice
