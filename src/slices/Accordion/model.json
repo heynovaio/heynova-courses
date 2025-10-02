@@ -75,7 +75,7 @@
                   "label": "Accordion Body",
                   "placeholder": "",
                   "allowTargetBlank": true,
-                  "multi": "paragraph,strong,em,hyperlink,image,rtl"
+                  "multi": "paragraph,strong,em,hyperlink,image,rtl,o-list-item,list-item"
                 }
               },
               "button": {

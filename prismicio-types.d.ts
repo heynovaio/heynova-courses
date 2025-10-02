@@ -1031,6 +1031,7 @@ export type LessonFeedbackPageDocument<Lang extends string = string> =
   >;
 
 type LessonPageDocumentDataSlicesSlice =
+  | AccordionSlice
   | CustomTableSlice
   | DownloadsLinkSlice
   | TableOfContentsSlice
