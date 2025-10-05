@@ -235,7 +235,7 @@ export const LessonList = ({ context }: LessonListProps) => {
                     className={`
                       cursor-pointer flex gap-4 items-center justify-between
                       h-full focus:focus-background
-                      ${isActive ? "bg-secondary-light shadow-active-inset" : "bg-white hover:bg-complementary"}
+                      ${isActive ? "bg-hover shadow-active-inset" : "bg-white hover:bg-complementary"}
                     `}
                     onKeyDown={handleLinkKeyDown}
                   >

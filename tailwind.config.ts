@@ -58,6 +58,8 @@ module.exports = {
         "incorrect-quiz-answer": "var(--color-quiz-incorrect-answer)",
         "incorrect-quiz-answer-light":
           "var(--color-quiz-incorrect-answer-light)",
+        hover: "var(--color-hover)",
+        hyperlink: "var(--color-hyperlink)",
 
         // leave these alone — system/utility colours
         blue: "#0E6BA8",

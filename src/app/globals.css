@@ -94,6 +94,10 @@
     @apply p-1;
   }
 
+  .styledHyperlink {
+    @apply underline text-hyperlink;
+  }
+
   .focus:focus,
   a:focus {
     @apply ring-2

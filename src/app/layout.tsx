@@ -16,6 +16,8 @@ const DEFAULT_THEME = {
   "--color-focus": "#0091BF",
   "--color-quiz-incorrect-answer": "#BB4A4C",
   "--color-quiz-correct-answer": "#219653",
+  "--color-hyperlink": "#219653",
+  "--color-hover": "#219653",
 };
 
 export default async function RootLayout({
@@ -75,6 +77,17 @@ export default async function RootLayout({
         DEFAULT_THEME["--color-quiz-correct-answer"]
     )
       .lighten(0.4)
+      .toHex(),
+    "--color-hyperlink": colord(
+      settings.data.correct_quiz_answer_color ||
+        DEFAULT_THEME["--color-hyperlink"]
+    )
+      .lighten(0.6)
+      .toHex(),
+    "--color-hover": colord(
+      settings.data.correct_quiz_answer_color || DEFAULT_THEME["--color-hover"]
+    )
+      .lighten(0.6)
       .toHex(),
   };
 
