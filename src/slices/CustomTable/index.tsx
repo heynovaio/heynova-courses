@@ -61,7 +61,12 @@ function renderTextWithSpans(text: string, spans: Span[] = []) {
     for (const s of active) {
       if (s.type === "hyperlink" && s.data?.url) {
         node = (
-          <a href={s.data.url} target="_blank" rel="noopener noreferrer">
+          <a
+            href={s.data.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underlined-link flex flex-row justify-between items-center w-full"
+          >
             {node}
           </a>
         );
