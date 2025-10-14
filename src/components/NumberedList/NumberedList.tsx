@@ -45,7 +45,7 @@ export const NumberedList: FC<NumberListProps> = ({
 
   return (
     <div
-      className={`rounded-2xl px-6 py-4 md:py-10 flex flex-col w-full ${isAnchor ? "bg-complementary" : "bg-secondary-light border-secondary border"}`}
+      className={`rounded-2xl px-6 py-4 md:py-10 flex flex-col w-full ${isAnchor ? "bg-complementary" : "bg-hover border-secondary border"}`}
     >
       <ContentBox
         title={title}

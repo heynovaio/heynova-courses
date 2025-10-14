@@ -499,6 +499,20 @@
           "label": "Incorrect Quiz Answer Color",
           "placeholder": ""
         }
+      },
+      "hover_color": {
+        "type": "Color",
+        "config": {
+          "label": "Hover Color",
+          "placeholder": ""
+        }
+      },
+      "hyperlink_color": {
+        "type": "Color",
+        "config": {
+          "label": "Hyperlink Color",
+          "placeholder": ""
+        }
       }
     },
     "Feature Flags": {

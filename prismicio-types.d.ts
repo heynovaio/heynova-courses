@@ -824,7 +824,29 @@ interface GlobalsDocumentData {
    * - **Tab**: Brand Settings
    * - **Documentation**: https://prismic.io/docs/fields/color
    */
-  incorrect_quiz_answer_color: prismic.ColorField /**
+  incorrect_quiz_answer_color: prismic.ColorField;
+
+  /**
+   * Hover Color field in *Globals*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.hover_color
+   * - **Tab**: Brand Settings
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  hover_color: prismic.ColorField;
+
+  /**
+   * Hyperlink Color field in *Globals*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: globals.hyperlink_color
+   * - **Tab**: Brand Settings
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  hyperlink_color: prismic.ColorField /**
    * Redirect Home To Modules field in *Globals*
    *
    * - **Field Type**: Boolean

@@ -70,11 +70,11 @@
   }
 
   .underlined-link {
-    @apply underline underline-offset-4 hover:text-focus;
+    @apply underline underline-offset-4 hover:text-hover;
   }
 
   .underlined-link-dark {
-    @apply underline underline-offset-2 hover:text-secondary;
+    @apply underline underline-offset-2 hover:text-hover;
   }
 
   .btn:disabled {
@@ -91,7 +91,11 @@
   }
 
   a {
-    @apply p-1;
+    @apply p-1 text-hyperlink hover:text-hover;
+  }
+
+  .unstyledHyperlink {
+    @apply no-underline text-[#0d1120];
   }
 
   .focus:focus,

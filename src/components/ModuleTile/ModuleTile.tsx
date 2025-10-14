@@ -47,7 +47,7 @@ export const ModuleTile: React.FC<ModuleTileProps> = ({
 
   return (
     <div
-      className={`px-5 py-3 pr-10 hover:bg-secondary-light w-full rounded-2xl flex flex-wrap md:flex-nowrap gap-8 relative module-tile justify-center text-start cursor-pointer ${status} ${isOpen} focus:outline focus:outline-2 focus:outline-focus-dark`}
+      className={`px-5 py-3 pr-10 hover:bg-hover w-full rounded-2xl flex flex-wrap md:flex-nowrap gap-8 relative module-tile justify-center text-start cursor-pointer ${status} ${isOpen} focus:outline focus:outline-2 focus:outline-focus-dark`}
       onClick={onClick}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
