@@ -20,13 +20,16 @@ export const Breadcrumb = ({ links }: BreadcrumbProps) => {
     <nav aria-label="Breadcrumb" className="print:hidden">
       <a
         href="https://sessions.connectednorth.org/cn/dashboard"
-        className="underlined-link-dark"
+        className="underlined-link-dark text-[#0d1120]"
       >
         Connected North
       </a>
       <span> / </span>
 
-      <FixedPrismicLink link={`/${lang}`} className="underlined-link-dark">
+      <FixedPrismicLink
+        link={`/${lang}`}
+        className="underlined-link-dark text-[#0d1120]"
+      >
         {process.env.NEXT_PUBLIC_CLIENT_NAME}
       </FixedPrismicLink>
 
