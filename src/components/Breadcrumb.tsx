@@ -40,7 +40,7 @@ export const Breadcrumb = ({ links }: BreadcrumbProps) => {
           {link.href ? (
             <FixedPrismicLink
               link={`/${lang}${link.href}`}
-              className="underlined-link-dark"
+              className="underlined-link-dark text-[#0d1120]"
             >
               {link.label}
             </FixedPrismicLink>
