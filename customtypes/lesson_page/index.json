@@ -96,6 +96,15 @@
             "content_listing": {
               "type": "SharedSlice"
             },
+            "quiz_results": {
+              "type": "SharedSlice"
+            },
+            "open_ended_question": {
+              "type": "SharedSlice"
+            },
+            "quiz_questions": {
+              "type": "SharedSlice"
+            },
             "accordion": {
               "type": "SharedSlice"
             },

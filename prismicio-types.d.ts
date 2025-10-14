@@ -28,8 +28,7 @@ type PickContentRelationshipFieldData<
       TSubRelationship["customtypes"],
       TLang
     >;
-  } & // Group
-  {
+  } & { // Group
     [TGroup in Extract<
       TRelationship["fields"][number],
       | prismic.CustomTypeModelFetchGroupLevel1
@@ -41,8 +40,7 @@ type PickContentRelationshipFieldData<
           PickContentRelationshipFieldData<TGroup, TGroupData, TLang>
         >
       : never;
-  } & // Other fields
-  {
+  } & { // Other fields
     [TFieldKey in Extract<
       TRelationship["fields"][number],
       string
@@ -1055,6 +1053,9 @@ export type LessonFeedbackPageDocument<Lang extends string = string> =
 
 type LessonPageDocumentDataSlicesSlice =
   | ContentListingSlice
+  | QuizResultsSlice
+  | OpenEndedQuestionSlice
+  | QuizQuestionsSlice
   | AccordionSlice
   | CustomTableSlice
   | DownloadsLinkSlice
@@ -1487,6 +1488,9 @@ export type MenusDocument<Lang extends string = string> =
   prismic.PrismicDocumentWithoutUID<Simplify<MenusDocumentData>, "menus", Lang>;
 
 type ModuleDocumentDataSlicesSlice =
+  | QuizQuestionsSlice
+  | QuizResultsSlice
+  | OpenEndedQuestionSlice
   | CustomTableSlice
   | DownloadsLinkSlice
   | NumberListSlice
@@ -4654,14 +4658,14 @@ declare module "@prismicio/client" {
   interface CreateClient {
     (
       repositoryNameOrEndpoint: string,
-      options?: prismic.ClientConfig,
+      options?: prismic.ClientConfig
     ): prismic.Client<AllDocumentTypes>;
   }
 
   interface CreateWriteClient {
     (
       repositoryNameOrEndpoint: string,
-      options: prismic.WriteClientConfig,
+      options: prismic.WriteClientConfig
     ): prismic.WriteClient<AllDocumentTypes>;
   }
 
