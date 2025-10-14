@@ -13,6 +13,7 @@
     "slicemachine": "start-slicemachine",
     "dev:ufli": "cp env/.env.UFLI .env && node scripts/generate-slicemachine-config.cjs && concurrently \"next dev\" \"start-slicemachine\" --names \"next,slicemachine\" --prefix-colors blue,magenta",
     "dev:quiz": "cp env/.env.quiz .env && node scripts/generate-slicemachine-config.cjs && concurrently \"next dev\" \"start-slicemachine\" --names \"next,slicemachine\" --prefix-colors blue,magenta",
+    "dev:tfpb": "cp env/.env.tfpb .env && node scripts/generate-slicemachine-config.cjs && concurrently \"next dev\" \"start-slicemachine\" --names \"next,slicemachine\" --prefix-colors blue,magenta",
     "dev:teacher-orientation": "cp env/.env.teacher_orientation .env && node scripts/generate-slicemachine-config.cjs && concurrently \"next dev\" \"start-slicemachine\" --names \"next,slicemachine\" --prefix-colors blue,magenta"
   },
   "dependencies": {

@@ -350,13 +350,14 @@ const CustomTable: FC<CustomTableProps> = ({ slice }) => {
                   ))}
                 </tr>
               </thead>
-
               <tbody>
                 {bodyRows.map((row: any) => (
                   <tr key={row.key}>
                     {(row.cells ?? []).map((cell: any, ci: number) => {
                       const isFirstCol = ci === 0;
                       const hasBullets = cellHasBullets(cell?.content);
+                      const isVerticalHeader =
+                        !headerCells?.length && isFirstCol;
 
                       return (
                         <td
@@ -365,7 +366,7 @@ const CustomTable: FC<CustomTableProps> = ({ slice }) => {
                             isFirstCol && !hasBullets
                               ? "align-middle"
                               : "align-top"
-                          }`}
+                          } ${isVerticalHeader ? "font-medium text-gray-900" : ""}`}
                           style={{
                             minWidth: `${MIN_CHARS}ch`,
                             borderRight:
@@ -373,6 +374,9 @@ const CustomTable: FC<CustomTableProps> = ({ slice }) => {
                                 ? `1px solid ${tableColor}`
                                 : undefined,
                             borderTop: `1px solid ${tableColor}`,
+                            backgroundColor: isVerticalHeader
+                              ? tableColor
+                              : undefined,
                           }}
                         >
                           <CellContent blocks={cell?.content} />
