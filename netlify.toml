@@ -3,11 +3,27 @@
   from = "/:lang/modules/:variable"
   to = "/:lang/modules?module=:variable"
   status = 301
-
 # Default build config
 [build]
   command = "node scripts/generate-slicemachine-config.cjs && yarn build"
   publish = ".next"
+
+### Proxy page routes
+### The redirects below should only be in the main branch
+[[redirects]]
+  from = "/_next/*"
+  to = "/_next/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/auth/*"
+  to = "/auth/:splat"
+  status = 200
+
+[[redirects]]
+from = "/api/*"
+to = "/api/:splat"
+status = 200
 
 [[redirects]]
   from = "/:subpath/_next/static/*"
@@ -15,3 +31,20 @@
   status = 200
   force = true
 
+[[redirects]]
+from = "/:lang/:subpath/:page/"
+to   = "https://:subpath--white-label-courses-platform.netlify.app/:lang/:page/"
+status = 200
+force  = true
+
+[[redirects]]
+from = "/:lang/:subpath/:page"
+to   = "https://:subpath--white-label-courses-platform.netlify.app/:lang/:page/"
+status = 200
+force  = true
+
+[[redirects]]
+from = "/:lang/:subpath/*"
+to   = "https://:subpath--white-label-courses-platform.netlify.app/:lang/:splat"
+status = 200
+force  = true
