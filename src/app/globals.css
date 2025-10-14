@@ -91,7 +91,7 @@
   }
 
   a {
-    @apply p-1 text-hyperlink;
+    @apply p-1 text-hyperlink hover:text-hover;
   }
 
   .unstyledHyperlink {
