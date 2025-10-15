@@ -1664,6 +1664,7 @@ export type ModuleHubPageDocument<Lang extends string = string> =
   >;
 
 type PageDocumentDataSlicesSlice =
+  | ContentListingSlice
   | AudioEmbedSlice
   | NumberListSlice
   | AccordionSlice
@@ -2093,6 +2094,269 @@ type CallToActionSliceVariation = CallToActionSliceDefault;
 export type CallToActionSlice = prismic.SharedSlice<
   "call_to_action",
   CallToActionSliceVariation
+>;
+
+/**
+ * Item in *ContentListing → Default → Primary → Cards*
+ */
+export interface ContentListingSliceDefaultPrimaryCardsItem {
+  /**
+   * Image field in *ContentListing → Default → Primary → Cards*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: content_listing.default.primary.cards[].image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Image Style field in *ContentListing → Default → Primary → Cards*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: content_listing.default.primary.cards[].image_style
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  image_style: prismic.BooleanField;
+
+  /**
+   * Title field in *ContentListing → Default → Primary → Cards*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: content_listing.default.primary.cards[].title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Body field in *ContentListing → Default → Primary → Cards*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: content_listing.default.primary.cards[].body
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  body: prismic.RichTextField;
+
+  /**
+   * Button field in *ContentListing → Default → Primary → Cards*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: content_listing.default.primary.cards[].button
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  button: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Item in *ContentListing → Carousel → Primary → Cards*
+ */
+export interface ContentListingSliceCarouselPrimaryCardsItem {
+  /**
+   * Image field in *ContentListing → Carousel → Primary → Cards*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: content_listing.carousel.primary.cards[].image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Image Style field in *ContentListing → Carousel → Primary → Cards*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: content_listing.carousel.primary.cards[].image_style
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  image_style: prismic.BooleanField;
+
+  /**
+   * Title field in *ContentListing → Carousel → Primary → Cards*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: content_listing.carousel.primary.cards[].title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Body field in *ContentListing → Carousel → Primary → Cards*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: content_listing.carousel.primary.cards[].body
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  body: prismic.RichTextField;
+
+  /**
+   * Button field in *ContentListing → Carousel → Primary → Cards*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: content_listing.carousel.primary.cards[].button
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  button: prismic.Repeatable<
+    prismic.LinkField<string, string, unknown, prismic.FieldState, never>
+  >;
+}
+
+/**
+ * Primary content in *ContentListing → Default → Primary*
+ */
+export interface ContentListingSliceDefaultPrimary {
+  /**
+   * Image field in *ContentListing → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: content_listing.default.primary.image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Heading field in *ContentListing → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: content_listing.default.primary.heading
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  heading: prismic.RichTextField;
+
+  /**
+   * Text field in *ContentListing → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: content_listing.default.primary.text
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  text: prismic.RichTextField;
+
+  /**
+   * Number of Columns field in *ContentListing → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: 3
+   * - **API ID Path**: content_listing.default.primary.number_of_columns
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  number_of_columns: prismic.NumberField;
+
+  /**
+   * Cards field in *ContentListing → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: content_listing.default.primary.cards[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  cards: prismic.GroupField<
+    Simplify<ContentListingSliceDefaultPrimaryCardsItem>
+  >;
+}
+
+/**
+ * Default variation for ContentListing Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ContentListingSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<ContentListingSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Primary content in *ContentListing → Carousel → Primary*
+ */
+export interface ContentListingSliceCarouselPrimary {
+  /**
+   * Image field in *ContentListing → Carousel → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: content_listing.carousel.primary.image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Heading field in *ContentListing → Carousel → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: content_listing.carousel.primary.heading
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  heading: prismic.RichTextField;
+
+  /**
+   * Text field in *ContentListing → Carousel → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: content_listing.carousel.primary.text
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  text: prismic.RichTextField;
+
+  /**
+   * Cards field in *ContentListing → Carousel → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: content_listing.carousel.primary.cards[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  cards: prismic.GroupField<
+    Simplify<ContentListingSliceCarouselPrimaryCardsItem>
+  >;
+}
+
+/**
+ * Carousel variation for ContentListing Slice
+ *
+ * - **API ID**: `carousel`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ContentListingSliceCarousel = prismic.SharedSliceVariation<
+  "carousel",
+  Simplify<ContentListingSliceCarouselPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *ContentListing*
+ */
+type ContentListingSliceVariation =
+  | ContentListingSliceDefault
+  | ContentListingSliceCarousel;
+
+/**
+ * ContentListing Shared Slice
+ *
+ * - **API ID**: `content_listing`
+ * - **Description**: ContentListing
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ContentListingSlice = prismic.SharedSlice<
+  "content_listing",
+  ContentListingSliceVariation
 >;
 
 /**
@@ -4433,6 +4697,14 @@ declare module "@prismicio/client" {
       CallToActionSliceDefaultPrimary,
       CallToActionSliceVariation,
       CallToActionSliceDefault,
+      ContentListingSlice,
+      ContentListingSliceDefaultPrimaryCardsItem,
+      ContentListingSliceDefaultPrimary,
+      ContentListingSliceCarouselPrimaryCardsItem,
+      ContentListingSliceCarouselPrimary,
+      ContentListingSliceVariation,
+      ContentListingSliceDefault,
+      ContentListingSliceCarousel,
       CourseRatingSlice,
       CourseRatingSliceDefaultPrimaryRatingsItem,
       CourseRatingSliceDefaultPrimary,

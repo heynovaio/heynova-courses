@@ -264,6 +264,78 @@
   }
 }
 
+/* embla styles */
+.embla {
+  position: relative;
+}
+
+.embla__viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.embla__container {
+  display: flex;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  margin-left: -10px;
+}
+
+.embla__slide {
+  position: relative;
+  flex: 0 0 auto;
+  padding-left: 10px;
+  width: 100%;
+}
+
+@media (min-width: 600px) {
+  .embla__slide {
+    width: 50%;
+  }
+}
+
+@media (min-width: 905px) {
+  .embla__slide {
+    width: 33.3333%;
+  }
+}
+
+@media (min-width: 1240px) {
+  .embla__slide {
+    width: 25%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .embla__slide {
+    width: 20%;
+  }
+}
+
+.embla__buttons {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 100px;
+}
+
+.embla__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #055a6b;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.embla__button__svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: white;
+}
+
 @layer components {
   /* Module + Lesson Tile Styling */
 
