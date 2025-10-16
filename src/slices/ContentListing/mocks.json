@@ -727,6 +727,11 @@
 				"__TYPE__": "FieldContent",
 				"value": "64",
 				"type": "Number"
+			},
+			"number_of_columns": {
+				"__TYPE__": "FieldContent",
+				"value": "61",
+				"type": "Number"
 			}
 		},
 		"items": [

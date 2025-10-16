@@ -2297,6 +2297,16 @@ export interface ContentListingSliceCarouselPrimary {
   text: prismic.RichTextField;
 
   /**
+   * Number of Columns field in *ContentListing → Carousel → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: 3
+   * - **API ID Path**: content_listing.carousel.primary.number_of_columns
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  number_of_columns: prismic.NumberField;
+
+  /**
    * Cards field in *ContentListing → Carousel → Primary*
    *
    * - **Field Type**: Group
