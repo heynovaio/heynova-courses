@@ -2217,16 +2217,6 @@ export interface ContentListingSliceCarouselPrimaryCardsItem {
  */
 export interface ContentListingSliceDefaultPrimary {
   /**
-   * Image field in *ContentListing → Default → Primary*
-   *
-   * - **Field Type**: Image
-   * - **Placeholder**: *None*
-   * - **API ID Path**: content_listing.default.primary.image
-   * - **Documentation**: https://prismic.io/docs/fields/image
-   */
-  image: prismic.ImageField<never>;
-
-  /**
    * Heading field in *ContentListing → Default → Primary*
    *
    * - **Field Type**: Rich Text
@@ -2286,16 +2276,6 @@ export type ContentListingSliceDefault = prismic.SharedSliceVariation<
  * Primary content in *ContentListing → Carousel → Primary*
  */
 export interface ContentListingSliceCarouselPrimary {
-  /**
-   * Image field in *ContentListing → Carousel → Primary*
-   *
-   * - **Field Type**: Image
-   * - **Placeholder**: *None*
-   * - **API ID Path**: content_listing.carousel.primary.image
-   * - **Documentation**: https://prismic.io/docs/fields/image
-   */
-  image: prismic.ImageField<never>;
-
   /**
    * Heading field in *ContentListing → Carousel → Primary*
    *
