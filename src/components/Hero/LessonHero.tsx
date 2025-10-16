@@ -26,7 +26,7 @@ export const LessonHero = ({ page }: LessonHero) => {
     page?.button && Array.isArray(page.button) && page.button.length > 0;
 
   return (
-    <Section data-testid="lesson-hero">
+    <Section data-testid="lesson-hero" className="py-4 w-full">
       <Container>
         <div
           className={`flex flex-col-reverse ${imageExists && `${imageLeft} md:gap-14 gap-10 items-center`}`}

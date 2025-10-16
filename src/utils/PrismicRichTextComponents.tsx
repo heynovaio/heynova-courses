@@ -35,7 +35,6 @@ export const components: JSXMapSerializer = {
     return (
       <FixedPrismicLink
         link={node.data}
-        className="underlined-link"
         target={"target" in node.data ? node.data.target : undefined}
         rel={
           "target" in node.data && node.data.target === "_blank"
