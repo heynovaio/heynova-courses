@@ -30,16 +30,24 @@ export const ReusableCard: React.FC<ReusableCardProps> = ({
     >
       {hasImage &&
         (imageStyle ? (
-          <div className="-mx-6 -mt-6 mb-4 overflow-hidden rounded-t-[1.25rem] h-52">
-            <ResponsiveImage image={image} className="h-auto w-full" />
+          <div className="-mx-6 -mt-6 mb-4 overflow-hidden rounded-t-[1.25rem] h-48">
+            <div className="relative w-full h-full">
+              <ResponsiveImage
+                image={image}
+                containerClassName="w-full h-[100%]"
+                className="w-full h-full object-cover object-[center_top]"
+              />
+            </div>
           </div>
         ) : (
           <div className="rounded-lg mb-4 overflow-hidden flex justify-start items-start h-48">
-            <ResponsiveImage
-              image={image}
-              containerClassName="h-full"
-              className="max-h-full max-w-full object-contain object-left"
-            />
+            <div className="relative w-full h-full">
+              <ResponsiveImage
+                image={image}
+                containerClassName="h-full"
+                className="max-h-full max-w-full object-contain object-left"
+              />
+            </div>
           </div>
         ))}
 
