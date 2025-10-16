@@ -42,6 +42,10 @@
 						}
 					}
 				]
+			},
+			"required_question": {
+				"__TYPE__": "BooleanContent",
+				"value": true
 			}
 		},
 		"items": []
