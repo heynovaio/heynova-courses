@@ -12,6 +12,15 @@
       "description": "Default",
       "imageUrl": "",
       "primary": {
+        "required_question": {
+          "type": "Boolean",
+          "config": {
+            "label": "Required Question",
+            "placeholder_false": "Optional",
+            "placeholder_true": "Mandatory",
+            "default_value": false
+          }
+        },
         "question": {
           "type": "StructuredText",
           "config": {

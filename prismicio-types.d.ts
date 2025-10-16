@@ -3484,6 +3484,17 @@ export type NumberListSlice = prismic.SharedSlice<
  */
 export interface OpenEndedQuestionSliceDefaultPrimary {
   /**
+   * Required Question field in *OpenEndedQuestion → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: open_ended_question.default.primary.required_question
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  required_question: prismic.BooleanField;
+
+  /**
    * Question field in *OpenEndedQuestion → Default → Primary*
    *
    * - **Field Type**: Rich Text
@@ -3554,6 +3565,17 @@ export interface QuizQuestionsSliceDefaultPrimaryAnswersItem {
  * Primary content in *MultipleChoiceQuestion → Default → Primary*
  */
 export interface QuizQuestionsSliceDefaultPrimary {
+  /**
+   * Required Question field in *MultipleChoiceQuestion → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: quiz_questions.default.primary.required_question
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  required_question: prismic.BooleanField;
+
   /**
    * Question field in *MultipleChoiceQuestion → Default → Primary*
    *
