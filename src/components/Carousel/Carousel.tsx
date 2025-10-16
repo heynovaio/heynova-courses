@@ -58,26 +58,13 @@ export const Carousel: React.FC<CarouselProps> = ({
 
   useEffect(() => {
     const updateSlidesPerView = () => {
-      if (window.matchMedia("(min-width: 1440px)").matches) {
+      // xs + sm → always 1 slide; md and up → use columns from Prismic (clamped)
+      if (window.matchMedia("(min-width: 905px)").matches) {
         setCurrentSlidesPerScroll(
-          Math.min(slideBreakpoints.xl, maxSlides) as SlidesPerViewOptions
-        );
-      } else if (window.matchMedia("(min-width: 1240px)").matches) {
-        setCurrentSlidesPerScroll(
-          Math.min(slideBreakpoints.lg, maxSlides) as SlidesPerViewOptions
-        );
-      } else if (window.matchMedia("(min-width: 905px)").matches) {
-        setCurrentSlidesPerScroll(
-          Math.min(slideBreakpoints.md, maxSlides) as SlidesPerViewOptions
-        );
-      } else if (window.matchMedia("(min-width: 600px)").matches) {
-        setCurrentSlidesPerScroll(
-          Math.min(slideBreakpoints.sm, maxSlides) as SlidesPerViewOptions
+          Math.min(5, maxSlides) as SlidesPerViewOptions
         );
       } else {
-        setCurrentSlidesPerScroll(
-          Math.min(slideBreakpoints.xs, maxSlides) as SlidesPerViewOptions
-        );
+        setCurrentSlidesPerScroll(1 as SlidesPerViewOptions);
       }
     };
 
@@ -89,33 +76,20 @@ export const Carousel: React.FC<CarouselProps> = ({
   useEffect(() => {
     if (!emblaApi) return;
     emblaApi.reInit({
-      slidesToScroll: currentSlidesPerScroll,
+      slidesToScroll: 1,
       containScroll: "keepSnaps",
     });
   }, [emblaApi, currentSlidesPerScroll]);
 
   useEffect(() => {
     const updateSlidesPerView = (): void => {
-      if (window.matchMedia("(min-width: 1440px)").matches) {
+      // xs + sm → always 1 slide; md and up → use columns from Prismic (clamped)
+      if (window.matchMedia("(min-width: 905px)").matches) {
         setCurrentSlidesPerScroll(
-          Math.min(slideBreakpoints.xl, maxSlides) as SlidesPerViewOptions
-        );
-      } else if (window.matchMedia("(min-width: 1240px)").matches) {
-        setCurrentSlidesPerScroll(
-          Math.min(slideBreakpoints.lg, maxSlides) as SlidesPerViewOptions
-        );
-      } else if (window.matchMedia("(min-width: 905px)").matches) {
-        setCurrentSlidesPerScroll(
-          Math.min(slideBreakpoints.md, maxSlides) as SlidesPerViewOptions
-        );
-      } else if (window.matchMedia("(min-width: 600px)").matches) {
-        setCurrentSlidesPerScroll(
-          Math.min(slideBreakpoints.sm, maxSlides) as SlidesPerViewOptions
+          Math.min(5, maxSlides) as SlidesPerViewOptions
         );
       } else {
-        setCurrentSlidesPerScroll(
-          Math.min(slideBreakpoints.xs, maxSlides) as SlidesPerViewOptions
-        );
+        setCurrentSlidesPerScroll(1 as SlidesPerViewOptions);
       }
     };
 
@@ -184,7 +158,11 @@ export const Carousel: React.FC<CarouselProps> = ({
         <div className="embla__viewport" ref={emblaRef}>
           <div className="embla__container">
             {slides.map((slide, index) => (
-              <div className="embla__slide" key={index}>
+              <div
+                className="embla__slide"
+                key={index}
+                style={{ flex: `0 0 ${100 / currentSlidesPerScroll}%`, width: "auto" }}
+             >
                 <ReusableCard
                   title={slide.title}
                   body={slide.body}

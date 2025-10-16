@@ -15,12 +15,14 @@ interface ContentCarouselProps {
   cards: ContentCarouselCard[];
   title?: RichTextField;
   body?: RichTextField;
+  numCols?: number;
 }
 
 export const ContentCarousel: React.FC<ContentCarouselProps> = ({
   cards,
   title,
   body,
+  numCols,
 }) => {
   const slides = cards.map((card) => ({
     title: card.title,
@@ -30,11 +32,13 @@ export const ContentCarousel: React.FC<ContentCarouselProps> = ({
     button: card.button,
   }));
 
+  const columns = numCols && numCols > 0 ? Math.min(numCols, 5) : 3;
+
   return (
     <div>
       <PrismicRichText field={title} />
       <PrismicRichText field={body} />
-      <Carousel slides={slides} slidesPerView={3} buttonColorClass="#055A6B" />
+      <Carousel slides={slides} slidesPerView={columns} buttonColorClass="#055A6B" />
     </div>
   );
 };

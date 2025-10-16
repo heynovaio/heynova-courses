@@ -45,6 +45,7 @@ const ContentListing: FC<ContentListingProps> = ({ slice }) => {
             cards={cards}
             title={slice.primary.heading}
             body={slice.primary.text}
+            numCols={slice.primary.number_of_columns as any}
           />
         )}
       </Container>
