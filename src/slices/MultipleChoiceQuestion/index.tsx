@@ -54,7 +54,7 @@ const XIcon = (
 const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
   const quizId = context?.quizId ?? "";
   const questionId = slice.id;
-  const globalLabels = context?.global;
+  const globalLabels = context?.global ?? {};
 
   const isSingleAnswer = slice.primary.select_single_answer;
 
@@ -136,6 +136,8 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
         correctIndexes.every((i) => selectedMultiple.includes(i)) &&
         selectedMultiple.every((i) => correctIndexes.includes(i)));
 
+  const isRequired = slice.primary.required_question;
+
   return (
     <Section
       data-slice-type={slice.slice_type}
@@ -148,8 +150,8 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
 
         <p className="mb-4">
           {isSingleAnswer
-            ? globalLabels.choose_one_answer || "Choose only ONE best answer."
-            : globalLabels.choose_multiple_answers || "Choose all that apply."}
+            ? globalLabels?.choose_one_answer || "Choose only ONE best answer."
+            : globalLabels?.choose_multiple_answers || "Choose all that apply."}
         </p>
 
         <ul className="space-y-5 w-full pl-0">
