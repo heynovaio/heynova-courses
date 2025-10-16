@@ -22,7 +22,7 @@ const DownloadsLink: FC<DownloadsLinkProps> = ({ slice }) => {
       <Section
         data-slice-type={slice.slice_type}
         data-slice-variation={slice.variation}
-        className="py-1"
+        className="py-1 w-full"
       >
         <Container>
           <ContentBox

@@ -58,7 +58,7 @@ export const components: JSXMapSerializer = {
   oList: ({ children }) => <ol>{children}</ol>,
   image: ({ node }) => {
     const imageElement = (
-      <ResponsiveImage containerClassName="w-auto" image={node} />
+      <ResponsiveImage containerClassName="w-auto contentImage" image={node} />
     );
 
     if (node.linkTo) {
