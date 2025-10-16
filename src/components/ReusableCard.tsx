@@ -20,7 +20,6 @@ export const ReusableCard: React.FC<ReusableCardProps> = ({
 }) => {
   const hasImage = image && "url" in image && image.url;
   const hasButton = button && "url" in button && button.url;
-  const imgStyle = true;
 
   return (
     <div
@@ -30,7 +29,7 @@ export const ReusableCard: React.FC<ReusableCardProps> = ({
       )}
     >
       {hasImage &&
-        (imgStyle ? (
+        (imageStyle ? (
           <div className="-mx-6 -mt-6 mb-4 overflow-hidden rounded-t-[1.25rem] h-48">
             <div className="relative w-full h-full">
               <ResponsiveImage
