@@ -32,7 +32,9 @@ export const ContentCarousel: React.FC<ContentCarouselProps> = ({
     button: card.button,
   }));
 
-  const columns = numCols && numCols > 0 ? Math.min(numCols, 5) : 3;
+  const parsed = Number(numCols);
+  const clamped = Number.isFinite(parsed) && parsed > 0 ? Math.min(Math.max(parsed, 1), 5) : 3;
+  const columns = clamped as 1 | 2 | 3 | 4 | 5;
 
   return (
     <div>
