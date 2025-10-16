@@ -754,8 +754,8 @@
 									"type": "Link",
 									"value": [
 										{
-											"__TYPE__": "LinkContent",
 											"key": "5f3a5ec9-6085-409d-b0fd-a5a77aa42a51",
+											"__TYPE__": "LinkContent",
 											"value": {
 												"__TYPE__": "ExternalLink",
 												"url": "www.google.com",

@@ -876,6 +876,7 @@ export type GlobalsDocument<Lang extends string = string> =
   >;
 
 type LessonFeedbackPageDocumentDataSlicesSlice =
+  | ContentListingSlice
   | CourseRatingSlice
   | OpenEndedQuestionSlice
   | DownloadsLinkSlice
@@ -1053,6 +1054,7 @@ export type LessonFeedbackPageDocument<Lang extends string = string> =
   >;
 
 type LessonPageDocumentDataSlicesSlice =
+  | ContentListingSlice
   | AccordionSlice
   | CustomTableSlice
   | DownloadsLinkSlice

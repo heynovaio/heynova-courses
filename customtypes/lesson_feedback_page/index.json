@@ -93,6 +93,9 @@
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
+            "content_listing": {
+              "type": "SharedSlice"
+            },
             "course_rating": {
               "type": "SharedSlice"
             },
