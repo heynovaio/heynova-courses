@@ -278,19 +278,26 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
         )}
 
         {!submitted && (
-          <div className="mt-6 text-center">
+          <div className="mt-6 text-center flex justify-center gap-4">
             <button
               onClick={handleSubmit}
               disabled={
                 (isSingleAnswer && selected === null) ||
                 (!isSingleAnswer && selectedMultiple.length === 0)
               }
-              className="btn btn-primary text-white font-semibold px-6 py-2 rounded
-                disabled:bg-primary
-                grow"
+              className="btn btn-primary text-white font-semibold px-6 py-2 rounded disabled:bg-primary grow"
             >
               {globalLabels.submit_answer || "Submit"}
             </button>
+
+            {!isRequired && context?.goToNext && (
+              <button
+                onClick={context.goToNext}
+                className="btn btn-secondary border border-primary font-semibold px-6 py-2 rounded"
+              >
+                {globalLabels.skip_question || "Skip"}
+              </button>
+            )}
           </div>
         )}
       </Container>

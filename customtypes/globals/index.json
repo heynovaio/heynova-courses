@@ -448,6 +448,13 @@
           "label": "Start Lesson",
           "placeholder": ""
         }
+      },
+      "skip_question": {
+        "type": "Text",
+        "config": {
+          "label": "Skip Question",
+          "placeholder": ""
+        }
       }
     },
     "Brand Settings": {
