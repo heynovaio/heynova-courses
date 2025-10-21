@@ -118,6 +118,9 @@
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
+            "open_ended_question": {
+              "type": "SharedSlice"
+            },
             "quiz_results": {
               "type": "SharedSlice"
             },
