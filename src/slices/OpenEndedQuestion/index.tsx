@@ -21,6 +21,7 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
   let setAnswer = (_id: string, _val: string) => {};
   let isSubmitted = false;
   let error = false;
+  const isRequired = slice.primary.required_question;
 
   let contextAvailable = true;
   let globalLabels;
@@ -78,6 +79,14 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
             >
               {globalLabels?.next_question || "Next"}
             </button>
+            {!isRequired && context?.goToNext && (
+              <button
+                onClick={context.goToNext}
+                className="btn btn-secondary border border-primary font-semibold px-6 py-2 rounded"
+              >
+                Skip
+              </button>
+            )}
           </div>
         )}
       </Container>
