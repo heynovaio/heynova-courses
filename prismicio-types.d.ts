@@ -3506,7 +3506,7 @@ export interface OpenEndedQuestionSliceDefaultPrimary {
    *
    * - **Field Type**: Boolean
    * - **Placeholder**: *None*
-   * - **Default Value**: false
+   * - **Default Value**: true
    * - **API ID Path**: open_ended_question.default.primary.required_question
    * - **Documentation**: https://prismic.io/docs/fields/boolean
    */

@@ -16,7 +16,7 @@
 			},
 			"required_question": {
 				"__TYPE__": "BooleanContent",
-				"value": false
+				"value": true
 			}
 		},
 		"items": []

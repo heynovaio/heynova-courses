@@ -58,13 +58,17 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
 
   const requiredQuestionIds =
     activeLesson?.data.slices
-      .filter((slice) =>
-        [
+      .filter((slice) => {
+        const validTypes = [
           "course_rating",
           "open_ended_question",
           "reflection_question",
-        ].includes(slice.slice_type)
-      )
+        ];
+        if (!validTypes.includes(slice.slice_type)) return false;
+
+        // @ts-expect-error TODO: this is sketch figure this out properly
+        return slice.primary?.required_question === true;
+      })
       .map((slice) => slice.id) ?? [];
 
   return (

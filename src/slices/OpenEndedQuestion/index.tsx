@@ -16,7 +16,7 @@ export type OpenEndedQuestionProps = SliceComponentProps<
   OpenEndedContext
 >;
 
-const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
+const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice }) => {
   let answer = "";
   let setAnswer = (_id: string, _val: string) => {};
   let isSubmitted = false;
@@ -25,6 +25,7 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
 
   let contextAvailable = true;
   let globalLabels;
+
   try {
     const feedback = useFeedbackContext();
     answer =
@@ -45,6 +46,8 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
     setAnswer(slice.id, e.target.value);
   };
 
+  const shouldShowError = isRequired && error;
+
   return (
     <Section data-slice-type={slice.slice_type}>
       <Container>
@@ -55,7 +58,11 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
         <textarea
           rows={Math.min(Math.max(answer.split("\n").length, 4), 8)}
           className={`w-full border rounded-md p-3 focus:outline-none
-            focus:ring-2 ${error ? "ring-incorrect-quiz-answer border-incorrect-quiz-answer" : "ring-focus border-focus"}
+            focus:ring-2 ${
+              shouldShowError
+                ? "ring-incorrect-quiz-answer border-incorrect-quiz-answer"
+                : "ring-focus border-focus"
+            }
             focus:border-focus
             disabled:bg-gray-100 disabled:text-gray-700 transition-colors duration-150`}
           placeholder="Type your answer here..."
@@ -64,30 +71,11 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice, context }) => {
           disabled={isSubmitted}
         />
 
-        {error && (
+        {shouldShowError && (
           <p className="text-incorrect-quiz-answer font-semibold mt-2 text-base">
             {globalLabels?.quiz_answer_required_warning ||
               "Please answer this question before continuing."}
           </p>
-        )}
-
-        {isSubmitted && context?.goToNext && (
-          <div className="mt-4 text-center">
-            <button
-              onClick={context.goToNext}
-              className="btn btn-primiary text-white font-semibold px-6 py-2 rounded"
-            >
-              {globalLabels?.next_question || "Next"}
-            </button>
-            {!isRequired && context?.goToNext && (
-              <button
-                onClick={context.goToNext}
-                className="btn btn-secondary border border-primary font-semibold px-6 py-2 rounded"
-              >
-                Skip
-              </button>
-            )}
-          </div>
         )}
       </Container>
     </Section>
