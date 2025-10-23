@@ -9,7 +9,7 @@ interface QuizTitleBoxProps {
   title: string;
   requiredScore: number;
   scoreTypeAsPercentage: boolean;
-  quizResults?: ("correct" | "incorrect" | "unanswered")[];
+  quizResults?: ("correct" | "incorrect" | "unanswered" | "skipped")[];
   onNavigateToQuestion?: (index: number) => void;
   currentIndex?: number;
 }

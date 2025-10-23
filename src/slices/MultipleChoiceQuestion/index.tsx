@@ -10,7 +10,13 @@ import { GlobalsDocumentData } from "../../../prismicio-types";
 
 interface QuizQuestionContext {
   goToNext?: () => void;
-  handleScore?: (isCorrect: boolean, questionIndex: number) => void;
+  handleScore?: (
+    isCorrect: boolean,
+    questionIndex: number,
+    isRequired: boolean,
+    wasAnswered: boolean,
+    wasSkipped?: boolean
+  ) => void;
   currentIndex?: number;
   quizId?: string;
   total: number;
@@ -125,7 +131,12 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
     });
 
     setSubmitted(true);
-    context?.handleScore?.(isCorrect, context?.currentIndex ?? 0);
+    context?.handleScore?.(
+      isCorrect,
+      context?.currentIndex ?? 0,
+      isRequired,
+      true // wasAnswered
+    );
   };
 
   const allCorrect =
@@ -292,7 +303,16 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
 
             {!isRequired && context?.goToNext && (
               <button
-                onClick={context.goToNext}
+                onClick={() => {
+                  context?.handleScore?.(
+                    false,
+                    context?.currentIndex ?? 0,
+                    isRequired,
+                    false, // wasAnswered
+                    true // wasSkipped
+                  );
+                  context?.goToNext?.();
+                }}
                 className="btn btn-secondary border border-primary font-semibold px-6 py-2 rounded"
               >
                 {globalLabels.skip_question || "Skip"}

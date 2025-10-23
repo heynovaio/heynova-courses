@@ -12,7 +12,13 @@ import { GlobalsDocumentData } from "../../../prismicio-types";
 interface QuizPaginatorContext {
   goToNext: () => void;
   goToIndex: (index: number) => void;
-  handleScore: (isCorrect: boolean, questionIndex: number) => void;
+  handleScore: (
+    isCorrect: boolean,
+    questionIndex: number,
+    isRequired: boolean,
+    wasAnswered: boolean,
+    wasSkipped?: boolean
+  ) => void;
   score: number;
   total: number;
   passed: boolean;
@@ -24,7 +30,7 @@ interface QuizPaginatorContext {
   global: GlobalsDocumentData;
 }
 
-type QuizResult = "correct" | "incorrect" | "unanswered";
+type QuizResult = "correct" | "incorrect" | "skipped" | "unanswered";
 
 export const QuizPaginator: React.FC<{
   slices: LessonQuizPageDocumentDataSlicesSlice[];
@@ -121,7 +127,7 @@ export const QuizPaginator: React.FC<{
 
     if (allAnswered && submission?.id && !submission.is_completed) {
       const finalScore = scoreTypeAsPercentage
-        ? Math.round((score / totalQuestions) * 100)
+        ? Math.round((score / gradedCount) * 100)
         : score;
 
       if (currentSlice?.slice_type === "quiz_results") {
@@ -144,9 +150,11 @@ export const QuizPaginator: React.FC<{
 
   const goToNext = () => {
     const nextIndex = quizIndex + 1;
+
     if (nextIndex < totalQuestions) {
       setQuizIndex(nextIndex);
     } else if (!allAnswered) {
+      // Skip over any unanswered questions only
       const firstUnansweredIndex = quizResults.findIndex(
         (r) => r === "unanswered"
       );
@@ -154,7 +162,7 @@ export const QuizPaginator: React.FC<{
         setQuizIndex(firstUnansweredIndex);
       }
     } else {
-      setQuizIndex(totalQuestions);
+      setQuizIndex(totalQuestions); // go to results
     }
   };
 
@@ -164,20 +172,39 @@ export const QuizPaginator: React.FC<{
     }
   };
 
-  const handleScore = (isCorrect: boolean, questionIndex: number) => {
+  const handleScore = (
+    isCorrect: boolean,
+    questionIndex: number,
+    isRequired: boolean,
+    wasAnswered: boolean,
+    wasSkipped: boolean = false
+  ) => {
     setQuizResults((prev) => {
       const updated = [...prev];
-      updated[questionIndex] = isCorrect ? "correct" : "incorrect";
-      setScore(updated.filter((r) => r === "correct").length);
+      if (wasSkipped) {
+        updated[questionIndex] = "skipped";
+      } else if (!wasAnswered) {
+        updated[questionIndex] = "unanswered";
+      } else {
+        updated[questionIndex] = isCorrect ? "correct" : "incorrect";
+      }
       return updated;
     });
   };
 
+  const gradedCount = questionSlices.filter((slice, i) => {
+    const answeredOrRequired =
+      quizResults[i] !== "unanswered" && quizResults[i] !== "skipped";
+    const isRequired = slice.primary.required_question;
+    return isRequired || answeredOrRequired;
+  }).length;
+
   const passed = scoreTypeAsPercentage
-    ? (score / totalQuestions) * 100 >= requiredScore
+    ? gradedCount > 0 && (score / gradedCount) * 100 >= requiredScore
     : score >= requiredScore;
 
-  const allAnswered = !quizResults.includes("unanswered");
+  // Consider skipped as answered
+  const allAnswered = !quizResults.some((r) => r === "unanswered");
 
   const contextWithHelpers: QuizPaginatorContext = {
     goToNext,

@@ -34,8 +34,9 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
   const { global, anchorIds, lang } = context;
   const { activeLesson, completionPercentage, isLoading } = useLesson();
   const [quizResults, setQuizResults] = useState<
-    ("correct" | "incorrect" | "unanswered")[]
+    ("correct" | "incorrect" | "unanswered" | "skipped")[]
   >([]);
+
   const [quizIndex, setQuizIndex] = useState(0);
   const [feedbackSessionKey, setFeedbackSessionKey] = useState(0);
   const [reflectionSessionKey, setReflectionSessionKey] = useState(0);
