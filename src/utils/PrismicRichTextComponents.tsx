@@ -35,7 +35,6 @@ export const components: JSXMapSerializer = {
     return (
       <FixedPrismicLink
         link={node.data}
-        className="underlined-link"
         target={"target" in node.data ? node.data.target : undefined}
         rel={
           "target" in node.data && node.data.target === "_blank"
@@ -59,7 +58,7 @@ export const components: JSXMapSerializer = {
   oList: ({ children }) => <ol>{children}</ol>,
   image: ({ node }) => {
     const imageElement = (
-      <ResponsiveImage containerClassName="w-auto" image={node} />
+      <ResponsiveImage containerClassName="w-auto contentImage" image={node} />
     );
 
     if (node.linkTo) {

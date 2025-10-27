@@ -28,6 +28,14 @@ function sliceSpans(spans: Span[] = [], start: number, end: number): Span[] {
 }
 
 // Render a string with Prismic spans applied (strong/em/hyperlink/label)
+function normalizeHref(url: string) {
+  if (!url) return url;
+  const hasScheme = /^(https?:|mailto:|tel:|\/\/)/i.test(url);
+  const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(url);
+  if (!hasScheme && looksLikeEmail) return `mailto:${url}`;
+  return url;
+}
+
 function renderTextWithSpans(text: string, spans: Span[] = []) {
   const len = text.length;
   if (!len) return null;
@@ -61,7 +69,12 @@ function renderTextWithSpans(text: string, spans: Span[] = []) {
     for (const s of active) {
       if (s.type === "hyperlink" && s.data?.url) {
         node = (
-          <a href={s.data.url} target="_blank" rel="noopener noreferrer">
+          <a
+            href={normalizeHref(s.data?.url || "")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underlined-link"
+          >
             {node}
           </a>
         );
@@ -86,45 +99,31 @@ function CellContent({ blocks }: { blocks: any[] | undefined }) {
   const listItems: RichNode[] = [];
   const trailingNotes: RichNode[] = [];
 
-  const pushLine = (
-    fullText: string,
-    spans: Span[] | undefined,
-    absStart: number,
-    absEnd: number
-  ) => {
-    // Preserve your existing "Secondary Text" behavior
-    const trimmed = fullText.slice(absStart, absEnd).trim();
-    if (!trimmed) return;
+  // Aggregate consecutive non-dash lines into the current bullet item
+  let currentBulletParts: React.ReactNode[] | null = null;
+  let bulletKey = 0;
 
-    if (trimmed === "Secondary Text") {
-      trailingNotes.push(trimmed);
-      return;
-    }
-
-    const isBullet = trimmed.startsWith("- ");
-
-    // Render the exact substring with correctly sliced spans
-    const lineNodes = renderTextWithSpans(
-      fullText.slice(absStart, absEnd),
-      sliceSpans(spans || [], absStart, absEnd)
-    );
-
-    if (isBullet) {
-      // remove the "- " visually (but keep spans for the rest)
-      const bulletPrefixLen = 2; // "- "
-      const raw = fullText.slice(absStart, absEnd);
-      const bulletAbsStart = absStart + bulletPrefixLen;
+  const flushBullet = () => {
+    if (currentBulletParts && currentBulletParts.length > 0) {
+      const parts = currentBulletParts;
       listItems.push(
-        <span key={`${absStart}-${absEnd}`}>
-          {renderTextWithSpans(
-            raw.slice(bulletPrefixLen),
-            sliceSpans(spans || [], bulletAbsStart, absEnd)
-          )}
+        <span key={`li-agg-${bulletKey++}`}>
+          {parts.map((n, i) => (
+            <React.Fragment key={i}>{n}</React.Fragment>
+          ))}
         </span>
       );
-    } else {
-      paragraphs.push(<span key={`${absStart}-${absEnd}`}>{lineNodes}</span>);
     }
+    currentBulletParts = null;
+  };
+
+  const appendToBullet = (node: React.ReactNode) => {
+    if (!currentBulletParts) currentBulletParts = [];
+    // add a space between previous content and this segment when both are inline text
+    if (currentBulletParts.length > 0) {
+      currentBulletParts.push(" ");
+    }
+    currentBulletParts.push(node);
   };
 
   // Walk each paragraph block and split on newlines, tracking absolute offsets
@@ -139,25 +138,72 @@ function CellContent({ blocks }: { blocks: any[] | undefined }) {
       const line = parts[i];
       const start = offset;
       const end = start + line.length;
-      pushLine(text, spans, start, end);
+
+      const raw = text.slice(start, end);
+      const trimmed = raw.trim();
+
+      // Blank line ends a bullet aggregation and does not add a paragraph
+      if (!trimmed) {
+        flushBullet();
+        offset = end + 1;
+        continue;
+      }
+
+      if (trimmed === "Secondary Text") {
+        flushBullet();
+        trailingNotes.push(trimmed);
+        offset = end + 1;
+        continue;
+      }
+
+      const isBullet = trimmed.startsWith("- ");
+
+      if (isBullet) {
+        // Start a new bullet; first flush any previous one
+        flushBullet();
+        const bulletPrefixLen = 2; // "- "
+        const bulletAbsStart = start + raw.indexOf("- ") + bulletPrefixLen;
+        const node = renderTextWithSpans(
+          raw.slice(raw.indexOf("- ") + bulletPrefixLen),
+          sliceSpans(spans || [], bulletAbsStart, end)
+        );
+        appendToBullet(node);
+      } else {
+        // Continuation line: if we are inside a bullet, append; otherwise treat as paragraph
+        const node = renderTextWithSpans(
+          raw,
+          sliceSpans(spans || [], start, end)
+        );
+        if (currentBulletParts) {
+          appendToBullet(node);
+        } else {
+          paragraphs.push(
+            <span key={`pseg-${start}-${end}`}>{node}</span>
+          );
+        }
+      }
+
       // advance offset past this line + newline (if any)
       offset = end + 1;
     }
   }
 
+  // Flush any trailing bullet
+  flushBullet();
+
   return (
     <div
-      className="space-y-2 break-words"
+      className="flex flex-col gap-y-2 break-words"
       style={{ overflowWrap: "anywhere", wordBreak: "break-word" as any }}
     >
       {paragraphs.map((node, i) => (
-        <p key={`p-${i}`} className="leading-relaxed">
+        <p key={`p-${i}`} className="leading-relaxed m-1">
           {node}
         </p>
       ))}
 
       {listItems.length > 0 && (
-        <ul className="list-disc pl-6 space-y-1">
+        <ul className="list-disc pl-6 space-y-1 m-0">
           {listItems.map((node, i) => (
             <li key={`li-${i}`}>{node}</li>
           ))}
@@ -165,7 +211,7 @@ function CellContent({ blocks }: { blocks: any[] | undefined }) {
       )}
 
       {trailingNotes.map((n, i) => (
-        <p key={`n-${i}`} className="italic text-sm text-gray-600">
+        <p key={`n-${i}`} className="italic text-sm text-gray-600 m-0">
           {n}
         </p>
       ))}
@@ -345,22 +391,28 @@ const CustomTable: FC<CustomTableProps> = ({ slice }) => {
                   ))}
                 </tr>
               </thead>
-
               <tbody>
                 {bodyRows.map((row: any) => (
                   <tr key={row.key}>
                     {(row.cells ?? []).map((cell: any, ci: number) => {
                       const isFirstCol = ci === 0;
                       const hasBullets = cellHasBullets(cell?.content);
+                      const rowHasBullets = (row.cells ?? []).some((c: any) =>
+                        cellHasBullets(c?.content)
+                      );
+                      const isVerticalHeader =
+                        !headerCells?.length && isFirstCol;
 
                       return (
                         <td
                           key={cell.key || ci}
                           className={`px-4 py-4 break-words ${
-                            isFirstCol && !hasBullets
+                            !rowHasBullets
+                              ? "align-top"
+                              : isFirstCol && !hasBullets
                               ? "align-middle"
                               : "align-top"
-                          }`}
+                          } ${isVerticalHeader ? "font-medium text-gray-900" : ""}`}
                           style={{
                             minWidth: `${MIN_CHARS}ch`,
                             borderRight:
@@ -368,6 +420,9 @@ const CustomTable: FC<CustomTableProps> = ({ slice }) => {
                                 ? `1px solid ${tableColor}`
                                 : undefined,
                             borderTop: `1px solid ${tableColor}`,
+                            backgroundColor: isVerticalHeader
+                              ? tableColor
+                              : undefined,
                           }}
                         >
                           <CellContent blocks={cell?.content} />

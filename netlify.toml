@@ -3,7 +3,6 @@
   from = "/:lang/modules/:variable"
   to = "/:lang/modules?module=:variable"
   status = 301
-
 # Default build config
 [build]
   command = "node scripts/generate-slicemachine-config.cjs && yarn build"

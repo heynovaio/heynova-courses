@@ -24,7 +24,7 @@ const Accordion = ({ slice }: AccordionProps): JSX.Element => {
           title={slice.primary.title}
           content={<PrismicRichText field={slice.primary.body} />}
           width="standard"
-          containerClassName="w-full md:w-1/2 gap-2 mb-10"
+          containerClassName="w-full  gap-2 mb-10"
         />
         {slice.primary.accordion_group.map((accordion, index) => (
           <VerticalAccordion

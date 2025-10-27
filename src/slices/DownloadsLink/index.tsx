@@ -22,6 +22,7 @@ const DownloadsLink: FC<DownloadsLinkProps> = ({ slice }) => {
       <Section
         data-slice-type={slice.slice_type}
         data-slice-variation={slice.variation}
+        className="py-1 w-full"
       >
         <Container>
           <ContentBox
@@ -58,6 +59,7 @@ const DownloadsLink: FC<DownloadsLinkProps> = ({ slice }) => {
     <Section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
+      className="downloadsLinks w-full"
     >
       <Container>
         <ContentBox
@@ -71,7 +73,7 @@ const DownloadsLink: FC<DownloadsLinkProps> = ({ slice }) => {
           width="full"
           containerClassName="w-full items-center justify-center"
         />
-        <ul>
+        <ul className="relative">
           {slice.primary.pdf_upload?.map((item, index) => {
             if (!item?.text) return null;
 
@@ -79,18 +81,18 @@ const DownloadsLink: FC<DownloadsLinkProps> = ({ slice }) => {
             const showAsLink = isFilled.link(item);
 
             return (
-              <li key={index}>
+              <li key={index} className="w-full list-none">
                 {showAsLink ? (
                   <FixedPrismicLink
                     link={item}
-                    className="underlined-link flex flex-row justify-between items-center w-full"
+                    className="flex flex-row flex-start gap-4"
                     target={
                       hasTarget(item) && item.target ? item.target : "_blank"
                     }
                     rel={"noopener noreferrer"}
                   >
-                    <span className="flex-1 text-wrap">{item.text}</span>
-                    <FaExternalLinkAlt className="h-5 w-5 flex-shrink-0" />
+                    <FaExternalLinkAlt className="h-4 w-4 flex-shrink-0 absolute mt-2 left-0" />
+                    <span className="underlined-link text-wrap">{item.text}</span>
                   </FixedPrismicLink>
                 ) : (
                   <span className="flex flex-row justify-between items-center w-full">

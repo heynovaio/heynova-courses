@@ -45,17 +45,17 @@ export const NumberedList: FC<NumberListProps> = ({
 
   return (
     <div
-      className={`rounded-2xl px-6 py-4 md:py-10 flex flex-col w-full ${isAnchor ? "bg-complementary" : "bg-secondary-light border-secondary border"}`}
+      className={`rounded-2xl numTOC px-6 py-4 md:py-10 flex flex-col w-full ${isAnchor ? "bg-complementary" : "bg-hover border-secondary border"}`}
     >
       <ContentBox
         title={title}
         width="full"
         containerClassName="w-full flex gap-10 print:gap-0"
       />
-      <ol className="list-none p-0 flex flex-col gap-5 print:gap-2">
+      <ol className="numList list-none p-0 flex flex-col gap-5 print:gap-2">
         {isAnchor
           ? anchorIds.slice(1).map((item, index) => (
-              <li key={index}>
+              <li key={index} className="w-full">
                 <a
                   href={`#${item?.id}`}
                   style={{ scrollBehavior: "smooth" }}

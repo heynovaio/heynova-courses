@@ -24,6 +24,32 @@ export const ContentBox: React.FC<ContentBoxProps> = ({
   ...props
 }) => {
   const widthClassName = getWidthClassNames(width);
+
+  function hasMeaningfulNode(node: React.ReactNode): boolean {
+    if (node === null || node === undefined || node === false) return false;
+    if (typeof node === "string") return node.trim().length > 0;
+    if (typeof node === "number") return true;
+    if (Array.isArray(node)) return node.some(hasMeaningfulNode);
+    if (React.isValidElement(node)) {
+      const props: any = (node as any).props || {};
+      if (props.dangerouslySetInnerHTML?.__html) {
+        return String(props.dangerouslySetInnerHTML.__html).trim().length > 0;
+      }
+      if (props.children !== undefined) {
+        return hasMeaningfulNode(props.children);
+      }
+      if ("field" in props) {
+        const f = (props as any).field as any;
+        if (Array.isArray(f)) return f.length > 0;
+        return !!f;
+      }
+      return false;
+    }
+    return true;
+  }
+
+  const hasContent = hasMeaningfulNode(content);
+  const buttonsArray = (buttons ?? []).filter(Boolean);
   return (
     <div
       data-test-id="contentbox"
@@ -40,9 +66,9 @@ export const ContentBox: React.FC<ContentBoxProps> = ({
         ) : (
           <PrismicRichText field={title} />
         )}
-        {content && <div>{content}</div>}
+        {hasContent && content}
       </div>
-      {buttons && buttons.length > 0 && <div className="w-full">{buttons}</div>}
+      {buttonsArray.length > 0 && <div className="w-full">{buttonsArray}</div>}
       {children}
     </div>
   );

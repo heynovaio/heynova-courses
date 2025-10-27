@@ -69,10 +69,6 @@
     @apply font-body leading-p;
   }
 
-  .underlined-link {
-    @apply underline underline-offset-4 hover:text-focus;
-  }
-
   .underlined-link-dark {
     @apply underline underline-offset-2 hover:text-secondary;
   }
@@ -92,6 +88,10 @@
 
   a {
     @apply p-1;
+  }
+
+  .styledHyperlink {
+    @apply underline text-hyperlink;
   }
 
   .focus:focus,
@@ -194,8 +194,36 @@
     text-align: start;
   }
 
-  .contentBox > div > :first-child,
-  .richtext > div > :first-child {
+  .contentBox h3,
+  .contentBox h4,
+  .richtext h3,
+  .richtext h4 {
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+    max-width: 75ch;
+  }
+
+  .numList .contentBox h3,
+  .numList .contentBox h4 {
+    margin-top: 0;
+  }
+
+
+  .numTOC.rounded-2xl {
+    padding-top: 1rem;
+  }
+
+  .numTOC h3,
+  .numTOC h4,
+  .contentBox > div:first-of-type h3:first-child,
+  .contentBox > div:first-of-type img:first-child,
+  .contentBox > div:first-of-type h2:first-child,
+  .richtext > div:first-of-type :first-child {
+    margin-top: 1rem;
+  }
+
+  .bg-complementary.rounded-2xl .contentBox h3:first-child {
+    padding-top: 0;
     margin-top: 0;
   }
 
@@ -203,15 +231,6 @@
   .richtext h2 {
     margin-top: 2.5rem;
     margin-bottom: 1rem;
-    max-width: 75ch;
-  }
-
-  .contentBox h3,
-  .contentBox h4,
-  .richtext h3,
-  .richtext h4 {
-    margin-bottom: 1rem;
-    margin-top: 2rem;
     max-width: 75ch;
   }
 
@@ -234,6 +253,14 @@
     margin-bottom: 0;
   }
 
+  .downloadsLinks  .contentBox h3 {
+    margin-bottom: 0;
+  }
+  
+  .downloadsLinks ul {
+    margin: 0 0 2rem;
+  }
+
   .richtext h2:only-child,
   .richtext h3:only-child,
   .contentBox h3:only-child,
@@ -241,9 +268,23 @@
     margin: 0;
   }
 
-  .contentBox p > a,
-  .richtext p > a {
-    @apply underline underline-offset-4 hover:text-focus;
+  .underlined-link,
+  .numList p a,
+  .numList li a,
+  .contentBox li a,
+  .table-fixed li a,
+  .table-fixed p a,
+  .contentBox p a,
+  .richtext p a {
+    @apply p-0 border underline border-transparent transition ease-in-out duration-300 bg-transparent hover:border-black hover:text-black hover:no-underline hover:bg-hover hover:rounded;
+  }
+
+  .table-fixed td ul:first-of-type {
+    margin-top: 0;
+  }
+
+  .contentImage:not(:first-child)  {
+    margin-top: 1rem;
   }
 
   .contentBox ul,
@@ -258,6 +299,80 @@
     margin-bottom: 0.5rem;
     max-width: 70ch;
   }
+}
+
+
+
+/* embla styles */
+.embla {
+  position: relative;
+}
+
+.embla__viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.embla__container {
+  display: flex;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  margin-left: -10px;
+}
+
+.embla__slide {
+  position: relative;
+  flex: 0 0 auto;
+  padding-left: 10px;
+  width: 100%;
+}
+
+@media (min-width: 600px) {
+  .embla__slide {
+    width: 50%;
+  }
+}
+
+@media (min-width: 905px) {
+  .embla__slide {
+    width: 33.3333%;
+  }
+}
+
+@media (min-width: 1240px) {
+  .embla__slide {
+    width: 25%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .embla__slide {
+    width: 20%;
+  }
+}
+
+.embla__buttons {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 100px;
+}
+
+.embla__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #055a6b;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.embla__button__svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: white;
 }
 
 @layer components {
