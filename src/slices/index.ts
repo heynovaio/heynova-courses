@@ -18,6 +18,7 @@ export const components = {
   open_ended_question: dynamic(() => import("./OpenEndedQuestion")),
   quiz_questions: dynamic(() => import("./MultipleChoiceQuestion")),
   quiz_results: dynamic(() => import("./QuizResults")),
+  reflection_question: dynamic(() => import("./ReflectionQuestion")),
   rich_text: dynamic(() => import("./RichText")),
   simple_text: dynamic(() => import("./SimpleText")),
   single_link: dynamic(() => import("./SingleLink")),
