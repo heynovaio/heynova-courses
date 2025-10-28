@@ -1054,9 +1054,9 @@ export type LessonFeedbackPageDocument<Lang extends string = string> =
   >;
 
 type LessonPageDocumentDataSlicesSlice =
+  | ReflectionQuestionSlice
   | ContentListingSlice
   | QuizResultsSlice
-  | OpenEndedQuestionSlice
   | QuizQuestionsSlice
   | AccordionSlice
   | CustomTableSlice
