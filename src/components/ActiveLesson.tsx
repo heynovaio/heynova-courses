@@ -59,7 +59,11 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
   const requiredQuestionIds =
     activeLesson?.data.slices
       .filter((slice) =>
-        ["course_rating", "open_ended_question"].includes(slice.slice_type)
+        [
+          "course_rating",
+          "open_ended_question",
+          "reflection_question",
+        ].includes(slice.slice_type)
       )
       .map((slice) => slice.id) ?? [];
 
@@ -166,6 +170,9 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
         <LessonButtons
           global={global}
           onRestartFeedback={() => setFeedbackSessionKey((prev) => prev + 1)}
+          onRestartReflection={() =>
+            setReflectionSessionKey((prev) => prev + 1)
+          }
         />
       )}{" "}
     </div>
