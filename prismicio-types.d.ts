@@ -3743,6 +3743,62 @@ export type QuizResultsSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Primary content in *ReflectionQuestion → Default → Primary*
+ */
+export interface ReflectionQuestionSliceDefaultPrimary {
+  /**
+   * Required Question field in *ReflectionQuestion → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: reflection_question.default.primary.required_question
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  required_question: prismic.BooleanField;
+
+  /**
+   * Question field in *ReflectionQuestion → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: reflection_question.default.primary.question
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  question: prismic.RichTextField;
+}
+
+/**
+ * Default variation for ReflectionQuestion Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ReflectionQuestionSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<ReflectionQuestionSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *ReflectionQuestion*
+ */
+type ReflectionQuestionSliceVariation = ReflectionQuestionSliceDefault;
+
+/**
+ * ReflectionQuestion Shared Slice
+ *
+ * - **API ID**: `reflection_question`
+ * - **Description**: ReflectionQuestion
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ReflectionQuestionSlice = prismic.SharedSlice<
+  "reflection_question",
+  ReflectionQuestionSliceVariation
+>;
+
+/**
  * Primary content in *RichText → Default → Primary*
  */
 export interface RichTextSliceDefaultPrimary {
@@ -4787,6 +4843,10 @@ declare module "@prismicio/client" {
       QuizResultsSliceDefaultPrimary,
       QuizResultsSliceVariation,
       QuizResultsSliceDefault,
+      ReflectionQuestionSlice,
+      ReflectionQuestionSliceDefaultPrimary,
+      ReflectionQuestionSliceVariation,
+      ReflectionQuestionSliceDefault,
       RichTextSlice,
       RichTextSliceDefaultPrimary,
       RichTextSliceVariation,
