@@ -57,8 +57,7 @@ const ReflectionQuestion: FC<ReflectionQuestionProps> = ({
           {!isRequired ? (
             <span className="flex flex-row gap-2">
               <PrismicRichText field={slice.primary.question} />
-              {/* <p>({globalLabels?.optional})</p> */}
-              <p>OPTIONAL</p>
+              <p>({globalLabels?.optional})</p>
             </span>
           ) : (
             <PrismicRichText field={slice.primary.question} />
