@@ -3751,7 +3751,7 @@ export interface ReflectionQuestionSliceDefaultPrimary {
    *
    * - **Field Type**: Boolean
    * - **Placeholder**: *None*
-   * - **Default Value**: false
+   * - **Default Value**: true
    * - **API ID Path**: reflection_question.default.primary.required_question
    * - **Documentation**: https://prismic.io/docs/fields/boolean
    */

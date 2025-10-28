@@ -5,7 +5,7 @@
 		"primary": {
 			"required_question": {
 				"__TYPE__": "BooleanContent",
-				"value": false
+				"value": true
 			},
 			"question": {
 				"__TYPE__": "StructuredTextContent",

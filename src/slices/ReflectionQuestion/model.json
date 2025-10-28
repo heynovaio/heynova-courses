@@ -18,7 +18,7 @@
             "label": "Required Question",
             "placeholder_false": "Optional",
             "placeholder_true": "Mandatory",
-            "default_value": false
+            "default_value": true
           }
         },
         "question": {
