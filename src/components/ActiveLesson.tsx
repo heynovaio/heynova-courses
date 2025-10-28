@@ -19,6 +19,8 @@ import { PrintButton } from "./Buttons/PrintButton";
 import { AudioButton } from "./Buttons/AudioButton";
 import { isFilled } from "@prismicio/client";
 import { FeedbackProvider } from "@/providers/FeedbackProvider";
+import { ReflectionProvider } from "@/providers/ReflectionProvider";
+import { ReflectionSubmitButton } from "./Buttons/ReflectionSubmitButton";
 
 interface ActiveLessonProps {
   context: {
@@ -36,6 +38,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
   >([]);
   const [quizIndex, setQuizIndex] = useState(0);
   const [feedbackSessionKey, setFeedbackSessionKey] = useState(0);
+  const [reflectionSessionKey, setReflectionSessionKey] = useState(0);
 
   const moduleTitle = isFilled.contentRelationship(activeLesson?.data.module)
     ? (activeLesson?.data.module as any).data?.title || ""
@@ -105,14 +108,24 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
           <div className="bg-white flex items-center justify-center flex-col w-full">
             {" "}
             {isLessonPage && (
-              <>
-                <LessonHero page={activeLesson?.data} />
+              <ReflectionProvider
+                global={global}
+                key={reflectionSessionKey}
+                requiredQuestionIds={requiredQuestionIds}
+              >
                 <SliceZone
                   slices={activeLesson?.data.slices}
                   components={components}
                   context={context}
                 />
-              </>
+                {activeLesson?.data.slices?.some(
+                  (slice) => slice.slice_type === "reflection_question"
+                ) && (
+                  <div className="mt-6 text-center">
+                    <ReflectionSubmitButton />
+                  </div>
+                )}
+              </ReflectionProvider>
             )}
             {isFeedbackPage && (
               <div className="w-full max-w-xl mx-auto">

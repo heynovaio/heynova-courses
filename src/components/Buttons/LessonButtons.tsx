@@ -14,11 +14,13 @@ import { FixedPrismicLink } from "@/components/FixedPrismicLink";
 interface LessonButtonsProps {
   global: GlobalsDocumentData;
   onRestartFeedback?: () => void;
+  onRestartReflection?: () => void;
 }
 
 export const LessonButtons: React.FC<LessonButtonsProps> = ({
   global,
   onRestartFeedback,
+  onRestartReflection,
 }) => {
   const {
     activeLesson,
@@ -112,6 +114,11 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({
             if (activeLesson.type === "lesson_feedback_page") {
               createNewSubmission().then(() => {
                 onRestartFeedback?.();
+              });
+            }
+            if (activeLesson.type === "lesson_page") {
+              createNewSubmission().then(() => {
+                onRestartReflection?.();
               });
             }
 

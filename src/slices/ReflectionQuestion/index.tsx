@@ -5,7 +5,7 @@ import { SliceComponentProps } from "@prismicio/react";
 import { Content } from "@prismicio/client";
 import { PrismicRichText } from "@prismicio/react";
 import { Container, Section } from "@/components";
-import { useFeedbackContext } from "@/providers/FeedbackProvider";
+import { useReflectionContext } from "@/providers/ReflectionProvider";
 
 interface ReflectionContext {
   goToNext?: () => void;
@@ -27,19 +27,19 @@ const ReflectionQuestion: FC<ReflectionQuestionProps> = ({
 
   let contextAvailable = true;
   let globalLabels;
-  // try {
-  //   const feedback = useFeedbackContext();
-  //   answer =
-  //     typeof feedback.answers[slice.id] === "string"
-  //       ? (feedback.answers[slice.id] as string)
-  //       : "";
-  //   setAnswer = feedback.setAnswer;
-  //   isSubmitted = feedback.submitted;
-  //   error = feedback.errors[slice.id] || false;
-  //   globalLabels = feedback.global;
-  // } catch (err) {
-  //   contextAvailable = false;
-  // }
+  try {
+    const reflection = useReflectionContext();
+    answer =
+      typeof reflection.answers[slice.id] === "string"
+        ? (reflection.answers[slice.id] as string)
+        : "";
+    setAnswer = reflection.setAnswer;
+    isSubmitted = reflection.submitted;
+    error = reflection.errors[slice.id] || false;
+    globalLabels = reflection.global;
+  } catch (err) {
+    contextAvailable = false;
+  }
 
   if (!contextAvailable) return null;
 
@@ -47,7 +47,6 @@ const ReflectionQuestion: FC<ReflectionQuestionProps> = ({
     setAnswer(slice.id, e.target.value);
   };
 
-  // TODO: Remove feedback context stuff and set up for reflection questions table - also replace the label I commented that out because it was throwing errors
   return (
     <Section data-slice-type={slice.slice_type}>
       <Container>
@@ -67,12 +66,12 @@ const ReflectionQuestion: FC<ReflectionQuestionProps> = ({
           disabled={isSubmitted}
         />
 
-        {/* {error && (
+        {error && (
           <p className="text-incorrect-quiz-answer font-semibold mt-2 text-base">
             {globalLabels?.quiz_answer_required_warning ||
               "Please answer this question before continuing."}
           </p>
-        )} */}
+        )}
 
         {isSubmitted && context?.goToNext && (
           <div className="mt-4 text-center">
@@ -80,7 +79,7 @@ const ReflectionQuestion: FC<ReflectionQuestionProps> = ({
               onClick={context.goToNext}
               className="btn btn-primiary text-white font-semibold px-6 py-2 rounded"
             >
-              {/* {globalLabels?.next_question || "Next"} */} LABEL
+              {globalLabels?.next_question || "Next"}
             </button>
           </div>
         )}
