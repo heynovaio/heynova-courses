@@ -455,6 +455,13 @@
           "label": "Skip Question",
           "placeholder": ""
         }
+      },
+      "optional": {
+        "type": "Text",
+        "config": {
+          "label": "Optional",
+          "placeholder": ""
+        }
       }
     },
     "Brand Settings": {

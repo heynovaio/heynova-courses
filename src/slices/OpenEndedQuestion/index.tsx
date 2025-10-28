@@ -56,7 +56,7 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice }) => {
           {!isRequired ? (
             <span className="flex flex-row gap-2">
               <PrismicRichText field={slice.primary.question} />
-              {!isRequired && <p>(Optional)</p>}
+              <p>{globalLabels?.optional}</p>
             </span>
           ) : (
             <PrismicRichText field={slice.primary.question} />
