@@ -156,7 +156,14 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
     >
       <Container>
         <div className="mb-4">
-          <PrismicRichText field={slice.primary.question} />
+          {!isRequired ? (
+            <span className="flex flex-row gap-2">
+              <PrismicRichText field={slice.primary.question} />
+              {!isRequired && <p>(Optional)</p>}
+            </span>
+          ) : (
+            <PrismicRichText field={slice.primary.question} />
+          )}
         </div>
 
         <p className="mb-4">

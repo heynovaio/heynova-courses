@@ -22,6 +22,7 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice }) => {
   let isSubmitted = false;
   let error = false;
   const isRequired = slice.primary.required_question;
+  console.log("IS REQUIRED:", isRequired);
 
   let contextAvailable = true;
   let globalLabels;
@@ -52,9 +53,15 @@ const OpenEndedQuestion: FC<OpenEndedQuestionProps> = ({ slice }) => {
     <Section data-slice-type={slice.slice_type}>
       <Container>
         <div className="mb-4">
-          <PrismicRichText field={slice.primary.question} />
+          {!isRequired ? (
+            <span className="flex flex-row gap-2">
+              <PrismicRichText field={slice.primary.question} />
+              {!isRequired && <p>(Optional)</p>}
+            </span>
+          ) : (
+            <PrismicRichText field={slice.primary.question} />
+          )}
         </div>
-
         <textarea
           rows={Math.min(Math.max(answer.split("\n").length, 4), 8)}
           className={`w-full border rounded-md p-3 focus:outline-none
