@@ -1,53 +1,91 @@
+"use client";
+
 import { FC } from "react";
-import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
+import { Content } from "@prismicio/client";
+import { PrismicRichText } from "@prismicio/react";
+import { Container, Section } from "@/components";
+import { useFeedbackContext } from "@/providers/FeedbackProvider";
 
-/**
- * Props for `ReflectionQuestion`.
- */
-export type ReflectionQuestionProps =
-  SliceComponentProps<Content.ReflectionQuestionSlice>;
+interface ReflectionContext {
+  goToNext?: () => void;
+}
 
-/**
- * Component for "ReflectionQuestion" Slices.
- */
-const ReflectionQuestion: FC<ReflectionQuestionProps> = ({ slice }) => {
+export type ReflectionQuestionProps = SliceComponentProps<
+  Content.OpenEndedQuestionSlice,
+  ReflectionContext
+>;
+
+const ReflectionQuestion: FC<ReflectionQuestionProps> = ({
+  slice,
+  context,
+}) => {
+  let answer = "";
+  let setAnswer = (_id: string, _val: string) => {};
+  let isSubmitted = false;
+  let error = false;
+
+  let contextAvailable = true;
+  let globalLabels;
+  // try {
+  //   const feedback = useFeedbackContext();
+  //   answer =
+  //     typeof feedback.answers[slice.id] === "string"
+  //       ? (feedback.answers[slice.id] as string)
+  //       : "";
+  //   setAnswer = feedback.setAnswer;
+  //   isSubmitted = feedback.submitted;
+  //   error = feedback.errors[slice.id] || false;
+  //   globalLabels = feedback.global;
+  // } catch (err) {
+  //   contextAvailable = false;
+  // }
+
+  if (!contextAvailable) return null;
+
+  const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    setAnswer(slice.id, e.target.value);
+  };
+
+  // TODO: Remove feedback context stuff and set up for reflection questions table - also replace the label I commented that out because it was throwing errors
   return (
-    <section
-      data-slice-type={slice.slice_type}
-      data-slice-variation={slice.variation}
-    >
-      Placeholder component for reflection_question (variation:{" "}
-      {slice.variation}) slices.
-      <br />
-      <strong>You can edit this slice directly in your code editor.</strong>
-      {/**
-       * 💡 Use Prismic MCP with your code editor
-       *
-       * Get AI-powered help to build your slice components — based on your actual model.
-       *
-       * ▶️ Setup:
-       * 1. Add a new MCP Server in your code editor:
-       *
-       * {
-       *   "mcpServers": {
-       *     "Prismic MCP": {
-       *       "command": "npx",
-       *       "args": ["-y", "@prismicio/mcp-server@latest"]
-       *     }
-       *   }
-       * }
-       *
-       * 2. Select a model optimized for coding (e.g. Claude 3.7 Sonnet or similar)
-       *
-       * ✅ Then open your slice file and ask your code editor:
-       *    "Code this slice"
-       *
-       * Your code editor reads your slice model and helps you code faster ⚡
-       * 🎙️ Give your feedback: https://community.prismic.io/t/help-us-shape-the-future-of-slice-creation/19505
-       * 📚 Documentation: https://prismic.io/docs/ai#code-with-prismics-mcp-server
-       */}
-    </section>
+    <Section data-slice-type={slice.slice_type}>
+      <Container>
+        <div className="mb-4">
+          <PrismicRichText field={slice.primary.question} />
+        </div>
+
+        <textarea
+          rows={Math.min(Math.max(answer.split("\n").length, 4), 8)}
+          className={`w-full border rounded-md p-3 focus:outline-none
+            focus:ring-2 ${error ? "ring-incorrect-quiz-answer border-incorrect-quiz-answer" : "ring-focus border-focus"}
+            focus:border-focus
+            disabled:bg-gray-100 disabled:text-gray-700 transition-colors duration-150`}
+          placeholder="Type your answer here..."
+          value={answer}
+          onChange={handleChange}
+          disabled={isSubmitted}
+        />
+
+        {/* {error && (
+          <p className="text-incorrect-quiz-answer font-semibold mt-2 text-base">
+            {globalLabels?.quiz_answer_required_warning ||
+              "Please answer this question before continuing."}
+          </p>
+        )} */}
+
+        {isSubmitted && context?.goToNext && (
+          <div className="mt-4 text-center">
+            <button
+              onClick={context.goToNext}
+              className="btn btn-primiary text-white font-semibold px-6 py-2 rounded"
+            >
+              {/* {globalLabels?.next_question || "Next"} */} LABEL
+            </button>
+          </div>
+        )}
+      </Container>
+    </Section>
   );
 };
 
