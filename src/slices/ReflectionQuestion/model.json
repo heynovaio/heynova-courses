@@ -1,0 +1,37 @@
+{
+  "id": "reflection_question",
+  "type": "SharedSlice",
+  "name": "ReflectionQuestion",
+  "description": "ReflectionQuestion",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "required_question": {
+          "type": "Boolean",
+          "config": {
+            "label": "Required Question",
+            "placeholder_false": "Optional",
+            "placeholder_true": "Mandatory",
+            "default_value": true
+          }
+        },
+        "question": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Question",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,preformatted,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

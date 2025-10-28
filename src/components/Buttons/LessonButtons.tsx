@@ -10,15 +10,18 @@ import { useLang } from "@/utils/getLang";
 import { useFeedback } from "@/hooks/useFeedback";
 import { fixHref } from "@/utils/fixHref";
 import { FixedPrismicLink } from "@/components/FixedPrismicLink";
+import { useReflection } from "@/hooks/useReflection";
 
 interface LessonButtonsProps {
   global: GlobalsDocumentData;
   onRestartFeedback?: () => void;
+  onRestartReflection?: () => void;
 }
 
 export const LessonButtons: React.FC<LessonButtonsProps> = ({
   global,
   onRestartFeedback,
+  onRestartReflection,
 }) => {
   const {
     activeLesson,
@@ -50,6 +53,13 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({
   const { createNewSubmission } = useFeedback(activeLesson?.uid as string, {
     enabled: isQuizPage,
   });
+
+  const { createNewSubmission: createNewReflectionSubmission } = useReflection(
+    activeLesson?.uid as string,
+    {
+      enabled: !isQuizPage,
+    }
+  );
 
   const handleInterceptedClick = async (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -112,6 +122,11 @@ export const LessonButtons: React.FC<LessonButtonsProps> = ({
             if (activeLesson.type === "lesson_feedback_page") {
               createNewSubmission().then(() => {
                 onRestartFeedback?.();
+              });
+            }
+            if (activeLesson.type === "lesson_page") {
+              createNewReflectionSubmission().then(() => {
+                onRestartReflection?.();
               });
             }
 

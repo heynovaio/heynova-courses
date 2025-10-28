@@ -93,13 +93,13 @@
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
+            "reflection_question": {
+              "type": "SharedSlice"
+            },
             "content_listing": {
               "type": "SharedSlice"
             },
             "quiz_results": {
-              "type": "SharedSlice"
-            },
-            "open_ended_question": {
               "type": "SharedSlice"
             },
             "quiz_questions": {
