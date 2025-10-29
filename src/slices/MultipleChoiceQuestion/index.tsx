@@ -148,8 +148,8 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
 
         <p className="mb-4">
           {isSingleAnswer
-            ? globalLabels.choose_one_answer || "Choose only ONE best answer."
-            : globalLabels.choose_multiple_answers || "Choose all that apply."}
+            ? globalLabels?.choose_one_answer || "Choose only ONE best answer."
+            : globalLabels?.choose_multiple_answers || "Choose all that apply."}
         </p>
 
         <ul className="space-y-5 w-full pl-0">
@@ -287,7 +287,7 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
                 disabled:bg-primary
                 grow"
             >
-              {globalLabels.submit_answer || "Submit"}
+              {globalLabels?.submit_answer || "Submit"}
             </button>
           </div>
         )}

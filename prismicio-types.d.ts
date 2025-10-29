@@ -3595,17 +3595,6 @@ export interface QuizQuestionsSliceDefaultPrimaryAnswersItem {
  */
 export interface QuizQuestionsSliceDefaultPrimary {
   /**
-   * Required Question field in *MultipleChoiceQuestion → Default → Primary*
-   *
-   * - **Field Type**: Boolean
-   * - **Placeholder**: *None*
-   * - **Default Value**: false
-   * - **API ID Path**: quiz_questions.default.primary.required_question
-   * - **Documentation**: https://prismic.io/docs/fields/boolean
-   */
-  required_question: prismic.BooleanField;
-
-  /**
    * Question field in *MultipleChoiceQuestion → Default → Primary*
    *
    * - **Field Type**: Rich Text
