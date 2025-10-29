@@ -99,14 +99,13 @@ export const QuizPaginator: React.FC<{
     setQuizResults(results);
     setScore(results.filter((r) => r === "correct").length);
 
-    // Only initialize after results have been calculated
     if (!hasInitialized.current) {
       const firstUnanswered = results.findIndex((r) => r === "unanswered");
 
       if (firstUnanswered !== -1) {
         setQuizIndex(firstUnanswered);
       } else {
-        setQuizIndex(totalQuestions); // go to results
+        setQuizIndex(totalQuestions);
       }
 
       hasInitialized.current = true;
@@ -154,7 +153,6 @@ export const QuizPaginator: React.FC<{
     if (nextIndex < totalQuestions) {
       setQuizIndex(nextIndex);
     } else if (!allAnswered) {
-      // Skip over any unanswered questions only
       const firstUnansweredIndex = quizResults.findIndex(
         (r) => r === "unanswered"
       );
@@ -162,7 +160,7 @@ export const QuizPaginator: React.FC<{
         setQuizIndex(firstUnansweredIndex);
       }
     } else {
-      setQuizIndex(totalQuestions); // go to results
+      setQuizIndex(totalQuestions);
     }
   };
 
@@ -195,7 +193,12 @@ export const QuizPaginator: React.FC<{
   const gradedCount = questionSlices.filter((slice, i) => {
     const answeredOrRequired =
       quizResults[i] !== "unanswered" && quizResults[i] !== "skipped";
-    const isRequired = slice.primary.required_question;
+
+    const isRequired =
+      "required_question" in slice.primary
+        ? (slice.primary as any).required_question
+        : true;
+
     return isRequired || answeredOrRequired;
   }).length;
 
@@ -203,7 +206,6 @@ export const QuizPaginator: React.FC<{
     ? gradedCount > 0 && (score / gradedCount) * 100 >= requiredScore
     : score >= requiredScore;
 
-  // Consider skipped as answered
   const allAnswered = !quizResults.some((r) => r === "unanswered");
 
   const contextWithHelpers: QuizPaginatorContext = {
