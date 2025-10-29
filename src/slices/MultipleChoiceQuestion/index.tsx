@@ -10,13 +10,7 @@ import { GlobalsDocumentData } from "../../../prismicio-types";
 
 interface QuizQuestionContext {
   goToNext?: () => void;
-  handleScore?: (
-    isCorrect: boolean,
-    questionIndex: number,
-    isRequired: boolean,
-    wasAnswered: boolean,
-    wasSkipped?: boolean
-  ) => void;
+  handleScore?: (isCorrect: boolean, questionIndex: number) => void;
   currentIndex?: number;
   quizId?: string;
   total: number;
@@ -60,7 +54,7 @@ const XIcon = (
 const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
   const quizId = context?.quizId ?? "";
   const questionId = slice.id;
-  const globalLabels = context?.global ?? {};
+  const globalLabels = context?.global;
 
   const isSingleAnswer = slice.primary.select_single_answer;
 
@@ -131,12 +125,7 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
     });
 
     setSubmitted(true);
-    context?.handleScore?.(
-      isCorrect,
-      context?.currentIndex ?? 0,
-      isRequired,
-      true // wasAnswered
-    );
+    context?.handleScore?.(isCorrect, context?.currentIndex ?? 0);
   };
 
   const allCorrect =
@@ -147,8 +136,6 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
         correctIndexes.every((i) => selectedMultiple.includes(i)) &&
         selectedMultiple.every((i) => correctIndexes.includes(i)));
 
-  const isRequired = slice.primary.required_question;
-
   return (
     <Section
       data-slice-type={slice.slice_type}
@@ -156,20 +143,13 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
     >
       <Container>
         <div className="mb-4">
-          {!isRequired ? (
-            <span className="flex flex-row gap-2">
-              <PrismicRichText field={slice.primary.question} />
-              <p>{globalLabels?.optional}</p>
-            </span>
-          ) : (
-            <PrismicRichText field={slice.primary.question} />
-          )}
+          <PrismicRichText field={slice.primary.question} />
         </div>
 
         <p className="mb-4">
           {isSingleAnswer
-            ? globalLabels?.choose_one_answer || "Choose only ONE best answer."
-            : globalLabels?.choose_multiple_answers || "Choose all that apply."}
+            ? globalLabels.choose_one_answer || "Choose only ONE best answer."
+            : globalLabels.choose_multiple_answers || "Choose all that apply."}
         </p>
 
         <ul className="space-y-5 w-full pl-0">
@@ -296,35 +276,19 @@ const QuizQuestions: FC<QuizQuestionsProps> = ({ slice, context }) => {
         )}
 
         {!submitted && (
-          <div className="mt-6 text-center flex justify-center gap-4">
+          <div className="mt-6 text-center">
             <button
               onClick={handleSubmit}
               disabled={
                 (isSingleAnswer && selected === null) ||
                 (!isSingleAnswer && selectedMultiple.length === 0)
               }
-              className="btn btn-primary text-white font-semibold px-6 py-2 rounded disabled:bg-primary grow"
+              className="btn btn-primary text-white font-semibold px-6 py-2 rounded
+                disabled:bg-primary
+                grow"
             >
               {globalLabels.submit_answer || "Submit"}
             </button>
-
-            {!isRequired && context?.goToNext && (
-              <button
-                onClick={() => {
-                  context?.handleScore?.(
-                    false,
-                    context?.currentIndex ?? 0,
-                    isRequired,
-                    false, // wasAnswered
-                    true // wasSkipped
-                  );
-                  context?.goToNext?.();
-                }}
-                className="btn btn-secondary border border-primary font-semibold px-6 py-2 rounded"
-              >
-                {globalLabels.skip_question || "Skip"}
-              </button>
-            )}
           </div>
         )}
       </Container>
