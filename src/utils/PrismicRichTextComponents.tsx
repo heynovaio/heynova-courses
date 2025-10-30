@@ -52,9 +52,11 @@ export const components: JSXMapSerializer = {
       return <code>{children}</code>;
     }
   },
-  listItem: ({ children }) => <li className="[&>a]:underline ">{children}</li>,
+  listItem: ({ children }) => (
+    <li className="[&>a]:underline [&>a:hover]:text-hover">{children}</li>
+  ),
   oListItem: ({ children }) => (
-    <li className="[&>a]:underline [&>a]">{children}</li>
+    <li className="[&>a]:underline [&>a] [&>a:hover]:text-hover">{children}</li>
   ),
   list: ({ children }) => <ul>{children}</ul>,
   oList: ({ children }) => <ol>{children}</ol>,
