@@ -52,10 +52,20 @@ export const components: JSXMapSerializer = {
       return <code>{children}</code>;
     }
   },
-  listItem: ({ children }) => <li>{children}</li>,
-  oListItem: ({ children }) => <li>{children}</li>,
+  listItem: ({ children }) => (
+    <li className="[&>a]:underline [&>a]:border [&>a]:border-transparent [&>a:hover]:border-black [&>a:hover]:text-black [&>a:hover]:no-underline [&>a:hover]:bg-hover [&>a:hover]:rounded">
+      {children}
+    </li>
+  ),
+  oListItem: ({ children }) => (
+    <li className="[&>a]:underline [&>a]:border [&>a]:border-transparent [&>a:hover]:border-black [&>a:hover]:text-black [&>a:hover]:no-underline [&>a:hover]:bg-hover [&>a:hover]:rounded">
+      {children}
+    </li>
+  ),
+
   list: ({ children }) => <ul>{children}</ul>,
   oList: ({ children }) => <ol>{children}</ol>,
+
   image: ({ node }) => {
     const imageElement = (
       <ResponsiveImage containerClassName="w-auto contentImage" image={node} />
