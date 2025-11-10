@@ -122,6 +122,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
                 key={reflectionSessionKey}
                 requiredQuestionIds={requiredQuestionIds}
               >
+                <LessonHero page={activeLesson?.data} />
                 <SliceZone
                   slices={activeLesson?.data.slices}
                   components={components}
@@ -130,10 +131,10 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
                 {activeLesson?.data.slices?.some(
                   (slice) => slice.slice_type === "reflection_question"
                 ) && (
-                  <div className="mt-6 text-center">
-                    <ReflectionSubmitButton />
-                  </div>
-                )}
+                    <div className="mt-6 text-center">
+                      <ReflectionSubmitButton />
+                    </div>
+                  )}
               </ReflectionProvider>
             )}
             {isFeedbackPage && (
@@ -143,6 +144,7 @@ const ActiveLesson: React.FC<ActiveLessonProps> = ({ context }) => {
                   key={feedbackSessionKey}
                   requiredQuestionIds={requiredQuestionIds}
                 >
+                  <LessonHero page={activeLesson?.data} />
                   <SliceZone
                     slices={activeLesson?.data.slices}
                     components={components}
