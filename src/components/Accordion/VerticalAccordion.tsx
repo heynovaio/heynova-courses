@@ -8,7 +8,7 @@ import { ResponsiveImage } from "@/components";
 import { RichTextField, KeyTextField, ImageField } from "@prismicio/client";
 import { PrismicRichText } from "@prismicio/react";
 import { ReactNode } from "react";
-import { FaPlus } from "react-icons/fa";
+import { FaPlus, FaMinus } from "react-icons/fa";
 
 interface VerticalAccordionProps {
   title: string | KeyTextField | RichTextField;
@@ -34,7 +34,9 @@ export const VerticalAccordion: React.FC<VerticalAccordionProps> = ({
           <div className="flex items-center text-left gap-4">
             {image && <ResponsiveImage image={image} />}
             <div
-              className={`text-lg text-left ${boldTitle ? "font-bold" : "font-normal"}`}
+              className={`text-lg text-left ${
+                boldTitle ? "font-bold" : "font-normal"
+              }`}
             >
               {typeof title === "string" ? (
                 title
@@ -51,7 +53,7 @@ export const VerticalAccordion: React.FC<VerticalAccordionProps> = ({
   }
 
   return (
-    <div className={`border-secondary bg-white border-2 mb-2 rounded-2xl`}>
+    <div className="border-secondary bg-white border-2 mb-2 rounded-2xl">
       <Disclosure>
         {({ open }) => (
           <div>
@@ -59,7 +61,9 @@ export const VerticalAccordion: React.FC<VerticalAccordionProps> = ({
               <div className="flex items-center text-left gap-4">
                 {image && <ResponsiveImage image={image} />}
                 <div
-                  className={`text-lg text-left accordion-header ${boldTitle ? "font-bold" : "font-normal"}`}
+                  className={`text-lg text-left accordion-header ${
+                    boldTitle ? "font-bold" : "font-normal"
+                  }`}
                 >
                   {typeof title === "string" ? (
                     title
@@ -68,18 +72,19 @@ export const VerticalAccordion: React.FC<VerticalAccordionProps> = ({
                   )}
                 </div>
               </div>
-
-              <span
-                className={`transform transition-transform ${open ? "" : "rotate-180"}`}
-              >
-                <FaPlus className="h-4 w-4 text-secondary" />
+              <span className="transition-transform">
+                {open ? (
+                  <FaMinus className="h-4 w-4 text-secondary" />
+                ) : (
+                  <FaPlus className="h-4 w-4 text-secondary" />
+                )}
               </span>
             </DisclosureButton>
 
             <DisclosurePanel
               transition
               unmount={false}
-              className={`px-5 pb-4 md:px-14 md:pb-9 transition duration-200 ease-out data-[closed]:-translate-y-6 data-[closed]:opacity-0`}
+              className="px-5 pb-4 md:px-14 md:pb-9 transition duration-200 ease-out data-[closed]:-translate-y-6 data-[closed]:opacity-0"
             >
               <PrismicRichText field={content} />
               {button && <div className="my-4">{button}</div>}
