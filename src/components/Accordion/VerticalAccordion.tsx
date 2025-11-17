@@ -57,7 +57,13 @@ export const VerticalAccordion: React.FC<VerticalAccordionProps> = ({
       <Disclosure>
         {({ open }) => (
           <div>
-            <DisclosureButton className="flex flex-row justify-between w-full items-center px-5 py-4 md:px-14 md:py-9">
+            <DisclosureButton
+              className="
+                flex flex-row justify-between w-full items-center 
+                px-5 py-4 md:px-14 md:py-9
+                data-[open]:py-2 data-[open]:md:py-6
+              "
+            >
               <div className="flex items-center text-left gap-4">
                 {image && <ResponsiveImage image={image} />}
                 <div
@@ -86,7 +92,10 @@ export const VerticalAccordion: React.FC<VerticalAccordionProps> = ({
               unmount={false}
               className="px-5 pb-4 md:px-14 md:pb-9 transition duration-200 ease-out data-[closed]:-translate-y-6 data-[closed]:opacity-0"
             >
-              <PrismicRichText field={content} />
+              <div className="mt-3 md:mt-4">
+                <PrismicRichText field={content} />
+              </div>
+
               {button && <div className="my-4">{button}</div>}
             </DisclosurePanel>
           </div>
