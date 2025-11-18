@@ -29,7 +29,7 @@ export const VerticalAccordion: React.FC<VerticalAccordionProps> = ({
 
   if (!hasContent) {
     return (
-      <div className="border-secondary bg-white border-2 mb-2 rounded-2xl">
+      <div className="border-secondary bg-white border-2 mb-2 rounded-2xl ">
         <div className="flex flex-row justify-between w-full items-center px-5 py-4 md:px-14 md:py-9">
           <div className="flex items-center text-left gap-4">
             {image && <ResponsiveImage image={image} />}
@@ -53,7 +53,7 @@ export const VerticalAccordion: React.FC<VerticalAccordionProps> = ({
   }
 
   return (
-    <div className="border-secondary bg-white border-2 mb-2 rounded-2xl">
+    <div className="border-secondary bg-white border-2 mb-2 rounded-2xl accordionLink">
       <Disclosure>
         {({ open }) => (
           <div>
