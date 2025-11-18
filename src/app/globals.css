@@ -94,6 +94,16 @@
     @apply underline text-hyperlink;
   }
 
+  .accordionLink {
+    a {
+      @apply underline text-hyperlink   hover:border hover:border-black
+      hover:text-black
+      hover:no-underline
+      hover:bg-hover
+      hover:rounded;
+    }
+  }
+
   .focus:focus,
   a:focus {
     @apply ring-2
@@ -208,7 +218,6 @@
     margin-top: 0;
   }
 
-
   .numTOC.rounded-2xl {
     padding-top: 1rem;
   }
@@ -253,10 +262,10 @@
     margin-bottom: 0;
   }
 
-  .downloadsLinks  .contentBox h3 {
+  .downloadsLinks .contentBox h3 {
     margin-bottom: 0;
   }
-  
+
   .downloadsLinks ul {
     margin: 0 0 2rem;
   }
@@ -283,7 +292,7 @@
     margin-top: 0;
   }
 
-  .contentImage:not(:first-child)  {
+  .contentImage:not(:first-child) {
     margin-top: 1rem;
   }
 
@@ -300,8 +309,6 @@
     max-width: 70ch;
   }
 }
-
-
 
 /* embla styles */
 .embla {
