@@ -96,7 +96,11 @@
 
   .accordionLink {
     a {
-      @apply underline text-hyperlink hover:text-hover;
+      @apply underline text-hyperlink   hover:border hover:border-black
+      hover:text-black
+      hover:no-underline
+      hover:bg-hover
+      hover:rounded;
     }
   }
 
