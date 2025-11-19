@@ -96,7 +96,7 @@
 
   .accordionLink {
     a {
-      @apply underline text-hyperlink   hover:border hover:border-black
+      @apply underline text-[#0d1120] hover:border hover:border-black
       hover:text-black
       hover:no-underline
       hover:bg-hover

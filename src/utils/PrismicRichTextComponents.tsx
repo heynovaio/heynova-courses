@@ -66,6 +66,8 @@ export const components: JSXMapSerializer = {
   list: ({ children }) => <ul>{children}</ul>,
   oList: ({ children }) => <ol>{children}</ol>,
 
+  paragraph: ({ children }) => <p className="mb-4">{children}</p>,
+
   image: ({ node }) => {
     const imageElement = (
       <ResponsiveImage containerClassName="w-auto contentImage" image={node} />

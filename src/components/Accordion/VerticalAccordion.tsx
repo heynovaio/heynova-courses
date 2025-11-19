@@ -9,6 +9,7 @@ import { RichTextField, KeyTextField, ImageField } from "@prismicio/client";
 import { PrismicRichText } from "@prismicio/react";
 import { ReactNode } from "react";
 import { FaPlus, FaMinus } from "react-icons/fa";
+import { components } from "@/utils";
 
 interface VerticalAccordionProps {
   title: string | KeyTextField | RichTextField;
@@ -93,7 +94,7 @@ export const VerticalAccordion: React.FC<VerticalAccordionProps> = ({
               className="px-5 pb-4 md:px-14 md:pb-9 transition duration-200 ease-out data-[closed]:-translate-y-6 data-[closed]:opacity-0"
             >
               <div className="mt-3 md:mt-4">
-                <PrismicRichText field={content} />
+                <PrismicRichText field={content} components={components} />
               </div>
 
               {button && <div className="my-4">{button}</div>}
