@@ -150,7 +150,6 @@
 
     &:not(:disabled):hover {
       @apply bg-primary;
-      border: 1px solid white;
     }
   }
 
@@ -160,6 +159,7 @@
     bg-secondary;
     &:not(:disabled):hover {
       @apply bg-secondary-dark transition duration-500;
+      border: 1px solid white;
     }
   }
 
@@ -169,6 +169,7 @@
     bg-highlight;
     &:not(:disabled):hover {
       @apply bg-highlight-dark transition duration-500;
+      border: 1px solid white;
     }
   }
 
