@@ -135,6 +135,7 @@
       relative
       print:hidden;
 
+    border: 1px solid transparent;
     border-radius: 12px;
     transition-property: background-color, border-radius;
     transition-duration: 0.2s, 0.2s;
@@ -149,7 +150,7 @@
 
     &:not(:disabled):hover {
       @apply bg-primary;
-      border-radius: 25px;
+      border: 1px solid white;
     }
   }
 
