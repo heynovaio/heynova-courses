@@ -120,15 +120,27 @@ export const ReflectionProvider = ({
     setSubmitting(true);
 
     try {
+
+      const questionIdsToSubmit = [
+        ...new Set([
+          ...requiredQuestionIds,
+          ...Object.keys(answers),
+        ]),
+      ];
+
+      if (questionIdsToSubmit.length === 0) {
+        console.warn("No questions to submit");
+        return;
+      }
+
       await Promise.all(
-        requiredQuestionIds.map((questionId) =>
+        questionIdsToSubmit.map((questionId) =>
           submitAnswer.mutateAsync({
             questionId,
             writtenResponse:
               typeof answers[questionId] === "string"
                 ? (answers[questionId] as string)
                 : undefined,
-
             ratingResponse:
               typeof answers[questionId] !== "string"
                 ? (answers[questionId] as RatingResponse)
