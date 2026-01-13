@@ -22,7 +22,7 @@ export const Breadcrumb = ({ links }: BreadcrumbProps) => {
         href="https://sessions.connectednorth.org/cn/dashboard"
         className="underlined-link-dark text-[#0d1120]"
       >
-        Connected North
+        HeyNova
       </a>
       <span> / </span>
 

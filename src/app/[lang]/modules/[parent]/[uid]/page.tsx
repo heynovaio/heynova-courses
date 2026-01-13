@@ -80,9 +80,8 @@ export async function generateMetadata({
 
   const courseTitle = process.env.NEXT_PUBLIC_CLIENT_NAME;
 
-  const finalTitle = `${primaryTitle} | ${moduleDisplay}${
-    courseTitle ? ` | ${courseTitle}` : ""
-  } | Connected North`;
+  const finalTitle = `${primaryTitle} | ${moduleDisplay}${courseTitle ? ` | ${courseTitle}` : ""
+    } | HeyNova`;
 
   return {
     title: finalTitle,
@@ -132,8 +131,8 @@ export default async function Page({ params }: { params: Promise<Params> }) {
 
   const lessonModule = page.data.module as
     | (prismic.FilledContentRelationshipField & {
-        data: { title: string; module_number: number };
-      })
+      data: { title: string; module_number: number };
+    })
     | null;
   const moduleTitle = lessonModule?.data?.title || "Lesson Module";
 
