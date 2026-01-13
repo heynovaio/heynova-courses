@@ -27,24 +27,24 @@ status = 200
 
 [[redirects]]
   from = "/:subpath/_next/static/*"
-  to = "https://:subpath--white-label-courses-platform.netlify.app/_next/static/:splat"
+  to = "https://:subpath--heynova-courses.netlify.app/_next/static/:splat"
   status = 200
   force = true
 
 [[redirects]]
 from = "/:lang/:subpath/:page/"
-to   = "https://:subpath--white-label-courses-platform.netlify.app/:lang/:page/"
+to   = "https://:subpath--heynova-courses.netlify.app/:lang/:page/"
 status = 200
 force  = true
 
 [[redirects]]
 from = "/:lang/:subpath/:page"
-to   = "https://:subpath--white-label-courses-platform.netlify.app/:lang/:page/"
+to   = "https://:subpath--heynova-courses.netlify.app/:lang/:page/"
 status = 200
 force  = true
 
 [[redirects]]
 from = "/:lang/:subpath/*"
-to   = "https://:subpath--white-label-courses-platform.netlify.app/:lang/:splat"
+to   = "https://:subpath--heynova-courses.netlify.app/:lang/:splat"
 status = 200
 force  = true
