@@ -18,9 +18,36 @@ function normalizePath(path: string) {
   return path;
 }
 
+function shouldCaptureLanding(pathname: string) {
+  // avoid overwriting while on auth routes / assets / next internals
+  return !(
+    pathname.startsWith("/auth") ||
+    pathname.startsWith("/_next") ||
+    pathname.startsWith("/api") ||
+    pathname.includes(".")
+  );
+}
+
+function attachLandingCookie(res: NextResponse, pathname: string, search: string) {
+  if (!shouldCaptureLanding(pathname)) return res;
+
+  res.cookies.set("landing_next", `${pathname}${search}`, {
+    path: "/",
+    httpOnly: true,
+    sameSite: "lax",
+  });
+
+  return res;
+}
+
+
 export function middleware(request: NextRequest) {
   const url = request.nextUrl;
   const pathname = url.pathname;
+
+  // Always capture the originally requested URL (before we redirect)
+  const landingPath = pathname;
+  const landingSearch = url.search; // includes ?...
 
   if (url.searchParams.has("token")) {
     const missingLocale = locales.every(
@@ -38,10 +65,13 @@ export function middleware(request: NextRequest) {
 
       const dest = url.clone();
       dest.pathname = normalizePath(`/${locale}${normalizePath(strippedPathname)}`);
-      return NextResponse.redirect(dest);
+
+      const res = NextResponse.redirect(dest);
+      return attachLandingCookie(res, landingPath, landingSearch);
     }
 
-    return NextResponse.next();
+    const res = NextResponse.next();
+    return attachLandingCookie(res, landingPath, landingSearch);
   }
 
   const pathnameIsMissingLocale = locales.every(
@@ -59,10 +89,13 @@ export function middleware(request: NextRequest) {
 
     const clone = url.clone();
     clone.pathname = `/${locale}${strippedPathname}`;
-    return NextResponse.redirect(clone);
+
+    const res = NextResponse.redirect(clone);
+    return attachLandingCookie(res, landingPath, landingSearch);
   }
 
-  return NextResponse.next();
+  const res = NextResponse.next();
+  return attachLandingCookie(res, landingPath, landingSearch);
 }
 
 export const config = {
