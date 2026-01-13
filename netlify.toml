@@ -11,6 +11,6 @@
 
 [[redirects]]
   from = "/:subpath/_next/static/*"
-  to = "https://:subpath--white-label-courses-platform.netlify.app/_next/static/:splat"
+  to = "https://:subpath--heynova-courses.netlify.app/_next/static/:splat"
   status = 200
   force = true
