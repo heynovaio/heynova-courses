@@ -42,6 +42,7 @@
     "react-draggable": "^4.4.6",
     "react-icons": "^5.5.0",
     "react-player": "^2.16.0",
+    "tailwind-merge": "^3.4.0",
     "yarn": "^1.22.22"
   },
   "devDependencies": {
