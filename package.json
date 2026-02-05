@@ -11,7 +11,7 @@
     "lint": "next lint",
     "format": "prettier --write .",
     "slicemachine": "start-slicemachine",
-    "dev:ally": "node scripts/generate-slicemachine-config.cjs && concurrently \"next dev\" \"start-slicemachine\" --names \"next,slicemachine\" --prefix-colors blue,magenta"
+    "dev:ally": "cp env/.env.a11y .env && node scripts/generate-slicemachine-config.cjs && concurrently \"next dev\" \"start-slicemachine\" --names \"next,slicemachine\" --prefix-colors blue,magenta"
   },
   "dependencies": {
     "@formatjs/intl-localematcher": "^0.6.0",
