@@ -16,6 +16,7 @@ export const components = {
   multi_link_column: dynamic(() => import("./MultiLinkColumn")),
   number_list: dynamic(() => import("./NumberedList")),
   open_ended_question: dynamic(() => import("./OpenEndedQuestion")),
+  price_cards: dynamic(() => import("./PriceCards")),
   quiz_questions: dynamic(() => import("./MultipleChoiceQuestion")),
   quiz_results: dynamic(() => import("./QuizResults")),
   reflection_question: dynamic(() => import("./ReflectionQuestion")),
