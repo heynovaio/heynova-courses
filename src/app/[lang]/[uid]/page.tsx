@@ -44,6 +44,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const global = await client.getSingle("globals", {
     lang: localeMap[lang],
   });
+  const prices = await client.getSingle("prices", { lang });
 
   const redirectHomeToModules = global.data.redirect_home_to_modules || false;
 
@@ -82,6 +83,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         components={components}
         context={{
           lang: localeMap[lang],
+          pricesDocumentData: prices.data,
         }}
       />
     </Layout>
