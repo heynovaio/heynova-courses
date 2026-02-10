@@ -13,6 +13,7 @@ export const components = {
   image_text: dynamic(() => import("./ImageText")),
   logo_list: dynamic(() => import("./LogoList")),
   menu_panel: dynamic(() => import("./MenuPanel")),
+  modules: dynamic(() => import("./Modules")),
   multi_link_column: dynamic(() => import("./MultiLinkColumn")),
   number_list: dynamic(() => import("./NumberedList")),
   open_ended_question: dynamic(() => import("./OpenEndedQuestion")),
