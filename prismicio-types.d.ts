@@ -3397,6 +3397,61 @@ export type MenuPanelSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Primary content in *Modules → Default → Primary*
+ */
+export interface ModulesSliceDefaultPrimary {
+  /**
+   * Title field in *Modules → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: modules.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Body field in *Modules → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: modules.default.primary.body
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  body: prismic.RichTextField;
+}
+
+/**
+ * Default variation for Modules Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ModulesSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<ModulesSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *Modules*
+ */
+type ModulesSliceVariation = ModulesSliceDefault;
+
+/**
+ * Modules Shared Slice
+ *
+ * - **API ID**: `modules`
+ * - **Description**: Modules
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ModulesSlice = prismic.SharedSlice<
+  "modules",
+  ModulesSliceVariation
+>;
+
+/**
  * Item in *MultiLinkColumn → MultiLinkColumn - With Icon → Primary → Logo*
  */
 export interface MultiLinkColumnSliceMultiLinkColumnWithIconPrimaryLogoItem {
@@ -4972,6 +5027,10 @@ declare module "@prismicio/client" {
       MenuPanelSliceVariation,
       MenuPanelSliceDefault,
       MenuPanelSliceMenuPanelAccordion,
+      ModulesSlice,
+      ModulesSliceDefaultPrimary,
+      ModulesSliceVariation,
+      ModulesSliceDefault,
       MultiLinkColumnSlice,
       MultiLinkColumnSliceDefaultPrimary,
       MultiLinkColumnSliceMultiLinkColumnWithIconPrimaryLogoItem,
