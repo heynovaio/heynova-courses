@@ -75,6 +75,9 @@
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
+            "modules": {
+              "type": "SharedSlice"
+            },
             "price_cards": {
               "type": "SharedSlice"
             },

@@ -1695,6 +1695,7 @@ export type ModuleHubPageDocument<Lang extends string = string> =
   >;
 
 type PageDocumentDataSlicesSlice =
+  | ModulesSlice
   | PriceCardsSlice
   | ContentListingSlice
   | AudioEmbedSlice
