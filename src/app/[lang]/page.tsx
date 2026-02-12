@@ -52,6 +52,11 @@ export default async function Page({ params }: { params: Promise<Params> }) {
     lang: localeMap[lang],
   });
 
+  const prices = await client.getSingle("prices", {
+    lang: localeMap[lang],
+  });
+  console.log("prices document data:", prices);
+
   const redirectToModules = global.data.redirect_home_to_modules || false;
 
   if (redirectToModules) {
@@ -86,6 +91,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         components={components}
         context={{
           lang: localeMap[lang],
+          pricesDocumentData: prices.data,
         }}
       />
     </Layout>
